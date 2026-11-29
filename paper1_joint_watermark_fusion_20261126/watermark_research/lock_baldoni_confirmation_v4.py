@@ -52,7 +52,7 @@ def main():
             raise RuntimeError(f"Failed namespace 31 artifact mismatch: {filename}")
     failed32_manifest = HERE / "FAILED_NAMESPACE32_RECEIPT.json"
     failed32 = json.loads(failed32_manifest.read_text(encoding="utf-8"))
-    if failed32["status"] != "FAILED_confirmation_summary_validation":
+    if failed32["status"] != "FAILED_confirmation_summary_integrity":
         raise RuntimeError("Failed namespace 32 manifest is missing or changed")
     failed32_dir = HERE / "confirm_20261129_failed_analysis_v3"
     for filename, metadata in failed32["files"].items():

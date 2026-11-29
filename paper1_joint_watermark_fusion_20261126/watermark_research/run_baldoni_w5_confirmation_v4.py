@@ -272,7 +272,7 @@ def main():
     if lock["failed_namespace32_receipt_sha256"] != sha(OUT.parent / "FAILED_NAMESPACE32_RECEIPT.json"):
         raise ValueError("Failed namespace 32 exclusion manifest differs from lock")
     failed32_manifest = json.loads((OUT.parent / "FAILED_NAMESPACE32_RECEIPT.json").read_text())
-    if failed32_manifest["status"] != "FAILED_confirmation_summary_validation":
+    if failed32_manifest["status"] != "FAILED_confirmation_summary_integrity":
         raise ValueError("Prior namespace 32 is not marked failed")
     failed32_dir = OUT.parent / "confirm_20261129_failed_analysis_v3"
     for filename, metadata in failed32_manifest["files"].items():
