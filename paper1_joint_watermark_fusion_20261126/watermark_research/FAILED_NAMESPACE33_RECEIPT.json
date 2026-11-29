@@ -1,0 +1,28 @@
+{
+  "status": "FAILED_confirmation_summary_lock_hash",
+  "namespace_split": 33,
+  "seed_root": [
+    20261129,
+    558017,
+    33
+  ],
+  "reason": "split33 outputs were generated after the committed v4 lock. The summary script hash changed after lock creation, so the lock-integrity gate correctly refused to release statistics. Raw outputs are preserved and excluded; no endpoint analysis is used.",
+  "files": {
+    "BALDONI_W5_CONFIRM_HEALTH.csv": {
+      "bytes": 711,
+      "sha256": "5192aa0739426e9493e3419294193b949f4f9d00bd4f923be120abd8b3170f90"
+    },
+    "BALDONI_W5_CONFIRM_PATHS.csv": {
+      "bytes": 3209226,
+      "sha256": "a5597c98b00a6766539891a0115f6e8f17665dd6c54088a13f0da4fa9f12693b"
+    },
+    "BALDONI_W5_CONFIRM_RECEIPT.json": {
+      "bytes": 4031,
+      "sha256": "15054bbbe54ecd0c55797b5846a2667e0dad695f49a77f63f3350ad08a534bbf"
+    },
+    "BALDONI_W5_CONFIRM_SCHEDULE_DIAGNOSTICS.csv": {
+      "bytes": 744656,
+      "sha256": "3aaa786db5d8c1515769a16aafec8f3f9872e3b809d093c6eb081765d7134a32"
+    }
+  }
+}

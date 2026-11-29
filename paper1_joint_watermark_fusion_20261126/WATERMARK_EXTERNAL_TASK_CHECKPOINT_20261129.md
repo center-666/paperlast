@@ -1,36 +1,33 @@
-# 转移约束水印外部对照阶段记录
+﻿# 第一篇论文水印对照与确认阶段进度
 
-工作分支 `baldoni-二维对照审计-20261129`。研究基准继续沿用此前 frozen W5 与第一篇论文；本文记录Baldoni文献验收、W5开发筛查及待执行确认步骤。
+日期为 2026-11-29。工作分支 `baldoni-二维对照审计-20261129`。Baldoni Zotero PDF 已验收，原文Pendubot矩阵和Table 2复现通过，W5旧路径开发比较完成。split30、31、32、33四次确认执行尝试均经不同的审计关卡判失败，原始输出保留并排除。当前拟用的split36仍未生成，也没有split36 lock。
 
-## 本轮完成
+## 文献与W5开发结果
 
-- 从Zotero取得Baldoni 2021 PDF。Pendubot的8个二维signed permutations按原文可行谓词筛选，与原文六矩阵逐项相符。Table 2 110个 p-ramp 数值全部复现。
-- W5 unstable六个sender均保留六矩阵。W5 stable没有不稳定模态，来源方法假设不成立，不纳入C主比较。
-- W5旧路径开发筛查显示A−C早检+3.440pp [3.185,3.695]，攻击窗MSE差−0.000836 [−0.000980,−0.000718]。A−D早检+2.919pp [2.680,3.163]，MSE差−0.081270 [−0.139531,−0.032987]。D有26/3072首报后大幅误接纳和16/3072登记尾事件，A/C在这些旧开发路径中均为0。均为事后W5开发结果。
-- 各方法旧健康FWER约4.7%–5.2%，均各自重新校准、旧holdout估计，不是新留出。
-- Pendubot原文矩阵/表2和W5全部比较详见 `watermark_research/BALDONI_W5_DEV_RESULTS.md`。
-- 新确认候选协议固定 A−C 为唯一主比较，D为机制次要，确认运行分裂为健康校准、健康留出、新攻击namespace。协议和runner哈希待提交锁定。
+- Pendubot全部8个2×2 signed permutation按原文可行性谓词筛选，得到同一组六矩阵；Table 2的110个p-ramp值逐项一致。原文每5拍刷新p、每拍抽n，但没有指定n范围。W5适配n∈[0,999]，并采用Pendubot展示次序的6矩阵排序。这两个选择均为本地适配。
+- W5不稳定模型六个sender都保留六矩阵，可作为C本地二维适配工况。稳定模型没有不稳定特征，不满足来源设计前提，不放入C方法主比较。
+- 已查看W5旧路径开发试跑中，A−C早检差 +3.440个百分点 [+3.185,+3.695]，攻击窗MSE差 −0.000836 [−0.000980,−0.000718]。A−D早检差 +2.919个百分点 [+2.680,+3.163]，攻击窗MSE差 −0.081270 [−0.139531,−0.032987]。D有26/3072条首报后大幅误接纳和16/3072条登记尾事件。以上均为开发结果。
 
-## 研究解释边界
+详见 [Baldoni原文与W5开发报告](watermark_research/BALDONI_W5_DEV_RESULTS.md)、[原文矩阵/Table 2验收](watermark_research/BALDONI_PENDUBOT_VERIFICATION.json)、[确认协议v6候选](watermark_research/BALDONI_W5_CONFIRM_PROTOCOL_V6_20261129.md)。
 
-C是“Pendubot可行signed-permutation码本 + p-Fibonacci调度 + sender-local二维本地适配 + 共同W5匹配接收器”，不等于原论文集中式输出编码整体复现。原文给可行集合但未规定唯一排序，本地按Pendubot展示次序冻结。原文未规定n支持，本地适配取离散均匀[0,999]。这两项都作为本比较条件明确报告。
+## 失败执行留档
 
-W5物理/噪声/攻击路径已解封。所有A−C、A−D读数均为开发；只有新split31 namespace、协议和程序lock提交以后生成的数据才列入确认。A旧W5回归端点三项逐值误差均为0。主确认候选为A−C不稳定六格早检，19个独立32路径批次/格；健康各4096校准及4096留出。split30 曾运行但路径标签错误，已存档并排除，不做统计解读。其原始文件哈希见 FAILED_NAMESPACE30_RECEIPT.json。runner v2已修正path_id与batch映射，A端点回归为0误差。split31尚待协议v2、runner/summary/audit和lock提交后执行。
+| namespace | 失败关卡 | 处理 |
+|---:|---|---|
+| 30 | 每个scene/arm的path_id误写为batch base offset，逐路径ID审计失败 | 原始CSV和RUN收据保存在 `confirm_20261129_failed_path_index`，由SHA清单核对，排除 |
+| 31 | summary把最后一个比较的batch-difference数组复用于其他比较 | 原始路径与无效summary保存在 `confirm_20261129_failed_summary_v2`，排除 |
+| 32 | summary代码hash与v3 lock不一致，summary完整性门失败 | 原始输出保存在 `confirm_20261129_failed_analysis_v3`，排除 |
+| 33 | summary完整性/hash门失败 | 原始输出保存在 `confirm_20261129_failed_summary_v4`，排除 |
+
+namespace 34/35在当前工作区没有对应原始确认输出目录和RUN收据，故记为保留/未使用，不算执行失败。此前误建的namespace34失败收据已经撤回。失败运行入口见 [FAILED_CONFIRMATION_RUNS.md](watermark_research/FAILED_CONFIRMATION_RUNS.md)。各namespace文件SHA-256清单均保留。
+
+## 当前v6执行前状态
+
+split36采用新seed root `[20261129,558017,36]`，计划为不稳定六格，每格608条攻击路径、19个32路径批次；A/C/D/N共享物理CRN，方法密钥使用分流。健康校准和留出各4096条/方法。v6 runner在写出攻击CSV之前逐scene/arm检查path_id唯一覆盖0…607、batch_id一致及调度seed namespace。v6 summary为每个比较分别保存scene×batch配对差，另验证cluster bootstrap点估计与边际均值差一致。
+
+旧W5 A端点回归的early mask、attack MSE、recovery MSE误差均为0。split36目前尚未生成。协议、runner、summary、audit和lock builder需要先通过review、提交并推送，再写一次性`BALDONI_CONFIRM_LOCK_V6.json`。lock必须记录协议/代码hash、4个实际失败namespace的receipt hash、两项保留namespace、数据源hash、样本与阈值设置。lock提交后才执行split36。
 
 
-## Split30执行失败及v2重锁
+## Split 36 preparation correction (2026-11-29)
 
-split30首轮runner在路径行错误写入batch末尾ID。检测发生在统计解封前，原始文件保存在watermark_research/confirm_20261129_failed_path_index，manifest为watermark_research/FAILED_NAMESPACE30_RECEIPT.json，此namespace永久排除。修正版对path_id和schedule_batch增加一对一验证，旧W5 A端点仍逐值为0误差。v2协议使用全新split31、19×32路径批次/格；当前还未生成v2 lock，确认目录为空。
-
-## Confirmation execution audit update (2026-11-29)
-
-- Namespace 30 was generated once, then rejected before endpoint analysis because the runner wrote the last batch base ID on every path row. Raw files and SHA-256 manifest are preserved under `watermark_research/confirm_20261129_failed_path_index/` and `FAILED_NAMESPACE30_RECEIPT.json`.
-- The corrected split-31 runner fixed path IDs, but the post-run summary audit found that it reused the final comparison's batch differences for all contrasts. The split-31 raw data and invalid summaries are preserved under `watermark_research/confirm_20261129_failed_summary_v2/` with `FAILED_NAMESPACE31_RECEIPT.json`. No split-31 effect estimate is used.
-- Version 3 assigns a fresh split-32 seed namespace. Its summary retains each contrast's own scene-by-batch differences, and it verifies all path IDs and schedule batch labels before reading endpoint results. A/B/iid endpoint regression on old W5 paths remains exact for the required A endpoints.
-- The split-32 runner has not started. The v3 protocol, code, two failure receipts, and regression audit must be committed first, then `BALDONI_CONFIRM_LOCK_V3.json` must be generated and committed before execution.
-
-## Confirmation v3/v4 validation checkpoint (2026-11-29)
-
-Namespace 33 is reserved for a new run. Namespace 32 is preserved in `confirm_20261129_failed_analysis_v3/` with `FAILED_NAMESPACE32_RECEIPT.json`; its raw output failed summary validation and is excluded. No output from namespace 33 exists yet.
-
-The v4 confirmation protocol, runner, summarizer, audit gate, and lock builder are prepared as separate versioned files. The runner rechecks SHA-256s for all three failed namespace manifests and their preserved raw files. The summarizer holds one scene-batch-difference map per comparison, checks that the paired scene-weighted point estimate equals the marginal arm-mean difference, and verifies all path IDs and batch labels before endpoint analysis. The old-W5 A endpoint regression is exact for early-link mask, attack MSE, and recovery MSE. After those checks pass, commit/push the v4 code and protocol, then build and commit the one-time v4 lock before running namespace 33.
+The split-32 validator had inadvertently been cloned with a runner reference to the split-33 implementation; this was detected in code review. Split 32 raw outputs remain failed/excluded. Splits 34 and 35 have no raw output directories or run receipts in the workspace, so they are recorded as reserved/unused, not executed failures. The v6 runner uses split 36 and now checks unique global path IDs, batch IDs, seed namespaces, and all preserved failed-run manifests before writing confirmation tables. Its A old-W5 regression gate passes with zero endpoint differences. Split 36 has not been generated.
