@@ -1,5 +1,10 @@
-﻿{
+{
   "status": "RESERVED_NOT_RUN",
-  "namespaces": [34, 35, 36],
-  "reason": "No raw output directory or run receipt for these namespaces was found. Split 36 was rejected by the lock-parent startup gate before any random stream was created. These are reserved/unused, not failed confirmation runs."
+  "namespaces": [
+    34,
+    35,
+    36,
+    37
+  ],
+  "reason": "No confirmation RNG was consumed for these namespaces. Split 36 was rejected by the lock-parent startup gate before RNG creation. Split 37 was prepared but never committed or executed. They are reserved/unused, not failed confirmation runs."
 }
