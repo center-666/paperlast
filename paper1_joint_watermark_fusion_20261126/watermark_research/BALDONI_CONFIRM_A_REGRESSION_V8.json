@@ -1,0 +1,16 @@
+{
+  "status": "PASS_confirmation_A_old_W5_regression",
+  "stage": "old namespace 16 only; no confirmation paths generated",
+  "W5_RUN_sha256": "6ade9eb2c7c664f2d77844c1d8036776714ef9fcb954f9126038fd05ba7f2c80",
+  "path_index_map": "PASS unique IDs 0..607 across 19 ordered 32-path batches",
+  "schedule_namespace_map": "PASS each 32-path batch has locked split-38 p/n seed namespace",
+  "audit_script_sha256": "23b1e4c6375bd3370b57d50cd0cfb805e52c4105749c83c28228075a83af3078",
+  "runner_sha256": "8d5245552c0c7a3da52c9b91d88378f377e1d1df976f29b8bf13155179c04fdf",
+  "A_max_endpoint_errors": {
+    "early_link": 0.0,
+    "attack_mse": 0.0,
+    "recovery_mse": 0.0
+  },
+  "scene_count": 6,
+  "paths_per_scene": 32
+}
