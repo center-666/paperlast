@@ -1,0 +1,23 @@
+{
+  "status": "PASS_independent_archived_matrix_and_probability_reconstruction",
+  "does_not_import_frozen_receiver": true,
+  "matrices_rebuilt": 432,
+  "maximum_gram_error": 1.1546319456101628e-14,
+  "maximum_projection_error": 6.0340295446661e-16,
+  "noncentral_cdf_independent_gaussian_integrals": 90,
+  "maximum_cdf_relative_error": 3.8073715016977965e-13,
+  "script_sha256": "cca0d6b3ecb46cb90ae1cb4cbb5d26223e0bacb4387bfc4d7e79984234682e5e",
+  "input_and_output_hashes": {
+    "ALL_64_TRIPLE_MATRICES.csv": "4dfe05fd751fa38bcb9e37830c4d6cfc6a0348d97bc111718f9d931d0d895a06",
+    "DIRECT_RECEIVER_REPLAY.csv": "b87da2714d5ca393ee59fc7ecc2ba6ba2bd84dc59d05f0d4e823477e108372fd",
+    "FIRST123_TEMPLATE_MARGINS.csv": "2d0d7db08abc6e26e7b03674a99c076489bf7c3d68b0c3c8edffee7778e9753f",
+    "FROZEN_GEOMETRY.npz": "b18ad31d3b4acb14a41d745987fff8d7da4a654cdfabf69762a13d5c93d7b0cf",
+    "PROBABILITY_BY_SENDER_DIRECTION.csv": "74140dc21cbd82c9a48b51ba24aa5db3c987fd6c4a92e01908a22f00c110bbe4",
+    "PROJECTED_MISMATCH_BOUNDS.csv": "16e9f2bffd49999a80f0c4cddf40d76b52da91409140e074d9a6aa08a605f0eb",
+    "REPORT_CORRECTION.json": "cfda92b8ec1dbac9a8d07312257df51c6cb17bfdef470b41760930ee43af505f",
+    "RUN.json": "c3f485f246bad3a988a50c632a666809ffb2a3d21c8a2f4d80ca63613b997988",
+    "SENDER_MARGINS.csv": "98f209ac4b7f85b4f6b749c03e6a7f28ad3bd4045775873f5e9653e4f843c8a9",
+    "THEORY_VS_EXISTING_CONFIRMATION.csv": "969900ef6c2526e87bfcf12c2b971e70a4daf5083e9ffb7868f11b94f9201b48",
+    "TIMING_AND_TEMPLATES.csv": "639adf6bbbbc8fbab6b08218ab17398a9cecba5b13d5d0f6944acff92b7f39af"
+  }
+}

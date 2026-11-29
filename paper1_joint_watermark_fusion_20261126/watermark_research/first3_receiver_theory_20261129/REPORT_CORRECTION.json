@@ -1,0 +1,17 @@
+{
+  "source_csv_sha256": "03097d6077a376ede5c5593702e111f3126d230c18c845e8da020ecbe60a083f",
+  "source_row": {
+    "group": "primary",
+    "comparison": "T_minus_unified",
+    "metric": "burst_active",
+    "difference": "0.04243450679055538",
+    "lower95": "-0.004237219939218439",
+    "upper95": "0.08726308650802503",
+    "paths": "512",
+    "strata": "2",
+    "bootstrap_replicates": "20000"
+  },
+  "correct_display": "+0.04243 [-0.00424, +0.08726]",
+  "reason": "Correct headline sign and interval, and round both locations directly from the CSV.",
+  "data_use": "Existing development results, no recomputation of physical paths."
+}
