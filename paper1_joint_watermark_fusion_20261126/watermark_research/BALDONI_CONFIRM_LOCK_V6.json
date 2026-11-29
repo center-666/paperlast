@@ -1,0 +1,127 @@
+{
+  "status": "LOCKED_preconfirmation",
+  "freeze_commit": "6e8cb922f7f4c0632efe190f0a75359f2f519171",
+  "branch": "baldoni-\u4e8c\u7ef4\u5bf9\u7167\u5ba1\u8ba1-20261129",
+  "protocol_sha256": "3f602719111028cbaa965340929acc630d84c9c6d52246a6b32fc1dbc2abe186",
+  "runner_sha256": "8694b7033b8e9238b2f96d9e2d41defc2b9299185dbd2315763ce22cbe3dfd84",
+  "summary_sha256": "6dce483390fead7a90078a912ab167ed18918447b04f6e7797d52efc0609bde6",
+  "audit_sha256": "700828320f87a79a809bbce677694f7c018291bab7a29e8de6c4cbd3237e34c6",
+  "lock_builder_sha256": "87e3b909311df8d50111302c824e5fe8e6d2411e213edeb72967683cf004b5a6",
+  "pendubot_pdf_sha256": "1efbcc5536b451bfc705baeaf7d552c5372ef4ead65ac76ad6510002baf139b2",
+  "pendubot_verification_sha256": "049a44f9f91c5865e4812d93e712e766bc0c2446d5536c9010c3eb533568199b",
+  "codebook_receipt_sha256": "b026c4165fc1aba81e818e55592f57977169be80ccc458c05cd39028250f374e",
+  "A_regression_receipt_sha256": "23b5fcf441f58a2432d33c6e31a2140e59b4cbf3534841508de49a96fb2a415f",
+  "W5_RUN_sha256": "6ade9eb2c7c664f2d77844c1d8036776714ef9fcb954f9126038fd05ba7f2c80",
+  "W5_original_split": 16,
+  "namespace_split": 36,
+  "seed_root": [
+    20261129,
+    558017,
+    36
+  ],
+  "random_stream_ids": {
+    "physical": 0,
+    "A_uniforms": 1,
+    "negative_reference_keys": 2,
+    "C_D_p_n_schedule": 3
+  },
+  "attack_paths_per_cell": 608,
+  "independent_schedule_batches_per_cell": 19,
+  "paths_per_schedule_batch": 32,
+  "schedule_batches_per_cell": 19,
+  "paths_per_batch": 32,
+  "calibration_paths_per_model_arm": 4096,
+  "healthy_holdout_paths_per_model_arm": 4096,
+  "calibration_paths_per_arm": 4096,
+  "holdout_paths_per_arm": 4096,
+  "health_order_statistic_rank_1_based": 3893,
+  "health_max_score_ticks_zero_based": [
+    5,
+    149
+  ],
+  "alarm_comparison": "strict score > calibrated threshold",
+  "health_fairness": {
+    "target_fwer": 0.05,
+    "acceptable_point_range": [
+      0.04,
+      0.06
+    ],
+    "A_vs_C_absolute_point_difference_max": 0.01
+  },
+  "p_range": [
+    1,
+    1000
+  ],
+  "n_range_local_adapter": [
+    0,
+    999
+  ],
+  "scenes": [
+    [
+      "unstable",
+      0.0,
+      50
+    ],
+    [
+      "unstable",
+      0.0,
+      65
+    ],
+    [
+      "unstable",
+      -45.0,
+      50
+    ],
+    [
+      "unstable",
+      -45.0,
+      65
+    ],
+    [
+      "unstable",
+      45.0,
+      50
+    ],
+    [
+      "unstable",
+      45.0,
+      65
+    ]
+  ],
+  "primary_comparison": "A_no_repeat minus C_baldoni_local early path average, six unstable scenes equally weighted",
+  "primary_interval": "95% two-sided cluster bootstrap, 20000 replicates, resample complete 32-path batches within each scene, six scenes equally weighted",
+  "secondary_gatekeeping": [
+    "A_minus_C_attack_mse_after_primary_only",
+    "A_minus_C_late_large_accept_after_attack_mse_only",
+    "A_minus_D_mechanism_after_primary_gate_only"
+  ],
+  "late_large_accept_rule": "At least one post-first-alarm accepted decoded injected packet with norm >= 100 during the 60-tick attack window",
+  "registered_tail_rule": "Attack-window MSE > 1 and >= 10 times same-path negative-reference attack MSE",
+  "zero_event_one_sided_confidence": 0.95,
+  "primary_threshold_fwer_target": 0.05,
+  "python_version": "3.11.18 (main, Oct 26 2026, 14:08:50) [MSC v.1944 64 bit (AMD64)]",
+  "failed_namespace30_receipt_sha256": "374d5ef02caadf5b3969062f9b34e8fec2460d716a33388ff19f62b99757498a",
+  "failed_namespace31_receipt_sha256": "6918f5b3be93862b4891515032f05c39cc451f5b2ab74e3f066f7b99b9dfc777",
+  "failed_namespace32_receipt_sha256": "de7b970a366fdf0fa7472584ca296b5ecd7dc7e7b96adb8503a335ca33063632",
+  "failed_namespace33_receipt_sha256": "f123ed84e85046594e0193f01f200ccebea6d6878ce9eef82cf203c57f9cfa2c",
+  "failed_namespace_excluded": true,
+  "failed_prior_namespaces": [
+    30,
+    31,
+    32,
+    33
+  ],
+  "reserved_unused_namespaces": [
+    34,
+    35
+  ],
+  "reserved_namespace_note_sha256": "039575961a4acbc5ec1e96de6d31a2705fbd7c8ad662308d96349aa30f8fb55a",
+  "failed_prior_run_paths": [
+    "confirm_20261129_failed_path_index",
+    "confirm_20261129_failed_summary_v2",
+    "confirm_20261129_failed_analysis_v3",
+    "confirm_20261129_failed_summary_v4"
+  ],
+  "random_draw_usage": "Namespaces 30-33 failed; their raw outputs are preserved/excluded. Namespaces 34 and 35 were reserved and no run-output directory exists in this workspace. Namespace 36 uses a fresh RNG stream and validates path IDs before output.",
+  "interpretation": "Preconfirmation execution lock. All W5 split-16, split-85, and split-90 data remain development/replay only."
+}
