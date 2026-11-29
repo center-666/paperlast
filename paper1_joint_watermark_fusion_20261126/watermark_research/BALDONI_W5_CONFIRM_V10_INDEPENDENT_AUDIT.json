@@ -1,0 +1,257 @@
+{
+  "status": "PASS_independent_readout_v10",
+  "namespace_split": 40,
+  "attack_path_rows": 21888,
+  "complete_path_sets": 36,
+  "path_id_and_batch_check": "PASS all 0..607 IDs and 19 ordered 32-path batches",
+  "reconstructed_schedule_rows": 2052,
+  "schedule_reconstruction": "Reconstructed C/D p/n streams from locked split-40 seeds and frozen scheduler code, then matched code and transition counts to the runner's persisted diagnostics.",
+  "note": "The frozen runner left p/n diagnostic columns blank because its local schedule reference was not retained. This independent reconstruction supplies those diagnostic fields without changing the confirmation endpoints.",
+  "unstable_arm_endpoints_recomputed_from_paths": {
+    "A_no_repeat": {
+      "paths": 3648,
+      "early_edge_rate": 1.0,
+      "attack_mse_mean": 0.05698636682228452,
+      "attack_mse_median": 0.056880709373521424,
+      "attack_mse_p99": 0.06835572324285488,
+      "attack_mse_maximum": 0.07678298212337505,
+      "recovery_mse_mean": 0.05037393697723017,
+      "late_accept_events": 0,
+      "registered_tail_events": 0
+    },
+    "C_baldoni_local": {
+      "paths": 3648,
+      "early_edge_rate": 0.9706688596491229,
+      "attack_mse_mean": 0.0578728316533726,
+      "attack_mse_median": 0.05760552920747442,
+      "attack_mse_p99": 0.07211461866180055,
+      "attack_mse_maximum": 0.3153676781345238,
+      "recovery_mse_mean": 0.050374028162999226,
+      "late_accept_events": 1,
+      "registered_tail_events": 0
+    },
+    "D_four_state": {
+      "paths": 3648,
+      "early_edge_rate": 0.9724506578947368,
+      "attack_mse_mean": 0.14363857295211122,
+      "attack_mse_median": 0.05757796784982023,
+      "attack_mse_p99": 0.17601735140827368,
+      "attack_mse_maximum": 92.37345040254588,
+      "recovery_mse_mean": 0.050498297641459515,
+      "late_accept_events": 33,
+      "registered_tail_events": 22
+    }
+  },
+  "paired_path_event_counts_recomputed_from_paths": {
+    "A_minus_C_late_path": {
+      "left_only": 0,
+      "right_only": 1,
+      "both": 0,
+      "neither": 3647,
+      "mcnemar_exact_two_sided_p": 1.0
+    },
+    "A_minus_C_registered_tail": {
+      "left_only": 0,
+      "right_only": 0,
+      "both": 0,
+      "neither": 3648,
+      "mcnemar_exact_two_sided_p": 1.0
+    },
+    "A_minus_D_late_path": {
+      "left_only": 0,
+      "right_only": 33,
+      "both": 0,
+      "neither": 3615,
+      "mcnemar_exact_two_sided_p": 2.3283064365386963e-10
+    },
+    "A_minus_D_registered_tail": {
+      "left_only": 0,
+      "right_only": 22,
+      "both": 0,
+      "neither": 3626,
+      "mcnemar_exact_two_sided_p": 4.76837158203125e-07
+    },
+    "C_minus_D_late_path": {
+      "left_only": 1,
+      "right_only": 33,
+      "both": 0,
+      "neither": 3614,
+      "mcnemar_exact_two_sided_p": 4.0745362639427185e-09
+    },
+    "C_minus_D_registered_tail": {
+      "left_only": 0,
+      "right_only": 22,
+      "both": 0,
+      "neither": 3626,
+      "mcnemar_exact_two_sided_p": 4.76837158203125e-07
+    }
+  },
+  "paired_metric_differences_recomputed_from_paths": {
+    "primary_A_minus_C": {
+      "early_link_rate": {
+        "left_mean": 1.0,
+        "right_mean": 0.9706688596491229,
+        "difference": 0.029331140350877184,
+        "independent_cluster_bootstrap_95": [
+          0.02718384502923976,
+          0.03147843567251462
+        ],
+        "locked_summary_95": [
+          0.027229532163742687,
+          0.03138706140350877
+        ]
+      },
+      "attack_mse": {
+        "left_mean": 0.05698636682228453,
+        "right_mean": 0.05787283165337259,
+        "difference": -0.0008864648310880682,
+        "independent_cluster_bootstrap_95": [
+          -0.001066035565346826,
+          -0.0007443345559868236
+        ],
+        "locked_summary_95": [
+          -0.0010685928389107759,
+          -0.0007418325605221195
+        ]
+      },
+      "recovery_mse": {
+        "left_mean": 0.05037393697723017,
+        "right_mean": 0.05037402816299923,
+        "difference": -9.118576905582151e-08,
+        "independent_cluster_bootstrap_95": [
+          -8.438346312119822e-07,
+          6.808928595947578e-07
+        ],
+        "locked_summary_95": [
+          -8.356310959144317e-07,
+          6.726764821634984e-07
+        ]
+      }
+    },
+    "secondary_A_minus_D": {
+      "early_link_rate": {
+        "left_mean": 1.0,
+        "right_mean": 0.9724506578947368,
+        "difference": 0.02754934210526315,
+        "independent_cluster_bootstrap_95": [
+          0.0253563596491228,
+          0.029696637426900582
+        ],
+        "locked_summary_95": [
+          0.025356359649122806,
+          0.029696637426900582
+        ]
+      },
+      "attack_mse": {
+        "left_mean": 0.05698636682228453,
+        "right_mean": 0.14363857295211122,
+        "difference": -0.08665220612982666,
+        "independent_cluster_bootstrap_95": [
+          -0.15591212552410846,
+          -0.033799695050710156
+        ],
+        "locked_summary_95": [
+          -0.15547124701594842,
+          -0.034560984973522356
+        ]
+      },
+      "recovery_mse": {
+        "left_mean": 0.05037393697723017,
+        "right_mean": 0.05049829764145952,
+        "difference": -0.0001243606642293415,
+        "independent_cluster_bootstrap_95": [
+          -0.00028674213707563436,
+          -6.56766651929706e-08
+        ],
+        "locked_summary_95": [
+          -0.00028059996604255175,
+          -7.159585329030094e-08
+        ]
+      }
+    }
+  },
+  "health_fwer": [
+    {
+      "dynamics": "unstable",
+      "arm": "A_no_repeat",
+      "events": 226,
+      "n": 4096,
+      "fwer": 0.05517578125,
+      "ci95": [
+        0.04838081342078876,
+        0.06261358139157723
+      ],
+      "health_mse": 0.048983617658885106
+    },
+    {
+      "dynamics": "unstable",
+      "arm": "C_baldoni_local",
+      "events": 223,
+      "n": 4096,
+      "fwer": 0.054443359375,
+      "ci95": [
+        0.047692784711820015,
+        0.06183791491550748
+      ],
+      "health_mse": 0.048983764776339075
+    },
+    {
+      "dynamics": "unstable",
+      "arm": "D_four_state",
+      "events": 215,
+      "n": 4096,
+      "fwer": 0.052490234375,
+      "ci95": [
+        0.045859780350428786,
+        0.05976774291002596
+      ],
+      "health_mse": 0.04898391191798557
+    },
+    {
+      "dynamics": "unstable",
+      "arm": "negative_reference",
+      "events": 229,
+      "n": 4096,
+      "fwer": 0.055908203125,
+      "ci95": [
+        0.049069187413548904,
+        0.06338890468030747
+      ],
+      "health_mse": 0.04898378442329498
+    },
+    {
+      "dynamics": "stable",
+      "arm": "A_no_repeat",
+      "events": 188,
+      "n": 4096,
+      "fwer": 0.0458984375,
+      "ci95": [
+        0.03969373430643585,
+        0.05276070341056056
+      ],
+      "health_mse": 0.04893009020816056
+    },
+    {
+      "dynamics": "stable",
+      "arm": "D_four_state",
+      "events": 204,
+      "n": 4096,
+      "fwer": 0.0498046875,
+      "ci95": [
+        0.04334373278914009,
+        0.056916950844020424
+      ],
+      "health_mse": 0.04893025275732524
+    }
+  ],
+  "source_hashes": {
+    "BALDONI_W5_CONFIRM_RECEIPT.json": "f098b7922d14baeedb7d82286f8a4d3044621483bb768af630dbb3842241c5af",
+    "BALDONI_W5_CONFIRM_PATHS.csv": "94e4cfe63243a1926fd52767508f992b45e295657e0575accc9773dfed49cd9d",
+    "BALDONI_W5_CONFIRM_HEALTH.csv": "d34a97d2908260b8cfd326c29671b847f7774ad297ae6191391ef94588f18287",
+    "BALDONI_W5_CONFIRM_SCHEDULE_DIAGNOSTICS.csv": "8a5988e4bf6c13b613e34ff109ac5fde34a4e1394ba9e26ea63900e83035e840",
+    "BALDONI_W5_CONFIRM_SUMMARY.csv": "f947ca9e7f2424c644f310676ccb4a9b98d85d0855c1b8aa7d0df2914a7ea478",
+    "BALDONI_W5_CONFIRM_PAIRED_EVENTS.csv": "af79275d39a612b9ad27b821adf2a49171de8ba4eb81493f32b0045fb0a3073c",
+    "BALDONI_W5_CONFIRM_SUMMARY_RECEIPT.json": "cc92784cbfa2b16d547ea18bbc387c3a783ec2d091bb71a3f262c2ac29066194"
+  },
+  "reconstructed_schedule_audit_sha256": "a46fac7d90abe48c7f5538274cf645032079c2ecc796ac4b46199002b09f22b0"
+}
