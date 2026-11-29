@@ -1,0 +1,29 @@
+{
+  "status": "PASS_BATCH2_DETERMINISTIC_AUDIT",
+  "baseline_commit": "569887d760ca965a86bed93a9660b658da708ea0",
+  "run_parent_commit": "569887d760ca965a86bed93a9660b658da708ea0",
+  "new_physical_paths": 0,
+  "new_calibrations": 0,
+  "scope": [
+    "covariance correction",
+    "restricted-input quantifiers",
+    "C1c+",
+    "C2",
+    "C3 certification"
+  ],
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "sympy": "1.14.0",
+  "script_sha256": "0e8bd5b5bad494b9ecae1ad157d7543ba8ec953861aaf690f316c51b59e6c9ff",
+  "input_first_batch_model_sha256": "aa90ec37869826cc9c2facc80ec0d7fbe98a20d12e433dcaf00e3b91be9e8235",
+  "outputs_sha256": {
+    "COVARIANCE_AUDIT.json": "6c7381def2510b5ca6e1c11e83d1e80b9bc6ed4499036a419d2efb05af5a0bba",
+    "LONG_WINDOW_BOUNDS.csv": "e653edc85c90fc43d6a8d1e52bd4b64d214fa1ecf957287151155897e27cfab0",
+    "C2_SYMBOLIC_FACTORS.json": "8f2efaec7ba36af832b4a3986d8265328c72eb68bdc057a67bf707fd4de2633e",
+    "C2_TRANSITION_BOUNDS.csv": "efb01b865fe3d72a9b29d2cf0f250f3f5277cb83c3a263b6d3b2ae2dd157db6b",
+    "C2_EXACT_MATRICES.json": "29908d09a8c77d6f37cf075119d7c2785e7ad18d255863e736dc9b141c7f80d8",
+    "C3_CERTIFIED_STATIONARY_FLOW.csv": "9726d8720686c2397d13ad71391292802985b01d6ac98852cdd7cc0be3ff3121",
+    "C3_GRAPH_CERTIFICATE.json": "3b0e576b337bcca52f2b4fddca14c9e21e29a96b182982701a6bc3c08e97d9f5"
+  }
+}

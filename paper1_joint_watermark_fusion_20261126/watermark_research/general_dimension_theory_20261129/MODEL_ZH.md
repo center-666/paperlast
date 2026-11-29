@@ -89,8 +89,10 @@ r_L=\operatorname{rank}O_L,\quad p_\perp=p-r_L.
 [\Sigma_L]_{rs}
 =\sum_{\ell=0}^{\min(r,s)-1}
 H_jA^{r-1-\ell}Q(A^{s-1-\ell})^{\mathsf T}H_j^{\mathsf T}
-\mathbf1_{\{r=s\}}R_j,\qquad r,s=0,\ldots,L-1 .
++\mathbf1_{\{r=s\}}R_j,\qquad r,s=0,\ldots,L-1 .
 \]
+
+第二批按审阅更正了上述求和项与量测噪声项之间漏写的加号。空和按零计，故 \([\Sigma_L]_{00}=R_j\)。代码中的差分协方差和原四维平台协方差实现均逐项核对，记录见 batch2_20261129/COVARIANCE_AUDIT.json。
 
 投影消除窗口初态，\(\Theta_L=Z_L\Sigma_LZ_L^{\mathsf T}\)。当 \(p_\perp>0\) 且 \(\Theta_L\succ0\) 时取 \(W_L=\Theta_L^{-1/2}Z_L\)，得到白化单位协方差和 \(\ker W_L=\operatorname{im}O_L\)。\(R_j\succ0\) 是上述非退化性的一个充分条件。
 
