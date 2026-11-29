@@ -1,0 +1,19 @@
+{
+  "status": "FAILED_confirmation_runner_unbound_local_path",
+  "namespace_split": 39,
+  "seed_root": [
+    20261129,
+    558017,
+    39
+  ],
+  "lock_commit": "35ad568",
+  "lock_sha256": "189c3ad53d44bd4657d66851b337a9c51ba0eb62604eb38a552823dbea98c581",
+  "runner_sha256": "4d1851abccaa7f9d7270b788a5a8cfc4ebaf9eae8e6af55f9e646c4d5c3c3207",
+  "stage": "health calibration completed for unstable and stable; first unstable attack scene started; row aggregation raised UnboundLocalError before any output files were written",
+  "error": "UnboundLocalError: cannot access local variable 'local_path' where it is not associated with a value",
+  "random_stream_consumed": true,
+  "output_directory": "confirm_20261129_v9",
+  "output_files_written": [],
+  "excluded_from_inference": true,
+  "failure_traceback": "run_baldoni_w5_confirmation_v9.py line 377, indexing early_path[local_path] after aggregation loop changed to path_id"
+}
