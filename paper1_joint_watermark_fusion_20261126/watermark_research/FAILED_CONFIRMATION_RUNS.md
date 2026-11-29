@@ -1,11 +1,12 @@
-# Failed confirmation execution archive
+# Confirmation namespace audit
 
-All failed namespaces remain outside the confirmation analysis. Raw output CSVs are retained with SHA-256 manifests.
+Only namespaces 30–33 have verifiable raw execution outputs and failure receipts. All remain excluded from inference. Split IDs 34–36 were reserved/unused in the current workspace. In particular, the earlier draft namespace-34 failure claim had no output directory or receipt. Split 36 was rejected at startup because the lock-parent validation expected the code-freeze commit directly as the parent of the lock commit, so no RNG was consumed.
 
-| Namespace | Failure | Detection point | Use in inference |
+| Namespace | Audit finding | Raw files | Status |
 |---:|---|---|---|
-| 30 | Path row ID was written as the last batch base offset for each scene/arm rather than the per-path ID. | Path-index metadata audit after simulation, before endpoint analysis. | Excluded entirely. Raw artifacts under `confirm_20261129_failed_path_index/`. |
-| 31 | Summary code reused the last comparison's paired batch-difference arrays across all comparisons. | Contrast summary was being run. | Excluded entirely. Raw artifacts under `confirm_20261129_failed_summary_v2/`. |
-| 32 | Summary integrity validation rejected the analysis because the aggregation script no longer matched the committed run lock. | Before a valid summary was produced. | Excluded entirely. Raw artifacts under `confirm_20261129_failed_analysis_v3/`. |
+| 30 | Path ID used a batch-local/base-offset value rather than a unique global path index | `confirm_20261129_failed_path_index/` | Failed before statistical analysis. Hash manifest is `FAILED_NAMESPACE30_RECEIPT.json`. |
+| 31 | Aggregation reused the final contrast's batch-difference vector for other method contrasts | `confirm_20261129_failed_summary_v2/` | Failed at summary audit. Hash manifest is `FAILED_NAMESPACE31_RECEIPT.json`. |
+| 32 | Summary code hash did not match the committed v3 execution lock | `confirm_20261129_failed_analysis_v3/` | Failed before valid summary release. Hash manifest is `FAILED_NAMESPACE32_RECEIPT.json`. |
+| 33 | Summary code changed after the v4 lock, so the lock hash check refused to release statistics | `confirm_20261129_failed_summary_v4/` | Failed before summary analysis. Hash manifest is `FAILED_NAMESPACE33_RECEIPT.json`. |
 
-Receipts `FAILED_NAMESPACE30_RECEIPT.json`, `FAILED_NAMESPACE31_RECEIPT.json`, and `FAILED_NAMESPACE32_RECEIPT.json` enumerate the original files and hashes. Namespace 33 has a fresh seed root. V4 lock creation and the split-33 runner verify these failed-run manifests before proceeding.
+Each receipt lists original output filenames, byte sizes and SHA-256 digests. The split-36 lock-parent startup rejection created no confirmation data and has no failed-run receipt. Namespaces 34, 35 and 36 are recorded as reserved/unused in `RESERVED_NAMESPACE_NOTE_20261129.json`. The next planned fresh RNG namespace is split 37.
