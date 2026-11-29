@@ -21,7 +21,8 @@ def main():
     if CONFIRM_OUT.exists() and any(CONFIRM_OUT.iterdir()):
         raise FileExistsError("New confirmation output directory is not empty")
     status = subprocess.check_output(["git", "status", "--porcelain"],
-                                     cwd=HERE.parent.parent, text=True).strip()
+                                     cwd=HERE.parent.parent, text=True,
+                                     encoding="utf-8").strip()
     if status:
         raise RuntimeError("Commit and push the protocol/runner before creating the lock")
     protocol = HERE / "BALDONI_W5_CONFIRM_PROTOCOL_20261129.md"
@@ -44,12 +45,14 @@ def main():
     if run["identity"]["split"] == 30:
         raise RuntimeError("Confirmation split is present in the old W5 source")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"],
-                                     cwd=HERE.parent.parent, text=True).strip()
+                                     cwd=HERE.parent.parent, text=True,
+                                     encoding="utf-8").strip()
     record = {
         "status": "LOCKED_preconfirmation",
         "freeze_commit": commit,
         "branch": subprocess.check_output(["git", "branch", "--show-current"],
-                                           cwd=HERE.parent.parent, text=True).strip(),
+                                           cwd=HERE.parent.parent, text=True,
+                                           encoding="utf-8").strip(),
         "protocol_sha256": sha(protocol),
         "runner_sha256": sha(runner),
         "summary_sha256": sha(summary),
