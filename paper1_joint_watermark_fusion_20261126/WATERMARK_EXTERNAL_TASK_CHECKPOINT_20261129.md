@@ -21,3 +21,10 @@ W5物理/噪声/攻击路径已解封。所有A−C、A−D读数均为开发；
 ## Split30执行失败及v2重锁
 
 split30首轮runner在路径行错误写入batch末尾ID。检测发生在统计解封前，原始文件保存在watermark_research/confirm_20261129_failed_path_index，manifest为watermark_research/FAILED_NAMESPACE30_RECEIPT.json，此namespace永久排除。修正版对path_id和schedule_batch增加一对一验证，旧W5 A端点仍逐值为0误差。v2协议使用全新split31、19×32路径批次/格；当前还未生成v2 lock，确认目录为空。
+
+## Confirmation execution audit update (2026-11-29)
+
+- Namespace 30 was generated once, then rejected before endpoint analysis because the runner wrote the last batch base ID on every path row. Raw files and SHA-256 manifest are preserved under `watermark_research/confirm_20261129_failed_path_index/` and `FAILED_NAMESPACE30_RECEIPT.json`.
+- The corrected split-31 runner fixed path IDs, but the post-run summary audit found that it reused the final comparison's batch differences for all contrasts. The split-31 raw data and invalid summaries are preserved under `watermark_research/confirm_20261129_failed_summary_v2/` with `FAILED_NAMESPACE31_RECEIPT.json`. No split-31 effect estimate is used.
+- Version 3 assigns a fresh split-32 seed namespace. Its summary retains each contrast's own scene-by-batch differences, and it verifies all path IDs and schedule batch labels before reading endpoint results. A/B/iid endpoint regression on old W5 paths remains exact for the required A endpoints.
+- The split-32 runner has not started. The v3 protocol, code, two failure receipts, and regression audit must be committed first, then `BALDONI_CONFIRM_LOCK_V3.json` must be generated and committed before execution.

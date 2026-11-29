@@ -1,0 +1,40 @@
+{
+  "status": "FAILED_confirmation_summary_aggregation",
+  "namespace_split": 31,
+  "seed_root": [
+    20261129,
+    558017,
+    31
+  ],
+  "reason": "Summary script grouped the last comparison difference vectors for all contrasts. Confirmation raw paths and incorrect summary outputs are preserved, excluded from all conclusions, and the statistical summaries are not used. A corrected aggregation was verified before a new namespace will be run.",
+  "files": {
+    "BALDONI_W5_CONFIRM_HEALTH.csv": {
+      "bytes": 716,
+      "sha256": "fe0af0ea0c881d91044c1e33b1db5c11dcbb367e95880fb853eb30c40c39b3a1"
+    },
+    "BALDONI_W5_CONFIRM_PAIRED_EVENTS.csv": {
+      "bytes": 2436,
+      "sha256": "358bf52435eb00feb7a69177b53f9d895a3965a9982043e0f9a1961bbaa97d04"
+    },
+    "BALDONI_W5_CONFIRM_PATHS.csv": {
+      "bytes": 3207570,
+      "sha256": "6a41b437f16ab54add92d8cd6b02de97cfecdfd747cf69e7d284a65767b92d15"
+    },
+    "BALDONI_W5_CONFIRM_RECEIPT.json": {
+      "bytes": 3818,
+      "sha256": "e32e2690efcf186c4a017959d9f38a719d8610ebdfe201573c839fe92d72316e"
+    },
+    "BALDONI_W5_CONFIRM_SCHEDULE_DIAGNOSTICS.csv": {
+      "bytes": 744654,
+      "sha256": "3e567dd90b1d65a7eb47de3512f8d27cdf775673c01d04d72ca71bfe612ed049"
+    },
+    "BALDONI_W5_CONFIRM_SUMMARY.csv": {
+      "bytes": 13614,
+      "sha256": "e384d228bda9d8ce145a973bdeb0a4fa89353cd55eae27274ff97986c6246a10"
+    },
+    "BALDONI_W5_CONFIRM_SUMMARY_RECEIPT.json": {
+      "bytes": 1187,
+      "sha256": "47d2ee940682d6ed9b1192ef86cc6a121b2bdfa36c26f7d60aa30162d5c72d5a"
+    }
+  }
+}
