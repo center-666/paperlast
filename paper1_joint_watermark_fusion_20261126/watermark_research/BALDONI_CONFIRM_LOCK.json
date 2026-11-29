@@ -1,0 +1,82 @@
+{
+  "status": "LOCKED_preconfirmation",
+  "freeze_commit": "eab27ab1bfa7f1f1dddad5330e0fe1e2e3822a32",
+  "branch": "baldoni-\u4e8c\u7ef4\u5bf9\u7167\u5ba1\u8ba1-20261129",
+  "protocol_sha256": "0664fe4b7c47ea652d1b9607c6ca4e95e28ab3328aefea0e5d73fd6566434596",
+  "runner_sha256": "3e562542877e05d47c540c69442a051f8cfe5aee686937c7d100faa6761bc5f7",
+  "summary_sha256": "0a673b7e04e815ed43e1ebe8342b8a7a00d3035fc866bad661543b37443c57e3",
+  "audit_sha256": "90f4703c4d0cac1e419b2a7fee0c110e84716f9da6caca5f84b1ffcafa79a54c",
+  "lock_builder_sha256": "b44cc1da6c68b854ba495b790ca9f0430bfb2b3eacf3dc7ff0e6ebc05501e913",
+  "pendubot_pdf_sha256": "1efbcc5536b451bfc705baeaf7d552c5372ef4ead65ac76ad6510002baf139b2",
+  "pendubot_verification_sha256": "049a44f9f91c5865e4812d93e712e766bc0c2446d5536c9010c3eb533568199b",
+  "codebook_receipt_sha256": "b026c4165fc1aba81e818e55592f57977169be80ccc458c05cd39028250f374e",
+  "A_regression_receipt_sha256": "20ae55e2eebd1285ee28d98f42000bc6bf234782421ab4b3c44781071c9391c2",
+  "W5_RUN_sha256": "6ade9eb2c7c664f2d77844c1d8036776714ef9fcb954f9126038fd05ba7f2c80",
+  "W5_original_split": 16,
+  "namespace_split": 30,
+  "seed_root": [
+    20261129,
+    558017,
+    30
+  ],
+  "random_stream_ids": {
+    "physical": 0,
+    "A_uniforms": 1,
+    "negative_reference_keys": 2,
+    "C_D_p_n_schedule": 3
+  },
+  "attack_paths_per_cell": 608,
+  "independent_schedule_batches_per_cell": 19,
+  "paths_per_schedule_batch": 32,
+  "schedule_batches_per_cell": 19,
+  "paths_per_batch": 32,
+  "calibration_paths_per_model_arm": 4096,
+  "healthy_holdout_paths_per_model_arm": 4096,
+  "calibration_paths_per_arm": 4096,
+  "holdout_paths_per_arm": 4096,
+  "p_range": [
+    1,
+    1000
+  ],
+  "n_range_local_adapter": [
+    0,
+    999
+  ],
+  "scenes": [
+    [
+      "unstable",
+      0.0,
+      50
+    ],
+    [
+      "unstable",
+      0.0,
+      65
+    ],
+    [
+      "unstable",
+      -45.0,
+      50
+    ],
+    [
+      "unstable",
+      -45.0,
+      65
+    ],
+    [
+      "unstable",
+      45.0,
+      50
+    ],
+    [
+      "unstable",
+      45.0,
+      65
+    ]
+  ],
+  "primary_comparison": "A_no_repeat minus C_baldoni_local early path average, six unstable scenes equally weighted",
+  "primary_threshold_fwer_target": 0.05,
+  "python_version": "3.11.18 (main, Oct 26 2026, 14:08:50) [MSC v.1944 64 bit (AMD64)]",
+  "random_draw_usage": "No confirmation namespace path has been generated before this lock.",
+  "interpretation": "Preconfirmation execution lock. All W5 split-16, split-85, and split-90 data remain development/replay only."
+}
