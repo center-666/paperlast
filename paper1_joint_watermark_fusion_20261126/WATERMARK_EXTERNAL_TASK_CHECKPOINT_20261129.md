@@ -28,3 +28,9 @@ split30首轮runner在路径行错误写入batch末尾ID。检测发生在统计
 - The corrected split-31 runner fixed path IDs, but the post-run summary audit found that it reused the final comparison's batch differences for all contrasts. The split-31 raw data and invalid summaries are preserved under `watermark_research/confirm_20261129_failed_summary_v2/` with `FAILED_NAMESPACE31_RECEIPT.json`. No split-31 effect estimate is used.
 - Version 3 assigns a fresh split-32 seed namespace. Its summary retains each contrast's own scene-by-batch differences, and it verifies all path IDs and schedule batch labels before reading endpoint results. A/B/iid endpoint regression on old W5 paths remains exact for the required A endpoints.
 - The split-32 runner has not started. The v3 protocol, code, two failure receipts, and regression audit must be committed first, then `BALDONI_CONFIRM_LOCK_V3.json` must be generated and committed before execution.
+
+## Confirmation v3/v4 validation checkpoint (2026-11-29)
+
+Namespace 33 is reserved for a new run. Namespace 32 is preserved in `confirm_20261129_failed_analysis_v3/` with `FAILED_NAMESPACE32_RECEIPT.json`; its raw output failed summary validation and is excluded. No output from namespace 33 exists yet.
+
+The v4 confirmation protocol, runner, summarizer, audit gate, and lock builder are prepared as separate versioned files. The runner rechecks SHA-256s for all three failed namespace manifests and their preserved raw files. The summarizer holds one scene-batch-difference map per comparison, checks that the paired scene-weighted point estimate equals the marginal arm-mean difference, and verifies all path IDs and batch labels before endpoint analysis. The old-W5 A endpoint regression is exact for early-link mask, attack MSE, and recovery MSE. After those checks pass, commit/push the v4 code and protocol, then build and commit the one-time v4 lock before running namespace 33.

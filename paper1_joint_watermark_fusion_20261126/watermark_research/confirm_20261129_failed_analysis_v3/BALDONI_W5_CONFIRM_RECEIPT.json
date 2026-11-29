@@ -1,0 +1,125 @@
+{
+  "status": "PASS_independent_Baldoni_W5_confirmation_run",
+  "namespace_split": 32,
+  "seed_root": [
+    20261129,
+    558017,
+    32
+  ],
+  "protocol_sha256": "89915ed7664169058986ad06abc658c950a1191cc381e31104f55b60be75abfc",
+  "lock_sha256": "671177b50aeba6e41b3869b27893c3e607484d8cea04a901bfa555f195534216",
+  "runner_sha256": "543d435ef67c34e152e914aba129025cc5850ea559629adcd2d8c7460c625afd",
+  "failed_namespace_receipt_sha256": "374d5ef02caadf5b3969062f9b34e8fec2460d716a33388ff19f62b99757498a",
+  "failed_namespace31_receipt_sha256": "6918f5b3be93862b4891515032f05c39cc451f5b2ab74e3f066f7b99b9dfc777",
+  "paper_pdf_sha256": "1efbcc5536b451bfc705baeaf7d552c5372ef4ead65ac76ad6510002baf139b2",
+  "W5_original_RUN_sha256": "6ade9eb2c7c664f2d77844c1d8036776714ef9fcb954f9126038fd05ba7f2c80",
+  "new_attack_paths_per_scene": 608,
+  "new_healthy_calibration_paths_per_model_arm": 4096,
+  "new_healthy_holdout_paths_per_model_arm": 4096,
+  "schedule_batches_per_attack_scene": 19,
+  "random_stream_ids": {
+    "physical": 0,
+    "A_uniforms": 1,
+    "negative_reference_keys": 2,
+    "C_D_p_n_schedule": 3
+  },
+  "scheduler": {
+    "p_range": [
+      1,
+      1000
+    ],
+    "p_refresh_ticks": 5,
+    "n_range_local_adapter": [
+      0,
+      999
+    ],
+    "n_refresh_ticks": 1,
+    "C_D_share_p_n_within_sender": true,
+    "C_modulus": 6,
+    "D_modulus": 4
+  },
+  "health_threshold_order_statistic_rank_1_based": 3893,
+  "schedule_diagnostics_rows": 3420,
+  "schedule_diagnostics_sha256": "a93b605ffed56e7dc018f3afd5d3c630b3e3b2af98d709a90c14f9e44cb6e68c",
+  "thresholds": {
+    "unstable": {
+      "A_no_repeat": 22.28992025962922,
+      "C_baldoni_local": 21.947032210758824,
+      "D_four_state": 21.982379168999472,
+      "negative_reference": 22.161609977891526
+    },
+    "stable": {
+      "A_no_repeat": 22.45572501324883,
+      "D_four_state": 22.028563812788814
+    }
+  },
+  "health": {
+    "unstable": {
+      "A_no_repeat": {
+        "events": 204,
+        "n": 4096,
+        "fwer": 0.0498046875,
+        "ci95": [
+          0.043343732789140096,
+          0.056916950844020424
+        ],
+        "health_mse": 0.04899498427455855
+      },
+      "C_baldoni_local": {
+        "events": 246,
+        "n": 4096,
+        "fwer": 0.06005859375,
+        "ci95": [
+          0.052976198830818104,
+          0.06777621438593612
+        ],
+        "health_mse": 0.04899516201581839
+      },
+      "D_four_state": {
+        "events": 212,
+        "n": 4096,
+        "fwer": 0.0517578125,
+        "ci95": [
+          0.04517307577396096,
+          0.05899076061442718
+        ],
+        "health_mse": 0.048994980328786714
+      },
+      "negative_reference": {
+        "events": 225,
+        "n": 4096,
+        "fwer": 0.054931640625,
+        "ci95": [
+          0.04815143183212188,
+          0.06235506434889635
+        ],
+        "health_mse": 0.04899500024075992
+      }
+    },
+    "stable": {
+      "A_no_repeat": {
+        "events": 183,
+        "n": 4096,
+        "fwer": 0.044677734375,
+        "ci95": [
+          0.03855565752729651,
+          0.05145934672834774
+        ],
+        "health_mse": 0.04903880673748509
+      },
+      "D_four_state": {
+        "events": 216,
+        "n": 4096,
+        "fwer": 0.052734375,
+        "ci95": [
+          0.04608876458350002,
+          0.06002665483175265
+        ],
+        "health_mse": 0.04903896723230662
+      }
+    }
+  },
+  "path_file_sha256": "8ddad82eda2ee3da623850f40dedfcbfc3fe3583a31af2272084a9a4bd39004c",
+  "health_file_sha256": "deb25abf90ceb702c90559124aed9375a75243c4c64e8657beddae32d2270f8a",
+  "interpretation": "New namespace 30 confirmation. Only unstable A-C is the primary comparison; stable C is excluded because source feasibility premise fails. A-D is a mechanism secondary; stable A-D is descriptive."
+}

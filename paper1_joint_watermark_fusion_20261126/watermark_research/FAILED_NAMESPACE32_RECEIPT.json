@@ -1,0 +1,28 @@
+{
+  "status": "FAILED_confirmation_summary_integrity",
+  "namespace_split": 32,
+  "seed_root": [
+    20261129,
+    558017,
+    32
+  ],
+  "reason": "The split-32 endpoint path and health outputs were generated under the v3 lock. The summary integrity gate failed because the summary aggregation script hash no longer matched the committed lock; no endpoint metrics were released or interpreted. The outputs are preserved and excluded from confirmation.",
+  "files": {
+    "BALDONI_W5_CONFIRM_HEALTH.csv": {
+      "bytes": 708,
+      "sha256": "deb25abf90ceb702c90559124aed9375a75243c4c64e8657beddae32d2270f8a"
+    },
+    "BALDONI_W5_CONFIRM_PATHS.csv": {
+      "bytes": 3208677,
+      "sha256": "8ddad82eda2ee3da623850f40dedfcbfc3fe3583a31af2272084a9a4bd39004c"
+    },
+    "BALDONI_W5_CONFIRM_RECEIPT.json": {
+      "bytes": 3920,
+      "sha256": "1896d3b728f876c5a89b6183c97be4e9fdcb2b12436fc4703e369cbd8e36ed47"
+    },
+    "BALDONI_W5_CONFIRM_SCHEDULE_DIAGNOSTICS.csv": {
+      "bytes": 744637,
+      "sha256": "a93b605ffed56e7dc018f3afd5d3c630b3e3b2af98d709a90c14f9e44cb6e68c"
+    }
+  }
+}
