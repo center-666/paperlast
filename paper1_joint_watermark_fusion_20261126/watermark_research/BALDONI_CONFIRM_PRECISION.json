@@ -1,0 +1,434 @@
+{
+  "status": "PASS_design_only_precision_calculation",
+  "development_path_file_sha256": "a9c3bd3e8f2a64073caf0edddf1a656de2ea3eeaaaf475f228af446c34d14810",
+  "method": "Normal approximation to equal-scene-weighted path-paired mean. Batch-cluster variant resamples 32-path PRNG key-schedule chunks as the outer unit.",
+  "warning": "Developed on already-viewed W5 physical paths and one fixed schedule namespace. This is not a sample-size lock; it does not estimate physical-path distribution shift or future key-seed batch variance.",
+  "results": [
+    {
+      "scope": "primary_A_minus_C",
+      "key_schedule_unit": "path_independent",
+      "scene_count": 6,
+      "sum_stratum_variances": 0.03204628383887802,
+      "development_n_paths_per_scene": 512,
+      "sample_scenarios": [
+        {
+          "target_95_half_width": 0.01,
+          "units_per_scene": 35,
+          "paths_per_scene": 35,
+          "total_paths": 210
+        },
+        {
+          "target_95_half_width": 0.005,
+          "units_per_scene": 137,
+          "paths_per_scene": 137,
+          "total_paths": 822
+        },
+        {
+          "target_95_half_width": 0.0025,
+          "units_per_scene": 548,
+          "paths_per_scene": 548,
+          "total_paths": 3288
+        }
+      ],
+      "stratum_detail": [
+        {
+          "scene": 0,
+          "path_variance": 0.007015685305229398,
+          "batch_mean_variance": 0.00033445005063657406,
+          "mean_difference": 0.04654947916666666,
+          "discordant_path_fraction": 0.25390625
+        },
+        {
+          "scene": 1,
+          "path_variance": 0.00738940785360948,
+          "batch_mean_variance": 0.0001680727358217592,
+          "mean_difference": 0.04720052083333333,
+          "discordant_path_fraction": 0.251953125
+        },
+        {
+          "scene": 2,
+          "path_variance": 0.0,
+          "batch_mean_variance": 0.0,
+          "mean_difference": 0.0,
+          "discordant_path_fraction": 0.0
+        },
+        {
+          "scene": 3,
+          "path_variance": 0.0,
+          "batch_mean_variance": 0.0,
+          "mean_difference": 0.0,
+          "discordant_path_fraction": 0.0
+        },
+        {
+          "scene": 4,
+          "path_variance": 0.00839166377881061,
+          "batch_mean_variance": 0.0003670021339699073,
+          "mean_difference": 0.05240885416666666,
+          "discordant_path_fraction": 0.275390625
+        },
+        {
+          "scene": 5,
+          "path_variance": 0.009249526901228529,
+          "batch_mean_variance": 0.00021328396267361117,
+          "mean_difference": 0.06022135416666666,
+          "discordant_path_fraction": 0.314453125
+        }
+      ]
+    },
+    {
+      "scope": "primary_A_minus_C",
+      "key_schedule_unit": "schedule_batch_cluster",
+      "scene_count": 6,
+      "sum_stratum_variances": 0.0010828088831018518,
+      "development_n_paths_per_scene": 512,
+      "sample_scenarios": [
+        {
+          "target_95_half_width": 0.01,
+          "units_per_scene": 2,
+          "paths_per_scene": 64,
+          "total_paths": 384
+        },
+        {
+          "target_95_half_width": 0.005,
+          "units_per_scene": 5,
+          "paths_per_scene": 160,
+          "total_paths": 960
+        },
+        {
+          "target_95_half_width": 0.0025,
+          "units_per_scene": 19,
+          "paths_per_scene": 608,
+          "total_paths": 3648
+        }
+      ],
+      "stratum_detail": [
+        {
+          "scene": 0,
+          "path_variance": 0.007015685305229398,
+          "batch_mean_variance": 0.00033445005063657406,
+          "mean_difference": 0.04654947916666666,
+          "discordant_path_fraction": 0.25390625
+        },
+        {
+          "scene": 1,
+          "path_variance": 0.00738940785360948,
+          "batch_mean_variance": 0.0001680727358217592,
+          "mean_difference": 0.04720052083333333,
+          "discordant_path_fraction": 0.251953125
+        },
+        {
+          "scene": 2,
+          "path_variance": 0.0,
+          "batch_mean_variance": 0.0,
+          "mean_difference": 0.0,
+          "discordant_path_fraction": 0.0
+        },
+        {
+          "scene": 3,
+          "path_variance": 0.0,
+          "batch_mean_variance": 0.0,
+          "mean_difference": 0.0,
+          "discordant_path_fraction": 0.0
+        },
+        {
+          "scene": 4,
+          "path_variance": 0.00839166377881061,
+          "batch_mean_variance": 0.0003670021339699073,
+          "mean_difference": 0.05240885416666666,
+          "discordant_path_fraction": 0.275390625
+        },
+        {
+          "scene": 5,
+          "path_variance": 0.009249526901228529,
+          "batch_mean_variance": 0.00021328396267361117,
+          "mean_difference": 0.06022135416666666,
+          "discordant_path_fraction": 0.314453125
+        }
+      ]
+    },
+    {
+      "scope": "secondary_A_minus_D_unstable",
+      "key_schedule_unit": "path_independent",
+      "scene_count": 6,
+      "sum_stratum_variances": 0.027957207069471614,
+      "development_n_paths_per_scene": 512,
+      "sample_scenarios": [
+        {
+          "target_95_half_width": 0.01,
+          "units_per_scene": 30,
+          "paths_per_scene": 30,
+          "total_paths": 180
+        },
+        {
+          "target_95_half_width": 0.005,
+          "units_per_scene": 120,
+          "paths_per_scene": 120,
+          "total_paths": 720
+        },
+        {
+          "target_95_half_width": 0.0025,
+          "units_per_scene": 478,
+          "paths_per_scene": 478,
+          "total_paths": 2868
+        }
+      ],
+      "stratum_detail": [
+        {
+          "scene": 0,
+          "path_variance": 0.0047894880340834944,
+          "batch_mean_variance": 0.00016716851128472217,
+          "mean_difference": 0.030273437499999993,
+          "discordant_path_fraction": 0.169921875
+        },
+        {
+          "scene": 1,
+          "path_variance": 0.007036919540932811,
+          "batch_mean_variance": 0.0002449318214699074,
+          "mean_difference": 0.0400390625,
+          "discordant_path_fraction": 0.20703125
+        },
+        {
+          "scene": 2,
+          "path_variance": 0.0,
+          "batch_mean_variance": 0.0,
+          "mean_difference": 0.0,
+          "discordant_path_fraction": 0.0
+        },
+        {
+          "scene": 3,
+          "path_variance": 0.0,
+          "batch_mean_variance": 0.0,
+          "mean_difference": 0.0,
+          "discordant_path_fraction": 0.0
+        },
+        {
+          "scene": 4,
+          "path_variance": 0.007936507936507934,
+          "batch_mean_variance": 0.00040147569444444443,
+          "mean_difference": 0.05208333333333333,
+          "discordant_path_fraction": 0.27734375
+        },
+        {
+          "scene": 5,
+          "path_variance": 0.008194291557947377,
+          "batch_mean_variance": 0.00034315321180555537,
+          "mean_difference": 0.05273437499999999,
+          "discordant_path_fraction": 0.28125
+        }
+      ]
+    },
+    {
+      "scope": "secondary_A_minus_D_unstable",
+      "key_schedule_unit": "schedule_batch_cluster",
+      "scene_count": 6,
+      "sum_stratum_variances": 0.0011567292390046295,
+      "development_n_paths_per_scene": 512,
+      "sample_scenarios": [
+        {
+          "target_95_half_width": 0.01,
+          "units_per_scene": 2,
+          "paths_per_scene": 64,
+          "total_paths": 384
+        },
+        {
+          "target_95_half_width": 0.005,
+          "units_per_scene": 5,
+          "paths_per_scene": 160,
+          "total_paths": 960
+        },
+        {
+          "target_95_half_width": 0.0025,
+          "units_per_scene": 20,
+          "paths_per_scene": 640,
+          "total_paths": 3840
+        }
+      ],
+      "stratum_detail": [
+        {
+          "scene": 0,
+          "path_variance": 0.0047894880340834944,
+          "batch_mean_variance": 0.00016716851128472217,
+          "mean_difference": 0.030273437499999993,
+          "discordant_path_fraction": 0.169921875
+        },
+        {
+          "scene": 1,
+          "path_variance": 0.007036919540932811,
+          "batch_mean_variance": 0.0002449318214699074,
+          "mean_difference": 0.0400390625,
+          "discordant_path_fraction": 0.20703125
+        },
+        {
+          "scene": 2,
+          "path_variance": 0.0,
+          "batch_mean_variance": 0.0,
+          "mean_difference": 0.0,
+          "discordant_path_fraction": 0.0
+        },
+        {
+          "scene": 3,
+          "path_variance": 0.0,
+          "batch_mean_variance": 0.0,
+          "mean_difference": 0.0,
+          "discordant_path_fraction": 0.0
+        },
+        {
+          "scene": 4,
+          "path_variance": 0.007936507936507934,
+          "batch_mean_variance": 0.00040147569444444443,
+          "mean_difference": 0.05208333333333333,
+          "discordant_path_fraction": 0.27734375
+        },
+        {
+          "scene": 5,
+          "path_variance": 0.008194291557947377,
+          "batch_mean_variance": 0.00034315321180555537,
+          "mean_difference": 0.05273437499999999,
+          "discordant_path_fraction": 0.28125
+        }
+      ]
+    },
+    {
+      "scope": "secondary_A_minus_D_stable",
+      "key_schedule_unit": "path_independent",
+      "scene_count": 6,
+      "sum_stratum_variances": 0.0,
+      "development_n_paths_per_scene": 512,
+      "sample_scenarios": [
+        {
+          "target_95_half_width": 0.01,
+          "units_per_scene": 1,
+          "paths_per_scene": 1,
+          "total_paths": 6
+        },
+        {
+          "target_95_half_width": 0.005,
+          "units_per_scene": 1,
+          "paths_per_scene": 1,
+          "total_paths": 6
+        },
+        {
+          "target_95_half_width": 0.0025,
+          "units_per_scene": 1,
+          "paths_per_scene": 1,
+          "total_paths": 6
+        }
+      ],
+      "stratum_detail": [
+        {
+          "scene": 0,
+          "path_variance": 0.0,
+          "batch_mean_variance": 0.0,
+          "mean_difference": 0.0,
+          "discordant_path_fraction": 0.0
+        },
+        {
+          "scene": 1,
+          "path_variance": 0.0,
+          "batch_mean_variance": 0.0,
+          "mean_difference": 0.0,
+          "discordant_path_fraction": 0.0
+        },
+        {
+          "scene": 2,
+          "path_variance": 0.0,
+          "batch_mean_variance": 0.0,
+          "mean_difference": 0.0,
+          "discordant_path_fraction": 0.0
+        },
+        {
+          "scene": 3,
+          "path_variance": 0.0,
+          "batch_mean_variance": 0.0,
+          "mean_difference": 0.0,
+          "discordant_path_fraction": 0.0
+        },
+        {
+          "scene": 4,
+          "path_variance": 0.0,
+          "batch_mean_variance": 0.0,
+          "mean_difference": 0.0,
+          "discordant_path_fraction": 0.0
+        },
+        {
+          "scene": 5,
+          "path_variance": 0.0,
+          "batch_mean_variance": 0.0,
+          "mean_difference": 0.0,
+          "discordant_path_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "scope": "secondary_A_minus_D_stable",
+      "key_schedule_unit": "schedule_batch_cluster",
+      "scene_count": 6,
+      "sum_stratum_variances": 0.0,
+      "development_n_paths_per_scene": 512,
+      "sample_scenarios": [
+        {
+          "target_95_half_width": 0.01,
+          "units_per_scene": 1,
+          "paths_per_scene": 32,
+          "total_paths": 192
+        },
+        {
+          "target_95_half_width": 0.005,
+          "units_per_scene": 1,
+          "paths_per_scene": 32,
+          "total_paths": 192
+        },
+        {
+          "target_95_half_width": 0.0025,
+          "units_per_scene": 1,
+          "paths_per_scene": 32,
+          "total_paths": 192
+        }
+      ],
+      "stratum_detail": [
+        {
+          "scene": 0,
+          "path_variance": 0.0,
+          "batch_mean_variance": 0.0,
+          "mean_difference": 0.0,
+          "discordant_path_fraction": 0.0
+        },
+        {
+          "scene": 1,
+          "path_variance": 0.0,
+          "batch_mean_variance": 0.0,
+          "mean_difference": 0.0,
+          "discordant_path_fraction": 0.0
+        },
+        {
+          "scene": 2,
+          "path_variance": 0.0,
+          "batch_mean_variance": 0.0,
+          "mean_difference": 0.0,
+          "discordant_path_fraction": 0.0
+        },
+        {
+          "scene": 3,
+          "path_variance": 0.0,
+          "batch_mean_variance": 0.0,
+          "mean_difference": 0.0,
+          "discordant_path_fraction": 0.0
+        },
+        {
+          "scene": 4,
+          "path_variance": 0.0,
+          "batch_mean_variance": 0.0,
+          "mean_difference": 0.0,
+          "discordant_path_fraction": 0.0
+        },
+        {
+          "scene": 5,
+          "path_variance": 0.0,
+          "batch_mean_variance": 0.0,
+          "mean_difference": 0.0,
+          "discordant_path_fraction": 0.0
+        }
+      ]
+    }
+  ]
+}

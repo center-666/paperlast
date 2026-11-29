@@ -1,0 +1,109 @@
+{
+  "status": "PASS_pendubot_matrix_and_table2_regression",
+  "paper_pdf_sha256": "1efbcc5536b451bfc705baeaf7d552c5372ef4ead65ac76ad6510002baf139b2",
+  "paper_pdf_zotero_storage_name": "Baldoni \u7b49 - 2021 - On the Use of Fibonacci Sequences for Detecting Injection Attacks in Cyber Physical Systems.pdf",
+  "paper_pdf_bytes": 1563619,
+  "pendubot_A_eigenvalues": [
+    [
+      1.0614700042062328,
+      0.0
+    ],
+    [
+      1.0335253048036706,
+      0.0
+    ],
+    [
+      0.9410595148816242,
+      0.0
+    ],
+    [
+      0.9679451761084716,
+      0.0
+    ]
+  ],
+  "unstable_eigenvector_count": 2,
+  "signed_permutation_universe_size": 8,
+  "feasible_matrix_count": 6,
+  "feasible_matrices_paper_order": [
+    [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      [
+        0,
+        -1
+      ],
+      [
+        -1,
+        0
+      ]
+    ],
+    [
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        0
+      ]
+    ],
+    [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    [
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  ],
+  "matrix_orthogonality_max_abs_error": 0.0,
+  "matrix_health_roundtrip_max_abs_error": 0.0,
+  "matrix_energy_max_abs_error": 0.0,
+  "matrix_predicate": "For each unstable eigenvector xi, |(Cxi)^T Phi(Cxi)|/(||Phi(Cxi)||2 ||Cxi||2) != 1.",
+  "table_2_rows_exactly_matched": 10,
+  "origin_rule": "Table-2 post-shift sequence begins at the p-ramp prefix; after index p use Fp(n)=Fp(n-1)+Fp(n-p-1) modulo m.",
+  "p_schedule_source": "The 20 p values printed in the Pendubot experiment, each held for five instants.",
+  "n_range_source": "Not specified in the source. Local adaptation locked here to discrete uniform integers [0,999] before W5 performance evaluation.",
+  "n_random_seed": [
+    20261129,
+    9374424,
+    1
+  ],
+  "schedule_ticks": 100,
+  "p_refresh_interval": 5,
+  "outputs_sha256": {
+    "BALDONI_PENDUBOT_MATRIX_CHECK.csv": "3bce29651a37b00b7a38e1ce9338cdb8d9d472e0aeb562d1be15f48a4a9696d3",
+    "BALDONI_TABLE2_CHECK.csv": "ad5ce7411ccd9428c85b419d037c928a634cf1f1129d776526eecc3183c84651",
+    "BALDONI_PENDUBOT_RANDOM_SCHEDULE.csv": "fec88c647919328777d389aab88e90f084d41ec3818957ffc5c2de82adec0f05"
+  }
+}
