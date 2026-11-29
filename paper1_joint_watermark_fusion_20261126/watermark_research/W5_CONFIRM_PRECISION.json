@@ -1,0 +1,65 @@
+{
+  "status": "PASS_W5_development_precision_estimate",
+  "stage": "post-hoc design calculation on already-open W5 paths; not a sample-size lock",
+  "script_sha256": "a8a5af383768d40af95999672db67a181a2c9b6aaf7cdf836b717430f0408076",
+  "W5_RUN_sha256": "6ade9eb2c7c664f2d77844c1d8036776714ef9fcb954f9126038fd05ba7f2c80",
+  "endpoint": "path-average across the six attacked edges of first-three-report at-least-once detection difference A minus B",
+  "unit": "Physical path, with paths paired within scene and scenes equally weighted",
+  "method": "Normal approximation to stratified paired mean; assumes balanced n and independent paths. Does not include an additional random-effect penalty for independent key-schedule batches.",
+  "limitations": [
+    "A-B variances are only proxies for A-C/A-D.",
+    "C/D key-batch variance is unmeasured.",
+    "Rare-event precision requires a separate binomial/paired-event design."
+  ],
+  "sample_size_scenarios": [
+    {
+      "scope": "all12",
+      "strata": 12,
+      "sum_path_variances": 0.02065316084338986,
+      "opened_paths_per_stratum": 512,
+      "opened_difference_sd_pooled": 0.04148610293760014,
+      "precision_scenarios": [
+        {
+          "target_two_sided_95_half_width": 0.01,
+          "balanced_paths_per_stratum": 6,
+          "total_paths": 72
+        },
+        {
+          "target_two_sided_95_half_width": 0.005,
+          "balanced_paths_per_stratum": 23,
+          "total_paths": 276
+        },
+        {
+          "target_two_sided_95_half_width": 0.0025,
+          "balanced_paths_per_stratum": 89,
+          "total_paths": 1068
+        }
+      ]
+    },
+    {
+      "scope": "unstable6",
+      "strata": 6,
+      "sum_path_variances": 0.02065316084338986,
+      "opened_paths_per_stratum": 512,
+      "opened_difference_sd_pooled": 0.05867020942436042,
+      "precision_scenarios": [
+        {
+          "target_two_sided_95_half_width": 0.01,
+          "balanced_paths_per_stratum": 23,
+          "total_paths": 138
+        },
+        {
+          "target_two_sided_95_half_width": 0.005,
+          "balanced_paths_per_stratum": 89,
+          "total_paths": 534
+        },
+        {
+          "target_two_sided_95_half_width": 0.0025,
+          "balanced_paths_per_stratum": 353,
+          "total_paths": 2118
+        }
+      ]
+    }
+  ],
+  "output_sha256": "a5552c07926fdfcf18e831a935a2d6a337791181b83f5e6408cde024e3451048"
+}

@@ -1,0 +1,22 @@
+{
+  "status": "PASS_W5_sender_dimensions_and_dynamics_audited",
+  "scope": "Raw W5 interface facts only. No Baldoni codebook feasibility claim is made until the source criterion is verified.",
+  "audit_script_sha256": "d9a36a2430930742b5d3ac698df5d5342d154d32decf180d568cab8db07099ce",
+  "W5_RUN_sha256": "6ade9eb2c7c664f2d77844c1d8036776714ef9fcb954f9126038fd05ba7f2c80",
+  "sender_rows": 12,
+  "output_sha256": "f8227970f573abf6522e1a84f2f46f1f8b0ae873931d5d48da996181236ab986",
+  "model_summary": [
+    {
+      "dynamics": "unstable",
+      "A_eigenvalues": "[[1.0919258240356726, 0.0], [1.0380741759643275, 0.0]]",
+      "unstable_eigenvalue_count": 2,
+      "all_sender_H_full_row_rank": true
+    },
+    {
+      "dynamics": "stable",
+      "A_eigenvalues": "[[0.9376393202250021, 0.0], [0.9823606797749979, 0.0]]",
+      "unstable_eigenvalue_count": 0,
+      "all_sender_H_full_row_rank": true
+    }
+  ]
+}
