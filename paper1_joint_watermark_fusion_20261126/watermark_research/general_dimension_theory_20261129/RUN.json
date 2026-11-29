@@ -1,0 +1,37 @@
+{
+  "status": "PASS_BATCH1_DETERMINISTIC_CHECKS",
+  "scope": [
+    "A",
+    "B",
+    "C1"
+  ],
+  "baseline_commit": "3446174557999f568a6a9b172873e6464f28f7b0",
+  "run_parent_commit": "3446174557999f568a6a9b172873e6464f28f7b0",
+  "symbolic_ordered_transition_identities": 12,
+  "exact_boundary_examples": 11,
+  "closure_example_state_dimension": 5,
+  "closure_example_report_dimension": 2,
+  "closure_example_unobservable_dimension": 3,
+  "closure_example_A_singular": true,
+  "W5_pair_transition_evaluations": 144,
+  "W5_maximum_gamma_error": 0.0,
+  "full_window_legal_words": 108,
+  "new_physical_paths": 0,
+  "new_calibrations": 0,
+  "prospective_confirmation": false,
+  "proof_review_status": "Author derivation plus deterministic verification; independent proof review pending.",
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "sympy": "1.14.0",
+  "source_blob_manifest_sha256": "f223bc701ac024d11d388526d9cafc0a02e5adbfafdbcd037e8a7d82175bd5bf",
+  "script_sha256": "bf93f19a1ef315c258ee43098a9c9ac203e62800d2e174489ef74559c9f3bd80",
+  "deterministic_outputs_sha256": {
+    "SYMBOLIC_TRANSITIONS.json": "36174b0ace8f372b0b0055aff8a70e385676c1674904f33671d27e1dd1fbe7f8",
+    "EXACT_CASES.csv": "9181fc0c2d581e8af7f57dd7965845b6ac9007a71ab966875ca5f96b5154237c",
+    "EXACT_WITNESSES.json": "aa90ec37869826cc9c2facc80ec0d7fbe98a20d12e433dcaf00e3b91be9e8235",
+    "W5_PAIR_REGRESSION.csv": "61ead9868321ed1159126c2731bfd176329c3c6486846a7756bb32a875a1007f",
+    "C1_FULL_WINDOW_CHECK.json": "f8c5716bd64c929ac1b56dda1405cc3f7fcf36a7456e0d0f24ff834d2fd07027",
+    "FOUR_DIMENSIONAL_SCOPE_READOUT.json": "add55adce3ba9133ed89a1df375a8ce01ca615b250e17638d06d3fb2c4918d50"
+  }
+}

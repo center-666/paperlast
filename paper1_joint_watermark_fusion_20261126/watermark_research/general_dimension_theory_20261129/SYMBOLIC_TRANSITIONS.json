@@ -1,0 +1,218 @@
+[
+  {
+    "from_code": 0,
+    "to_code": 1,
+    "class": "scalar_quarter",
+    "matrix": [
+      [
+        "-u - w",
+        "-v - z"
+      ],
+      [
+        "u - w",
+        "v - z"
+      ]
+    ],
+    "determinant": "2*(u*z - v*w)",
+    "expected": "2*(u*z - v*w)",
+    "exact_difference": "0"
+  },
+  {
+    "from_code": 0,
+    "to_code": 2,
+    "class": "scalar_opposites",
+    "matrix": [
+      [
+        "-2*u",
+        "-2*v"
+      ],
+      [
+        "-2*w",
+        "-2*z"
+      ]
+    ],
+    "determinant": "4*(u*z - v*w)",
+    "expected": "4*(u*z - v*w)",
+    "exact_difference": "0"
+  },
+  {
+    "from_code": 0,
+    "to_code": 3,
+    "class": "scalar_quarter",
+    "matrix": [
+      [
+        "-u + w",
+        "-v + z"
+      ],
+      [
+        "-u - w",
+        "-v - z"
+      ]
+    ],
+    "determinant": "2*(u*z - v*w)",
+    "expected": "2*(u*z - v*w)",
+    "exact_difference": "0"
+  },
+  {
+    "from_code": 1,
+    "to_code": 0,
+    "class": "scalar_quarter",
+    "matrix": [
+      [
+        "u - v",
+        "u + v"
+      ],
+      [
+        "w - z",
+        "w + z"
+      ]
+    ],
+    "determinant": "2*(u*z - v*w)",
+    "expected": "2*(u*z - v*w)",
+    "exact_difference": "0"
+  },
+  {
+    "from_code": 1,
+    "to_code": 2,
+    "class": "scalar_quarter",
+    "matrix": [
+      [
+        "-u - v",
+        "u - v"
+      ],
+      [
+        "-w - z",
+        "w - z"
+      ]
+    ],
+    "determinant": "2*(u*z - v*w)",
+    "expected": "2*(u*z - v*w)",
+    "exact_difference": "0"
+  },
+  {
+    "from_code": 1,
+    "to_code": 3,
+    "class": "quarter_opposites",
+    "matrix": [
+      [
+        "-v + w",
+        "u + z"
+      ],
+      [
+        "-u - z",
+        "-v + w"
+      ]
+    ],
+    "determinant": "u**2 + 2*u*z + v**2 - 2*v*w + w**2 + z**2",
+    "expected": "u**2 + 2*u*z + v**2 - 2*v*w + w**2 + z**2",
+    "exact_difference": "0"
+  },
+  {
+    "from_code": 2,
+    "to_code": 0,
+    "class": "scalar_opposites",
+    "matrix": [
+      [
+        "2*u",
+        "2*v"
+      ],
+      [
+        "2*w",
+        "2*z"
+      ]
+    ],
+    "determinant": "4*(u*z - v*w)",
+    "expected": "4*(u*z - v*w)",
+    "exact_difference": "0"
+  },
+  {
+    "from_code": 2,
+    "to_code": 1,
+    "class": "scalar_quarter",
+    "matrix": [
+      [
+        "u - w",
+        "v - z"
+      ],
+      [
+        "u + w",
+        "v + z"
+      ]
+    ],
+    "determinant": "2*(u*z - v*w)",
+    "expected": "2*(u*z - v*w)",
+    "exact_difference": "0"
+  },
+  {
+    "from_code": 2,
+    "to_code": 3,
+    "class": "scalar_quarter",
+    "matrix": [
+      [
+        "u + w",
+        "v + z"
+      ],
+      [
+        "-u + w",
+        "-v + z"
+      ]
+    ],
+    "determinant": "2*(u*z - v*w)",
+    "expected": "2*(u*z - v*w)",
+    "exact_difference": "0"
+  },
+  {
+    "from_code": 3,
+    "to_code": 0,
+    "class": "scalar_quarter",
+    "matrix": [
+      [
+        "u + v",
+        "-u + v"
+      ],
+      [
+        "w + z",
+        "-w + z"
+      ]
+    ],
+    "determinant": "2*(u*z - v*w)",
+    "expected": "2*(u*z - v*w)",
+    "exact_difference": "0"
+  },
+  {
+    "from_code": 3,
+    "to_code": 1,
+    "class": "quarter_opposites",
+    "matrix": [
+      [
+        "v - w",
+        "-u - z"
+      ],
+      [
+        "u + z",
+        "v - w"
+      ]
+    ],
+    "determinant": "u**2 + 2*u*z + v**2 - 2*v*w + w**2 + z**2",
+    "expected": "u**2 + 2*u*z + v**2 - 2*v*w + w**2 + z**2",
+    "exact_difference": "0"
+  },
+  {
+    "from_code": 3,
+    "to_code": 2,
+    "class": "scalar_quarter",
+    "matrix": [
+      [
+        "-u + v",
+        "-u - v"
+      ],
+      [
+        "-w + z",
+        "-w - z"
+      ]
+    ],
+    "determinant": "2*(u*z - v*w)",
+    "expected": "2*(u*z - v*w)",
+    "exact_difference": "0"
+  }
+]
