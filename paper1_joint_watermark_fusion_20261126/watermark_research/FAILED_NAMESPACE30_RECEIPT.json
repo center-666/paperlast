@@ -1,0 +1,28 @@
+{
+  "status": "FAILED_execution_metadata_path_index",
+  "namespace_split": 30,
+  "seed_root": [
+    20261129,
+    558017,
+    30
+  ],
+  "reason": "Runner assigned the last batch base ID to all path rows in each scene/arm. Data were preserved, path-ID audit caught the issue before summary/statistical analysis, and this namespace is excluded from confirmation.",
+  "files": {
+    "BALDONI_W5_CONFIRM_HEALTH.csv": {
+      "bytes": 707,
+      "sha256": "ee44396d59328df84841fbf8ba4cc3601f7c5c1f5bee09ae60d7c7463cb74f27"
+    },
+    "BALDONI_W5_CONFIRM_PATHS.csv": {
+      "bytes": 3176031,
+      "sha256": "3e29b946fa5446a06140760423dfe04b250c685277b6bc41c2b550355dd88bdb"
+    },
+    "BALDONI_W5_CONFIRM_RECEIPT.json": {
+      "bytes": 3707,
+      "sha256": "69537bd58689030e944bb9535e6c552803ad9e2bca2faeafd117757eae9f780b"
+    },
+    "BALDONI_W5_CONFIRM_SCHEDULE_DIAGNOSTICS.csv": {
+      "bytes": 606211,
+      "sha256": "b55f8f84491d49982f52e5cb937de4a52d9ce5ea9511c1ebe53291846a451bc8"
+    }
+  }
+}

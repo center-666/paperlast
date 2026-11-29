@@ -1,0 +1,123 @@
+{
+  "status": "PASS_independent_Baldoni_W5_confirmation_run",
+  "namespace_split": 30,
+  "seed_root": [
+    20261129,
+    558017,
+    30
+  ],
+  "protocol_sha256": "0664fe4b7c47ea652d1b9607c6ca4e95e28ab3328aefea0e5d73fd6566434596",
+  "lock_sha256": "25568418472e7efeb395f1356b728dcb2d99b69227534bebf812d83e0c3dd990",
+  "runner_sha256": "3e562542877e05d47c540c69442a051f8cfe5aee686937c7d100faa6761bc5f7",
+  "paper_pdf_sha256": "1efbcc5536b451bfc705baeaf7d552c5372ef4ead65ac76ad6510002baf139b2",
+  "W5_original_RUN_sha256": "6ade9eb2c7c664f2d77844c1d8036776714ef9fcb954f9126038fd05ba7f2c80",
+  "new_attack_paths_per_scene": 608,
+  "new_healthy_calibration_paths_per_model_arm": 4096,
+  "new_healthy_holdout_paths_per_model_arm": 4096,
+  "schedule_batches_per_attack_scene": 19,
+  "random_stream_ids": {
+    "physical": 0,
+    "A_uniforms": 1,
+    "negative_reference_keys": 2,
+    "C_D_p_n_schedule": 3
+  },
+  "scheduler": {
+    "p_range": [
+      1,
+      1000
+    ],
+    "p_refresh_ticks": 5,
+    "n_range_local_adapter": [
+      0,
+      999
+    ],
+    "n_refresh_ticks": 1,
+    "C_D_share_p_n_within_sender": true,
+    "C_modulus": 6,
+    "D_modulus": 4
+  },
+  "health_threshold_order_statistic_rank_1_based": 3893,
+  "schedule_diagnostics_rows": 3420,
+  "schedule_diagnostics_sha256": "b55f8f84491d49982f52e5cb937de4a52d9ce5ea9511c1ebe53291846a451bc8",
+  "thresholds": {
+    "unstable": {
+      "A_no_repeat": 22.205452339264824,
+      "C_baldoni_local": 22.056919656485142,
+      "D_four_state": 22.128081455045827,
+      "negative_reference": 22.264413368963954
+    },
+    "stable": {
+      "A_no_repeat": 22.657743463659028,
+      "D_four_state": 22.481584936637084
+    }
+  },
+  "health": {
+    "unstable": {
+      "A_no_repeat": {
+        "events": 205,
+        "n": 4096,
+        "fwer": 0.050048828125,
+        "ci95": [
+          0.04357224857454891,
+          0.05717632814078934
+        ],
+        "health_mse": 0.049041901186260464
+      },
+      "C_baldoni_local": {
+        "events": 192,
+        "n": 4096,
+        "fwer": 0.046875,
+        "ci95": [
+          0.04060509525101096,
+          0.05380089586285995
+        ],
+        "health_mse": 0.04904188877882075
+      },
+      "D_four_state": {
+        "events": 170,
+        "n": 4096,
+        "fwer": 0.04150390625,
+        "ci95": [
+          0.03560285178824599,
+          0.04806967306273806
+        ],
+        "health_mse": 0.0490416537217873
+      },
+      "negative_reference": {
+        "events": 179,
+        "n": 4096,
+        "fwer": 0.043701171875,
+        "ci95": [
+          0.037646126192551845,
+          0.05041733831436154
+        ],
+        "health_mse": 0.04904172033333788
+      }
+    },
+    "stable": {
+      "A_no_repeat": {
+        "events": 177,
+        "n": 4096,
+        "fwer": 0.043212890625,
+        "ci95": [
+          0.037191679623401024,
+          0.04989601746806919
+        ],
+        "health_mse": 0.04904644511115666
+      },
+      "D_four_state": {
+        "events": 172,
+        "n": 4096,
+        "fwer": 0.0419921875,
+        "ci95": [
+          0.03605652185620431,
+          0.048591764242774074
+        ],
+        "health_mse": 0.049046468386138714
+      }
+    }
+  },
+  "path_file_sha256": "3e29b946fa5446a06140760423dfe04b250c685277b6bc41c2b550355dd88bdb",
+  "health_file_sha256": "ee44396d59328df84841fbf8ba4cc3601f7c5c1f5bee09ae60d7c7463cb74f27",
+  "interpretation": "New namespace 30 confirmation. Only unstable A-C is the primary comparison; stable C is excluded because source feasibility premise fails. A-D is a mechanism secondary; stable A-D is descriptive."
+}

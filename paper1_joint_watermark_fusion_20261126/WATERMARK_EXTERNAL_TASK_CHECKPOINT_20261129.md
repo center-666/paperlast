@@ -15,4 +15,9 @@
 
 C是“Pendubot可行signed-permutation码本 + p-Fibonacci调度 + sender-local二维本地适配 + 共同W5匹配接收器”，不等于原论文集中式输出编码整体复现。原文给可行集合但未规定唯一排序，本地按Pendubot展示次序冻结。原文未规定n支持，本地适配取离散均匀[0,999]。这两项都作为本比较条件明确报告。
 
-W5物理/噪声/攻击路径已解封。所有A−C、A−D读数均为开发；只有新split30 namespace、协议和程序lock提交以后生成的数据才列入确认。A旧W5回归端点三项逐值误差均为0。主确认候选为A−C不稳定六格早检，19个独立32路径批次/格；健康各4096校准及4096留出。lock和新namespace仍未生成/运行。
+W5物理/噪声/攻击路径已解封。所有A−C、A−D读数均为开发；只有新split31 namespace、协议和程序lock提交以后生成的数据才列入确认。A旧W5回归端点三项逐值误差均为0。主确认候选为A−C不稳定六格早检，19个独立32路径批次/格；健康各4096校准及4096留出。split30 曾运行但路径标签错误，已存档并排除，不做统计解读。其原始文件哈希见 FAILED_NAMESPACE30_RECEIPT.json。runner v2已修正path_id与batch映射，A端点回归为0误差。split31尚待协议v2、runner/summary/audit和lock提交后执行。
+
+
+## Split30执行失败及v2重锁
+
+split30首轮runner在路径行错误写入batch末尾ID。检测发生在统计解封前，原始文件保存在watermark_research/confirm_20261129_failed_path_index，manifest为watermark_research/FAILED_NAMESPACE30_RECEIPT.json，此namespace永久排除。修正版对path_id和schedule_batch增加一对一验证，旧W5 A端点仍逐值为0误差。v2协议使用全新split31、19×32路径批次/格；当前还未生成v2 lock，确认目录为空。
