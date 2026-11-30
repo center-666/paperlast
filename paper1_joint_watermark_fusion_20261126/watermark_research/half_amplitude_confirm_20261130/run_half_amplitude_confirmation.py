@@ -1,4 +1,4 @@
-"""One-way namespace41 execution for the frozen half-amplitude confirmation."""
+"""One-way namespace42 execution for the frozen half-amplitude confirmation."""
 import hashlib
 import json
 import os
@@ -12,8 +12,8 @@ HERE=Path(__file__).resolve().parent
 REPO=HERE.parents[2]
 W5=Path(os.environ.get("W5_ROOT",r"D:\paperlast-w5-frozen-b5d2bb9")).resolve()
 STUDY=W5/"paper1_watermark_early_detection_20261125/comparators/transfer_validation"
-OUT=HERE/"confirm_split41"
-LOCK_PATH=HERE/"HALF_AMPLITUDE_LOCK.json"
+OUT=HERE/"confirm_split42"
+LOCK_PATH=HERE/"HALF_AMPLITUDE_LOCK_SPLIT42.json"
 sys.path.insert(0,str(HERE))
 import half_amplitude_study as implementation
 
@@ -25,7 +25,10 @@ HEALTH_BATCHES=128
 ATTACK_N=BATCH_SIZE*ATTACK_BATCHES
 HEALTH_N=BATCH_SIZE*HEALTH_BATCHES
 LOCK_CODE_FILES=(
-    ".gitattributes","HALF_AMPLITUDE_PROTOCOL.md","half_amplitude_study.py",
+    ".gitattributes","HALF_AMPLITUDE_LOCK.json",
+    "confirm_split41/FAILED_NAMESPACE41_RECEIPT.json",
+    "confirm_split41/PROGRESS.json",
+    "HALF_AMPLITUDE_PROTOCOL.md","half_amplitude_study.py",
     "build_half_amplitude_lock.py","run_half_amplitude_confirmation.py",
     "summarize_half_amplitude.py","verify_half_amplitude.py",
     "build_confirmation_report.py",
@@ -170,10 +173,11 @@ def main():
     lock,head=validate_before_rng()
     OUT.mkdir(parents=True,exist_ok=False)
     receipt={
-        "status":"RUNNING_namespace41_half_amplitude_confirmation",
+        "status":"RUNNING_namespace42_half_amplitude_confirmation",
         "lock_commit":head,"lock_sha256":sha(LOCK_PATH),
         "runner_sha256":sha(Path(__file__)),
         "namespace_root":lock["seed_namespace_root"],
+        "excluded_prior_namespace_attempts":lock.get("prior_failed_namespace41_receipt_sha256"),
         "random_numbers_consumed":False,
         "in_flight_batch":None,"attack_batches":[],"health_batches":[],
     }
@@ -226,7 +230,7 @@ def main():
             "W5_split21_probe_comparison":"exact, checked before lock",
             "new_path_ids":"0..4223 per scene in 132 batches",
         }
-        receipt["interpretation"]="New namespace41 paths become confirmation only through this complete success receipt and lock identity."
+        receipt["interpretation"]="New namespace42 paths become confirmation only through this complete success receipt and lock identity."
         atomic_json(OUT/"HALF_AMPLITUDE_CONFIRM_RECEIPT.json",receipt)
         (OUT/"PROGRESS.json").unlink()
         print(json.dumps({"status":receipt["status"],
@@ -236,7 +240,7 @@ def main():
                           "health_paths":receipt["health_paths_total"]},indent=2))
     except Exception as error:
         failure={
-            "status":"FAILED_namespace41_half_amplitude_confirmation",
+            "status":"FAILED_namespace42_half_amplitude_confirmation",
             "namespace_root":lock["seed_namespace_root"],
             "random_numbers_consumed":receipt["random_numbers_consumed"],
             "completed_attack_batches":len(receipt["attack_batches"]),
@@ -248,7 +252,7 @@ def main():
             "completed_batch_receipts":receipt["attack_batches"]+receipt["health_batches"],
             "excluded_from_inference":True,
         }
-        atomic_json(OUT/"FAILED_NAMESPACE41_RECEIPT.json",failure)
+        atomic_json(OUT/"FAILED_NAMESPACE42_RECEIPT.json",failure)
         raise
 
 

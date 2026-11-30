@@ -1,4 +1,4 @@
-"""Check namespace41 does not collide with existing W5/model research streams."""
+"""Check the fresh namespace42 does not collide with prior research streams."""
 import json
 from pathlib import Path
 import subprocess
@@ -6,7 +6,8 @@ import subprocess
 HERE=Path(__file__).resolve().parent
 REPO=HERE.parents[2]
 W5=Path(r"D:\paperlast-w5-frozen-b5d2bb9")
-ROOT=(20261130,883701,41)
+ROOT=(20261130,883701,42)
+PRIOR41=(20261130,883701,41)
 
 
 def main():
@@ -57,13 +58,34 @@ def main():
         })
     if any(row["namespace_collision_with_new_root"] for row in prior_baldoni):
         raise AssertionError("A prior namespace collides with the new root")
+    failure_path=HERE/"confirm_split41/FAILED_NAMESPACE41_RECEIPT.json"
+    progress_path=HERE/"confirm_split41/PROGRESS.json"
+    if not failure_path.is_file() or not progress_path.is_file():
+        raise FileNotFoundError("Consumed namespace41 failure evidence is incomplete")
+    failure=json.loads(failure_path.read_text(encoding="utf-8"))
+    progress=json.loads(progress_path.read_text(encoding="utf-8"))
+    if (failure.get("namespace_root")!=list(PRIOR41) or
+        failure.get("random_numbers_consumed") is not True or
+        failure.get("completed_attack_batches")!=0 or
+        not failure.get("excluded_from_inference") or
+        progress.get("namespace_root")!=list(PRIOR41) or
+        progress.get("random_numbers_consumed") is not True):
+        raise AssertionError("namespace41 was not correctly preserved as an excluded consumed failure")
     note={
-        "status":"PASS_namespace41_root_audit",
+        "status":"PASS_namespace42_root_audit",
         "new_root":list(ROOT),
         "prior_W5_splits_checked":seen,
         "prior_Baldoni_namespaces_checked":prior_baldoni,
-        "new_seed_root_family":"[20261130,883701,41,model,scene,population,batch,component]",
-        "reserved_note":"The W5 transfer split21 and split22 use roots [20261126,61783,split,...], which differ in both seed family and split. No prior half-amplitude namespace41 records exist.",
+        "prior_half_amplitude_attempts":[{
+            "namespace":41,"seed_root":[20261130,883701,41],
+            "receipt_path":"confirm_split41/FAILED_NAMESPACE41_RECEIPT.json",
+            "progress_path":"confirm_split41/PROGRESS.json",
+            "random_numbers_consumed":True,
+            "completed_attack_batches":0,
+            "excluded_from_inference":True,
+        }],
+        "new_seed_root_family":"[20261130,883701,42,model,scene,population,batch,component]",
+        "reserved_note":"W5 transfer split21/22 and Baldoni split30-40 use separate root families. Namespace41 was consumed during an incomplete batch and is retained as excluded failure; namespace42 is the fresh confirmation root.",
         "new_random_numbers_consumed":False,
     }
     (HERE/"NAMESPACE_AUDIT.json").write_text(

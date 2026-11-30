@@ -39,7 +39,7 @@ ATTACK_PATHS_DEV = 256
 BOOTSTRAP = 20000
 MIN_CONFIRM_BATCHES = 20
 MAIN_HCIZ = 0.01
-CONFIRM_SPLIT = 41
+CONFIRM_SPLIT = 42
 CALIBRATION_AND_HOLDOUT_PATHS = 4096
 
 
@@ -557,7 +557,7 @@ def run_development_precheck(output):
 
 
 def run_confirmation_attack_batch(scene,batch,count,thresholds):
-    """New namespace41 CRN batch, one path array shared by A/B/C/N."""
+    """New namespace42 CRN batch, one path array shared by A/B/C/N."""
     source,model,estimator,operators,physical,uniforms,negative=confirmation_inputs(
         scene,2,batch,count,0)
     raw=physical.y[:,:,model.links[:,1]]
@@ -613,7 +613,7 @@ def run_confirmation_attack_batch(scene,batch,count,thresholds):
         }
     ref_score=exp.receiver.matched(raw,negative,operators)
     ref_world=estimator(model,physical,np.zeros_like(raw),sender_packets=physical.y,
-                        gate_override=ref_score>float(thresholds["negative_exact"]))
+                        gate_override=ref_score>float(thresholds["negative"]))
     ref_error=np.sum((ref_world.post-physical.x[:,:,None,:])**2,axis=-1)
     records["negative_attack_five_mse"]=ref_error[
         :,onset:stop,model.receiver_ids].mean(axis=(1,2))

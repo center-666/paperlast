@@ -57,11 +57,12 @@ Y_{jhp}=\frac{1}{6}\sum_{e=1}^6
 ## 数据身份与锁
 
 - 开发只重放split21，每格256条、每格8个32路径批次，并验证物理probe、共享uniform probe及路径ID与已有归档精确一致。
-- 新攻击确认随机根为 [20261130, 883701, 41]。攻击流按 scene、batch、component 分离，其中物理流component 0、四态公共uniform component 1、负耦合参考component 2。三臂调度复用同一uniform，不另抽方法专属物理数据。
-- 运行器的完整seed sequence为 [20261130,883701,41,model_index,scene,population,batch,component]。攻击使用model_index=0、population=2。健康使用population=3并以unstable/stable索引区分物理模型。W5 split21/22根族为 [20261126,61783,split,...]。前序Baldoni split30–40根族为 [20261129,558017,split,...]，均列于NAMESPACE_AUDIT.json，和本确认根不重合。
+- namespace41 已消耗首批物理、密钥随机流，但在归档完整批次前因参考阈值字典键错误失败；其失败和进度回执保留在 `confirm_split41/` 并纳入锁前文件哈希，排除于确认分析。
+- 新攻击确认随机根为 [20261130, 883701, 42]。攻击流按 scene、batch、component 分离，其中物理流component 0、四态公共uniform component 1、负耦合参考component 2。三臂调度复用同一uniform，不另抽方法专属物理数据。
+- 运行器的完整seed sequence为 [20261130,883701,42,model_index,scene,population,batch,component]。攻击使用model_index=0、population=2。健康使用population=3并以unstable/stable索引区分物理模型。W5 split21/22根族为 [20261126,61783,split,...]。前序Baldoni split30–40根族为 [20261129,558017,split,...]，均列于NAMESPACE_AUDIT.json，和新确认根不重合。
 - 健康holdout使用独立purpose 3和同一新确认根，model与batch进入seed sequence。阈值始终来自已冻结split22 RUN，不使用确认健康数据调参。
 - 编译器、Python、NumPy、SciPy、源文件、W5依赖提交、split22 RUN、split21 RUN与归档哈希、开发规划、协议、运行器、汇总器、独立读数器和随机流表都绑定到一次性确认锁。
-- 当前仓库没有半幅值namespace41确认数据。前序Baldoni split30–33失败且已消耗原根族随机流。split34–38没有消耗随机流。split39已消耗随机流但在确认路径归档前失败。split40是已完成的独立确认。这些属于不同seed-root family，逐项身份记录在NAMESPACE_AUDIT.json。本任务单独使用namespace41。W5 transfer split21只作已解封开发规划，split22提供此前冻结的健康阈值和对照结果，二者都不计入本次确认样本。
-- 锁提交必须先于任何namespace41随机数。若运行器在写入批次收据前失败，保留已消耗流及失败收据，之后更换任务内split编号。只允许纯打包重放在同一已写入批次上执行，不把重放当新路径。
+- namespace41 不构成确认样本。前序Baldoni split30–33失败且已消耗原根族随机流。split34–38没有消耗随机流。split39已消耗随机流但在确认路径归档前失败。split40是已完成的独立确认。这些属于不同seed-root family，逐项身份记录在NAMESPACE_AUDIT.json。本任务当前使用namespace42。W5 transfer split21只作已解封开发规划，split22提供此前冻结的健康阈值和对照结果，二者都不计入本次确认样本。
+- split42 锁提交必须先于任何namespace42随机数。若运行器在写入批次收据前失败，保留已消耗流及失败收据，之后更换任务内split编号。只允许纯打包重放在同一已写入批次上执行，不把重放当新路径。
 
 详细种子、源码SHA和执行清单由锁生成器写入 HALF_AMPLITUDE_LOCK.json。锁和runner先提交推送，再生成确认攻击与健康路径。

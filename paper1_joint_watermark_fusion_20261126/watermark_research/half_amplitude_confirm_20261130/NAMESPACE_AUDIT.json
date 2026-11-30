@@ -1,9 +1,9 @@
 {
-  "status": "PASS_namespace41_root_audit",
+  "status": "PASS_namespace42_root_audit",
   "new_root": [
     20261130,
     883701,
-    41
+    42
   ],
   "prior_W5_splits_checked": [
     {
@@ -161,7 +161,22 @@
       "source_path": "paper1_joint_watermark_fusion_20261126/watermark_research/BALDONI_CONFIRM_LOCK_V10.json"
     }
   ],
-  "new_seed_root_family": "[20261130,883701,41,model,scene,population,batch,component]",
-  "reserved_note": "The W5 transfer split21 and split22 use roots [20261126,61783,split,...], which differ in both seed family and split. No prior half-amplitude namespace41 records exist.",
+  "prior_half_amplitude_attempts": [
+    {
+      "namespace": 41,
+      "seed_root": [
+        20261130,
+        883701,
+        41
+      ],
+      "receipt_path": "confirm_split41/FAILED_NAMESPACE41_RECEIPT.json",
+      "progress_path": "confirm_split41/PROGRESS.json",
+      "random_numbers_consumed": true,
+      "completed_attack_batches": 0,
+      "excluded_from_inference": true
+    }
+  ],
+  "new_seed_root_family": "[20261130,883701,42,model,scene,population,batch,component]",
+  "reserved_note": "W5 transfer split21/22 and Baldoni split30-40 use separate root families. Namespace41 was consumed during an incomplete batch and is retained as excluded failure; namespace42 is the fresh confirmation root.",
   "new_random_numbers_consumed": false
 }

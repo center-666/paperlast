@@ -1,4 +1,4 @@
-"""Locked analysis of complete namespace41 paths and batch-paired intervals."""
+"""Locked analysis of complete namespace42 paths and batch-paired intervals."""
 import csv
 import hashlib
 import json
@@ -9,7 +9,7 @@ import numpy as np
 from scipy.stats import beta,binomtest
 
 HERE=Path(__file__).resolve().parent
-OUT=HERE/"confirm_split41"
+OUT=HERE/"confirm_split42"
 ARMS=("no_repeat","iid","no_opposite")
 SCENES=6
 BATCH=32
@@ -72,7 +72,7 @@ def batch_bootstrap(scene_batch_values,seed):
 
 
 def main():
-    lock_path=HERE/"HALF_AMPLITUDE_LOCK.json"
+    lock_path=HERE/"HALF_AMPLITUDE_LOCK_SPLIT42.json"
     lock=read_json(lock_path)
     receipt_path=OUT/"HALF_AMPLITUDE_CONFIRM_RECEIPT.json"
     receipt=read_json(receipt_path)
@@ -232,7 +232,7 @@ def main():
                 "model":model,"arm":arm,"hits":hits,"paths":len(values),
                 "FWER":hits/len(values),"CI95":json.dumps(cp95(hits,len(values))),
                 "threshold":lock["thresholds_by_model"][model][arm],
-                "source":"new namespace41 full-path healthy holdout; threshold frozen from split22",
+                "source":"new namespace42 full-path healthy holdout; threshold frozen from split22",
             })
         for left,right in (("no_repeat","iid"),("no_repeat","no_opposite"),
                            ("no_opposite","iid")):

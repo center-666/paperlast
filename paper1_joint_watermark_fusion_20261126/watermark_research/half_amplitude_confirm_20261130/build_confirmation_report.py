@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
-OUT=HERE/"confirm_split41"
+OUT=HERE/"confirm_split42"
 
 
 def rows(name):
@@ -21,7 +21,7 @@ def pp(value):
 
 
 def main():
-    lock=json.loads((HERE/"HALF_AMPLITUDE_LOCK.json").read_text(encoding="utf-8"))
+    lock=json.loads((HERE/"HALF_AMPLITUDE_LOCK_SPLIT42.json").read_text(encoding="utf-8"))
     summary=read("HALF_AMPLITUDE_SUMMARY_RECEIPT.json")
     run=read("HALF_AMPLITUDE_CONFIRM_RECEIPT.json")
     comparisons=rows("HALF_AMPLITUDE_CONFIRM_COMPARISONS.csv")

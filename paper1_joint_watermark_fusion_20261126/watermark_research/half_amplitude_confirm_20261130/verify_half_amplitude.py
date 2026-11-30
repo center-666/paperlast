@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 HERE=Path(__file__).resolve().parent
-OUT=HERE/"confirm_split41"
+OUT=HERE/"confirm_split42"
 BOOT=20000
 
 
@@ -42,14 +42,14 @@ def pair_bootstrap(batch_values,seed):
 
 
 def main():
-    lock=load_json(HERE/"HALF_AMPLITUDE_LOCK.json")
+    lock=load_json(HERE/"HALF_AMPLITUDE_LOCK_SPLIT42.json")
     receipt=load_json(OUT/"HALF_AMPLITUDE_CONFIRM_RECEIPT.json")
     summary_receipt=load_json(OUT/"HALF_AMPLITUDE_SUMMARY_RECEIPT.json")
     if receipt["status"]!="PASS_independent_half_amplitude_confirmation_run":
         raise AssertionError(receipt["status"])
     if summary_receipt["status"]!="PASS_locked_confirmation_summary":
         raise AssertionError(summary_receipt["status"])
-    if receipt["lock_sha256"]!=sha(HERE/"HALF_AMPLITUDE_LOCK.json"):
+    if receipt["lock_sha256"]!=sha(HERE/"HALF_AMPLITUDE_LOCK_SPLIT42.json"):
         raise AssertionError("Lock hash")
     if summary_receipt["lock_sha256"]!=receipt["lock_sha256"]:
         raise AssertionError("Summary lock hash")
@@ -125,7 +125,7 @@ def main():
         raise AssertionError("Pathwise and marginal contrasts disagree")
     report={
         "status":"PASS_independent_half_amplitude_pathwise_reconstruction",
-        "confirmation_namespace":41,
+        "confirmation_namespace":42,
         "path_rows":len(rows),
         "scene_path_sets_verified":18,
         "path_ids_each_scene_arm":"0..4223, unique and complete",

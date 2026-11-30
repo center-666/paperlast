@@ -79,9 +79,9 @@ def main():
         "",
         "## 锁前状态",
         "",
-        f"namespace审计为{namespace['status']}。W5 split21开发和split22阈值来源均使用不同随机根。任务新确认根为{namespace['new_root']}，此前未在本任务中使用。",
+        f"namespace审计为{namespace['status']}。namespace41在首批写入前失败但已消耗随机流，保留失败回执并排除。W5 split21开发、split22阈值来源和新确认根彼此隔离；本轮新根为{namespace['new_root']}。",
         "",
-        "A2和A3材料已完成。协议、runner、summarizer、lock builder及独立读数器提交冻结后，才创建一次性锁；锁提交后才运行split41攻击与健康路径。当前还没有新确认数据。",
+        "A2和A3材料已完成。修复参考臂阈值键名后，协议、runner、summarizer、lock builder及独立读数器将按namespace42提交冻结并建立新锁；锁推送后才运行攻击与健康确认。namespace41不会进入分析。",
         "",
     ]
     (HERE/"RESULTS_BEFORE_LOCK_ZH.md").write_text(

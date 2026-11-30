@@ -1,4 +1,4 @@
-"""Create the immutable one-way namespace41 confirmation lock."""
+"""Create the immutable one-way namespace42 confirmation lock."""
 import csv
 import hashlib
 import json
@@ -14,8 +14,8 @@ import mpmath
 HERE=Path(__file__).resolve().parent
 REPO=HERE.parents[2]
 W5=Path(r"D:\paperlast-w5-frozen-b5d2bb9")
-LOCK=HERE/"HALF_AMPLITUDE_LOCK.json"
-OUT=HERE/"confirm_split41"
+LOCK=HERE/"HALF_AMPLITUDE_LOCK_SPLIT42.json"
+OUT=HERE/"confirm_split42"
 BRANCH="watermark-half-amplitude-confirm-20261130"
 EXPECTED_B5="b5d2bb9db633dc30a607a493ff4964fc30b9f5c3"
 BASELINE="e6c9322f147b3ca954ea082dff09087d5df64096"
@@ -44,7 +44,10 @@ W5_FILES=[
     "paper1_original50_source_20261121/configuration_snapshot.json",
 ]
 LOCAL_LOCK_FILES=[
-    ".gitattributes","HALF_AMPLITUDE_PROTOCOL.md","half_amplitude_study.py",
+    ".gitattributes","HALF_AMPLITUDE_LOCK.json",
+    "confirm_split41/FAILED_NAMESPACE41_RECEIPT.json",
+    "confirm_split41/PROGRESS.json",
+    "HALF_AMPLITUDE_PROTOCOL.md","half_amplitude_study.py",
     "build_half_amplitude_lock.py","run_half_amplitude_confirmation.py",
     "summarize_half_amplitude.py","verify_half_amplitude.py",
     "build_confirmation_report.py",
@@ -86,7 +89,7 @@ def main():
     if LOCK.exists():
         raise FileExistsError(f"Refusing to replace immutable lock {LOCK}")
     if OUT.exists() and any(OUT.iterdir()):
-        raise FileExistsError("split41 confirmation output is not empty")
+        raise FileExistsError("split42 confirmation output is not empty")
     if git(REPO,"status","--porcelain"):
         raise RuntimeError("Commit and push all source/protocol files before lock creation.")
     branch=git(REPO,"branch","--show-current")
@@ -99,14 +102,21 @@ def main():
     if w5_head!=EXPECTED_B5:
         raise RuntimeError(("frozen W5 checkout mismatch",w5_head))
     namespace_audit=json.loads((HERE/"NAMESPACE_AUDIT.json").read_text(encoding="utf-8"))
-    if namespace_audit["status"]!="PASS_namespace41_root_audit":
+    if namespace_audit["status"]!="PASS_namespace42_root_audit":
         raise RuntimeError("Namespace audit did not pass")
-    if (namespace_audit["new_root"]!=[20261130,883701,41] or
+    if (namespace_audit["new_root"]!=[20261130,883701,42] or
         namespace_audit["new_random_numbers_consumed"] is not False or
         len(namespace_audit["prior_Baldoni_namespaces_checked"])!=11 or
         any(row["namespace_collision_with_new_root"]
             for row in namespace_audit["prior_Baldoni_namespaces_checked"])):
         raise RuntimeError("Prior confirmation namespace inventory check failed")
+    prior_attempt=namespace_audit["prior_half_amplitude_attempts"][0]
+    failed_receipt=json.loads((HERE/prior_attempt["receipt_path"]).read_text(encoding="utf-8"))
+    if (failed_receipt["status"]!="FAILED_namespace41_half_amplitude_confirmation" or
+        failed_receipt["namespace_root"]!=[20261130,883701,41] or
+        failed_receipt["random_numbers_consumed"] is not True or
+        failed_receipt["completed_attack_batches"]!=0):
+        raise RuntimeError("Consumed namespace41 failure record is invalid")
     dev=json.loads((HERE/"DEVELOPMENT_PRECHECK.json").read_text(encoding="utf-8"))
     if dev["status"]!="PASS_half_amplitude_development_precheck":
         raise RuntimeError("Half-amplitude old-path precheck did not pass")
@@ -230,7 +240,7 @@ def main():
             "A_minus_C":"secondary descriptive",
             "mse_and_tail":"all three arms reported as paired secondary outcomes",
         },
-        "seed_namespace_root":[20261130,883701,41],
+        "seed_namespace_root":[20261130,883701,42],
         "random_components":{"physical":0,"shared_quarter_uniforms":1,"negative_reference_draws":2},
         "stream_suffix_attack":"[scene,population=2,batch,component]",
         "stream_suffix_health":"[model_index,population=3,batch,component]",
@@ -246,7 +256,9 @@ def main():
         "python":sys.version,"numpy":np.__version__,"scipy":scipy.__version__,
         "mpmath":mpmath.__version__,
         "validation":"Runner requires clean worktree, HEAD=lock commit, HEAD^=freeze_commit, matching branch and indexed lock blob after LF normalization.",
-        "evidence_scope":"split21 is development planning/replay; split22 supplies frozen W5 thresholds and source comparator; only split41 may be confirmation.",
+        "prior_failed_namespace41_receipt_sha256":digest(
+            HERE/"confirm_split41/FAILED_NAMESPACE41_RECEIPT.json"),
+        "evidence_scope":"split21 is development planning/replay; split22 supplies frozen W5 thresholds and source comparator; namespace41 failed before a complete batch and is excluded; only split42 may be confirmation.",
     }
     LOCK.write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n",
                     encoding="utf-8",newline="\n")
