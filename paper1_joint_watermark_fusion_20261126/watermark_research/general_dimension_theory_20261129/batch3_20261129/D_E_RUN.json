@@ -1,0 +1,73 @@
+{
+  "status": "PASS_D_E_EXISTING_DATA_REPLAY",
+  "baseline_commit": "599496eb1c1149e2f5ba4f927a9fefc475730523",
+  "data_identities": {
+    "W5_namespace_split": 40,
+    "W5_receipt_sha256": "ba546a80a9d1441b2484e0d7980ceb26e9ad383be41da4e9fb943581fa6f863d",
+    "W5_path_sha256": "94e4cfe63243a1926fd52767508f992b45e295657e0575accc9773dfed49cd9d",
+    "Task4_namespace": [
+      20261126,
+      94017,
+      85
+    ],
+    "Task4_RUN_sha256": "95e852ded7d99fc8b08797ca0f086c7fb27b0300c7a6611e52a2f69a5db78f2c",
+    "Task4_archive_count": 48,
+    "Task4_total_bytes": 3574447997,
+    "Task4_archives_root": "D:\\paperlast_task4_archive_20261127\\task4_confirm",
+    "frontend_threshold_RUN_sha256": "01fd81185703e58872bf22dee03f705e8dcd0642ddce97f3406e9daf8ffd218d"
+  },
+  "D_scope": "General Gaussian projection lower bound with actual candidate rank, frozen threshold, fixed key/input; no window-independence assumption.",
+  "E1": {
+    "worst_key_six_cell_equal_weight_lower_percent": 99.99188977826996,
+    "uniform_key_six_cell_equal_weight_lower_percent": 99.99878431816079,
+    "registered_direction_sender_worst_lower_percent": 99.89386033130285,
+    "finite_split40_path_level_early_rate": 1.0,
+    "point_values_match_expected_rounding": true,
+    "new_paths": 0,
+    "new_thresholds": 0
+  },
+  "E2": {
+    "configurations": 12,
+    "inputs_per_configuration": 2,
+    "attack_archives_scored": 24,
+    "score_replay_path_count": 96,
+    "pathwise_window_rows": 208896,
+    "E2_max_compiled_archive_error": 3.6685730009367035e-09,
+    "E2_max_direct_SVD_error": 1.0465752708910259e-09,
+    "target_geometry_rows": 84,
+    "window_summary_rows": 408,
+    "early_bound_rows": 24
+  },
+  "new_random_numbers": 0,
+  "new_physical_paths": 0,
+  "new_threshold_calibrations": 0,
+  "data_use": "Deterministic replay, exact key enumeration for first-three lower bound, and reanalysis of already-confirmed namespace85 paths.",
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "source_hashes": {
+    "frontend.py": "9322ae21256b841c3a446c60183d474c3642c2e10529c21738c51f1f7b404028",
+    "projection.c": "7e4dda8c4f218873dfb6cc843d16af828d0d6946de119f8aaa57031ca9826f2b",
+    "frontend_health_RUN.json": "01fd81185703e58872bf22dee03f705e8dcd0642ddce97f3406e9daf8ffd218d",
+    "task4_RUN.json": "95e852ded7d99fc8b08797ca0f086c7fb27b0300c7a6611e52a2f69a5db78f2c",
+    "task4_manifest.json": "1292072538cfc276bc246ff26a39e2b219708b8f67836d1e3bd53856e5b1fcde",
+    "audit_script.py": "e589c6ab0110748a8d263e2dffa5e9731232d8b0e7d03605fe88bd0b4bf15c9a"
+  },
+  "output_sha256": {
+    ".gitattributes": "a7d0f7d89c2f9c4a0b0ebd2ef11a44b857b14537640a1455823e57c119079413",
+    "audit_d_e.py": "e589c6ab0110748a8d263e2dffa5e9731232d8b0e7d03605fe88bd0b4bf15c9a",
+    "build_d_e_report.py": "1f047589c8e433e41899012c1a7a5680f668c6e88eb98b63a24e11abd2cea89a",
+    "D_E_PROTOCOL.md": "27f305cf78c043a33f5adb5f5126b976fb1d5e0faca89d2e30fe2ce5d6d3c812",
+    "E1_W5_RECOMPUTED.csv": "00f7445423c6024990692a081f1a7225161962819ce620b32b6222539de5d34a",
+    "E1_W5_VERIFY.json": "fe3c9c97fbd6c23172ca76d65eb7503f183d6c9d8f22d423438dca68b279b5e1",
+    "E2_4D_EARLY3_BOUNDS.csv": "c4bc950518482edeb490fda18d3f0339494175c35f30d350246d158d56903608",
+    "E2_4D_EARLY3_EMPIRICAL.csv": "8b5c8f5a8c674c01c72f18d34ebdad23215e028918e68175d55a92b55761937e",
+    "E2_4D_GEOMETRY.csv": "f04a8e4d54507e1957892dfdcd719d30b90d988858d13ba6f2a75c6fc52dee01",
+    "E2_4D_PATHWISE.csv": "9eefa06d2d7f5a6e18c0dbe90f7429143e8f43225f6111bb78eaf8e61867659a",
+    "E2_4D_SCORE_REPLAY.csv": "853adc23eb5c36e39f3d8350722e5194825ff5eaa8366a669b1f60d785b3d2b9",
+    "E2_4D_WINDOW_SUMMARY.csv": "b8248e21f00f9345a902891d116c15516355779706a90be53944a63413921c90",
+    "PROBABILITY_THEOREM_D_ZH.md": "0e16d25cc81844510506a490e14c2b4e0e34e5b63fa289a9e221bdc7441aa968",
+    "TASK4_ARCHIVE_SHA256.csv": "abcb4cebbf7f98da8e3eafc7f7e8531cd00937e188cee90a86a0d49cb81d0373",
+    "verify_d_e.py": "f8c1e04b8d010f664e5a186973481f0760bef851ebc2e8a34240b766a905661a"
+  }
+}

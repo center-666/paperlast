@@ -1,0 +1,166 @@
+{
+  "status": "PASS_INDEPENDENT_D_E_READOUT",
+  "audit_source_sha256": "e589c6ab0110748a8d263e2dffa5e9731232d8b0e7d03605fe88bd0b4bf15c9a",
+  "W5_original_probability_identity": {
+    "recomputed": {
+      "threshold": 22.27591532777841,
+      "six_cell_worst_key_equal_weight": 99.99188977826996,
+      "six_cell_key_average_equal_weight": 99.99878431816079,
+      "registered_set_worst_sender_direction": 99.89386033130285
+    },
+    "expected_percent": [
+      99.99189,
+      99.998784,
+      99.89386
+    ]
+  },
+  "E2_primary_cell_direct_reconstruction": {
+    "configuration": "U_unstable_R35x2",
+    "threshold": 24.524781762939735,
+    "word_count": 36,
+    "exact_uniform_key_average_first3_lower": 0.979598395404243,
+    "exact_worst_key_first3_lower": 0.9156414903250059,
+    "per_tick_key_average": [
+      0.06646130768129271,
+      0.7579752378089852,
+      0.979598395404243
+    ],
+    "covariance_rank": 14,
+    "O_rank": 2
+  },
+  "E2_actual_early_rates_reaggregated": [
+    {
+      "configuration": "R_stable_R35x0.5",
+      "input": "burst",
+      "rate": 1.0
+    },
+    {
+      "configuration": "R_stable_R35x0.5",
+      "input": "continuous",
+      "rate": 1.0
+    },
+    {
+      "configuration": "R_stable_R35x1",
+      "input": "burst",
+      "rate": 1.0
+    },
+    {
+      "configuration": "R_stable_R35x1",
+      "input": "continuous",
+      "rate": 0.998046875
+    },
+    {
+      "configuration": "R_stable_R35x2",
+      "input": "burst",
+      "rate": 0.9765625
+    },
+    {
+      "configuration": "R_stable_R35x2",
+      "input": "continuous",
+      "rate": 0.986328125
+    },
+    {
+      "configuration": "R_unstable_R35x0.5",
+      "input": "burst",
+      "rate": 1.0
+    },
+    {
+      "configuration": "R_unstable_R35x0.5",
+      "input": "continuous",
+      "rate": 1.0
+    },
+    {
+      "configuration": "R_unstable_R35x1",
+      "input": "burst",
+      "rate": 1.0
+    },
+    {
+      "configuration": "R_unstable_R35x1",
+      "input": "continuous",
+      "rate": 1.0
+    },
+    {
+      "configuration": "R_unstable_R35x2",
+      "input": "burst",
+      "rate": 0.990234375
+    },
+    {
+      "configuration": "R_unstable_R35x2",
+      "input": "continuous",
+      "rate": 0.98828125
+    },
+    {
+      "configuration": "U_stable_R35x0.5",
+      "input": "burst",
+      "rate": 1.0
+    },
+    {
+      "configuration": "U_stable_R35x0.5",
+      "input": "continuous",
+      "rate": 1.0
+    },
+    {
+      "configuration": "U_stable_R35x1",
+      "input": "burst",
+      "rate": 1.0
+    },
+    {
+      "configuration": "U_stable_R35x1",
+      "input": "continuous",
+      "rate": 0.998046875
+    },
+    {
+      "configuration": "U_stable_R35x2",
+      "input": "burst",
+      "rate": 0.96484375
+    },
+    {
+      "configuration": "U_stable_R35x2",
+      "input": "continuous",
+      "rate": 0.98828125
+    },
+    {
+      "configuration": "U_unstable_R35x0.5",
+      "input": "burst",
+      "rate": 1.0
+    },
+    {
+      "configuration": "U_unstable_R35x0.5",
+      "input": "continuous",
+      "rate": 1.0
+    },
+    {
+      "configuration": "U_unstable_R35x1",
+      "input": "burst",
+      "rate": 1.0
+    },
+    {
+      "configuration": "U_unstable_R35x1",
+      "input": "continuous",
+      "rate": 1.0
+    },
+    {
+      "configuration": "U_unstable_R35x2",
+      "input": "burst",
+      "rate": 0.986328125
+    },
+    {
+      "configuration": "U_unstable_R35x2",
+      "input": "continuous",
+      "rate": 0.986328125
+    }
+  ],
+  "E2_actual_early_rate_intervals": "E2_4D_EARLY3_EMPIRICAL.csv, exact path-level binomial interval conditional on the already confirmed namespace85 archive",
+  "E2_early_rate_interval_file_sha256": "8b5c8f5a8c674c01c72f18d34ebdad23215e028918e68175d55a92b55761937e",
+  "archive_files_verified": 48,
+  "attack_score_replay_cells": 24,
+  "compiled_vs_archived_max_abs_error": 3.6685730009367035e-09,
+  "direct_SVD_vs_compiled_max_abs_error": 1.0465752708910259e-09,
+  "four_dimensional_geometry_rows": 84,
+  "max_rank_O8_error_from_two": 0,
+  "max_output_closure_relative_error": 1.4270010826059615e-16,
+  "four_dimensional_input_cells": 24,
+  "pathwise_replay_rows": 208896,
+  "new_paths": 0,
+  "new_thresholds": 0
+}
