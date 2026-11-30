@@ -142,7 +142,7 @@ def main():
         raise RuntimeError("Literature evidence scope is missing")
     integrated_first3=REPO/"paper1_joint_watermark_fusion_20261126/watermark_research/first3_receiver_theory_20261129"
     w5_run=json.loads((W5/W5_FILES[5]).read_text(encoding="utf-8"))
-    if w5_run["identity"]["split"]!=22 or w5_run["identity"]["paths_per_cell"]!=1024:
+    if w5_run["identity"]["split"]!=22 or w5_run["identity"]["paths_per_scene"]!=1024:
         raise RuntimeError("W5 split22 threshold/analysis identity differs")
     thresholds_by_model={
         model:{arm:float(w5_run["thresholds"][model][f"{arm}_exact"]["threshold"])
