@@ -116,7 +116,7 @@ def main():
         "主格burst每拍输入幅值为6。第一、第二、第三份受扰报文到达时，均值模板rank为2，key平均概率下界依次为"
         +", ".join(f"{100*float(primary[k]):.3f}%" for k in (
             "report1_key_average_lower","report2_key_average_lower","report3_key_average_lower"))
-        +"。第三份报文时窗口仍含五份健康报文。窗口已转为持续活动的t=58时，理论key平均下界为"
+        +"。第三份报文时窗口仍含五份健康报文。burst在t=58已越过真实起点，当前拍处于四拍关闭段，但窗口仍保留此前活动报文；该窗投影下界为"
         +f"{100*float(primary_persistent['exact_no_repeat_key_average_lower']):.3f}%"
         +"。窗口起点已移出真实攻击起点时，扫描使用窗口偏移0的真实活动模板。",
         "",
