@@ -1,0 +1,78 @@
+{
+  "schema": "source_inventory_v1",
+  "review_date": "2026-11-30",
+  "review_object": "A2 minimax optimality of stationary positive-entropy four-state scheduling for the worst unwhitened two-report singular value",
+  "sources": [
+    {
+      "id": "Zhou2023_TAC",
+      "title": "Watermarking-Based Protection Strategy Against Stealthy Integrity Attack on Distributed State Estimation",
+      "authors": ["Jiayu Zhou", "Wen Yang", "Wenjie Ding", "Wei Xing Zheng", "Yong Xu"],
+      "venue": "IEEE Transactions on Automatic Control 68(1), 628-635 (2023)",
+      "doi": "10.1109/TAC.2022.3171422",
+      "publisher_record": "https://ieeexplore.ieee.org/document/9765754/",
+      "prior_pdf_sha256": "97d2a8e5acf8d7d6795be8249b2dbdc12240730bd22ec7a993f704d0173e597d",
+      "prior_review_receipt": "D:/wenxian/paper1/paperlast_working_copy/A1_G3_verification_resource_audit_20261117/literature_read_scope.json",
+      "prior_review_receipt_sha256": "c53fff8057f71e394fb536cba31a7dfbc4047de37ae93f5ba10d5b220ee6ca32",
+      "formula_scope_reused": "Prior documented PDF pages 1-6 / printed 628-633; equations (21)-(24), Theorems 2-3 and leakage/corollary section. The prior receipt also specifies where the watermark mechanism and model are discussed.",
+      "this_task_fulltext_status": "Reused a prior core-page audit. The corresponding PDF was not present in the currently accessible Zotero profile and was not re-opened during this review."
+    },
+    {
+      "id": "Baldoni2021_IEEEAccess",
+      "title": "On the Use of Fibonacci Sequences for Detecting Injection Attacks in Cyber Physical Systems",
+      "authors": ["Sara Baldoni", "Federica Battisti", "Marco Carli", "Federica Pascucci"],
+      "venue": "IEEE Access 9, 41787-41798 (2021)",
+      "doi": "10.1109/ACCESS.2021.3065228",
+      "publisher_record": "https://ieeexplore.ieee.org/document/9374424/",
+      "zotero_item_id": 270,
+      "local_pdf": "C:/Users/zhongxin/Zotero/storage/F4ST4MBM/Baldoni 等 - 2021 - On the Use of Fibonacci Sequences for Detecting Injection Attacks in Cyber Physical Systems.pdf",
+      "pdf_pages": 12,
+      "pdf_bytes": 1563619,
+      "pdf_sha256": "1efbcc5536b451bfc705baeaf7d552c5372ef4ead65ac76ad6510002baf139b2",
+      "review_scope": "Full PDF text search and targeted reading: PDF p.4 model/observer/residual equations (1)-(4); p.5 signed permutation feasible-set rule and Fibonacci p recursion (8)-(10); pp.6-7 attacker information/ramp and origin-shift recurrences (11)-(13); p.9 Pendubot instance and p/n refresh; p.10 Discussion and Table 3."
+    },
+    {
+      "id": "Gallo2025_Automatica",
+      "title": "Switching multiplicative watermark design against covert attacks",
+      "authors": ["Alexander J. Gallo", "Sribalaji C. Anand", "Andre M.H. Teixeira", "Riccardo M.G. Ferrari"],
+      "venue": "Automatica 177, article 112301 (2025)",
+      "doi": "10.1016/j.automatica.2025.112301",
+      "publisher_record": "https://doi.org/10.1016/j.automatica.2025.112301",
+      "zotero_item_id": 272,
+      "local_pdf": "C:/Users/zhongxin/Zotero/storage/U3UEPSLQ/Gallo 等 - 2025 - Switching multiplicative watermark design against covert attacks.pdf",
+      "pdf_pages": 7,
+      "pdf_bytes": 1212344,
+      "pdf_sha256": "9cf67495c0cdf663349294e7d90bc6820f85d4f1dfa2ceae9631689b4ab1b988",
+      "review_scope": "Full local publisher-version PDF, pp.2-5; model equations (1)-(8), Definition 2.4, Problem 1, AEC-OOG (9), design problem (10)-(12), Lemma 3.1, Theorem 3.2, Algorithm 1 and Theorem 3.3."
+    },
+    {
+      "id": "Ji2026_Automatica",
+      "title": "A time-varying orthogonal projection system-based approach for attack detection in uncertain CPSs",
+      "authors": ["Hanqi Ji", "Linlin Li", "Zhuyuan Li", "Steven X. Ding", "Ying Yang"],
+      "venue": "Automatica 190, article 113094 (2026-08)",
+      "doi": "10.1016/j.automatica.2026.113094",
+      "publisher_record": "https://www.sciencedirect.com/science/article/pii/S0005109826002785",
+      "crossref_pii": "S0005109826002785",
+      "publisher_evidence": "Public article preview: abstract and Introduction contribution summary. Metadata independently checked against Crossref.",
+      "fulltext_status": "No PDF or theorem/formula pages were accessible for this review.",
+      "abstract_scope_paraphrase": "Time-varying orthogonal projections for attack detection in uncertain CPS; a backward-computed latent variable is communicated from physical to network layer; finite-interval input-output reconstruction residual; gap-metric adaptive threshold; periodic, on-demand and moving-window processing.",
+      "unverified": ["exact communication packet", "projection matrix placement", "equation and theorem numbers", "quantified system/attack class", "comparison to the A2 minimax objective"]
+    },
+    {
+      "id": "Current_A2",
+      "status": "Current research theorem",
+      "file": "paper1_joint_watermark_fusion_20261126/watermark_research/half_amplitude_confirm_20261130/theory/THEORY_OPTIMALITY_ZH.md",
+      "target": "A single stationary four-state policy with uniform single-letter marginal and positive entropy rate maximizes the worst adjacent-transition unwhitened minimum singular value, with infimum over all D satisfying sym(D)>=alpha I."
+    },
+    {
+      "id": "Existing_C2_entropy",
+      "status": "Existing result and implementation context",
+      "batch2_commit": "599496eb1c1149e2f5ba4f927a9fefc475730523",
+      "proof": "paper1_joint_watermark_fusion_20261126/watermark_research/general_dimension_theory_20261129/batch2_20261129/THEORY_BATCH2_ZH.md",
+      "symbolic_certificates": "paper1_joint_watermark_fusion_20261126/watermark_research/general_dimension_theory_20261129/batch2_20261129/C2_EXACT_MATRICES.json",
+      "entropy_commit": "b5d2bb9db633dc30a607a493ff4964fc30b9f5c3",
+      "entropy_file": "paper1_watermark_early_detection_20261125/comparators/transfer_validation/THEORY.md",
+      "identity_warning": "The no-repeat maximum-entropy result is pre-existing. A2 is a distinct worst-singular-value minimax claim, and positive entropy is a strategy-class constraint."
+    }
+  ],
+  "scope_limit": "This table compares four specified primary sources. Ji et al. is a potentially close finite-window projection paper, and its theorem-level overlap remains unresolved until full text is audited."
+}

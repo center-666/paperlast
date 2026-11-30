@@ -1,0 +1,326 @@
+[
+  {
+    "name": "uniform_no_repeat_three_choice",
+    "transition_matrix": [
+      [
+        "0",
+        "1/3",
+        "1/3",
+        "1/3"
+      ],
+      [
+        "1/3",
+        "0",
+        "1/3",
+        "1/3"
+      ],
+      [
+        "1/3",
+        "1/3",
+        "0",
+        "1/3"
+      ],
+      [
+        "1/3",
+        "1/3",
+        "1/3",
+        "0"
+      ]
+    ],
+    "stationary_marginal": [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4"
+    ],
+    "entropy_rate_bits": 1.584962500721156,
+    "transition_support": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "repeated_transition_supported": false,
+    "quarter_mixed_edge_supported": true,
+    "fixed_class_Gamma": "sqrt(2)*alpha"
+  },
+  {
+    "name": "uniform_two_quarter_turns",
+    "transition_matrix": [
+      [
+        "0",
+        "1/2",
+        "0",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "0",
+        "1/2",
+        "0"
+      ],
+      [
+        "0",
+        "1/2",
+        "0",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "0",
+        "1/2",
+        "0"
+      ]
+    ],
+    "stationary_marginal": [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4"
+    ],
+    "entropy_rate_bits": 1.0,
+    "transition_support": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "repeated_transition_supported": false,
+    "quarter_mixed_edge_supported": true,
+    "fixed_class_Gamma": "sqrt(2)*alpha"
+  },
+  {
+    "name": "deterministic_opposite_only",
+    "transition_matrix": [
+      [
+        "0",
+        "0",
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "0",
+        "0"
+      ]
+    ],
+    "stationary_marginal": [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4"
+    ],
+    "entropy_rate_bits": 0.0,
+    "transition_support": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "repeated_transition_supported": false,
+    "quarter_mixed_edge_supported": false,
+    "fixed_class_Gamma": "2*alpha"
+  },
+  {
+    "name": "iid_uniform",
+    "transition_matrix": [
+      [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ]
+    ],
+    "stationary_marginal": [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4"
+    ],
+    "entropy_rate_bits": 2.0,
+    "transition_support": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "repeated_transition_supported": true,
+    "quarter_mixed_edge_supported": true,
+    "fixed_class_Gamma": "0"
+  }
+]

@@ -1,0 +1,218 @@
+[
+  {
+    "from": 0,
+    "to": 1,
+    "class": "mixed",
+    "N": [
+      [
+        "-d11 - d21",
+        "-d12 - d22"
+      ],
+      [
+        "d11 - d21",
+        "d12 - d22"
+      ]
+    ],
+    "determinant": "2*(d11*d22 - d12*d21)",
+    "formula_for_minimum_singular_value": "sqrt(2)*sigma_min(D)",
+    "identity_difference": "0"
+  },
+  {
+    "from": 0,
+    "to": 2,
+    "class": "scalar_opposites",
+    "N": [
+      [
+        "-2*d11",
+        "-2*d12"
+      ],
+      [
+        "-2*d21",
+        "-2*d22"
+      ]
+    ],
+    "determinant": "4*(d11*d22 - d12*d21)",
+    "formula_for_minimum_singular_value": "2*sigma_min(D)",
+    "identity_difference": "0"
+  },
+  {
+    "from": 0,
+    "to": 3,
+    "class": "mixed",
+    "N": [
+      [
+        "-d11 + d21",
+        "-d12 + d22"
+      ],
+      [
+        "-d11 - d21",
+        "-d12 - d22"
+      ]
+    ],
+    "determinant": "2*(d11*d22 - d12*d21)",
+    "formula_for_minimum_singular_value": "sqrt(2)*sigma_min(D)",
+    "identity_difference": "0"
+  },
+  {
+    "from": 1,
+    "to": 0,
+    "class": "mixed",
+    "N": [
+      [
+        "d11 - d12",
+        "d11 + d12"
+      ],
+      [
+        "d21 - d22",
+        "d21 + d22"
+      ]
+    ],
+    "determinant": "2*(d11*d22 - d12*d21)",
+    "formula_for_minimum_singular_value": "sqrt(2)*sigma_min(D)",
+    "identity_difference": "0"
+  },
+  {
+    "from": 1,
+    "to": 2,
+    "class": "mixed",
+    "N": [
+      [
+        "-d11 - d12",
+        "d11 - d12"
+      ],
+      [
+        "-d21 - d22",
+        "d21 - d22"
+      ]
+    ],
+    "determinant": "2*(d11*d22 - d12*d21)",
+    "formula_for_minimum_singular_value": "sqrt(2)*sigma_min(D)",
+    "identity_difference": "0"
+  },
+  {
+    "from": 1,
+    "to": 3,
+    "class": "quarter_opposites",
+    "N": [
+      [
+        "-d12 + d21",
+        "d11 + d22"
+      ],
+      [
+        "-d11 - d22",
+        "-d12 + d21"
+      ]
+    ],
+    "determinant": "d11**2 + 2*d11*d22 + d12**2 - 2*d12*d21 + d21**2 + d22**2",
+    "formula_for_minimum_singular_value": "sigma_min(JD+DJ)",
+    "identity_difference": "0"
+  },
+  {
+    "from": 2,
+    "to": 0,
+    "class": "scalar_opposites",
+    "N": [
+      [
+        "2*d11",
+        "2*d12"
+      ],
+      [
+        "2*d21",
+        "2*d22"
+      ]
+    ],
+    "determinant": "4*(d11*d22 - d12*d21)",
+    "formula_for_minimum_singular_value": "2*sigma_min(D)",
+    "identity_difference": "0"
+  },
+  {
+    "from": 2,
+    "to": 1,
+    "class": "mixed",
+    "N": [
+      [
+        "d11 - d21",
+        "d12 - d22"
+      ],
+      [
+        "d11 + d21",
+        "d12 + d22"
+      ]
+    ],
+    "determinant": "2*(d11*d22 - d12*d21)",
+    "formula_for_minimum_singular_value": "sqrt(2)*sigma_min(D)",
+    "identity_difference": "0"
+  },
+  {
+    "from": 2,
+    "to": 3,
+    "class": "mixed",
+    "N": [
+      [
+        "d11 + d21",
+        "d12 + d22"
+      ],
+      [
+        "-d11 + d21",
+        "-d12 + d22"
+      ]
+    ],
+    "determinant": "2*(d11*d22 - d12*d21)",
+    "formula_for_minimum_singular_value": "sqrt(2)*sigma_min(D)",
+    "identity_difference": "0"
+  },
+  {
+    "from": 3,
+    "to": 0,
+    "class": "mixed",
+    "N": [
+      [
+        "d11 + d12",
+        "-d11 + d12"
+      ],
+      [
+        "d21 + d22",
+        "-d21 + d22"
+      ]
+    ],
+    "determinant": "2*(d11*d22 - d12*d21)",
+    "formula_for_minimum_singular_value": "sqrt(2)*sigma_min(D)",
+    "identity_difference": "0"
+  },
+  {
+    "from": 3,
+    "to": 1,
+    "class": "quarter_opposites",
+    "N": [
+      [
+        "d12 - d21",
+        "-d11 - d22"
+      ],
+      [
+        "d11 + d22",
+        "d12 - d21"
+      ]
+    ],
+    "determinant": "d11**2 + 2*d11*d22 + d12**2 - 2*d12*d21 + d21**2 + d22**2",
+    "formula_for_minimum_singular_value": "sigma_min(JD+DJ)",
+    "identity_difference": "0"
+  },
+  {
+    "from": 3,
+    "to": 2,
+    "class": "mixed",
+    "N": [
+      [
+        "-d11 + d12",
+        "-d11 - d12"
+      ],
+      [
+        "-d21 + d22",
+        "-d21 - d22"
+      ]
+    ],
+    "determinant": "2*(d11*d22 - d12*d21)",
+    "formula_for_minimum_singular_value": "sqrt(2)*sigma_min(D)",
+    "identity_difference": "0"
+  }
+]

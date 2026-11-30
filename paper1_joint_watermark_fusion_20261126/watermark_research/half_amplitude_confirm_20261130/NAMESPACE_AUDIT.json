@@ -1,0 +1,167 @@
+{
+  "status": "PASS_namespace41_root_audit",
+  "new_root": [
+    20261130,
+    883701,
+    41
+  ],
+  "prior_W5_splits_checked": [
+    {
+      "path": "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_watermark_early_detection_20261125\\comparators\\transfer_validation\\dev\\RUN.json",
+      "namespace": [
+        20261126,
+        61783,
+        21
+      ],
+      "paths_per_scene": 256,
+      "status": "PREVIOUSLY_OPENED_DEVELOPMENT_OR_THRESHOLD_SOURCE"
+    },
+    {
+      "path": "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_watermark_early_detection_20261125\\comparators\\transfer_validation\\confirm\\RUN.json",
+      "namespace": [
+        20261126,
+        61783,
+        22
+      ],
+      "paths_per_scene": 1024,
+      "status": "PREVIOUSLY_OPENED_DEVELOPMENT_OR_THRESHOLD_SOURCE"
+    }
+  ],
+  "prior_Baldoni_namespaces_checked": [
+    {
+      "label": "split30_failed",
+      "split": 30,
+      "seed_root": [
+        20261129,
+        558017,
+        30
+      ],
+      "stream_family": "[20261129,558017,split,...]",
+      "namespace_collision_with_new_root": false,
+      "source_path": "paper1_joint_watermark_fusion_20261126/watermark_research/FAILED_NAMESPACE30_RECEIPT.json"
+    },
+    {
+      "label": "split31_failed",
+      "split": 31,
+      "seed_root": [
+        20261129,
+        558017,
+        31
+      ],
+      "stream_family": "[20261129,558017,split,...]",
+      "namespace_collision_with_new_root": false,
+      "source_path": "paper1_joint_watermark_fusion_20261126/watermark_research/FAILED_NAMESPACE31_RECEIPT.json"
+    },
+    {
+      "label": "split32_failed",
+      "split": 32,
+      "seed_root": [
+        20261129,
+        558017,
+        32
+      ],
+      "stream_family": "[20261129,558017,split,...]",
+      "namespace_collision_with_new_root": false,
+      "source_path": "paper1_joint_watermark_fusion_20261126/watermark_research/FAILED_NAMESPACE32_RECEIPT.json"
+    },
+    {
+      "label": "split33_failed",
+      "split": 33,
+      "seed_root": [
+        20261129,
+        558017,
+        33
+      ],
+      "stream_family": "[20261129,558017,split,...]",
+      "namespace_collision_with_new_root": false,
+      "source_path": "paper1_joint_watermark_fusion_20261126/watermark_research/FAILED_NAMESPACE33_RECEIPT.json"
+    },
+    {
+      "label": "split34_reserved",
+      "split": 34,
+      "seed_root": [
+        20261129,
+        558017,
+        34
+      ],
+      "stream_family": "[20261129,558017,split,...]",
+      "namespace_collision_with_new_root": false,
+      "source_path": "paper1_joint_watermark_fusion_20261126/watermark_research/RESERVED_NAMESPACE_NOTE_20261129.json"
+    },
+    {
+      "label": "split35_reserved",
+      "split": 35,
+      "seed_root": [
+        20261129,
+        558017,
+        35
+      ],
+      "stream_family": "[20261129,558017,split,...]",
+      "namespace_collision_with_new_root": false,
+      "source_path": "paper1_joint_watermark_fusion_20261126/watermark_research/RESERVED_NAMESPACE_NOTE_20261129.json"
+    },
+    {
+      "label": "split36_rejected_pre_rng",
+      "split": 36,
+      "seed_root": [
+        20261129,
+        558017,
+        36
+      ],
+      "stream_family": "[20261129,558017,split,...]",
+      "namespace_collision_with_new_root": false,
+      "source_path": "paper1_joint_watermark_fusion_20261126/watermark_research/RESERVED_NAMESPACE_NOTE_20261129.json"
+    },
+    {
+      "label": "split37_reserved",
+      "split": 37,
+      "seed_root": [
+        20261129,
+        558017,
+        37
+      ],
+      "stream_family": "[20261129,558017,split,...]",
+      "namespace_collision_with_new_root": false,
+      "source_path": "paper1_joint_watermark_fusion_20261126/watermark_research/RESERVED_NAMESPACE_NOTE_20261129.json"
+    },
+    {
+      "label": "split38_rejected_pre_rng",
+      "split": 38,
+      "seed_root": [
+        20261129,
+        558017,
+        38
+      ],
+      "stream_family": "[20261129,558017,split,...]",
+      "namespace_collision_with_new_root": false,
+      "source_path": "paper1_joint_watermark_fusion_20261126/watermark_research/BALDONI_W5_CONFIRM_PROTOCOL_V9_20261129.md"
+    },
+    {
+      "label": "split39_failed_after_rng",
+      "split": 39,
+      "seed_root": [
+        20261129,
+        558017,
+        39
+      ],
+      "stream_family": "[20261129,558017,split,...]",
+      "namespace_collision_with_new_root": false,
+      "source_path": "paper1_joint_watermark_fusion_20261126/watermark_research/FAILED_NAMESPACE39_RECEIPT.json"
+    },
+    {
+      "label": "split40_completed",
+      "split": 40,
+      "seed_root": [
+        20261129,
+        558017,
+        40
+      ],
+      "stream_family": "[20261129,558017,split,...]",
+      "namespace_collision_with_new_root": false,
+      "source_path": "paper1_joint_watermark_fusion_20261126/watermark_research/BALDONI_CONFIRM_LOCK_V10.json"
+    }
+  ],
+  "new_seed_root_family": "[20261130,883701,41,model,scene,population,batch,component]",
+  "reserved_note": "The W5 transfer split21 and split22 use roots [20261126,61783,split,...], which differ in both seed family and split. No prior half-amplitude namespace41 records exist.",
+  "new_random_numbers_consumed": false
+}
