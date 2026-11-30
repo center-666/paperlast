@@ -1,0 +1,4 @@
+comparison,left_arm,right_arm,difference_left_minus_right,lower95_pointwise,upper95_pointwise,left_equal_scene_rate,right_equal_scene_rate,paths_per_scene,batches_per_scene,bootstrap_replicates,interval_scope
+A_minus_B,no_repeat,iid,0.1044954755892256,0.1018715803872054,0.10715882786195287,0.8242845117845117,0.7197890361952862,4224,132,20000,Primary pointwise 95% interval for A-B; other comparisons descriptive.
+A_minus_C,no_repeat,no_opposite,0.22057160143097643,0.21805292508417512,0.22311658249158248,0.8242845117845117,0.6037129103535354,4224,132,20000,Primary pointwise 95% interval for A-B; other comparisons descriptive.
+C_minus_B,no_opposite,iid,-0.11607612584175085,-0.11882496843434343,-0.11323521675084176,0.6037129103535354,0.7197890361952862,4224,132,20000,Primary pointwise 95% interval for A-B; other comparisons descriptive.

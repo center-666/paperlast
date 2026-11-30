@@ -1,0 +1,27 @@
+{
+  "status": "PASS_independent_half_amplitude_pathwise_reconstruction",
+  "confirmation_namespace": 42,
+  "path_rows": 76032,
+  "scene_path_sets_verified": 18,
+  "path_ids_each_scene_arm": "0..4223, unique and complete",
+  "primary_estimate_recomputed": 0.1044954755892256,
+  "primary_bootstrap_interval_recomputed": [
+    0.1018715803872054,
+    0.10715882786195287
+  ],
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": [
+    20261130,
+    883701,
+    9101
+  ],
+  "A_equal_scene_rate": 0.8242845117845117,
+  "B_equal_scene_rate": 0.7197890361952862,
+  "new_random_numbers": 0,
+  "source_sha256": {
+    "confirm_receipt": "6fe5b37254b9a80a45e7b8dfede4448530f070bd0328076631752542275db4f0",
+    "pathwise_csv": "137a5274ff236c2a499eca283d79e296214e78cfa62119980bf6d167f6c47928",
+    "summary_comparison": "3099f1c31702e699654735975de55ef0c249bb5e2557621fb6ad4bf32e2cc2c0",
+    "verifier": "e54120eec684dfb34b8b9a37bf989f7f8838d0d686b43f104bfabf5b0146d869"
+  }
+}

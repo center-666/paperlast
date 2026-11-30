@@ -1,0 +1,7 @@
+comparison,metric,left,right,difference_left_minus_right,lower95_pointwise,upper95_pointwise,interval_scope
+A_minus_B,attack_five_mse,no_repeat,iid,-0.012225214466547592,-0.017702360913950856,-0.007583870529824753,Descriptive pointwise percentile interval
+A_minus_B,recovery_five_mse,no_repeat,iid,-1.1894599288833272e-05,-2.60919585403313e-05,-1.7360516051550389e-06,Descriptive pointwise percentile interval
+A_minus_C,attack_five_mse,no_repeat,no_opposite,-0.05286039591619771,-0.062108975592426605,-0.044312749805073846,Descriptive pointwise percentile interval
+A_minus_C,recovery_five_mse,no_repeat,no_opposite,-2.741363299977089e-05,-4.3069919035562635e-05,-1.4112513039964812e-05,Descriptive pointwise percentile interval
+C_minus_B,attack_five_mse,no_opposite,iid,0.040635181449650115,0.03127864169390083,0.050081988400544064,Descriptive pointwise percentile interval
+C_minus_B,recovery_five_mse,no_opposite,iid,1.5519033710937618e-05,2.4662068591882065e-07,2.9807016884841047e-05,Descriptive pointwise percentile interval

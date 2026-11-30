@@ -1,0 +1,198 @@
+{
+  "status": "PASS_locked_confirmation_summary",
+  "lock_sha256": "79d8f8298be3ace948284ab99f48d785bebf9a6e48702873519a5f16593fd030",
+  "run_receipt_sha256": "6fe5b37254b9a80a45e7b8dfede4448530f070bd0328076631752542275db4f0",
+  "summary_script_sha256": "e725af7daefcb20e289a5def7e35ce828de55d590ef5d54a666281b664170f12",
+  "main_difference_A_minus_B": 0.1044954755892256,
+  "main_CI95": [
+    0.1018715803872054,
+    0.10715882786195287
+  ],
+  "arm_rates_equal_scene": {
+    "no_repeat": 0.8242845117845117,
+    "iid": 0.7197890361952862,
+    "no_opposite": 0.6037129103535354
+  },
+  "health_fairness": {
+    "A_within_4_6_percent": true,
+    "B_within_4_6_percent": true,
+    "A_B_absolute_point_difference_at_most_1pp": true,
+    "C_reported": true
+  },
+  "health_fairness_pass": true,
+  "mse_summary": [
+    {
+      "arm": "no_repeat",
+      "paths": 25344,
+      "attack_mean": 0.05673905824262126,
+      "attack_median": 0.05661108135736577,
+      "attack_p99": 0.06731106504354016,
+      "attack_max": 0.07539913539849262,
+      "recovery_mean": 0.0504438092244289,
+      "late_large_accept_paths": 0,
+      "mse_gt1_paths": 0,
+      "registered_tail_paths": 0
+    },
+    {
+      "arm": "iid",
+      "paths": 25344,
+      "attack_mean": 0.06896427270916886,
+      "attack_median": 0.05715339140014557,
+      "attack_p99": 0.06943917656457275,
+      "attack_max": 33.421225718203075,
+      "recovery_mean": 0.05045570382371772,
+      "late_large_accept_paths": 73,
+      "mse_gt1_paths": 42,
+      "registered_tail_paths": 42
+    },
+    {
+      "arm": "no_opposite",
+      "paths": 25344,
+      "attack_mean": 0.10959945415881898,
+      "attack_median": 0.0580636378119886,
+      "attack_p99": 0.9843999496360242,
+      "attack_max": 37.639400634409185,
+      "recovery_mean": 0.05047122285742866,
+      "late_large_accept_paths": 490,
+      "mse_gt1_paths": 251,
+      "registered_tail_paths": 251
+    }
+  ],
+  "event_pair_summary": [
+    {
+      "comparison": "A_minus_B",
+      "event": "late",
+      "left_only": 0,
+      "right_only": 73,
+      "both": 0,
+      "neither": 25271,
+      "mcnemar_exact_two_sided_p": 2.117582368135751e-22
+    },
+    {
+      "comparison": "A_minus_B",
+      "event": "mse_gt1",
+      "left_only": 0,
+      "right_only": 42,
+      "both": 0,
+      "neither": 25302,
+      "mcnemar_exact_two_sided_p": 4.547473508864641e-13
+    },
+    {
+      "comparison": "A_minus_B",
+      "event": "registered_tail",
+      "left_only": 0,
+      "right_only": 42,
+      "both": 0,
+      "neither": 25302,
+      "mcnemar_exact_two_sided_p": 4.547473508864641e-13
+    },
+    {
+      "comparison": "A_minus_C",
+      "event": "late",
+      "left_only": 0,
+      "right_only": 490,
+      "both": 0,
+      "neither": 24854,
+      "mcnemar_exact_two_sided_p": 6.256509672447191e-148
+    },
+    {
+      "comparison": "A_minus_C",
+      "event": "mse_gt1",
+      "left_only": 0,
+      "right_only": 251,
+      "both": 0,
+      "neither": 25093,
+      "mcnemar_exact_two_sided_p": 5.527147875260445e-76
+    },
+    {
+      "comparison": "A_minus_C",
+      "event": "registered_tail",
+      "left_only": 0,
+      "right_only": 251,
+      "both": 0,
+      "neither": 25093,
+      "mcnemar_exact_two_sided_p": 5.527147875260445e-76
+    },
+    {
+      "comparison": "C_minus_B",
+      "event": "late",
+      "left_only": 472,
+      "right_only": 55,
+      "both": 18,
+      "neither": 24799,
+      "mcnemar_exact_two_sided_p": 1.0949034532957523e-83
+    },
+    {
+      "comparison": "C_minus_B",
+      "event": "mse_gt1",
+      "left_only": 241,
+      "right_only": 32,
+      "both": 10,
+      "neither": 25061,
+      "mcnemar_exact_two_sided_p": 7.885735118316789e-41
+    },
+    {
+      "comparison": "C_minus_B",
+      "event": "registered_tail",
+      "left_only": 241,
+      "right_only": 32,
+      "both": 10,
+      "neither": 25061,
+      "mcnemar_exact_two_sided_p": 7.885735118316789e-41
+    }
+  ],
+  "path_rows": 76032,
+  "scene_rows": 18,
+  "attack_batches": 792,
+  "health_batches": 256,
+  "paths_per_scene": 4224,
+  "bootstrap_replicates": 20000,
+  "confidence_note": "Main pointwise 95% paired batch percentile interval is conditional on split22 frozen thresholds.",
+  "outputs": {
+    "HALF_AMPLITUDE_CONFIRM_PATHS.csv": {
+      "sha256": "137a5274ff236c2a499eca283d79e296214e78cfa62119980bf6d167f6c47928",
+      "rows": 76032
+    },
+    "HALF_AMPLITUDE_CONFIRM_SCENES.csv": {
+      "sha256": "878bd6dc6ddf0aa79865a0c259858e1c52cedb0e7b8a3e59f087d946ffa18896",
+      "rows": 18
+    },
+    "HALF_AMPLITUDE_CONFIRM_EDGE_PAIRS.csv": {
+      "sha256": "2f273dd0308e828a2ad4a6ee033beda611ed34100efa9a65f36c41bdfc09827b",
+      "rows": 2376
+    },
+    "HALF_AMPLITUDE_CONFIRM_COMPARISONS.csv": {
+      "sha256": "3099f1c31702e699654735975de55ef0c249bb5e2557621fb6ad4bf32e2cc2c0",
+      "rows": 3
+    },
+    "HALF_AMPLITUDE_CONFIRM_HEALTH.csv": {
+      "sha256": "deb11d92ea41968d39827a9d420b23206352a3017c8134c927f7f5f7c100a372",
+      "rows": 6
+    },
+    "HALF_AMPLITUDE_CONFIRM_HEALTH_PAIRS.csv": {
+      "sha256": "d227afcf3d30c64a4085c1a6e784219d9e2d7837ea446058af02af36734d6854",
+      "rows": 6
+    },
+    "HALF_AMPLITUDE_CONFIRM_MSE.csv": {
+      "sha256": "3dc9e490bcf3d2397f426a19f174f7919ac6a58d4549df1aa3c6619d4869533b",
+      "rows": 3
+    },
+    "HALF_AMPLITUDE_CONFIRM_PAIRED_MSE.csv": {
+      "sha256": "d3cf59ef2860d5157dd96cec5113b577f06987464c61e1eb1314d150524b22fd",
+      "rows": 6
+    },
+    "HALF_AMPLITUDE_CONFIRM_EVENT_PAIRS.csv": {
+      "sha256": "db7a6a268d4791f319712658891e98eebec78a54c111d205490642d481f9b861",
+      "rows": 9
+    }
+  },
+  "pathwise_file_sha256": "137a5274ff236c2a499eca283d79e296214e78cfa62119980bf6d167f6c47928",
+  "scene_file_sha256": "878bd6dc6ddf0aa79865a0c259858e1c52cedb0e7b8a3e59f087d946ffa18896",
+  "edge_pairs_file_sha256": "2f273dd0308e828a2ad4a6ee033beda611ed34100efa9a65f36c41bdfc09827b",
+  "comparison_file_sha256": "3099f1c31702e699654735975de55ef0c249bb5e2557621fb6ad4bf32e2cc2c0",
+  "health_file_sha256": "deb11d92ea41968d39827a9d420b23206352a3017c8134c927f7f5f7c100a372",
+  "health_pairs_file_sha256": "d227afcf3d30c64a4085c1a6e784219d9e2d7837ea446058af02af36734d6854",
+  "mse_file_sha256": "3dc9e490bcf3d2397f426a19f174f7919ac6a58d4549df1aa3c6619d4869533b",
+  "paired_mse_file_sha256": "d3cf59ef2860d5157dd96cec5113b577f06987464c61e1eb1314d150524b22fd",
+  "paired_events_file_sha256": "db7a6a268d4791f319712658891e98eebec78a54c111d205490642d481f9b861"
+}
