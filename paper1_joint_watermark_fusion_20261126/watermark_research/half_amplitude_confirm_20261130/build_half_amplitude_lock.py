@@ -33,7 +33,7 @@ W5_FILES=[
     "paper1_watermark_early_detection_20261125/online_scores.py",
     "paper1_watermark_early_detection_20261125/matched_glrt.py",
     "paper1_watermark_early_detection_20261125/study.py",
-    "paper1_watermark_early_detection_20261125/rotation_markov.py",
+    "paper1_watermark_early_detection_20261125/comparators/rotation_markov.py",
     "paper1_watermark_early_detection_20261125/watermark_keys.py",
     "paper1_watermark_early_detection_20261125/run_stage1.py",
     "paper1_sscd_commonrandom_20261122/run_crn_development.py",
