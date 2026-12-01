@@ -1,0 +1,154 @@
+{
+  "status": "LOCKED_pre_evaluation",
+  "lock_version": 2,
+  "branch": "w5-history-coupling-screen-20261201",
+  "code_freeze_commit": "1a64978433a8f24af528d086858d9d916c37e1f9",
+  "runtime": {
+    "python": "3.15.2 (main, Oct 26 2026, 14:23:21) [MSC v.1951 64 bit (AMD64)]",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "mpmath": "1.3.0",
+    "platform": "win32"
+  },
+  "selected_config": {
+    "c": 0.0,
+    "period": 4
+  },
+  "thresholds": {
+    "energy_timestamp": {
+      "threshold": 42.11577658127569,
+      "rank": 3893,
+      "paths": 4096,
+      "shared_threshold": true
+    },
+    "energy_synchronized": {
+      "threshold": 42.11577658127569,
+      "rank": 3893,
+      "paths": 4096,
+      "shared_threshold": true
+    },
+    "energy_recursive": {
+      "threshold": 42.11577658127569,
+      "rank": 3893,
+      "paths": 4096,
+      "shared_threshold": true
+    }
+  },
+  "healthy_equivalence": {
+    "passed": true,
+    "shared_energy_threshold": true,
+    "max_relative_report_error": {
+      "energy_timestamp": 0.0,
+      "energy_synchronized": 0.0,
+      "energy_recursive": 0.0
+    },
+    "max_energy_score_difference": {
+      "energy_timestamp": 0.0,
+      "energy_synchronized": 0.0,
+      "energy_recursive": 0.0
+    },
+    "gate_disagreements_at_common_energy_threshold": {
+      "energy_synchronized": 0,
+      "energy_recursive": 0
+    },
+    "tolerances": {
+      "relative_report_error": 1e-10,
+      "score_difference": 1e-08,
+      "gate_disagreements": 0
+    }
+  },
+  "health_fairness_screen": {
+    "arms": [
+      "frozen_glrt",
+      "energy_recursive"
+    ],
+    "each_rate_in_4_to_6_percent": true,
+    "absolute_difference_at_most_1pp": true
+  },
+  "attack_paths_per_scene": 160,
+  "total_attack_paths": 960,
+  "one_shot_paths_per_scene": 64,
+  "total_one_shot_paths": 384,
+  "bootstrap_replicates": 20000,
+  "bootstrap_unit": "paired physical path, stratified by six scenes",
+  "primary_comparison": "energy_recursive - frozen_glrt",
+  "secondary_comparisons": [
+    "energy_recursive - energy_synchronized",
+    "energy_recursive - energy_timestamp"
+  ],
+  "frozen_w5_commit": "b5d2bb9db633dc30a607a493ff4964fc30b9f5c3",
+  "source_hashes": {
+    "D:\\paperlast-d3-theory-sparse\\paper1_joint_watermark_fusion_20261126\\watermark_research\\history_coupling_screen_20261201\\run_screen.py": "174752edd2d9eeb431dc6a43c9cc2c7b0747061c51b06d572a435d2f4d58915a",
+    "D:\\paperlast-d3-theory-sparse\\paper1_joint_watermark_fusion_20261126\\watermark_research\\history_coupling_screen_20261201\\PROTOCOL_DRAFT_ZH.md": "3bf54886918682476ec529be4bb0f1932234e57381fbe83e68031e7d7ce80640",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_watermark_early_detection_20261125\\comparators\\transfer_validation\\study_transfer.py": "7e07f5d11dd634bb37a523f7942e48237765af84b7f8e81035248141dfadeb49",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_watermark_early_detection_20261125\\comparators\\experiment.py": "5f0caf980da2a49b1bb5a979d54b5e7018f2b51eb4b2e412bd42c01efca5003b",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_watermark_early_detection_20261125\\run_stage1.py": "e04706ebf0c47ff7cac482072c57e1b22d83001876bca5a8e097befe9f28c637",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_watermark_early_detection_20261125\\online_scores.py": "3abdeef8251eba553566e1f2beac0c97d3c0260dbeb9b329cdde638f193f15db",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_watermark_early_detection_20261125\\matched_glrt.py": "b1e61ed9cabf10f3d35bad203733459548d97d7409083a940b94864ce02e3e78",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_watermark_early_detection_20261125\\projection.c": "bbbb585606e34e9520019530d272706939eb1cb8a6053e6488edfb4868568b8f",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_watermark_early_detection_20261125\\watermark_keys.py": "5443fc056dadd5de8c8dc2f85af07079356ad6bb80e8dcf62c6b9520f9b4b2f4",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_common_g50_gain_acceptance_20261121\\physical_configuration.json": "c25437077cb73ac2332160e55f6183550bb8fc5318d93bb32c183a11d661b50d",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_common_g50_gain_acceptance_20261121\\gain_table.json": "57108c5f23138d5621138e4060e118144d34088b70bce1d9d3fc4a2914cd224e",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_50node_tv_gate_theory_20261121\\source_model.py": "21c2b1e58a4b88db1f44e9ba41660168c577e001873a522e3dc17d70dd83b336",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_sscd_commonrandom_20261122\\run_crn_development.py": "8acdc7493a5d222f9391263d8e9862868e14bb9d6d175f97e128d4cdb25dec36",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_50node_tv_gate_theory_20261121\\replay.py": "05e68f702ccea35d4bd5d4c1396c4acd9dbc79f4c6659150b1e283f279ddbabb",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_common_g50_gain_acceptance_20261121\\run_common_g_50.py": "22ea30c33321da57aac0bf56b987221b529fc5020ada74b6cc789615f42d096c",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_watermark_early_detection_20261125\\comparators\\transfer_validation\\confirm\\RUN.json": "a6d8616097f881efd63e3442b60510a5435e530890a92b12f91d144d1167af34",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_watermark_early_detection_20261125\\comparators\\transfer_validation\\confirm\\health_fwer.csv": "93bb2571c7be218f8b7420ed93512a002b62e3b6b3664a78c1c365d3843ec5e3",
+    "D:\\paperlast-d3-theory-sparse\\paper1_joint_watermark_fusion_20261126\\watermark_research\\half_amplitude_confirm_20261130\\NAMESPACE_AUDIT.json": "4feec38664a6eda5c768017210cb95489adb8cad0a3bbeaf40e3c4a2fd93e182"
+  },
+  "artifact_sha256": {
+    "results\\SMOKE.json": "e9c9673d39591d3aa80459e1c2387c84fb8aab0df71765bf468bb455ee9b72ff",
+    "results\\HEALTH_SCALE_PATHS.csv": "ae6f46581150ca4c7ff0f6286b924e17085f922d64cc763483c2d88ec661cd56",
+    "results\\HEALTH_SCALES.json": "0cfdc3b205c08d3b4a28e1ac0fc030c72fe834f797d910c19faf25f49e6208d3",
+    "results\\HEALTH_DEV.json": "a63b213a602496e9e01c2dfb45f888a79c1851517e097c602b441a94dac23918",
+    "results\\HEALTH_DEV_PATH_MAXIMA.csv": "285c1883e4881d368f2075f4a9c7a9c3b9328d554eecdc54ec0bc0e1c2c95e03",
+    "results\\DEV_PATHS.csv": "ba199a14b188d510b6bcdcf56655038bba3e02330f9b22c661c7deebcbde2806",
+    "results\\DEV_SELECTION.json": "682481356d1897aa3772b22fb146fd638c280f3d62b54a162ea02d7c75af831f",
+    "results\\DEVELOPMENT_FAILURES.json": "17dd660a0b824f0cd7b84bda92b1fe75c91953a1198c2315a030ec65b0fa894a",
+    "results\\DEV_PATH_REPLAY.json": "725b46bfe5e74403bd2a3ddd877ea2405e7ed26498d7059faf8a65ed58d0e7cb",
+    "results\\HEALTH_CALIBRATION.json": "9305d02b3a45eba73c5170fc551206709fc3c95628aed3baa8a085d6ef7858c6",
+    "results\\HEALTH_CALIBRATION_MAXIMA.csv": "1d41ae41ccef17c81fcd56a83259629d1095842fe01830a26812e9dc48724d73",
+    "results\\HEALTH_HOLDOUT.json": "95917c559b5cfadc0236cd09dd8edb7f1b35cd7ed2d51b6baea3978a2a77baf6",
+    "results\\HEALTH_HOLDOUT_PATHS.csv": "b2425b7a3a1faeb53c2a4f01fbbb98bd65cdc9b0aad7e601cb40abc99ac86e5b",
+    "NAMESPACE_AUDIT.json": "7f5f038d51a67d7f059a6c346455f66ab89e5df6bf2074cb89c95256a69e2a84",
+    "EVALUATION_FAILURE_RECEIPT.json": "e4574db9fa01614fade228a2281e5b1d42ab14f9bad594605a9676c3a9569bb3",
+    "EVALUATION_LOCK_FAILED_OUTPUT_ATTEMPT.json": "b1075c8fb548fa4a36aff47d071711f966d85372abd787ba1abdbc117935a2b1"
+  },
+  "random_stream_root": [
+    20261201,
+    917601
+  ],
+  "failed_output_replay": {
+    "seed_root": [
+      20261201,
+      917601,
+      40,
+      0,
+      0
+    ],
+    "scene": 0,
+    "batch": 0,
+    "paths": 32,
+    "pure_output_repair_same_seed": true,
+    "counts_as_additional_independent_sample": false
+  },
+  "purpose_ids": {
+    "smoke": 89,
+    "fixed_smoke": 90,
+    "health_scale": 10,
+    "health_dev": 11,
+    "attack_development": 20,
+    "health_calibration": 30,
+    "health_holdout": 31,
+    "attack_evaluation": 40,
+    "one_shot_evaluation": 50
+  },
+  "threshold_source_split22_run_sha256": "a6d8616097f881efd63e3442b60510a5435e530890a92b12f91d144d1167af34",
+  "development_selection_sha256": "682481356d1897aa3772b22fb146fd638c280f3d62b54a162ea02d7c75af831f",
+  "health_calibration_sha256": "9305d02b3a45eba73c5170fc551206709fc3c95628aed3baa8a085d6ef7858c6",
+  "health_holdout_sha256": "95917c559b5cfadc0236cd09dd8edb7f1b35cd7ed2d51b6baea3978a2a77baf6",
+  "created_utc": "2026-12-01T18:09:01Z",
+  "prior_failed_unarchived_evaluation_batch_receipt_sha256": "e4574db9fa01614fade228a2281e5b1d42ab14f9bad594605a9676c3a9569bb3",
+  "evaluation_batch_policy": "one atomic path CSV, tick NPZ, and hash receipt per 32-path scene batch; resume only hash-verified complete batches"
+}
