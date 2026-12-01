@@ -403,7 +403,8 @@ def negative_reference_mse(physical,negative_keys,attack,source,model,geometry,s
 
 def all_arm_results(source,model,physical,uniforms,phases,scene,config,scales,
                     geometry,thresholds,attack,negative_keys,save_ticks=False,
-                    single_event=False,estimation_arms=ARMS):
+                    single_event=False,estimation_arms=ARMS,
+                    compute_reference=True):
     spec=scenario(scene)
     graphs,keys,decoder_meta=decoded_group_graphs(
         physical,uniforms,phases,attack,config,scales,geometry
@@ -468,7 +469,7 @@ def all_arm_results(source,model,physical,uniforms,phases,scene,config,scales,
                 ).astype(np.int16),
             }
     negative=None
-    if estimation_arms:
+    if estimation_arms and compute_reference:
         negative=negative_reference_mse(
             physical,negative_keys,attack,source,model,geometry,scene
         )
@@ -840,13 +841,14 @@ def run_development(output:Path):
                 results,_,graphs,meta,negative_reference=all_arm_results(
                     source,model,physical,uniforms,phases,scene,config,scales,
                     geometry,thresholds[cid],attack,negative,save_ticks=False,
-                    estimation_arms=()
+                    estimation_arms=("frozen_glrt","energy_recursive")
                 )
                 shot_results,_,_,_,_=all_arm_results(
                     source,model,physical,uniforms,phases,scene,config,scales,
                     geometry,thresholds[cid],one_shot,negative,save_ticks=False,
                     single_event=True,
-                    estimation_arms=("frozen_glrt","energy_recursive")
+                    estimation_arms=("frozen_glrt","energy_synchronized","energy_recursive"),
+                    compute_reference=False,
                 )
                 for local in range(count):
                     row={
@@ -868,7 +870,7 @@ def run_development(output:Path):
                             )
                         row[f"{arm}_prior_alarm"]=int(rec["prior_alarm"][local])
                         row[f"{arm}_late_large_accept"]=int(rec["late_large_accept"][local])
-                    for arm in ("frozen_glrt","energy_recursive"):
+                    for arm in ("frozen_glrt","energy_synchronized","energy_recursive"):
                         shot=shot_results[arm]
                         row[f"{arm}_one_shot_16tick_mse"]=float(
                             shot["attack_mse"][local]
@@ -1262,6 +1264,35 @@ def bootstrap_difference(path_rows,arm_left,arm_right,report_index,
     }
 
 
+def bootstrap_scalar_difference(path_rows,left_field,right_field,label,
+                                replicates=BOOTSTRAP_REPLICATES):
+    by_scene={
+        scene:[r for r in path_rows if int(r["scene"])==scene]
+        for scene in SCENES
+    }
+    differences=[
+        np.asarray([float(r[left_field])-float(r[right_field])
+                    for r in by_scene[scene]],dtype=float)
+        for scene in SCENES
+    ]
+    estimate=float(np.mean([x.mean() for x in differences]))
+    seed_words=hashlib.sha256(label.encode("utf-8")).digest()[:8]
+    seed_int=int.from_bytes(seed_words,"little")
+    rng=np.random.default_rng(np.random.SeedSequence([*SEED_ROOT,91,seed_int&0xffffffff,seed_int>>32]))
+    draws=np.empty(replicates,dtype=float)
+    for b in range(replicates):
+        draws[b]=np.mean([
+            rng.choice(values,size=len(values),replace=True).mean()
+            for values in differences
+        ])
+    return {
+        "difference":estimate,
+        "ci95":[float(v) for v in np.quantile(draws,[.025,.975])],
+        "replicates":replicates,
+        "paths_per_scene":[len(by_scene[s]) for s in SCENES],
+    }
+
+
 def run_evaluation(output:Path):
     lock=verify_evaluation_lock(output)
     config=lock["selected_config"]
@@ -1405,6 +1436,18 @@ def _analyze_evaluation(path_rows,lock):
             f"report{report}":bootstrap_difference(path_rows,left,right,report)
             for report in (1,2,3)
         }
+    comparisons["energy_recursive_minus_frozen_glrt"][
+        "attack_window_mse"
+    ]=bootstrap_scalar_difference(
+        path_rows,"energy_recursive_attack_mse","frozen_glrt_attack_mse",
+        "continuous_attack_mse_rec_minus_glrt"
+    )
+    comparisons["energy_recursive_minus_frozen_glrt"][
+        "recovery_window_mse"
+    ]=bootstrap_scalar_difference(
+        path_rows,"energy_recursive_recovery_mse","frozen_glrt_recovery_mse",
+        "continuous_recovery_mse_rec_minus_glrt"
+    )
     one_shot_path=output=Path(__file__).resolve().parent/"results"/"ONE_SHOT_EVALUATION_PATHS.csv"
     one_shot_rows=[]
     if one_shot_path.is_file():
@@ -1412,7 +1455,11 @@ def _analyze_evaluation(path_rows,lock):
             one_shot_rows=list(csv.DictReader(stream))
     one_shot={}
     if one_shot_rows:
-        for arm in ARMS:
+        one_shot_arms=tuple(
+            arm for arm in ARMS
+            if f"{arm}_one_shot_16tick_mse" in one_shot_rows[0]
+        )
+        for arm in one_shot_arms:
             vals=np.array([float(r[f"{arm}_one_shot_16tick_mse"]) for r in one_shot_rows])
             one_shot[arm]={
                 "mean":float(vals.mean()),"median":float(np.median(vals)),
@@ -1420,6 +1467,19 @@ def _analyze_evaluation(path_rows,lock):
             }
         one_shot["recursive_relative_increase_vs_frozen"]=(
             one_shot["energy_recursive"]["mean"]/one_shot["frozen_glrt"]["mean"]-1
+        )
+        one_shot["recursive_minus_frozen_16tick_mse"]=bootstrap_scalar_difference(
+            one_shot_rows,"energy_recursive_one_shot_16tick_mse",
+            "frozen_glrt_one_shot_16tick_mse","one_shot_16tick_mse_rec_minus_glrt"
+        )
+        if "energy_synchronized" in one_shot_arms:
+            one_shot["recursive_minus_sync_16tick_mse"]=bootstrap_scalar_difference(
+                one_shot_rows,"energy_recursive_one_shot_16tick_mse",
+                "energy_synchronized_one_shot_16tick_mse","one_shot_16tick_mse_rec_minus_sync"
+            )
+        one_shot["recursive_clean_reject_count"]=sum(
+            int(r["energy_recursive_one_shot_clean_rejects_next_16"])
+            for r in one_shot_rows
         )
     return {
         "status":"PASS_screening_evaluation",
@@ -1517,6 +1577,17 @@ def prepare_evaluation_lock(output:Path):
     holdout=json.loads((output/"HEALTH_HOLDOUT.json").read_text(encoding="utf-8"))
     if selection["status"]!="PASS_candidate_selected":
         raise RuntimeError("No development candidate passed; no evaluation lock is created.")
+    current_sources=source_hashes()
+    for artifact_name in ("SMOKE.json","HEALTH_SCALES.json","HEALTH_DEV.json","DEV_SELECTION.json"):
+        artifact=json.loads((output/artifact_name).read_text(encoding="utf-8"))
+        if artifact.get("source_hashes")!=current_sources:
+            raise RuntimeError(
+                f"{artifact_name} was generated from a different implementation; "
+                "replay required development stages before locking."
+            )
+    replay=json.loads((output/"DEV_PATH_REPLAY.json").read_text(encoding="utf-8"))
+    if not replay.get("exact_csv_replay_match") or replay.get("final_rows")!=6*DEVELOPMENT_PATHS_PER_SCENE:
+        raise RuntimeError("Development path replay/hash audit did not pass.")
     branch=subprocess.check_output(["git","branch","--show-current"],cwd=REPO,text=True).strip()
     head=subprocess.check_output(["git","rev-parse","HEAD"],cwd=REPO,text=True).strip()
     prior_audit_path=REPO/"paper1_joint_watermark_fusion_20261126/watermark_research/half_amplitude_confirm_20261130/NAMESPACE_AUDIT.json"
@@ -1582,7 +1653,7 @@ def prepare_evaluation_lock(output:Path):
         "secondary_comparisons":["energy_recursive - energy_synchronized",
                                  "energy_recursive - energy_timestamp"],
         "frozen_w5_commit":"b5d2bb9db633dc30a607a493ff4964fc30b9f5c3",
-        "source_hashes":source_hashes(),
+        "source_hashes":current_sources,
         "artifact_sha256":{str(path.relative_to(HERE)):sha(path)
                            for path in artifact_paths},
         "random_stream_root":list(SEED_ROOT),
