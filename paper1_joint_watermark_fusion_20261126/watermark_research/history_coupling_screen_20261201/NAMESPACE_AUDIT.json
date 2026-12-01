@@ -1,0 +1,138 @@
+{
+  "status": "PASS_history_coupling_screen_namespace_audit",
+  "new_root": [
+    20261201,
+    917601
+  ],
+  "prior_audit_sha256": "4feec38664a6eda5c768017210cb95489adb8cad0a3bbeaf40e3c4a2fd93e182",
+  "prior_roots_checked": [
+    [
+      20261126,
+      61783,
+      21
+    ],
+    [
+      20261126,
+      61783,
+      22
+    ],
+    [
+      20261129,
+      558017,
+      30
+    ],
+    [
+      20261129,
+      558017,
+      31
+    ],
+    [
+      20261129,
+      558017,
+      32
+    ],
+    [
+      20261129,
+      558017,
+      33
+    ],
+    [
+      20261129,
+      558017,
+      34
+    ],
+    [
+      20261129,
+      558017,
+      35
+    ],
+    [
+      20261129,
+      558017,
+      36
+    ],
+    [
+      20261129,
+      558017,
+      37
+    ],
+    [
+      20261129,
+      558017,
+      38
+    ],
+    [
+      20261129,
+      558017,
+      39
+    ],
+    [
+      20261129,
+      558017,
+      40
+    ],
+    [
+      20261130,
+      883701,
+      41
+    ]
+  ],
+  "purpose_ids": {
+    "health_scale": 10,
+    "health_dev": 11,
+    "attack_development": 20,
+    "health_calibration": 30,
+    "health_holdout": 31,
+    "attack_evaluation": 40,
+    "one_shot_evaluation": 50,
+    "bootstrap": 90
+  },
+  "deterministic_failed_attempts_and_replays": [
+    {
+      "stage": "development",
+      "scene": 0,
+      "batch": 0,
+      "purpose_id": 20,
+      "seed_root": [
+        20261201,
+        917601,
+        20,
+        0,
+        0
+      ],
+      "failure": "negative_reference_mse used the full 150-tick waveform against a 60-tick event slice",
+      "code_fix": "slice the normalized source waveform to indices 50:110 before forming the negative-reference event",
+      "failure_occurred_before_any_output_batch_was_written": true,
+      "replay_identity": "deterministic development batch replayed after the analysis-only shape correction"
+    },
+    {
+      "stage": "development",
+      "scene": 0,
+      "batch": 0,
+      "purpose_id": 20,
+      "seed_root": [
+        20261201,
+        917601,
+        20,
+        0,
+        0
+      ],
+      "failure": "one-shot summary indexed the already-selected arm record by arm a second time",
+      "code_fix": "read the selected arm record fields directly",
+      "failure_occurred_before_any_output_batch_was_written": true,
+      "replay_identity": "deterministic development batch replay after a result-serialization fix"
+    },
+    {
+      "stage": "development_analysis",
+      "scene": null,
+      "batch": null,
+      "purpose_id": 20,
+      "failure": "equal-cell selector referenced the scene loop variable before forming the six-cell mean",
+      "code_fix": "explicitly average within each scene, then average the six scene means for each report",
+      "development_path_rows_written": true,
+      "replay_identity": "reused the completed 384-path DEV_PATHS.csv; no physical or key random stream was regenerated"
+    }
+  ],
+  "replayed_paths_are_not_additional_independent_samples": true,
+  "prior_split21_split22_split42_paths_excluded": true
+}
