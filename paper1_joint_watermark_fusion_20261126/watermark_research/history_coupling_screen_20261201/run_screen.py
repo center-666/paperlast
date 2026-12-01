@@ -79,6 +79,78 @@ def write_csv(path: Path, rows: list[dict]) -> None:
         writer.writerows(rows)
 
 
+def atomic_csv(path:Path,rows:list[dict])->None:
+    temporary=path.with_name(path.name+".tmp")
+    write_csv(temporary,rows)
+    temporary.replace(path)
+
+
+def atomic_npz(path:Path,**arrays)->None:
+    temporary=path.with_name(path.name+".tmp")
+    with temporary.open("wb") as stream:
+        np.savez_compressed(stream,**arrays)
+        stream.flush()
+        os.fsync(stream.fileno())
+    temporary.replace(path)
+
+
+def read_csv_rows(path:Path)->list[dict]:
+    with path.open(encoding="utf-8",newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def evaluation_batch_paths(output:Path,stage:str,scene:int,batch:int):
+    directory=output/"evaluation_batches"/stage
+    stem=f"scene_{scene:02d}_batch_{batch:03d}"
+    return directory,directory/f"{stem}.csv",directory/f"{stem}.npz",directory/f"{stem}.json"
+
+
+def read_completed_batch(output:Path,stage:str,scene:int,batch:int,lock_hash:str):
+    directory,csv_path,npz_path,receipt_path=evaluation_batch_paths(
+        output,stage,scene,batch
+    )
+    present=[p.exists() for p in (csv_path,npz_path,receipt_path)]
+    if not any(present):
+        return None
+    if not all(present):
+        raise RuntimeError(
+            f"Incomplete {stage} batch artifacts must be retained and audited: "
+            f"scene={scene}, batch={batch}, present={present}"
+        )
+    receipt=json.loads(receipt_path.read_text(encoding="utf-8"))
+    if receipt.get("status")!="PASS_complete_batch" or receipt.get("lock_sha256")!=lock_hash:
+        raise RuntimeError(f"Batch receipt identity mismatch: {receipt_path}")
+    if receipt["csv_sha256"]!=sha(csv_path) or receipt["npz_sha256"]!=sha(npz_path):
+        raise RuntimeError(f"Batch artifact hash mismatch: scene={scene}, batch={batch}")
+    with np.load(npz_path) as archive:
+        arrays={key:archive[key].copy() for key in archive.files}
+    return read_csv_rows(csv_path),arrays,receipt
+
+
+def write_complete_batch(output:Path,stage:str,scene:int,batch:int,lock_hash:str,
+                         rows:list[dict],arrays:dict,stream_purpose:int,
+                         replay_identity:dict|None=None)->dict:
+    directory,csv_path,npz_path,receipt_path=evaluation_batch_paths(
+        output,stage,scene,batch
+    )
+    directory.mkdir(parents=True,exist_ok=True)
+    if any(path.exists() for path in (csv_path,npz_path,receipt_path)):
+        raise FileExistsError(
+            f"Refusing to overwrite a partial or existing batch: {stage}/{scene}/{batch}"
+        )
+    atomic_csv(csv_path,rows)
+    atomic_npz(npz_path,**arrays)
+    receipt={
+        "status":"PASS_complete_batch","stage":stage,"scene":scene,"batch":batch,
+        "rows":len(rows),"lock_sha256":lock_hash,"purpose_id":stream_purpose,
+        "seed_root":make_seeds(stream_purpose,scene,batch),
+        "csv_sha256":sha(csv_path),"npz_sha256":sha(npz_path),
+        "replay_identity":replay_identity,
+    }
+    atomic_json(receipt_path,receipt)
+    return receipt
+
+
 def source_hashes() -> dict[str, str]:
     files = [
         Path(__file__), HERE / "PROTOCOL_DRAFT_ZH.md",
@@ -462,7 +534,7 @@ def all_arm_results(source,model,physical,uniforms,phases,scene,config,scales,
                 "whitened_error_energy":we2.astype(np.float32),
                 "alarm":gate.astype(np.uint8),
                 "raw_measurement_norm":np.broadcast_to(
-                    np.linalg.norm(raw,axis=-1)[:,:,None],scores[arm].shape
+                    np.linalg.norm(raw,axis=-1),scores[arm].shape
                 ).astype(np.float32),
                 "anchor_age":np.broadcast_to(
                     since_anchor[:,:,None],scores[arm].shape
@@ -1192,7 +1264,7 @@ def holdout_health(output:Path):
 
 
 def verify_evaluation_lock(output:Path):
-    lock_path=HERE/"EVALUATION_LOCK.json"
+    lock_path=HERE/"EVALUATION_LOCK_V2.json"
     if not lock_path.is_file():
         raise FileNotFoundError("Commit EVALUATION_LOCK.json before evaluation.")
     lock=json.loads(lock_path.read_text(encoding="utf-8"))
@@ -1220,6 +1292,11 @@ def verify_evaluation_lock(output:Path):
             raise RuntimeError(f"A pre-evaluation artifact changed after lock: {relative}")
     if lock["frozen_w5_commit"]!="b5d2bb9db633dc30a607a493ff4964fc30b9f5c3":
         raise RuntimeError("Frozen W5 commit differs from b5d2bb9.")
+    failure=json.loads((HERE/"EVALUATION_FAILURE_RECEIPT.json").read_text(encoding="utf-8"))
+    if sha(HERE/failure["failed_lock_file"])!=failure["failed_lock_sha256"]:
+        raise RuntimeError("The failed evaluation lock receipt changed.")
+    if lock["failed_output_replay"]["seed_root"]!=failure["seed_root"]:
+        raise RuntimeError("Evaluation replay stream differs from the recorded failed attempt.")
     return lock
 
 
@@ -1295,6 +1372,7 @@ def bootstrap_scalar_difference(path_rows,left_field,right_field,label,
 
 def run_evaluation(output:Path):
     lock=verify_evaluation_lock(output)
+    lock_hash=sha(HERE/"EVALUATION_LOCK_V2.json")
     config=lock["selected_config"]
     thresholds={arm:float(info["threshold"])
                 for arm,info in lock["thresholds"].items()}
@@ -1306,12 +1384,20 @@ def run_evaluation(output:Path):
     path_rows=[]
     tick_batches={arm:{metric:[] for metric in (
         "score","phase_error","decoded_error_norm","whitened_error_energy",
-        "alarm","raw_measurement_norm","anchor_age")}
-        for arm in ARMS}
+        "alarm","raw_measurement_norm","anchor_age")} for arm in ARMS}
     for scene in SCENES:
         spec=scenario(scene)
         for batch,start in enumerate(range(0,EVALUATION_PATHS_PER_SCENE,BATCH)):
             count=min(BATCH,EVALUATION_PATHS_PER_SCENE-start)
+            cached=read_completed_batch(output,"evaluation",scene,batch,lock_hash)
+            if cached is not None:
+                cached_rows,cached_arrays,_=cached
+                path_rows.extend(cached_rows)
+                for arm in ARMS:
+                    for metric in tick_batches[arm]:
+                        key=f"{arm}_{metric}"
+                        tick_batches[arm][metric].append(cached_arrays[key])
+                continue
             physical,uniforms,phases,negative=generate_batch(
                 source,model,physical_generator,scene,batch,count,purpose=40
             )
@@ -1320,9 +1406,7 @@ def run_evaluation(output:Path):
                 source,model,physical,uniforms,phases,scene,config,scales,
                 geometry,thresholds,attack,negative,save_ticks=True
             )
-            for arm in ARMS:
-                for metric,array in ticks[arm].items():
-                    tick_batches[arm][metric].append(array)
+            batch_rows=[]
             for local in range(count):
                 row={
                     "scene":scene,"direction_degrees":spec["angle_degrees"],
@@ -1346,15 +1430,48 @@ def run_evaluation(output:Path):
                     row[f"{arm}_registered_tail"]=int(result["registered_tail"][local])
                     row[f"{arm}_mse_gt1"]=int(result["mse_gt1"][local])
                     row[f"{arm}_prior_alarm"]=int(result["prior_alarm"][local])
-                path_rows.append(row)
-            print(f"evaluation scene={scene} batch={batch+1}",flush=True)
-    write_csv(output/"EVALUATION_PATHS.csv",path_rows)
+                batch_rows.append(row)
+            batch_arrays={
+                f"{arm}_{metric}":array
+                for arm,metrics in ticks.items()
+                for metric,array in metrics.items()
+            }
+            replay_identity=None
+            if scene==0 and batch==0:
+                failed_receipt=HERE/"EVALUATION_FAILURE_RECEIPT.json"
+                if not failed_receipt.is_file():
+                    raise FileNotFoundError(
+                        "The consumed first-batch failure receipt must be committed."
+                    )
+                failure=json.loads(failed_receipt.read_text(encoding="utf-8"))
+                replay_identity={
+                    "kind":"deterministic_output-repair_replay",
+                    "prior_failure_receipt_sha256":sha(failed_receipt),
+                    "replays_same_seed_and_path_ids":True,
+                }
+                if failure["seed_root"]!=make_seeds(40,0,0):
+                    raise RuntimeError("Failed batch receipt seed root differs from the replay.")
+            receipt=write_complete_batch(
+                output,"evaluation",scene,batch,lock_hash,batch_rows,
+                batch_arrays,40,replay_identity
+            )
+            path_rows.extend(batch_rows)
+            for arm,metrics in ticks.items():
+                for metric,array in metrics.items():
+                    tick_batches[arm][metric].append(array)
+            print(
+                f"evaluation scene={scene} batch={batch+1} paths={count} "
+                f"receipt={receipt['csv_sha256'][:12]}",
+                flush=True,
+            )
+    path_rows.sort(key=lambda row:(int(row["scene"]),int(row["path_id"])))
+    atomic_csv(output/"EVALUATION_PATHS.csv",path_rows)
     tick_arrays={}
     for arm,metrics in tick_batches.items():
         for metric,batches in metrics.items():
             if batches:
                 tick_arrays[f"{arm}_{metric}"]=np.concatenate(batches,axis=0)
-    np.savez_compressed(output/"EVALUATION_TICK_PATHS.npz",**tick_arrays)
+    atomic_npz(output/"EVALUATION_TICK_PATHS.npz",**tick_arrays)
     _write_tick_summary(output,tick_arrays,config["period"])
     summary=_analyze_evaluation(path_rows,lock)
     atomic_json(output/"EVALUATION_SUMMARY.json",summary)
@@ -1616,6 +1733,11 @@ def prepare_evaluation_lock(output:Path):
         "prior_split21_split22_split42_paths_excluded":True,
     }
     atomic_json(HERE/"NAMESPACE_AUDIT.json",namespace_audit)
+    failure_receipt_path=HERE/"EVALUATION_FAILURE_RECEIPT.json"
+    if not failure_receipt_path.is_file():
+        raise FileNotFoundError(
+            "Preserve the failed, unarchived purpose-40 evaluation batch before locking."
+        )
     artifact_paths=[
         output/"SMOKE.json",output/"HEALTH_SCALE_PATHS.csv",
         output/"HEALTH_SCALES.json",output/"HEALTH_DEV.json",
@@ -1624,6 +1746,9 @@ def prepare_evaluation_lock(output:Path):
         output/"DEV_PATH_REPLAY.json",output/"HEALTH_CALIBRATION.json",
         output/"HEALTH_CALIBRATION_MAXIMA.csv",output/"HEALTH_HOLDOUT.json",
         output/"HEALTH_HOLDOUT_PATHS.csv",HERE/"NAMESPACE_AUDIT.json",
+        HERE/"EVALUATION_FAILURE_RECEIPT.json",
+        HERE/"EVALUATION_LOCK_FAILED_OUTPUT_ATTEMPT.json",
+        failure_receipt_path,
     ]
     missing=[str(path) for path in artifact_paths if not path.is_file()]
     if missing:
@@ -1635,6 +1760,7 @@ def prepare_evaluation_lock(output:Path):
         mpmath_version=None
     lock={
         "status":"LOCKED_pre_evaluation",
+        "lock_version":2,
         "branch":branch,
         "code_freeze_commit":head,
         "runtime":{"python":sys.version,"numpy":np.__version__,
@@ -1657,6 +1783,12 @@ def prepare_evaluation_lock(output:Path):
         "artifact_sha256":{str(path.relative_to(HERE)):sha(path)
                            for path in artifact_paths},
         "random_stream_root":list(SEED_ROOT),
+        "failed_output_replay":{
+            "seed_root":[20261201,917601,40,0,0],
+            "scene":0,"batch":0,"paths":32,
+            "pure_output_repair_same_seed":True,
+            "counts_as_additional_independent_sample":False,
+        },
         "purpose_ids":{
             "smoke":89,"fixed_smoke":90,"health_scale":10,
             "health_dev":11,"attack_development":20,
@@ -1672,7 +1804,12 @@ def prepare_evaluation_lock(output:Path):
             text=True
         ).strip(),
     }
-    atomic_json(HERE/"EVALUATION_LOCK.json",lock)
+    lock["lock_version"]=2
+    lock["prior_failed_unarchived_evaluation_batch_receipt_sha256"]=sha(
+        failure_receipt_path
+    )
+    lock["evaluation_batch_policy"]="one atomic path CSV, tick NPZ, and hash receipt per 32-path scene batch; resume only hash-verified complete batches"
+    atomic_json(HERE/"EVALUATION_LOCK_V2.json",lock)
     return lock
 
 

@@ -1,0 +1,27 @@
+{
+  "status": "FAILED_AFTER_RNG_BEFORE_PATH_ARCHIVE",
+  "failed_lock_file": "EVALUATION_LOCK_FAILED_OUTPUT_ATTEMPT.json",
+  "failed_lock_sha256": "b1075c8fb548fa4a36aff47d071711f966d85372abd787ba1abdbc117935a2b1",
+  "stage": "screening evaluation batch serialization",
+  "scene": 0,
+  "batch": 0,
+  "paths": 32,
+  "purpose_id": 40,
+  "seed_root": [
+    20261201,
+    917601,
+    40,
+    0,
+    0
+  ],
+  "random_streams_consumed": [
+    "physical state/noise",
+    "four-state shared uniforms",
+    "negative-reference key draws"
+  ],
+  "failure": "tick diagnostic raw-measurement norm had an extra singleton dimension when broadcasting to edge scores",
+  "failure_before_complete_path_csv_npz_or_batch_receipt": true,
+  "remedy": "corrected the diagnostic tensor shape and added atomic per-batch CSV/NPZ/receipt writes with lock/source hash verification",
+  "retry_identity": "same seed and same scene/batch/path ids for pure output repair, recorded as a deterministic replay and excluded as additional independent sampling",
+  "main_simulation_records_from_failed_attempt_archived": false
+}
