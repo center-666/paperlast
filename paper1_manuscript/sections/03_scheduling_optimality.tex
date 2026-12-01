@@ -1,0 +1,136 @@
+\section{Minimax Optimality of No-Repeat Scheduling}
+\label{sec:scheduling}
+
+The preceding section gives a general test for whether a finite-window attack leaves a whitened parity signal. We now specialize to output-closed dynamics and choose a transition law that preserves a positive worst-case two-step signal while retaining positive entropy.
+
+\subsection{Four-State Alphabet and Strategy Class}
+Motivated by the output-closed structure in Section~\ref{sec:problem}, we now investigate optimal watermark scheduling in an arbitrary even message dimension $m = m_j = 2d$ (omitting link subscripts for clarity, with $H = H_j$ and $D = D_j$). Fix a skew-symmetric orthogonal generator $J \in \mathbb{R}^{m \times m}$ satisfying
+\begin{equation}
+J^\top = -J, \qquad J^\top J = I_m,
+\end{equation}
+so that $J^2 = -I_m$, and define the four-state orthogonal rotational alphabet
+\begin{equation}
+\mathcal{R} = \{I_m,\, J,\, -I_m,\, -J\}.
+\end{equation}
+Each encoding matrix $R_a \in \mathcal{R}$ is orthogonal (distinct from the measurement noise covariance $R_j^{\mathrm{noise}}$), preserving single-step packet energy and leaving healthy state estimates unchanged after synchronized decoding.
+
+Under output closure $HA = DH$, we consider the uniform positive-real system class
+\begin{equation}
+\mathcal{D}_\alpha \triangleq \left\{ D \in \mathbb{R}^{m \times m} : \operatorname{sym}(D) \succeq \alpha I_m \right\}, \qquad \alpha > 0,
+\end{equation}
+where $\operatorname{sym}(D) \triangleq \frac{1}{2}(D + D^\top)$. Output closure gives $y_{t+1}=Dy_t+\nu_{t+1}$, where $\nu_{t+1}=Hw_t+\epsilon_{t+1}-D\epsilon_t$ is the nominal two-report residual. Within the active interval, \eqref{eq:attack_model} gives $a_{t+1}=Da_t$. Substituting the decoded reports from \eqref{eq:decoded_meas} for a transition $R_a\to R_b$ yields
+\[
+\begin{aligned}
+r_{t+1}
+&= \widetilde y_{t+1}-D\widetilde y_t\\
+&= \nu_{t+1}+(R_bD-DR_a)a_t.
+\end{aligned}
+\]
+The coefficient of $a_t$ is the two-step unwhitened input map
+\begin{equation}
+N_{ab}(D) \triangleq R_b D - D R_a.
+\label{eq:Nab_def}
+\end{equation}
+
+Let $\pi$ be a stationary four-state scheduling process on $\mathcal{R}$ with a uniform single-step marginal distribution, and denote its two-step stationary transition support by
+\begin{equation}
+\operatorname{supp}_2(\pi) \triangleq \left\{ (a,b) : \Pr_\pi(R_t = R_a,\, R_{t+1} = R_b) > 0 \right\}.
+\end{equation}
+We measure the uniform excitation capability of $\pi$ across $\mathcal{D}_\alpha$ via the worst-case two-step unwhitened singular-value margin
+\begin{equation}
+\Gamma_\alpha(\pi) \triangleq \inf_{D \in \mathcal{D}_\alpha} \min_{(a,b) \in \operatorname{supp}_2(\pi)} \sigma_{\min}\!\big(N_{ab}(D)\big),
+\label{eq:Gamma_alpha}
+\end{equation}
+and denote the entropy rate of $\pi$ by $h(\pi) \triangleq H(R_{t+1} \mid R_{-\infty:t})$ (in bits per step).
+
+Figure~\ref{fig:transition_support} shows how the three schedules used in Section~\ref{sec:experiments} differ in their support. The no-repeat and no-opposite rules give three choices per state and share the same entropy rate. Only the no-repeat rule excludes all self-transitions, which determine the zero-margin case in Theorem~\ref{thm:minimax_margin}.
+
+\begin{figure*}[!t]
+\centering
+\input{figures/transition_support}
+\caption{Allowed four-state transitions. A double-headed edge represents two directed transitions. Uniform i.i.d.\ scheduling allows all 16 transitions, including four self-loops. No-repeat scheduling removes those loops. No-opposite scheduling retains them and removes the four directed transitions between opposite states.}
+\label{fig:transition_support}
+\end{figure*}
+
+\subsection{\texorpdfstring{Exact Fixed-$D$ Decomposition and Minimax Optimality}{Exact Fixed-D Decomposition and Minimax Optimality}}
+
+\begin{lemma}[Exact Fixed-$D$ Singular-Value Decomposition]
+\label{lem:fixed_D}
+For any fixed $D \in \mathbb{R}^{m \times m}$ (including singular $D$), the $12$ distinct-state directed transitions in $\mathcal{R}$ partition into three algebraic classes:
+\begin{enumerate}
+    \item \emph{Scalar-opposite transitions} ($s I_m \to -s I_m$, $s \in \{-1,1\}$, $2$ transitions): $N_{ab}(D) = -2s D$, so $\sigma_{\min}(N_{ab}(D)) = 2\sigma_{\min}(D)$.
+    \item \emph{Mixed transitions} ($s I_m \to q J$ or $q J \to s I_m$, $s,q \in \{-1,1\}$, $8$ transitions): $\sigma_{\min}(N_{ab}(D)) = \sqrt{2}\,\sigma_{\min}(D)$.
+    \item \emph{Quarter-turn-opposite transitions} ($q J \to -q J$, $q \in \{-1,1\}$, $2$ transitions): $N_{ab}(D) = \pm(J D + D J)$, so $\sigma_{\min}(N_{ab}(D)) = \sigma_{\min}(JD + DJ)$.
+\end{enumerate}
+Consequently, for every $D \in \mathbb{R}^{m \times m}$,
+\begin{equation}
+\begin{aligned}
+\min_{a \neq b} \sigma_{\min}\!\big(N_{ab}(D)\big)
+&= \min\!\left\{ \sqrt{2}\,\sigma_{\min}(D),\right.\\
+&\qquad\left. \sigma_{\min}(JD + DJ) \right\}.
+\end{aligned}
+\label{eq:fixed_D_min}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The scalar-opposite and quarter-turn-opposite formulas follow directly from \eqref{eq:Nab_def}. For a mixed transition $s I_m \to q J$, we have $N_{ab}(D) = (q J - s I_m) D$. Because $J^\top = -J$ and $J^\top J = I_m$,
+\[
+(q J - s I_m)^\top (q J - s I_m) = q^2 J^\top J - sq(J^\top + J) + s^2 I_m = 2 I_m,
+\]
+so $\frac{1}{\sqrt{2}}(q J - s I_m)$ is orthogonal and $\sigma_{\min}(N_{ab}(D)) = \sqrt{2}\,\sigma_{\min}(D)$. The reverse mixed transition $q J \to s I_m$ gives $N_{ab}(D) = D(s I_m - q J)$ with $(s I_m - q J)(s I_m - q J)^\top = 2 I_m$, yielding the same singular value. Since $2\sigma_{\min}(D) \ge \sqrt{2}\,\sigma_{\min}(D)$ always holds, \eqref{eq:fixed_D_min} follows without invoking $\operatorname{sym}(D) \succeq \alpha I_m$.
+\end{proof}
+
+\begin{theorem}[Minimax Margin Optimality under Positive Entropy Rate]
+\label{thm:minimax_margin}
+Over the class of stationary four-state scheduling processes $\pi$ with uniform single-step marginals and strictly positive entropy rate $h(\pi) > 0$,
+\begin{equation}
+\sup_{\substack{\pi:\,\text{stationary, uniform marginal},\\ h(\pi) > 0}} \Gamma_\alpha(\pi) = \sqrt{2}\,\alpha.
+\label{eq:minimax_val}
+\end{equation}
+This supremum is attained by every stationary no-repeat process with uniform marginal and $h(\pi) > 0$, and the minimax-optimal schedule is not unique.
+\end{theorem}
+
+\begin{proof}
+\emph{Uniform lower bound:} Let $S \triangleq \operatorname{sym}(D) \succeq \alpha I_m$ for any $D \in \mathcal{D}_\alpha$. For every $x \in \mathbb{R}^m$, $\|D x\|\|x\| \ge x^\top D x = x^\top S x \ge \alpha \|x\|^2$, so $\sigma_{\min}(D) \ge \alpha$. For the quarter-turn-opposite class, set $K \triangleq -J(JD + DJ) = D - JDJ = D + J^\top D J$. Orthogonality of $J$ implies $\sigma_{\min}(JD + DJ) = \sigma_{\min}(K)$, while
+\[
+\operatorname{sym}(K) = S + J^\top S J \succeq 2\alpha I_m,
+\]
+giving $\sigma_{\min}(JD + DJ) \ge 2\alpha$. By Lemma~\ref{lem:fixed_D}, both opposite classes satisfy a lower bound of $2\alpha$ and all eight mixed transitions satisfy a lower bound of $\sqrt{2}\,\alpha$, so every distinct-state transition satisfies $\sigma_{\min}(N_{ab}(D)) \ge \sqrt{2}\,\alpha$ uniformly on $\mathcal{D}_\alpha$. Any no-repeat schedule therefore achieves $\Gamma_\alpha(\pi) \ge \sqrt{2}\,\alpha$.
+
+\emph{Upper bound:} If $\operatorname{supp}_2(\pi)$ contains a self-transition $(a,a)$, evaluating at $D = \alpha I_m \in \mathcal{D}_\alpha$ yields $N_{aa}(\alpha I_m) = 0$ and $\Gamma_\alpha(\pi) = 0$. Suppose instead that $\pi$ is strictly no-repeat with $h(\pi) > 0$. Then some positive-probability history admits at least two distinct successors, so at least one current state $a \in \mathcal{R}$ has two distinct successors in $\operatorname{supp}_2(\pi)$. Because every state in $\mathcal{R}$ possesses only one opposite state (scalar-opposite or quarter-turn-opposite), at least one of these two transitions must be mixed. At $D = \alpha I_m$, every mixed transition has $\sigma_{\min}(N_{ab}(\alpha I_m)) = \sqrt{2}\,\alpha$, proving $\Gamma_\alpha(\pi) \le \sqrt{2}\,\alpha$.
+
+\emph{Non-uniqueness:} Both the uniform three-choice first-order Markov chain ($h = \log_2 3$ bits) and the bipartite first-order Markov chain that transitions uniformly from each scalar state to $\{J,-J\}$ and from each quarter-turn state to $\{I_m,-I_m\}$ ($h = 1$ bit) are stationary, strictly no-repeat, have uniform single-step marginals, and attain $\Gamma_\alpha(\pi) = \sqrt{2}\,\alpha$ with distinct laws and entropy rates.
+\end{proof}
+
+\subsection{Maximum-Entropy Selection and Boundary Examples}
+
+\begin{proposition}[Unique Maximum-Entropy No-Repeat Schedule]
+\label{prop:max_entropy}
+Among all stationary no-repeat four-state processes (all of which attain the minimax margin $\sqrt{2}\,\alpha$), the entropy rate satisfies
+\begin{equation}
+h(\pi) \le H(R_{t+1} \mid R_t) \le \log_2 3 \;\text{bits},
+\label{eq:entropy_bound}
+\end{equation}
+and $h(\pi) = \log_2 3$ is attained uniquely in probability law by the uniform three-choice first-order Markov chain, with transition probabilities $\Pr(R_{t+1} = R_b \mid R_t = R_a) = \frac{1}{3}$ for all $b \neq a$.
+\end{proposition}
+
+\begin{proof}
+By stationarity and the conditioning-reduces-entropy property, $h(\pi) = H(R_{t+1} \mid R_{-\infty:t}) \le H(R_{t+1} \mid R_t)$. Under the no-repeat rule, each state $R_t$ has at most three admissible successors, yielding $H(R_{t+1} \mid R_t) \le \log_2 3$, with equality if and only if the three successors are conditionally uniform given $R_t$. Equality in $h(\pi) = H(R_{t+1} \mid R_t)$ holds if and only if $R_{t+1}$ is conditionally independent of $R_{-\infty:t-1}$ given $R_t$, uniquely specifying the uniform three-choice first-order Markov law.
+\end{proof}
+
+\begin{remark}[Role of Positive Entropy, Pairwise Entropy vs.\ Entropy Rate, and Metric Scope]
+\label{rem:entropy_and_scope}
+Three sharp distinctions govern the interpretation of Theorem~\ref{thm:minimax_margin} and Proposition~\ref{prop:max_entropy}:
+\begin{enumerate}
+    \item \emph{Unconstrained i.i.d.\ vs.\ deterministic alternation:} Over all stationary uniform-marginal four-state schedules, the global maximum entropy rate of $2$ bits is attained by i.i.d.\ uniform scheduling, which permits self-transitions and collapses to $\Gamma_\alpha(\pi_{\mathrm{iid}}) = 0$ at $D = \alpha I_m$. Conversely, dropping $h(\pi) > 0$ allows a zero-entropy deterministic alternation between opposite states ($I_m \leftrightarrow -I_m$ or $J \leftrightarrow -J$ from a uniform initial state), achieving $\Gamma_\alpha = 2\alpha$ across $\mathcal{D}_\alpha$ at the cost of complete predictability once observed.
+    \item \emph{Pairwise conditional entropy does not ensure positive entropy rate:} Achieving $H(R_{t+1} \mid R_t) = \log_2 3$ alone is insufficient for $h(\pi) = \log_2 3$. Starting uniformly along a fixed $12$-edge Eulerian tour of the loopless complete directed graph on $\mathcal{R}$ and evolving deterministically produces uniform single-step marginals and $H(R_{t+1} \mid R_t) = \log_2 3$, yet $h(\pi) = 0$ because the entire trajectory is determined by the finite initial phase.
+    \item \emph{Scope of $\Gamma_\alpha(\pi)$:} The criterion $\Gamma_\alpha(\pi)$ evaluates the worst-case two-step \emph{unwhitened} singular-value margin; it is neither a whitened detector power nor an empirical detection probability, whose statistical interface is formalized in Section~\ref{sec:scanner}.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Codebook Size and Non-Commuting Tightness]
+\label{rem:codebook_tightness}
+A two-state codebook $\{I_m, -I_m\}$ under no-repeat scheduling degenerates into a zero-entropy alternation, whereas higher-order discrete rotations narrow adjacent angular steps and generally lose uniform closed-form factorizations under non-commuting $D$; the four-state alphabet thus balances analytic tractability, energy conservation, and scheduling randomness. Furthermore, both terms in \eqref{eq:fixed_D_min} can be active on $\mathcal{D}_\alpha$: while $D = \alpha I_m$ activates the mixed-transition bound $\sqrt{2}\,\alpha$, the non-commuting $m = 4$ instance $J = \operatorname{diag}(J_2, J_2)$, $B = \operatorname{diag}(1, -1)$, $K = \left[\begin{smallmatrix}0 & B\\ -B & 0\end{smallmatrix}\right]$, and $D = I_4 + 3K$ satisfies $\operatorname{sym}(D) = I_4$ and $DJ \neq JD$, with $\sigma_{\min}(D) = \sqrt{10}$ and $\sigma_{\min}(JD + DJ) = 2 < \sqrt{20} = \sqrt{2}\,\sigma_{\min}(D)$, so the quarter-turn-opposite class governs \eqref{eq:fixed_D_min}. Symbolic verification and SVD regression across $m \in \{2,4,6,8\}$ confirm all $12$ identities to machine precision (maximum discrepancy $1.33 \times 10^{-15}$).
+\end{remark}
+

@@ -1,0 +1,8 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper studied energy-preserving orthogonal watermarking for finite-duration, model-consistent attacks on measurement links. Theorem~\ref{thm:B1} gives a general finite-window rank and subspace criterion for positive detectability margins, including systems with rectangular local measurements. For even-dimensional output-closed systems, Theorem~\ref{thm:minimax_margin} shows that the four-state no-repeat schedule attains the minimax two-step unwhitened margin $\sqrt{2}\,\alpha$ while maintaining positive entropy. Proposition~\ref{prop:max_entropy} identifies the uniform three-choice Markov law as the unique maximum-entropy schedule at $\log_2 3$ within the no-repeat class, and Theorem~\ref{thm:prob_D} connects the transition geometry to finite-window detection probabilities through a causal matched-template GLRT.
+
+On the W5 half-amplitude benchmark, no-repeat scheduling increased three-packet per-edge detection by $10.450$ percentage points over i.i.d. scheduling under comparable healthy-holdout false-alarm rates. The paired estimator records showed similar median and recovery MSEs but a substantially smaller observed upper tail, with no post-alarm large mis-acceptance among $25{,}344$ no-repeat paths and $73$ such paths under i.i.d. scheduling.
+
+Future work will study noise-covariance-aware nonuniform transition laws, longer-history constraints that control multi-step key patterns, and receiver robustness to model and covariance mismatch. A further direction is to evaluate how these link-level guarantees interact with alternative state-fusion rules under the same physical attack family.

@@ -1,0 +1,32 @@
+\begin{tikzpicture}[
+  block/.style={draw=black!65, rounded corners=1pt, fill=black!3,
+    minimum height=9mm, align=center, inner xsep=5pt},
+  measure/.style={-{Stealth[length=2mm]}, semithick},
+  signal/.style={measure, densely dashed, draw=blue!55!black},
+  font=\small
+]
+\node[block] (encode) at (0,0) {Four-state encoder\\$M_{j,t}^{-1}$};
+\node[draw,circle,inner sep=1pt] (inject) at (3.05,0) {$+$};
+\node[block] (decode) at (5.55,0) {Decoder\\$M_{j,t}$};
+\node[block] (parity) at (8.45,0) {Parity whitening\\$W_k$};
+\node[block] (scan) at (11.4,0) {Causal GLRT\\$S_k>\tau_k$};
+\node[block] (estimate) at (14.25,0) {Gating and\\common-$G$ update};
+\node[fit=(decode)(parity)(scan), draw=black!55, densely dashed,
+  rounded corners=2pt, inner sep=5pt] (detector) {};
+\node[font=\footnotesize, above=1pt of detector] {Receiver-side detection};
+
+\draw[measure] ([xshift=-10mm]encode.west) node[above] {$y_{j,t}$} -- (encode);
+\draw[measure] (encode) -- node[above] {$q_{j,t}$} (inject);
+\draw[measure] (inject) -- node[above,font=\footnotesize] {$q_{j,t}+a_{e,t}$} (decode);
+\draw[measure] (decode) -- coordinate[pos=.28] (branch) (parity);
+\draw[measure] (parity) -- (scan);
+\draw[signal] (scan) -- (estimate);
+\draw[measure] (branch) -- ++(0,-1.02) -| (estimate.south);
+\fill (branch) circle[radius=1.2pt];
+\node[below,font=\footnotesize] at (10,-1.02) {Decoded measurement $\widetilde y_{e,t}$};
+
+\draw[measure] (3.05,-.96) node[below] {Link injection $a_{e,t}$} -- (inject);
+\node[font=\footnotesize,text=blue!55!black] at (2.78,1.64) {Synchronized key state};
+\draw[signal] (0,1.40) -- (encode.north);
+\draw[signal] (0,1.40) -- (5.55,1.40) -- (decode.north);
+\end{tikzpicture}

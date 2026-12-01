@@ -1,0 +1,43 @@
+\documentclass[final,5p,times,twocolumn]{elsarticle}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,fit,positioning}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\graphicspath{{figures/}}
+\hypersetup{pdftitle={Transition-Constrained Orthogonal Watermarking for Early Detection of Model-Consistent Link Attacks}}
+\makeatletter
+\let\ps@pprintTitle\ps@plain
+\makeatother
+
+\begin{document}
+\begin{frontmatter}
+\title{Transition-Constrained Orthogonal Watermarking for Early Detection of Model-Consistent Link Attacks}
+\author{Xin Zhong}
+\input{sections/00_abstract}
+\end{frontmatter}
+
+\input{sections/01_introduction}
+\input{sections/02_problem_and_detectability}
+\input{sections/03_scheduling_optimality}
+\input{sections/04_scanner_interface}
+\input{sections/05_experiments}
+\input{sections/06_estimation_and_limitations}
+\input{sections/07_conclusion}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,33 @@
+\begin{tikzpicture}[
+  state/.style={circle, draw=black!70, fill=white, minimum size=6.5mm, inner sep=0pt},
+  transition/.style={{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]},
+    semithick, draw=black!70},
+  opposite/.style={transition, draw=blue!55!black, dashed},
+  repeat/.style={-{Stealth[length=1.7mm]}, semithick, draw=black!70},
+  font=\small
+]
+\foreach \offset/\heading in {0/{Uniform i.i.d.},5/{No-repeat},10/{No-opposite}} {
+  \begin{scope}[xshift=\offset cm]
+    \node[font=\bfseries] at (0,1.98) {\heading};
+    \node[state] (nw) at (-1.05,.91) {$I$};
+    \node[state] (ne) at (1.05,.91) {$J$};
+    \node[state] (se) at (1.05,-.91) {$-I$};
+    \node[state] (sw) at (-1.05,-.91) {$-J$};
+    \draw[transition] (nw) -- (ne);
+    \draw[transition] (ne) -- (se);
+    \draw[transition] (se) -- (sw);
+    \draw[transition] (sw) -- (nw);
+    \ifnum\offset<10
+      \draw[opposite] (nw) -- (se);
+      \draw[opposite] (ne) -- (sw);
+    \fi
+    \ifnum\offset=5
+    \else
+      \draw[repeat] (nw.105) to[out=110,in=174,looseness=6] (nw.190);
+      \draw[repeat] (ne.355) to[out=7,in=70,looseness=6] (ne.76);
+      \draw[repeat] (se.283) to[out=288,in=355,looseness=6] (se.8);
+      \draw[repeat] (sw.176) to[out=185,in=244,looseness=6] (sw.256);
+    \fi
+  \end{scope}
+}
+\end{tikzpicture}

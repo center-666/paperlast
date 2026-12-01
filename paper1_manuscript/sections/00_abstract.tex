@@ -1,0 +1,13 @@
+\begin{abstract}
+Model-consistent link attacks can evade short-window parity tests and allow errors along unstable modes to grow, while additive watermarking incurs a nominal performance cost and independent multiplicative keys can repeat and cancel the two-report attack signature.
+We introduce a four-state orthogonal watermark that forbids adjacent repetitions and requires no online optimization, with rotations that preserve packet energy and exact decoding that incurs zero steady-state estimation loss from encoding.
+For arbitrary state and measurement dimensions, an energy-normalized rank criterion characterizes when the decoded attack subspace meets the healthy output subspace only at the origin, so every effective attack produces a nonzero whitened parity signal.
+When the even-dimensional output dynamics are closed and their symmetric parts have eigenvalues at least $\alpha>0$, the minimax two-report unwhitened singular-value margin is $\sqrt{2}\alpha$ among stationary schedules with uniform marginals and positive entropy rate, including when rotations and dynamics do not commute.
+Among the optimal schedules, the uniform three-choice Markov law uniquely maximizes the entropy rate at $\log_2 3$ bits per report.
+Under nominal Gaussian noise, the causal matched-template generalized likelihood-ratio test admits noncentral chi-square detection bounds that hold for overlapping windows.
+In $25{,}344$ paired W5 simulations at half amplitude, three-report per-link detection rises from $71.979\%$ under independent scheduling to $82.428\%$ with no repeats, a gain of $10.450$ percentage points (95\% confidence interval $[10.187,10.716]$), with comparable healthy false-alarm rates ($4.468\%$ and $4.614\%$) and post-alarm acceptance of large corrupted reports on $73/25{,}344$ and $0/25{,}344$ paths, respectively.
+\end{abstract}
+
+\begin{keyword}
+Cyber-physical systems \sep integrity attacks \sep orthogonal watermarking \sep parity-space detection \sep Markov scheduling \sep finite-window detection
+\end{keyword}
