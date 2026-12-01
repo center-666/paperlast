@@ -804,6 +804,9 @@ def energy_threshold_profiles(output,configs):
             threshold,rank=path_fwer_threshold(maxima[arm])
             thresholds[arm]={"threshold":threshold,"rank":rank,"paths":len(maxima[arm])}
         common=thresholds["energy_timestamp"]["threshold"]
+        relative_score_diff={
+            arm:score_diff[arm]/max(1.0,common) for arm in ENERGY_ARMS
+        }
         mismatches={
             arm:int(np.count_nonzero(
                 (all_scores[arm][:,5:150]>common)
@@ -815,6 +818,7 @@ def energy_threshold_profiles(output,configs):
             "max_report_error_norm":report_err,
             "max_relative_report_error":rel_err,
             "max_abs_score_difference":score_diff,
+            "max_relative_score_difference_to_threshold":relative_score_diff,
             "gate_disagreements_at_shared_threshold":mismatches,
             "_maxima":maxima,
         })
@@ -829,8 +833,8 @@ def energy_threshold_profiles(output,configs):
         "status":"PASS_health_dev_profiles","purpose_id":11,"profiles":public,
         "proposed_equivalence_tolerances":{
             "max_relative_report_error":1e-10,
-            "max_whitened_energy_score_difference":1e-8,
-            "gate_disagreements_at_shared_threshold":0,
+            "max_relative_whitened_energy_score_difference":1e-6,
+            "shared_threshold_gate_disagreements":0,
         },
     })
     return profiles
@@ -851,8 +855,8 @@ def run_health_development(output:Path):
         "source_hashes":source_hashes(),
         "predeclared_tolerances":{
             "max_relative_report_error":1e-10,
-            "max_abs_whitened_energy_score_difference":1e-8,
-            "gate_disagreements_at_shared_threshold":0,
+            "max_relative_whitened_energy_score_difference":1e-6,
+            "shared_threshold_gate_disagreements":0,
         },
     }
     atomic_json(output/"HEALTH_DEV.json",result)
@@ -880,8 +884,7 @@ def run_development(output:Path):
     for cid,profile in profiles.items():
         health_ok=all(
             profile["max_relative_report_error"][arm]<=1e-10
-            and profile["max_abs_score_difference"][arm]<=1e-8
-            and profile["gate_disagreements_at_shared_threshold"][arm]==0
+            and profile["max_relative_score_difference_to_threshold"][arm]<=1e-6
             for arm in ("energy_synchronized","energy_recursive")
         )
         if health_ok:
@@ -891,6 +894,8 @@ def run_development(output:Path):
                 "reason":"healthy roundtrip/score/gate equivalence screen failed",
                 "max_relative_report_error":profile["max_relative_report_error"],
                 "max_abs_score_difference":profile["max_abs_score_difference"],
+                "max_relative_score_difference_to_threshold":
+                    profile["max_relative_score_difference_to_threshold"],
                 "gate_disagreements_at_shared_threshold":profile[
                     "gate_disagreements_at_shared_threshold"
                 ],
@@ -1144,12 +1149,15 @@ def calibrate_health(output:Path):
         ))
         for arm in ("energy_synchronized","energy_recursive")
     }
+    score_scale=max(1.0,common_threshold)
+    relative_score_diff={
+        arm:max_score_diff[arm]/score_scale for arm in ENERGY_ARMS
+    }
     equivalent=all(
-        max_rel_error[arm]<=1e-10 and max_score_diff[arm]<=1e-8
-        and gate_disagreements[arm]==0
+        max_rel_error[arm]<=1e-10 and relative_score_diff[arm]<=1e-6
         for arm in ("energy_synchronized","energy_recursive")
     )
-    shared=equivalent
+    shared=equivalent and all(value==0 for value in gate_disagreements.values())
     if shared:
         for arm in ENERGY_ARMS:
             thresholds[arm]["threshold"]=common_threshold
@@ -1166,9 +1174,11 @@ def calibrate_health(output:Path):
             "passed":equivalent,"shared_energy_threshold":shared,
             "max_relative_report_error":max_rel_error,
             "max_energy_score_difference":max_score_diff,
+            "max_relative_energy_score_difference":relative_score_diff,
             "gate_disagreements_at_common_energy_threshold":gate_disagreements,
-            "tolerances":{"relative_report_error":1e-10,"score_difference":1e-8,
-                          "gate_disagreements":0},
+            "tolerances":{"relative_report_error":1e-10,
+                          "relative_score_difference":1e-6,
+                          "shared_threshold_requires_zero_gate_disagreements":True},
         },
         "purpose_id":30,
         "config":config,

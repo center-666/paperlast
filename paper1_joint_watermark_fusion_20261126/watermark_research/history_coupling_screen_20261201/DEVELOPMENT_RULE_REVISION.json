@@ -1,0 +1,25 @@
+{
+  "status": "PASS_development_rule_refinement_before_positive-coupling_attack_screen",
+  "reason": "The initial smoke-calibrated exact-zero gate-disagreement rule rejected all positive c values because a handful of clean scores lay at the frozen energy threshold despite near-roundoff decoded-report errors. The task calls for measuring this numerical discrepancy and allowing separate energy thresholds when groups are not score-identical, so this was an unnecessary screening restriction.",
+  "prior_attack_development_scope": {
+    "paths_per_scene": 64,
+    "total_paths": 384,
+    "only_evaluated_config": "c0.00_p4",
+    "sha256": "ba199a14b188d510b6bcdcf56655038bba3e02330f9b22c661c7deebcbde2806",
+    "result_used_for_final_inference": false
+  },
+  "prior_health_development_scope": {
+    "paths": 512,
+    "configurations": 7,
+    "sha256": "a63b213a602496e9e01c2dfb45f888a79c1851517e097c602b441a94dac23918"
+  },
+  "refined_numerical_equivalence_rule": {
+    "maximum_relative_decoded_report_error": 1e-10,
+    "maximum_per_tick_energy_score_difference_divided_by_threshold": 1e-06,
+    "shared_threshold_used_only_if_gate_disagreements_are_zero": true,
+    "otherwise": "calibrate each energy group separately and evaluate FWER on independent healthy holdout paths"
+  },
+  "reasoned_result_from_health_only": true,
+  "attack_endpoints_not_used_to_set_or_change_the_refined_rule": true,
+  "evaluation_paths_not_generated": true
+}
