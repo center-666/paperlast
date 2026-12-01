@@ -1663,7 +1663,7 @@ def prepare_evaluation_lock(output:Path):
             "health_calibration":30,"health_holdout":31,
             "attack_evaluation":40,"one_shot_evaluation":50,
         },
-        "threshold_source_split22_run_sha256":geometry_hash_from_runtime(),
+        "threshold_source_split22_run_sha256":sha(TRANSFER/"confirm/RUN.json"),
         "development_selection_sha256":sha(output/"DEV_SELECTION.json"),
         "health_calibration_sha256":sha(output/"HEALTH_CALIBRATION.json"),
         "health_holdout_sha256":sha(output/"HEALTH_HOLDOUT.json"),
@@ -1680,5 +1680,3 @@ if __name__=="__main__":
     main()
 
 
-def geometry_hash_from_runtime():
-    return sha(TRANSFER/"confirm/RUN.json")
