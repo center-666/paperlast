@@ -1,27 +1,28 @@
-\section{Estimation Consequences and Limitations}
+\section{Estimation Consequences and Scope}
 \label{sec:estimation}
 
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth,height=2.3in,keepaspectratio]{attack_mse_tail_ccdf.pdf}
+\caption{Empirical complementary cumulative distribution of the five-node attack-window MSE. Each curve uses all $25{,}344$ paths for its schedule. The red region marks attack-window MSE values above one; the paired large-loss event also requires a tenfold increase over the same-path reference.}
+\label{fig:attack_mse_tail}
+\end{figure*}
+
 \subsection{Effect on State-Estimation Error}
-We next examine how link alarms affect the estimates at the five receiving nodes directly exposed to the attacked links. The common-$G$ estimator and its gating rule are held fixed across schedules, so the differences below describe the downstream effect of changing the watermark schedule in this network.
-
-The median attack-window MSE was similar under no-repeat and independent scheduling ($0.05661$ and $0.05715$), while the corresponding means were $0.05674$ and $0.06896$. Their observed maxima were $0.07540$ and $33.42123$, respectively. The recovery-window means were also close, at $0.05044$ and $0.05046$; the paired attack-window mean difference was $-0.012225$ with a $95\%$ interval of $[-0.017702,-0.007584]$.
-
-We define a post-alarm acceptance event for a path when, on any attacked link, a corrupted report arriving after the first alarm is accepted and its injected displacement has norm at least $100$. A large-loss event is a path whose five-node attack-window MSE exceeds $1$ and is at least ten times the MSE of a same-path attack-free reference estimate. Each event is counted once per path. Under these definitions, post-alarm acceptance occurred on $0/25{,}344$ no-repeat paths and $73/25{,}344$ independently scheduled paths; the corresponding large-loss counts were $0/25{,}344$ and $42/25{,}344$.
+We hold the common-$G$ estimator and its gating rule fixed and measure the error at the five nodes receiving corrupted packets. In this setting, the detector governs which measurements enter a fixed state update. The error statistics in Table~\ref{tab:estimation_and_tail} therefore describe how link-level decisions affect this estimator. Distributed filtering guarantees are derived for their own information and stability conditions~\cite{cattivelli2010diffusion,battistelli2014consensus}.
 
 \begin{table}[!t]
 \centering
-\caption{Downstream Attack-Window MSE and Paired Tail Events}
+\caption{Attack-Window MSE and Paired Tail Events}
 \label{tab:estimation_and_tail}
 \input{tables/estimation_and_tail}
 \end{table}
 
-Figure~\ref{fig:attack_mse_tail} shows where the distributions separate. The no-repeat paths remain below their observed maximum, whereas independent and no-opposite scheduling retain long upper tails. These MSE and event results are outcomes of the common-$G$ application on this network, not consequences guaranteed by the two-report margin theorem.
+With no-repeat and independent scheduling, the median attack-window MSEs were $0.05661$ and $0.05715$, and the recovery-window means were $0.05044$ and $0.05046$, respectively. The attack-window means were $0.05674$ and $0.06896$, giving a paired mean difference of $-0.012225$ with a $95\%$ interval of $[-0.017702,-0.007584]$. Figure~\ref{fig:attack_mse_tail} shows where the distributions diverge. The largest observed MSE was $0.07540$ with no repeats and $33.42123$ with independent rotations.
 
-\subsection{Limitations}
-\begin{enumerate}
-    \item The minimax objective $\Gamma_\alpha(\pi)$ in Theorem~\ref{thm:minimax_margin} is a worst-case two-report \emph{unwhitened} singular-value margin over $\mathcal{D}_\alpha$. It is distinct from the whitened scanner noncentrality and empirical alarm probability; Theorem~\ref{thm:prob_D} relates them under its noise and template assumptions, and its probability bound can be conservative.
-    \item The probability result assumes nominal Gaussian noise, correct covariance whitening, and an attack parameter chosen independently of the key and physical noise. It covers finite-duration model-consistent perturbations, with scheduling optimality requiring output closure. Adaptive attacks and covariance mismatch need separate analysis.
-    \item The empirical study evaluates one unstable two-dimensional network at half amplitude, six attacked links, and one common-$G$ estimator. Its estimation-error results do not establish a network-wide stability guarantee or an ordering for other plants, attack amplitudes, receivers, or fusion rules.
-\end{enumerate}
+A path has a severe post-alarm acceptance if an affected link admits a corrupted packet with injected displacement norm at least $100$ after that link's first alarm during the attack. A large-loss path has attack-window MSE above one and at least ten times that of the same-path attack-free reference. This reference has zero injected disturbance and uses a matched detector and threshold for the reference schedule with a negative phase-dependence parameter. There were $0$ versus $73$ severe post-alarm acceptances and $0$ versus $42$ large-loss paths out of $25{,}344$ paired paths under no-repeat and independent scheduling, respectively.
 
-The watermark uses open-loop synchronized orthogonal encoding rather than measurement-feedback phase coupling. A separate exploratory screening indicated that feeding decoded measurement history into the phase can propagate small decoding errors under unstable dynamics and add recovery cost. The matched GLRT also uses the observed key sequence to extract rotation-dependent residual evidence that a residual-energy-only detector may discard.
+\subsection{Discussion and Scope}
+The scheduling result bounds an unwhitened signal over two consecutive affected packets in the specified output-closed class. An onset window also contains healthy measurements, which constrain the unknown initial state; the receiver bound additionally depends on the projected, whitened mean and the calibrated threshold. Its probability interpretation assumes the nominal Gaussian covariance and a perturbation selected independently of the physical noise and keys. It provides a lower bound, which can be conservative.
+
+The estimator results apply to the tested unstable plant, reduced input amplitude, and fixed gating rule. Network-wide stability would require additional conditions on the information retained by the gates. In an exploratory study of measurement-dependent phase updates, only the zero-feedback setting passed the numerical agreement checks on healthy trajectories. The subsequent comparison with a residual-energy detector used that setting and informs detector choice. The recovery cost of positive phase feedback remains open.

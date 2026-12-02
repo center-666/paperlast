@@ -2,7 +2,6 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{graphicx}
-\usepackage{dblfloatfix}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 
@@ -13,9 +12,15 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{assumption}{Assumption}
 \theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
+\newtheorem{definition}{Definition}
 \newcounter{algorithm}
 
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\setcounter{dbltopnumber}{1}
+\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
 \graphicspath{{figures/}}
 \hypersetup{pdftitle={No-Repeat Orthogonal Watermarking for Early Detection of Model-Consistent Attacks on Measurement Links}}
 \makeatletter
@@ -38,6 +43,6 @@
 \input{sections/07_conclusion}
 
 \bibliographystyle{elsarticle-num}
-\bibliography{refs}
+{\footnotesize\bibliography{refs}}
 
 \end{document}

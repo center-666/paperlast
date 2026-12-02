@@ -149,7 +149,7 @@ def write_health_table(rows: list[dict[str, str]]) -> Path:
         lower, upper = json.loads(row["CI95"])
         body = (
             f"{row['model'].capitalize()} / {ARM_LABELS[row['arm']]} & "
-            f"{float(row['threshold']):.6f} & "
+            f"{float(row['threshold']):.3f} & "
             f"{row['hits']}/{row['paths']} & "
             f"{100 * float(row['FWER']):.3f} & "
             f"[{100 * lower:.3f}, {100 * upper:.3f}]"
@@ -203,7 +203,7 @@ def write_direction_table(
         r"\resizebox{\columnwidth}{!}{%",
         r"\begin{tabular}{lrrrr}",
         r"\toprule",
-        r"Direction & Method & Report 1 (\%) & Reports 1--2 (\%) & Reports 1--3 (\%) \\",
+        r"Direction & Method & Packet 1 (\%) & Packets 1--2 (\%) & Packets 1--3 (\%) \\",
         r"\midrule",
     ]
     for direction in directions:
@@ -347,7 +347,7 @@ def write_direction_figure(
     figure, axes = plt.subplots(
         1,
         3,
-        figsize=(7.1, 2.8),
+        figsize=(7.1, 2.3),
         sharey=True,
         gridspec_kw={"width_ratios": [1.1, 1.1, 1.0]},
     )
@@ -414,7 +414,7 @@ def write_direction_figure(
         )
         axis.set_title(f"{direction:g}$^\\circ$")
         axis.set_xticks(reports)
-        axis.set_xlabel("Affected reports")
+        axis.set_xlabel("Affected packets")
         axis.set_xlim(0.82, 3.55)
         axis.set_ylim(0, 103)
         axis.grid(True, axis="y", alpha=0.25, linewidth=0.55)
@@ -464,7 +464,7 @@ def write_direction_figure(
         axis.annotate(
             f"{power:.2f}%",
             xy=(index - 0.16, power),
-            xytext=(-2, -10),
+            xytext=(14, -11 if arm == "no_repeat" else -14),
             textcoords="offset points",
             ha="center",
             va="top",
@@ -474,7 +474,7 @@ def write_direction_figure(
                   "edgecolor": "#cbd5e1", "linewidth": 0.45, "alpha": 0.96},
         )
 
-    axis.set_title("All six conditions")
+    axis.set_title("Detection by packet 3")
     axis.set_xticks(positions, [ARM_LABELS[arm] for arm in ARMS], rotation=16, ha="right")
     axis.set_ylim(0, 103)
     axis.grid(True, axis="y", alpha=0.25, linewidth=0.55, zorder=0)
@@ -483,7 +483,7 @@ def write_direction_figure(
     axis.text(
         0.98,
         0.97,
-        "$-45^\\circ$: all 100% at report 1",
+        "$-45^\\circ$: all 100% at packet 1",
         transform=axis.transAxes,
         ha="right",
         va="top",
@@ -502,7 +502,7 @@ def write_direction_figure(
     legend_handles.append(
         Line2D([0], [0], marker="D", linestyle="none", markerfacecolor="white",
                markeredgecolor="#111827", markersize=4.5,
-               label="True-onset template power")
+               label="Power at packet 3 (true onset)")
     )
     figure.legend(
         handles=legend_handles,
@@ -517,7 +517,7 @@ def write_direction_figure(
     pdf = PROJECT / "figures" / "cumulative_detection_by_direction.pdf"
     png = PROJECT / "figures" / "cumulative_detection_by_direction.png"
     metadata = {
-        "Title": "Per-report and aggregate early detection by transition schedule",
+        "Title": "Per-packet and aggregate early detection by transition schedule",
         "Creator": "paper1_manuscript/scripts/generate_results.py",
         "CreationDate": None,
         "ModDate": None,
@@ -552,7 +552,7 @@ def write_attack_mse_ccdf(
         if abs(max(values) - source_maximum) > 1e-12:
             raise ValueError(f"Pathwise and summary MSE maxima disagree for {arm}")
 
-    figure, axis = plt.subplots(figsize=(7.1, 3.65))
+    figure, axis = plt.subplots(figsize=(7.1, 2.3))
     styles = {
         "no_repeat": ("-", ARM_COLORS["no_repeat"], 2.0),
         "iid": ("-", ARM_COLORS["iid"], 1.9),
@@ -605,10 +605,12 @@ def write_attack_mse_ccdf(
     axis.axvline(1.0, color="#991b1b", linestyle="--", linewidth=1.0, zorder=1)
     axis.axvline(no_repeat_max, color=ARM_COLORS["no_repeat"],
                  linestyle="--", linewidth=1.0, alpha=0.85, zorder=1)
+    no_repeat_exceedances = int(summary_by_arm["no_repeat"]["mse_gt1_paths"])
+    iid_exceedances = int(summary_by_arm["iid"]["mse_gt1_paths"])
     axis.text(
         0.98,
         0.97,
-        "Large-loss regime (MSE > 1): 0 No-repeat vs. 42 IID paths",
+        f"Attack-window MSE > 1: {no_repeat_exceedances} No-repeat vs. {iid_exceedances} IID paths",
         transform=axis.transAxes,
         ha="right",
         va="top",
@@ -616,11 +618,11 @@ def write_attack_mse_ccdf(
         color="#7f1d1d",
     )
     axis.annotate(
-        f"No-repeat max = {no_repeat_max:.4f}\n0 paths with MSE > 1",
-        xy=(no_repeat_max, 0.035),
-        xytext=(0.12, 0.18),
+        f"No-repeat max = {no_repeat_max:.4f}",
+        xy=(no_repeat_max, 0.32),
+        xytext=(0.12, 0.50),
         textcoords="data",
-        arrowprops={"arrowstyle": "->", "color": ARM_COLORS["no_repeat"], "lw": 1.0},
+        arrowprops={"arrowstyle": "->", "color": ARM_COLORS["no_repeat"], "lw": 1.0, "shrinkB": 0},
         fontsize=8,
         color=ARM_COLORS["no_repeat"],
         ha="left",

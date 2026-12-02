@@ -16,31 +16,37 @@ To protect transmissions without degrading nominal estimation accuracy, sender $
 \widetilde{y}_{e,t} = M_{j,t}(q_{j,t} + a_{e,t}) = y_{j,t} + M_{j,t} a_{e,t}.
 \label{eq:decoded_meas}
 \end{equation}
-At each time step $t$, sender $j$ reuses the same key state $M_{j,t}$ across all outgoing edges, while the injection may differ across links. Synchronized decoding therefore recovers every healthy measurement exactly and preserves its norm. The receiver evaluates each decoded report with the public plant model and the realized key sequence before passing the report and alarm to the downstream estimator.
+At each time step $t$, sender $j$ reuses the same key state $M_{j,t}$ across all outgoing edges, while the injection may differ across links. Synchronized decoding therefore recovers every healthy measurement exactly and preserves its norm. The receiver evaluates each decoded measurement with the public plant model and the realized key sequence before passing the decoded measurement and alarm to the downstream estimator.
 
-Figure~\ref{fig:link_architecture} separates the link detector from the estimator that consumes its alarm and decoded report. The common-$G$ estimator is the downstream implementation evaluated in Section~\ref{sec:experiments}.
+Figure~\ref{fig:link_architecture} separates the link detector from the estimator that consumes its alarm and decoded measurement. The common-$G$ estimator is the downstream implementation evaluated in Section~\ref{sec:experiments}.
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.96\textwidth]{system_architecture.pdf}
-\caption{Measurement-link architecture. Synchronized four-state rotations encode and decode each report; the receiver whitens a sliding-window parity residual and scans key-matched attack templates before sending its alarm and decoded measurement to the downstream estimator.}
+\caption{Measurement-link architecture. Synchronized four-state rotations encode and decode each measurement packet; the receiver whitens a sliding-window parity residual and scans key-matched attack templates before sending its alarm and decoded measurement to the downstream estimator.}
 \label{fig:link_architecture}
 \end{figure*}
 
 \subsection{Model-Consistent Finite-Duration Link Attacks}
-We call a link perturbation model-consistent when, during its active interval, its unencoded waveform follows the nominal output dynamics. Such a perturbation can resemble a change in the initial state when only a short measurement record is available. Let its onset be $t_a$, duration $d_a \ge 1$, edge support $\mathcal{S}$, parameter vector $\theta \in \mathbb{R}^q$, and per-link maps $B_e \in \mathbb{R}^{n \times q}$. The injection is
+A perturbation that follows the plant dynamics can resemble a change in the initial state over a short measurement window. We represent this temporal structure explicitly.
+
+\begin{definition}[Model-consistent link perturbation]
+\label{def:model_consistent}
+Let $t_a$ be the onset, $d_a\geq 1$ the duration, and $\mathcal S$ the set of affected links.
+A link perturbation is model-consistent if its waveform on each active link is a noise-free nominal output trajectory initialized by $B_e\theta$, with $\theta\in\mathbb R^q$ and $B_e\in\mathbb R^{n\times q}$:
 \begin{equation}
-a_{e,t}(\theta) =
+a_{e,t}(\theta)=
 \begin{cases}
-H_j A^{t-t_a}B_e\theta, & e\in\mathcal{S},\quad t_a\le t<t_a+d_a,\\
-0, & \text{otherwise},
+H_j A^{t-t_a}B_e\theta, & e\in\mathcal S,\quad t_a\leq t<t_a+d_a,\\
+0, & \text{otherwise}.
 \end{cases}
 \label{eq:attack_model}
 \end{equation}
-The maps $\{B_e\}$ capture both edge-independent perturbations and coordinated attacks driven by a shared virtual state.
+\end{definition}
+The maps $\{B_e\}$ accommodate link-specific inputs as well as perturbations driven by a shared virtual state.
 
 \begin{assumption}[Attacker Knowledge and Capabilities]
-The attacker knows the public plant matrices $(A,H_j)$, noise covariances $(Q,R_j^{\mathrm{noise}})$, and attack-family maps $B_e$, but not the synchronized orthogonal key sequence $M_{j,t}$. It may choose a link support $\mathcal{S}$ and inject finite-duration perturbations of the form \eqref{eq:attack_model}, with $\|\theta\|\leq\bar\theta$ for a finite bound $\bar\theta$; the maps $B_e$ allow the waveform to differ across selected links. In the probability analysis of Section~\ref{sec:scanner}, $\theta$ is chosen before the event, independently of the legitimate keys and physical noise.
+The adversary knows the plant matrices $(A,H_j)$ and noise covariances $(Q,R_j^{\mathrm{noise}})$. The synchronized key sequence $M_{j,t}$ is private to the sender and authorized receivers. The adversary may corrupt selected links with finite-duration waveforms as in Definition~\ref{def:model_consistent}. For the probability analysis in Section~\ref{sec:scanner}, the perturbation parameters and timing are fixed before the event independently of the keys and physical noise.
 \end{assumption}
 
 Over a finite window $I = (s, s+1, \dots, s+L-1)$ of length $L$, define the block-column matrix $T_{e,I} \in \mathbb{R}^{L m_j \times q}$ whose $r$-th block ($r = 0, \dots, L-1$) is
@@ -52,7 +58,7 @@ H_j A^{s+r-t_a} B_e, & e \in \mathcal{S},\; 0 \le s+r-t_a < d_a, \\
 \end{cases}
 \label{eq:T_blocks}
 \end{equation}
-involving only nonnegative powers of $A$. Letting $M_\omega \triangleq \operatorname{blkdiag}(M_{j,s}, \dots, M_{j,s+L-1})$ denote the block-diagonal key schedule over $I$, the stacked encoded-domain attack and decoded-domain displacement are
+involving only nonnegative powers of $A$. Letting $M_\omega \triangleq \operatorname{blkdiag}(M_{j,s}, \dots, M_{j,s+L-1})$ denote the block-diagonal key schedule over $I$, the stacked encoded-domain injection and decoded-domain displacement are
 \begin{equation}
 a_{e,I} = T_{e,I}\theta, \qquad F_{\omega,e,I} \triangleq M_\omega T_{e,I}, \qquad \delta Y_{e,I} = F_{\omega,e,I}\theta.
 \end{equation}
@@ -63,6 +69,7 @@ E_I(\theta) \triangleq \|T_{e,I}\theta\|^2 = \|F_{\omega,e,I}\theta\|^2.
 All directional margins below are normalized by $E_I(\theta)$ rather than by $\|\theta\|^2$.
 
 \subsection{Parity Space and Window Whitening}
+Parity-space fault detection eliminates the unknown state by constructing residuals from redundant measurements~\cite{chow1984parity,frank1990diagnosis,hwang2010survey,chen1999diagnosis,ding2013diagnosis}. Here the residual must also account for the temporal covariance introduced by process noise.
 Let $p \triangleq Lm_j$, define the $L$-step observability matrix $O_L \triangleq \operatorname{col}(H_j,H_jA,\dots,H_jA^{L-1}) \in \mathbb{R}^{p\times n}$ with rank $r_L=\operatorname{rank}(O_L)$, and set $p_\perp\triangleq p-r_L$. Under healthy operation and under an attack, respectively, the stacked windows have the form
 \begin{equation}
 \begin{aligned}
@@ -118,7 +125,7 @@ Since $\ker(W) = \operatorname{im}(O_L)$ and $U$ has orthonormal columns spannin
 
 Note that $\operatorname{rank}(F) = 0$ corresponds to no active attack input in $I$ rather than a positive margin, and if $p_\perp = 0$ with $\operatorname{rank}(F) > 0$, then $g(\omega) = 0$. Restricting a nonempty schedule set $\Omega$ cannot decrease $\min_{\omega \in \Omega} g(\omega)$, although strict improvement requires a dedicated lower-bound analysis (developed in Section~\ref{sec:scheduling}).
 
-Different temporal alignments of the attack relative to $I$ induce distinct algebraic regimes, which must not be conflated:
+A window that straddles onset or cessation contains unaffected measurements. The observability rank of those measurements gives the following sufficient conditions.
 
 \begin{proposition}[Detectability in Windows Containing Attack Onset or Cessation]
 \label{prop:regimes}
@@ -147,10 +154,10 @@ The onset condition in Proposition~\ref{prop:regimes} permits locally unobservab
 which under output closure $H_jA=D_jH_j$ becomes $\operatorname{col}(R_ku_k,R_{k+1}D_ju_k,\dots,R_{k+L-1}D_j^{L-1}u_k)$, where $u_k=H_jv_k$. This parameterization does not assume that the reachable input image is fixed or invertible across consecutive windows.
 \end{remark}
 
-\subsection{Output Closure and a Two-Report Margin}
+\subsection{Output Closure and a Two-Packet Margin}
 The finite-window criterion does not require a recursion in the measured output. To obtain an explicit scheduling rule, we now consider systems whose noise-free local output is closed under the plant dynamics, including arbitrary state dimensions.
 
-\begin{proposition}[Output Closure and a Two-Report Whitened Margin]
+\begin{proposition}[Output Closure and a Two-Packet Whitened Margin]
 \label{prop:closure_2d}
 Let $H \in \mathbb{R}^{2 \times n}$ ($n \ge 2$) have full row rank, and let $A \in \mathbb{R}^{n \times n}$ be arbitrary (possibly singular).
 \begin{enumerate}
