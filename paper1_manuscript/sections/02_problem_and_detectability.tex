@@ -1,4 +1,4 @@
-\section{Problem Formulation and Finite-Window Detectability}
+\section{System Model and Finite-Window Detectability}
 \label{sec:problem}
 
 This section specifies the sender-specific measurement link, the finite-duration attack family, and the nominal window statistics used by the receiver. The central finite-window question is whether an attack-induced mean displacement has a component outside the set of healthy output trajectories.
@@ -16,27 +16,32 @@ To protect transmissions without degrading nominal estimation accuracy, sender $
 \widetilde{y}_{e,t} = M_{j,t}(q_{j,t} + a_{e,t}) = y_{j,t} + M_{j,t} a_{e,t}.
 \label{eq:decoded_meas}
 \end{equation}
-At each time step $t$, sender $j$ reuses the same key state $M_{j,t}$ across all outgoing edges, while the adversarial injection $a_{e,t}$ may differ across edges. Online detection at receiver $i$ uses the ordered decoded packets, the synchronized legitimate key, the public system model, a pre-calibrated decision threshold, and the causal alarm history.
+At each time step $t$, sender $j$ reuses the same key state $M_{j,t}$ across all outgoing edges, while the injection may differ across links. Synchronized decoding therefore recovers every healthy measurement exactly and preserves its norm. The receiver evaluates each decoded report with the public plant model and the realized key sequence before passing the report and alarm to the downstream estimator.
 
-Figure~\ref{fig:link_architecture} shows the four-state implementation. The receiver scores each decoded report before passing the alarm and decoded measurement to the estimator. The common-$G$ update shown in the figure is the downstream implementation used in Section~\ref{sec:experiments}.
+Figure~\ref{fig:link_architecture} separates the link detector from the estimator that consumes its alarm and decoded report. The common-$G$ estimator is the downstream implementation evaluated in Section~\ref{sec:experiments}.
 
 \begin{figure*}[!t]
 \centering
-\input{figures/link_architecture}
-\caption{Four-state watermarking on a measurement link. Synchronized keys drive encoding and decoding. The causal detector provides the current alarm to the estimator, which applies its gating rule to the decoded report.}
+\includegraphics[width=0.96\textwidth]{system_architecture.pdf}
+\caption{Measurement-link architecture. Synchronized four-state rotations encode and decode each report; the receiver whitens a sliding-window parity residual and scans key-matched attack templates before sending its alarm and decoded measurement to the downstream estimator.}
 \label{fig:link_architecture}
 \end{figure*}
 
 \subsection{Model-Consistent Finite-Duration Link Attacks}
-We consider a model-consistent, finite-duration link attack parameterized by an onset time $t_a$, a duration $d_a \ge 1$, an edge support $\mathcal{S}$, a parameter vector $\theta \in \mathbb{R}^q$, and per-edge linear maps $B_e \in \mathbb{R}^{n \times q}$:
+We call a link perturbation model-consistent when, during its active interval, its unencoded waveform follows the nominal output dynamics. Such a perturbation can resemble a change in the initial state when only a short measurement record is available. Let its onset be $t_a$, duration $d_a \ge 1$, edge support $\mathcal{S}$, parameter vector $\theta \in \mathbb{R}^q$, and per-link maps $B_e \in \mathbb{R}^{n \times q}$. The injection is
 \begin{equation}
-a_{e,t}(\theta) = \mathbf{1}_{\{e \in \mathcal{S},\; t_a \le t < t_a + d_a\}} H_j A^{t - t_a} B_e \theta.
+a_{e,t}(\theta) =
+\begin{cases}
+H_j A^{t-t_a}B_e\theta, & e\in\mathcal{S},\quad t_a\le t<t_a+d_a,\\
+0, & \text{otherwise},
+\end{cases}
 \label{eq:attack_model}
 \end{equation}
 The maps $\{B_e\}$ capture both edge-independent perturbations and coordinated attacks driven by a shared virtual state.
 
-\paragraph{Attacker information and capabilities}
-The attacker knows the public plant and measurement models and can add a bounded, finite-duration perturbation of the form \eqref{eq:attack_model} on the selected links $\mathcal{S}$. The legitimate synchronized key sequence is private to the sender and authorized receivers. For the probability analysis in Section~\ref{sec:scanner}, the attack parameter $\theta$ is selected before the event, independently of the legitimate keys and nominal physical noise.
+\begin{assumption}[Attacker Knowledge and Capabilities]
+The attacker knows the public plant matrices $(A,H_j)$, noise covariances $(Q,R_j^{\mathrm{noise}})$, and attack-family maps $B_e$, but not the synchronized orthogonal key sequence $M_{j,t}$. It may choose a link support $\mathcal{S}$ and inject finite-duration perturbations of the form \eqref{eq:attack_model}, with $\|\theta\|\leq\bar\theta$ for a finite bound $\bar\theta$; the maps $B_e$ allow the waveform to differ across selected links. In the probability analysis of Section~\ref{sec:scanner}, $\theta$ is chosen before the event, independently of the legitimate keys and physical noise.
+\end{assumption}
 
 Over a finite window $I = (s, s+1, \dots, s+L-1)$ of length $L$, define the block-column matrix $T_{e,I} \in \mathbb{R}^{L m_j \times q}$ whose $r$-th block ($r = 0, \dots, L-1$) is
 \begin{equation}
@@ -51,14 +56,22 @@ involving only nonnegative powers of $A$. Letting $M_\omega \triangleq \operator
 \begin{equation}
 a_{e,I} = T_{e,I}\theta, \qquad F_{\omega,e,I} \triangleq M_\omega T_{e,I}, \qquad \delta Y_{e,I} = F_{\omega,e,I}\theta.
 \end{equation}
-Two parameters $\theta, \theta' \in \mathbb{R}^q$ are indistinguishable on window $I$ ($\theta \sim_I \theta'$) if and only if $T_{e,I}(\theta - \theta') = 0$; hence the effective attack space is $\mathbb{R}^q / \ker(T_{e,I}) \cong \operatorname{im}(T_{e,I})$. Because $M_\omega$ is orthogonal, the realized window message energy is preserved:
+Only the effective attack space $\operatorname{im}(T_{e,I})$ affects the measurement window. Because $M_\omega$ is orthogonal, the realized window message energy is preserved:
 \begin{equation}
 E_I(\theta) \triangleq \|T_{e,I}\theta\|^2 = \|F_{\omega,e,I}\theta\|^2.
 \end{equation}
 All directional margins below are normalized by $E_I(\theta)$ rather than by $\|\theta\|^2$.
 
 \subsection{Parity Space and Window Whitening}
-Let $p \triangleq L m_j$, define the $L$-step observability matrix $O_L \triangleq \operatorname{col}(H_j, H_j A, \dots, H_j A^{L-1}) \in \mathbb{R}^{p \times n}$ with rank $r_L = \operatorname{rank}(O_L)$, and set $p_\perp \triangleq p - r_L$. Choose a row-orthonormal basis $Z_L \in \mathbb{R}^{p_\perp \times p}$ of the full left null space of $O_L$, satisfying $Z_L O_L = 0$ and $Z_L Z_L^\top = I_{p_\perp}$. Under healthy operation, the stacked window measurement satisfies $Y_I = O_L x_s + \eta_I$, where $\eta_I \sim \mathcal{N}(0, \Sigma_L)$ has $(r,s)$-th $m_j \times m_j$ covariance block ($r,s \in \{0,\dots,L-1\}$)
+Let $p \triangleq Lm_j$, define the $L$-step observability matrix $O_L \triangleq \operatorname{col}(H_j,H_jA,\dots,H_jA^{L-1}) \in \mathbb{R}^{p\times n}$ with rank $r_L=\operatorname{rank}(O_L)$, and set $p_\perp\triangleq p-r_L$. Under healthy operation and under an attack, respectively, the stacked windows have the form
+\begin{equation}
+\begin{aligned}
+Y_I &= O_Lx_s + \eta_I,\\
+\widetilde Y_I &= O_Lx_s + F_{\omega,e,I}\theta + \eta_I.
+\end{aligned}
+\label{eq:healthy_affected_windows}
+\end{equation}
+The columns of $O_L$ span the noise-free output trajectories generated by an unknown initial state. If an attack displacement lies in this space, its mean is compatible with a different healthy initial state. The receiver therefore removes $\operatorname{im}(O_L)$ and tests the remaining residual directions. Choose a row-orthonormal basis $Z_L \in \mathbb{R}^{p_\perp \times p}$ of the full left null space of $O_L$, satisfying $Z_LO_L=0$ and $Z_LZ_L^\top=I_{p_\perp}$. The noise $\eta_I \sim \mathcal{N}(0,\Sigma_L)$ has $(r,s)$-th $m_j\times m_j$ covariance block ($r,s\in\{0,\dots,L-1\}$)
 \begin{equation}
 \begin{aligned}
 {}\relax
@@ -107,7 +120,7 @@ Note that $\operatorname{rank}(F) = 0$ corresponds to no active attack input in 
 
 Different temporal alignments of the attack relative to $I$ induce distinct algebraic regimes, which must not be conflated:
 
-\begin{proposition}[Onset, Interior, Sustained, and Cessation Regimes]
+\begin{proposition}[Detectability in Windows Containing Attack Onset or Cessation]
 \label{prop:regimes}
 Under the assumptions of Theorem~\ref{thm:B1} with $\operatorname{rank}(F) > 0$:
 \begin{enumerate}
@@ -120,9 +133,9 @@ Under the assumptions of Theorem~\ref{thm:B1} with $\operatorname{rank}(F) > 0$:
 In the onset regime, let $y = F\theta \in \operatorname{im}(F) \cap \operatorname{im}(O_L)$ so $y = O_L x$ for some $x \in \mathbb{R}^n$. Because the top $h m_j$ entries of $y$ are zero, $O_h x = 0$. Since $\operatorname{rank}(O_h) = \operatorname{rank}(O_L)$ and $\ker(O_L) \subseteq \ker(O_h)$, we have $\ker(O_h) = \ker(O_L)$, whence $y = O_L x = 0$. Theorem~\ref{thm:B1} then yields $g(\omega) > 0$. The cessation case follows identically using $\ker(O_{\mathrm{tail}}) = \ker(O_L)$.
 \end{proof}
 
-\begin{remark}[Distinction Among Window Regimes]
+\begin{remark}[Onset, Interior, and Cessation Windows]
 \label{rem:regimes}
-The onset guarantee in Proposition~\ref{prop:regimes} accommodates locally unobservable hidden states because only $\operatorname{rank}(O_h) = \operatorname{rank}(O_L)$ is needed. By contrast, when $A$ is singular, $\operatorname{rank}(O_{\mathrm{tail}})$ can drop below $\operatorname{rank}(O_L)$, so cessation windows do not automatically inherit onset guarantees. For a \emph{fully active interior window} (every packet in $I$ perturbed), the onset criterion does not apply and detectability must be verified directly via Theorem~\ref{thm:B1} or output-closed watermark designs. In a \emph{sustained post-onset window} ($t_a < s$) under uninterrupted model-consistent excitation, treating the initial encoded-domain state-mapped perturbation at step $k = s$ as a free parameter $v_k$ yields the offset-zero sustained displacement
+The onset condition in Proposition~\ref{prop:regimes} permits locally unobservable states because it requires only $\operatorname{rank}(O_h)=\operatorname{rank}(O_L)$. When $A$ is singular, the corresponding tail rank can be smaller, so a cessation window need not inherit the onset guarantee. A fully active interior window must be checked directly with Theorem~\ref{thm:B1}. For a sustained post-onset window, the offset-zero displacement can be parameterized by the state-mapped input $v_k$:
 \begin{equation}
 \begin{aligned}
 \delta Y_{k,\omega}
@@ -131,13 +144,13 @@ The onset guarantee in Proposition~\ref{prop:regimes} accommodates locally unobs
 \end{aligned}
 \label{eq:sustained_template}
 \end{equation}
-which simplifies under output closure $H_j A = D_j H_j$ to $\operatorname{col}(R_k u_k, R_{k+1} D_j u_k, \dots, R_{k+L-1} D_j^{L-1} u_k)$ with $u_k = H_j v_k$. Crucially, if the reachable input image varies over time or is amplitude-constrained, parameter invertibility across consecutive windows is not assumed.
+which under output closure $H_jA=D_jH_j$ becomes $\operatorname{col}(R_ku_k,R_{k+1}D_ju_k,\dots,R_{k+L-1}D_j^{L-1}u_k)$, where $u_k=H_jv_k$. This parameterization does not assume that the reachable input image is fixed or invertible across consecutive windows.
 \end{remark}
 
-\subsection{Output Closure and Two-Dimensional Two-Step Margin}
-We conclude this section by characterizing output closure for general state dimension $n \ge 2$ and establishing a baseline two-step whitened lower bound in the two-dimensional case.
+\subsection{Output Closure and a Two-Report Margin}
+The finite-window criterion does not require a recursion in the measured output. To obtain an explicit scheduling rule, we now consider systems whose noise-free local output is closed under the plant dynamics, including arbitrary state dimensions.
 
-\begin{proposition}[Output Closure and Two-Step Whitened Excitation]
+\begin{proposition}[Output Closure and a Two-Report Whitened Margin]
 \label{prop:closure_2d}
 Let $H \in \mathbb{R}^{2 \times n}$ ($n \ge 2$) have full row rank, and let $A \in \mathbb{R}^{n \times n}$ be arbitrary (possibly singular).
 \begin{enumerate}
@@ -152,7 +165,7 @@ Let $H \in \mathbb{R}^{2 \times n}$ ($n \ge 2$) have full row rank, and let $A \
 \end{proposition}
 
 \begin{proof}
-For (1), if $HA = DH$ then $Hx = 0 \Rightarrow HAx = DHx = 0$, so $\ker(H)$ is $A$-invariant; post-multiplying by $H^\dagger$ gives $D = H A H^\dagger$. Conversely, if $A\ker(H) \subseteq \ker(H)$, decomposing any $x \in \mathbb{R}^n$ as $x = H^\dagger H x + (I_n - H^\dagger H)x$ with $(I_n - H^\dagger H)x \in \ker(H)$ yields $HAx = H A H^\dagger H x = DHx$. For (2), every $2 \times 2$ matrix $D$ with $\det(D) > 0$ and $\operatorname{tr}(D) > 0$ has no purely imaginary or zero eigenvalues and satisfies $\det(R_b D - D R_a) > 0$ for all $12$ transitions $a \neq b$: specifically, $\det(\pm 2D) = 4\det(D) > 0$, $\det((qJ_2 - sI_2)D) = \det(D(sI_2 - qJ_2)) = 2\det(D) > 0$, and $\det(\pm(J_2 D + D J_2)) = \operatorname{tr}(D)^2 > 0$. Since $V_2 \succ 0$ and $I_2 + D^\top D \succ 0$, each $N_{ab}^\top V_2^{-1} N_{ab}$ is positive definite, so the minimum generalized eigenvalue $\gamma$ in \eqref{eq:gamma_2d} is strictly positive and yields the stated quadratic lower bound.
+For (1), if $HA = DH$ then $Hx = 0 \Rightarrow HAx = DHx = 0$, so $\ker(H)$ is $A$-invariant; post-multiplying by $H^\dagger$ gives $D = H A H^\dagger$. Conversely, if $A\ker(H) \subseteq \ker(H)$, decomposing any $x \in \mathbb{R}^n$ as $x = H^\dagger H x + (I_n - H^\dagger H)x$ with $(I_n - H^\dagger H)x \in \ker(H)$ yields $HAx = H A H^\dagger H x = DHx$. For (2), every $2 \times 2$ matrix $D$ with $\det(D) > 0$ and $\operatorname{tr}(D) > 0$ has no purely imaginary or zero eigenvalues and satisfies $\det(R_b D - D R_a) > 0$ for all $12$ transitions $a \neq b$: specifically, $\det(\pm 2D) = 4\det(D) > 0$, $\det((qJ_2 - sI_2)D) = \det(D(sI_2 - qJ_2)) = 2\det(D) > 0$, and, for $D=\left[\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right]$, $\det(\pm(J_2 D + D J_2)) = (a+d)^2 + (b-c)^2 > 0$. The last inequality follows from $\operatorname{tr}(D)>0$. Since $V_2 \succ 0$ and $I_2 + D^\top D \succ 0$, each $N_{ab}^\top V_2^{-1} N_{ab}$ is positive definite, so the minimum generalized eigenvalue $\gamma$ in \eqref{eq:gamma_2d} is strictly positive and yields the stated quadratic lower bound.
 \end{proof}
 
 Note that full row rank of $H$ alone does not ensure closure; one must check $HA - (HAH^\dagger)H = 0$. Moreover, $\gamma$ in \eqref{eq:gamma_2d} is a worst-case bound over the full output space $\mathbb{R}^2$ (an edge constrained to a proper input subspace may admit a sharper value), and $\det(D) > 0, \operatorname{tr}(D) > 0$ are sufficient rather than claimed necessary.

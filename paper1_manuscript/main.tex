@@ -2,9 +2,8 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage{dblfloatfix}
 \usepackage{microtype}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,fit,positioning}
 \usepackage[hidelinks]{hyperref}
 
 \newtheorem{theorem}{Theorem}
@@ -12,19 +11,20 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
-\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{assumption}{Assumption}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\newcounter{algorithm}
 
 \graphicspath{{figures/}}
-\hypersetup{pdftitle={Transition-Constrained Orthogonal Watermarking for Early Detection of Model-Consistent Link Attacks}}
+\hypersetup{pdftitle={No-Repeat Orthogonal Watermarking for Early Detection of Model-Consistent Attacks on Measurement Links}}
 \makeatletter
 \let\ps@pprintTitle\ps@plain
 \makeatother
 
 \begin{document}
 \begin{frontmatter}
-\title{Transition-Constrained Orthogonal Watermarking for Early Detection of Model-Consistent Link Attacks}
+\title{No-Repeat Orthogonal Watermarking for Early Detection of Model-Consistent Attacks on Measurement Links}
 \author{Xin Zhong}
 \input{sections/00_abstract}
 \end{frontmatter}

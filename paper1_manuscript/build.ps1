@@ -26,6 +26,11 @@ foreach ($relativePath in $requiredFiles) {
     }
 }
 
+& (Join-Path $PSScriptRoot "scripts/generate_diagrams.ps1")
+if ($LASTEXITCODE -ne 0) {
+    throw "The mechanism-diagram generation failed with exit code $LASTEXITCODE"
+}
+
 & pdflatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 if ($LASTEXITCODE -ne 0) {
     throw "The first pdflatex pass failed with exit code $LASTEXITCODE"

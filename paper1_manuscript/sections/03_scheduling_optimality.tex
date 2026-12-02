@@ -1,7 +1,7 @@
-\section{Minimax Optimality of No-Repeat Scheduling}
+\section{Four-State Scheduling for a Two-Report Margin}
 \label{sec:scheduling}
 
-The preceding section gives a general test for whether a finite-window attack leaves a whitened parity signal. We now specialize to output-closed dynamics and choose a transition law that preserves a positive worst-case two-step signal while retaining positive entropy.
+The preceding section characterizes when a finite-window attack leaves a parity signal outside the noise-free output trajectories. We now use output closure to identify which transitions preserve a positive worst-case two-report residual while allowing a random key schedule.
 
 \subsection{Four-State Alphabet and Strategy Class}
 Motivated by the output-closed structure in Section~\ref{sec:problem}, we now investigate optimal watermark scheduling in an arbitrary even message dimension $m = m_j = 2d$ (omitting link subscripts for clarity, with $H = H_j$ and $D = D_j$). Fix a skew-symmetric orthogonal generator $J \in \mathbb{R}^{m \times m}$ satisfying
@@ -14,29 +14,32 @@ so that $J^2 = -I_m$, and define the four-state orthogonal rotational alphabet
 \end{equation}
 Each encoding matrix $R_a \in \mathcal{R}$ is orthogonal (distinct from the measurement noise covariance $R_j^{\mathrm{noise}}$), preserving single-step packet energy and leaving healthy state estimates unchanged after synchronized decoding.
 
-Under output closure $HA = DH$, we consider the uniform positive-real system class
+Under output closure $HA=DH$, we consider the class of output matrices satisfying
 \begin{equation}
 \mathcal{D}_\alpha \triangleq \left\{ D \in \mathbb{R}^{m \times m} : \operatorname{sym}(D) \succeq \alpha I_m \right\}, \qquad \alpha > 0,
 \end{equation}
-where $\operatorname{sym}(D) \triangleq \frac{1}{2}(D + D^\top)$. Output closure gives $y_{t+1}=Dy_t+\nu_{t+1}$, where $\nu_{t+1}=Hw_t+\epsilon_{t+1}-D\epsilon_t$ is the nominal two-report residual. Within the active interval, \eqref{eq:attack_model} gives $a_{t+1}=Da_t$. Substituting the decoded reports from \eqref{eq:decoded_meas} for a transition $R_a\to R_b$ yields
+where $\operatorname{sym}(D) \triangleq \frac{1}{2}(D+D^\top)$. Output closure gives the local measurement relation $y_{t+1}=Dy_t+\zeta_{t+1}$, where $\zeta_{t+1}=Hw_t+\epsilon_{t+1}-D\epsilon_t$. During an active model-consistent perturbation, $a_{t+1}=Da_t$. For a transition $R_a\to R_b$, the decoded reports satisfy $\widetilde y_t=y_t+R_aa_t$ and $\widetilde y_{t+1}=y_{t+1}+R_ba_{t+1}$. Their two-report residual is
 \[
 \begin{aligned}
 r_{t+1}
 &= \widetilde y_{t+1}-D\widetilde y_t\\
-&= \nu_{t+1}+(R_bD-DR_a)a_t.
+&= (y_{t+1}-Dy_t)+R_ba_{t+1}-DR_aa_t\\
+&= \zeta_{t+1}+(R_bD-DR_a)a_t.
 \end{aligned}
 \]
-The coefficient of $a_t$ is the two-step unwhitened input map
+The coefficient of $a_t$ is the unwhitened attack map for two consecutive reports:
 \begin{equation}
 N_{ab}(D) \triangleq R_b D - D R_a.
 \label{eq:Nab_def}
 \end{equation}
 
-Let $\pi$ be a stationary four-state scheduling process on $\mathcal{R}$ with a uniform single-step marginal distribution, and denote its two-step stationary transition support by
+The boundary case $D=\alpha I_m$ makes the role of each transition explicit. A repeated rotation gives zero margin, a quarter-turn change gives $\sqrt{2}\alpha$, and a transition to the opposite rotation gives $2\alpha$. Thus, any schedule that permits a repeat has zero worst-case margin on the stated system class. Always choosing the opposite rotation avoids this zero but makes the next key deterministic; the result below identifies the best margin when the schedule must have positive entropy.
+
+Let $\pi$ be a stationary four-state scheduling process on $\mathcal{R}$ with a uniform single-report marginal distribution, and denote its stationary two-report transition support by
 \begin{equation}
 \operatorname{supp}_2(\pi) \triangleq \left\{ (a,b) : \Pr_\pi(R_t = R_a,\, R_{t+1} = R_b) > 0 \right\}.
 \end{equation}
-We measure the uniform excitation capability of $\pi$ across $\mathcal{D}_\alpha$ via the worst-case two-step unwhitened singular-value margin
+We measure the worst-case two-report unwhitened singular-value margin of $\pi$ over $\mathcal{D}_\alpha$ by
 \begin{equation}
 \Gamma_\alpha(\pi) \triangleq \inf_{D \in \mathcal{D}_\alpha} \min_{(a,b) \in \operatorname{supp}_2(\pi)} \sigma_{\min}\!\big(N_{ab}(D)\big),
 \label{eq:Gamma_alpha}
@@ -47,14 +50,14 @@ Figure~\ref{fig:transition_support} shows how the three schedules used in Sectio
 
 \begin{figure*}[!t]
 \centering
-\input{figures/transition_support}
-\caption{Allowed four-state transitions. A double-headed edge represents two directed transitions. Uniform i.i.d.\ scheduling allows all 16 transitions, including four self-loops. No-repeat scheduling removes those loops. No-opposite scheduling retains them and removes the four directed transitions between opposite states.}
+\includegraphics[width=0.96\textwidth]{transition_topologies.pdf}
+\caption{Transition support for the four-state codebook. Each double-headed edge represents two directed transitions. Independent scheduling permits all 16 transitions, including zero-margin self-loops. No-repeat scheduling removes the loops; mixed transitions have margin at least $\sqrt{2}\alpha$, while transitions between opposite states have margin at least $2\alpha$. No-opposite scheduling retains self-loops and removes the four directed transitions between opposite states.}
 \label{fig:transition_support}
 \end{figure*}
 
-\subsection{\texorpdfstring{Exact Fixed-$D$ Decomposition and Minimax Optimality}{Exact Fixed-D Decomposition and Minimax Optimality}}
+\subsection{Transition Classes and Minimax Margin}
 
-\begin{lemma}[Exact Fixed-$D$ Singular-Value Decomposition]
+\begin{lemma}[Smallest Singular Values of the Three Transition Classes]
 \label{lem:fixed_D}
 For any fixed $D \in \mathbb{R}^{m \times m}$ (including singular $D$), the $12$ distinct-state directed transitions in $\mathcal{R}$ partition into three algebraic classes:
 \begin{enumerate}
@@ -107,7 +110,7 @@ giving $\sigma_{\min}(JD + DJ) \ge 2\alpha$. By Lemma~\ref{lem:fixed_D}, both op
 
 \begin{proposition}[Unique Maximum-Entropy No-Repeat Schedule]
 \label{prop:max_entropy}
-Among all stationary no-repeat four-state processes (all of which attain the minimax margin $\sqrt{2}\,\alpha$), the entropy rate satisfies
+Among all stationary four-state processes that prohibit consecutive repetitions, the entropy rate satisfies
 \begin{equation}
 h(\pi) \le H(R_{t+1} \mid R_t) \le \log_2 3 \;\text{bits},
 \label{eq:entropy_bound}
@@ -119,18 +122,17 @@ and $h(\pi) = \log_2 3$ is attained uniquely in probability law by the uniform t
 By stationarity and the conditioning-reduces-entropy property, $h(\pi) = H(R_{t+1} \mid R_{-\infty:t}) \le H(R_{t+1} \mid R_t)$. Under the no-repeat rule, each state $R_t$ has at most three admissible successors, yielding $H(R_{t+1} \mid R_t) \le \log_2 3$, with equality if and only if the three successors are conditionally uniform given $R_t$. Equality in $h(\pi) = H(R_{t+1} \mid R_t)$ holds if and only if $R_{t+1}$ is conditionally independent of $R_{-\infty:t-1}$ given $R_t$, uniquely specifying the uniform three-choice first-order Markov law.
 \end{proof}
 
-\begin{remark}[Role of Positive Entropy, Pairwise Entropy vs.\ Entropy Rate, and Metric Scope]
+\begin{remark}[Randomness and the Margin Metric]
 \label{rem:entropy_and_scope}
-Three sharp distinctions govern the interpretation of Theorem~\ref{thm:minimax_margin} and Proposition~\ref{prop:max_entropy}:
+Two comparisons clarify the role of the schedule and the scope of the margin:
 \begin{enumerate}
-    \item \emph{Unconstrained i.i.d.\ vs.\ deterministic alternation:} Over all stationary uniform-marginal four-state schedules, the global maximum entropy rate of $2$ bits is attained by i.i.d.\ uniform scheduling, which permits self-transitions and collapses to $\Gamma_\alpha(\pi_{\mathrm{iid}}) = 0$ at $D = \alpha I_m$. Conversely, dropping $h(\pi) > 0$ allows a zero-entropy deterministic alternation between opposite states ($I_m \leftrightarrow -I_m$ or $J \leftrightarrow -J$ from a uniform initial state), achieving $\Gamma_\alpha = 2\alpha$ across $\mathcal{D}_\alpha$ at the cost of complete predictability once observed.
-    \item \emph{Pairwise conditional entropy does not ensure positive entropy rate:} Achieving $H(R_{t+1} \mid R_t) = \log_2 3$ alone is insufficient for $h(\pi) = \log_2 3$. Starting uniformly along a fixed $12$-edge Eulerian tour of the loopless complete directed graph on $\mathcal{R}$ and evolving deterministically produces uniform single-step marginals and $H(R_{t+1} \mid R_t) = \log_2 3$, yet $h(\pi) = 0$ because the entire trajectory is determined by the finite initial phase.
-    \item \emph{Scope of $\Gamma_\alpha(\pi)$:} The criterion $\Gamma_\alpha(\pi)$ evaluates the worst-case two-step \emph{unwhitened} singular-value margin; it is neither a whitened detector power nor an empirical detection probability, whose statistical interface is formalized in Section~\ref{sec:scanner}.
+    \item Uniform i.i.d.\ scheduling has entropy rate $2$ bits but permits repetitions, which give $\Gamma_\alpha=0$ at $D=\alpha I_m$. Deterministic alternation between opposite states attains $2\alpha$ but has zero entropy rate and becomes predictable once observed.
+    \item $\Gamma_\alpha(\pi)$ is an unwhitened two-report singular-value margin. It is distinct from the whitened scanner probability bound in Section~\ref{sec:scanner} and from empirical detection rates.
 \end{enumerate}
 \end{remark}
 
 \begin{remark}[Codebook Size and Non-Commuting Tightness]
 \label{rem:codebook_tightness}
-A two-state codebook $\{I_m, -I_m\}$ under no-repeat scheduling degenerates into a zero-entropy alternation, whereas higher-order discrete rotations narrow adjacent angular steps and generally lose uniform closed-form factorizations under non-commuting $D$; the four-state alphabet thus balances analytic tractability, energy conservation, and scheduling randomness. Furthermore, both terms in \eqref{eq:fixed_D_min} can be active on $\mathcal{D}_\alpha$: while $D = \alpha I_m$ activates the mixed-transition bound $\sqrt{2}\,\alpha$, the non-commuting $m = 4$ instance $J = \operatorname{diag}(J_2, J_2)$, $B = \operatorname{diag}(1, -1)$, $K = \left[\begin{smallmatrix}0 & B\\ -B & 0\end{smallmatrix}\right]$, and $D = I_4 + 3K$ satisfies $\operatorname{sym}(D) = I_4$ and $DJ \neq JD$, with $\sigma_{\min}(D) = \sqrt{10}$ and $\sigma_{\min}(JD + DJ) = 2 < \sqrt{20} = \sqrt{2}\,\sigma_{\min}(D)$, so the quarter-turn-opposite class governs \eqref{eq:fixed_D_min}. Symbolic verification and SVD regression across $m \in \{2,4,6,8\}$ confirm all $12$ identities to machine precision (maximum discrepancy $1.33 \times 10^{-15}$).
+A two-state codebook $\{I_m,-I_m\}$ under no-repeat scheduling reduces to a deterministic alternation, whereas larger alphabets introduce additional transition classes. The four-state codebook balances a positive two-report margin with a random three-choice update. Both terms in \eqref{eq:fixed_D_min} can be active: $D=\alpha I_m$ attains the mixed-transition bound, while for $m=4$, let $J=\operatorname{diag}(J_2,J_2)$, $B=\operatorname{diag}(1,-1)$, $K=\left[\begin{smallmatrix}0&B\\-B&0\end{smallmatrix}\right]$, and $D=I_4+3K$. This noncommuting example satisfies $\operatorname{sym}(D)=I_4$, $DJ\ne JD$, $\sigma_{\min}(D)=\sqrt{10}$, and $\sigma_{\min}(JD+DJ)=2<\sqrt{20}=\sqrt{2}\,\sigma_{\min}(D)$, so quarter-turn-opposite transitions determine the minimum.
 \end{remark}
 

@@ -1,32 +1,27 @@
 \section{Estimation Consequences and Limitations}
 \label{sec:estimation}
 
-\subsection{Downstream Estimation Consequences}
-The common-$G$ estimator consumes the link alarms and decoded reports after the causal scanner has evaluated each packet. The fusion table $T$ is likewise an estimator-side design choice downstream of the watermark and detection rule. We hold the W5 estimation and gating configuration fixed across schedules, so this experiment measures how the change in link-level evidence propagates through one downstream estimator.
+\subsection{Effect on State-Estimation Error}
+We next examine how link alarms affect the estimates at the five receiving nodes directly exposed to the attacked links. The common-$G$ estimator and its gating rule are held fixed across schedules, so the differences below describe the downstream effect of changing the watermark schedule in this network.
 
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.82\textwidth]{attack_mse_tail_ccdf.pdf}
-\caption{Empirical complementary cumulative distribution of five-node attack-window MSE from the paired W5 half-amplitude paths. Each curve uses all $25{,}344$ paths for its method. The legend reports each method's observed maximum. Both axes use logarithmic scales.}
-\label{fig:attack_mse_tail}
-\end{figure*}
+The median attack-window MSE was similar under no-repeat and independent scheduling ($0.05661$ and $0.05715$), while the corresponding means were $0.05674$ and $0.06896$. Their observed maxima were $0.07540$ and $33.42123$, respectively. The recovery-window means were also close, at $0.05044$ and $0.05046$; the paired attack-window mean difference was $-0.012225$ with a $95\%$ interval of $[-0.017702,-0.007584]$.
 
-Table~\ref{tab:estimation_and_tail} summarizes the attack-window MSE on the five directly affected nodes and the paired tail events. The median attack-window MSE is similar under no-repeat and i.i.d. scheduling ($0.05661$ versus $0.05715$), as are the recovery-window means ($0.05044$ versus $0.05046$). The upper tail differs markedly. The 99th-percentile MSEs are $0.06731$ and $0.06944$, while the maxima are $0.07540$ and $33.42123$, respectively. The mean attack-window MSE is $0.05674$ under no-repeat and $0.06896$ under i.i.d. scheduling. The paired mean difference is $-0.012225$ with a $95\%$ interval of $[-0.017702,-0.007584]$.
-
-Across $25{,}344$ paired paths, no post-alarm large mis-acceptance occurred under no-repeat scheduling, compared with $73$ paths under i.i.d. scheduling. The corresponding counts for the W5 large-loss event were $0$ and $42$. This event is defined relative to the MSE of a same-path negative-coupling watermark reference. Thus the event count is tied to that benchmark comparison, while the attack-window MSE distribution provides an absolute measure of estimator error.
+We define a post-alarm acceptance event for a path when, on any attacked link, a corrupted report arriving after the first alarm is accepted and its injected displacement has norm at least $100$. A large-loss event is a path whose five-node attack-window MSE exceeds $1$ and is at least ten times the MSE of a same-path attack-free reference estimate. Each event is counted once per path. Under these definitions, post-alarm acceptance occurred on $0/25{,}344$ no-repeat paths and $73/25{,}344$ independently scheduled paths; the corresponding large-loss counts were $0/25{,}344$ and $42/25{,}344$.
 
 \begin{table}[!t]
 \centering
-\caption{Downstream Attack-Window MSE and Paired Tail Events on W5}
+\caption{Downstream Attack-Window MSE and Paired Tail Events}
 \label{tab:estimation_and_tail}
 \input{tables/estimation_and_tail}
 \end{table}
 
-Figure~\ref{fig:attack_mse_tail} plots the empirical complementary cumulative distribution of the same path-level attack-window MSE. The log--log view makes the separation in the upper tail visible: the no-repeat observations end below the largest values reached by either comparator, while i.i.d. and no-opposite scheduling retain long tails.
+Figure~\ref{fig:attack_mse_tail} shows where the distributions separate. The no-repeat paths remain below their observed maximum, whereas independent and no-opposite scheduling retain long upper tails. These MSE and event results are outcomes of the common-$G$ application on this network, not consequences guaranteed by the two-report margin theorem.
 
 \subsection{Limitations}
 \begin{enumerate}
-    \item The minimax objective $\Gamma_\alpha(\pi)$ in Theorem~\ref{thm:minimax_margin} concerns the worst-case two-step \emph{unwhitened} singular-value margin over $\mathcal{D}_\alpha$. It is distinct from a whitened scanner noncentrality and from an empirical alarm probability. The probability interface in Theorem~\ref{thm:prob_D} connects these quantities under its stated model and template assumptions, and the resulting lower bound can be conservative.
-    \item The probability result assumes nominal Gaussian noise, correct covariance whitening, and an attack parameter chosen independently of the legitimate key and physical noise. The finite-duration model-consistent attack family and output-closure conditions define the covered signal class. Adaptive attacks and covariance mismatch require additional analysis.
-    \item The empirical comparison evaluates one two-dimensional unstable W5 configuration at half amplitude with six attacked links and the specified common-$G$ estimator. Its MSE and tail-event outcomes describe that downstream application. They do not establish a network-wide stability guarantee or performance ordering for other plants, attack amplitudes, receivers, or fusion rules.
+    \item The minimax objective $\Gamma_\alpha(\pi)$ in Theorem~\ref{thm:minimax_margin} is a worst-case two-report \emph{unwhitened} singular-value margin over $\mathcal{D}_\alpha$. It is distinct from the whitened scanner noncentrality and empirical alarm probability; Theorem~\ref{thm:prob_D} relates them under its noise and template assumptions, and its probability bound can be conservative.
+    \item The probability result assumes nominal Gaussian noise, correct covariance whitening, and an attack parameter chosen independently of the key and physical noise. It covers finite-duration model-consistent perturbations, with scheduling optimality requiring output closure. Adaptive attacks and covariance mismatch need separate analysis.
+    \item The empirical study evaluates one unstable two-dimensional network at half amplitude, six attacked links, and one common-$G$ estimator. Its estimation-error results do not establish a network-wide stability guarantee or an ordering for other plants, attack amplitudes, receivers, or fusion rules.
 \end{enumerate}
+
+The watermark uses open-loop synchronized orthogonal encoding rather than measurement-feedback phase coupling. A separate exploratory screening indicated that feeding decoded measurement history into the phase can propagate small decoding errors under unstable dynamics and add recovery cost. The matched GLRT also uses the observed key sequence to extract rotation-dependent residual evidence that a residual-energy-only detector may discard.

@@ -1,33 +1,73 @@
 \begin{tikzpicture}[
-  state/.style={circle, draw=black!70, fill=white, minimum size=6.5mm, inner sep=0pt},
-  transition/.style={{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]},
-    semithick, draw=black!70},
-  opposite/.style={transition, draw=blue!55!black, dashed},
-  repeat/.style={-{Stealth[length=1.7mm]}, semithick, draw=black!70},
-  font=\small
+  state/.style={circle, draw=black!75, fill=white, minimum size=7mm,
+    inner sep=0pt, line width=.55pt},
+  mixed/.style={{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]},
+    semithick, draw=blue!65!black},
+  opposite/.style={{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]},
+    very thick, draw=green!45!black},
+  repeat/.style={-{Stealth[length=1.5mm]}, semithick, draw=red!75!black},
+  panelhead/.style={font=\small\bfseries},
+  metric/.style={font=\footnotesize},
+  font=\footnotesize
 ]
-\foreach \offset/\heading in {0/{Uniform i.i.d.},5/{No-repeat},10/{No-opposite}} {
-  \begin{scope}[xshift=\offset cm]
-    \node[font=\bfseries] at (0,1.98) {\heading};
-    \node[state] (nw) at (-1.05,.91) {$I$};
-    \node[state] (ne) at (1.05,.91) {$J$};
-    \node[state] (se) at (1.05,-.91) {$-I$};
-    \node[state] (sw) at (-1.05,-.91) {$-J$};
-    \draw[transition] (nw) -- (ne);
-    \draw[transition] (ne) -- (se);
-    \draw[transition] (se) -- (sw);
-    \draw[transition] (sw) -- (nw);
-    \ifnum\offset<10
-      \draw[opposite] (nw) -- (se);
-      \draw[opposite] (ne) -- (sw);
-    \fi
-    \ifnum\offset=5
-    \else
-      \draw[repeat] (nw.105) to[out=110,in=174,looseness=6] (nw.190);
-      \draw[repeat] (ne.355) to[out=7,in=70,looseness=6] (ne.76);
-      \draw[repeat] (se.283) to[out=288,in=355,looseness=6] (se.8);
-      \draw[repeat] (sw.176) to[out=185,in=244,looseness=6] (sw.256);
-    \fi
-  \end{scope}
-}
+\begin{scope}[xshift=0cm]
+  \node[panelhead] at (0,1.82) {(a) Unconstrained i.i.d.};
+  \node[metric] at (0,1.48) {$h=2$ bits, $\Gamma_\alpha=0$};
+  \node[state] (a1) at (-.82,.67) {$I_m$};
+  \node[state] (a2) at (.82,.67) {$J$};
+  \node[state] (a3) at (.82,-.67) {$-I_m$};
+  \node[state] (a4) at (-.82,-.67) {$-J$};
+  \draw[mixed] (a1) -- (a2);
+  \draw[mixed] (a2) -- (a3);
+  \draw[mixed] (a3) -- (a4);
+  \draw[mixed] (a4) -- (a1);
+  \draw[opposite] (a1) -- (a3);
+  \draw[opposite] (a2) -- (a4);
+  \draw[repeat] (a1.105) to[out=110,in=174,looseness=5] (a1.190);
+  \draw[repeat] (a2.355) to[out=7,in=70,looseness=5] (a2.76);
+  \draw[repeat] (a3.283) to[out=288,in=355,looseness=5] (a3.8);
+  \draw[repeat] (a4.176) to[out=185,in=244,looseness=5] (a4.256);
+\end{scope}
+
+\begin{scope}[xshift=5.25cm]
+  \node[panelhead] at (0,1.82) {(b) Proposed no-repeat};
+  \node[metric] at (0,1.48) {$h=\log_2 3$, $\Gamma_\alpha=\sqrt{2}\alpha$};
+  \node[state] (b1) at (-.82,.67) {$I_m$};
+  \node[state] (b2) at (.82,.67) {$J$};
+  \node[state] (b3) at (.82,-.67) {$-I_m$};
+  \node[state] (b4) at (-.82,-.67) {$-J$};
+  \draw[mixed] (b1) -- (b2);
+  \draw[mixed] (b2) -- (b3);
+  \draw[mixed] (b3) -- (b4);
+  \draw[mixed] (b4) -- (b1);
+  \draw[opposite] (b1) -- (b3);
+  \draw[opposite] (b2) -- (b4);
+\end{scope}
+
+\begin{scope}[xshift=10.5cm]
+  \node[panelhead] at (0,1.82) {(c) No-opposite ablation};
+  \node[metric] at (0,1.48) {$h=\log_2 3$, $\Gamma_\alpha=0$};
+  \node[state] (c1) at (-.82,.67) {$I_m$};
+  \node[state] (c2) at (.82,.67) {$J$};
+  \node[state] (c3) at (.82,-.67) {$-I_m$};
+  \node[state] (c4) at (-.82,-.67) {$-J$};
+  \draw[mixed] (c1) -- (c2);
+  \draw[mixed] (c2) -- (c3);
+  \draw[mixed] (c3) -- (c4);
+  \draw[mixed] (c4) -- (c1);
+  \draw[repeat] (c1.105) to[out=110,in=174,looseness=5] (c1.190);
+  \draw[repeat] (c2.355) to[out=7,in=70,looseness=5] (c2.76);
+  \draw[repeat] (c3.283) to[out=288,in=355,looseness=5] (c3.8);
+  \draw[repeat] (c4.176) to[out=185,in=244,looseness=5] (c4.256);
+\end{scope}
+
+\draw[mixed] (0.15,-1.55) -- (0.8,-1.55);
+\node[anchor=west,font=\scriptsize] at (0.9,-1.55)
+  {Blue: Mixed ($\geq\sqrt{2}\alpha$)};
+\draw[opposite] (4.65,-1.55) -- (5.3,-1.55);
+\node[anchor=west,font=\scriptsize] at (5.4,-1.55)
+  {Green: Opposite ($\geq2\alpha$)};
+\draw[repeat] (9.15,-1.55) -- (9.75,-1.55);
+\node[anchor=west,font=\scriptsize] at (9.85,-1.55)
+  {Red: Self-loop (margin $=0$)};
 \end{tikzpicture}

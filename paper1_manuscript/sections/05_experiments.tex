@@ -1,24 +1,27 @@
-\section{Independent W5 Confirmation}
+\section{Early Detection in a 50-Node Estimation Network}
 \label{sec:experiments}
 
-\subsection{Benchmark and Evaluation Protocol}
-We evaluate the no-repeat four-state schedule against uniform i.i.d. four-state scheduling on the unstable two-dimensional W5 network. The 50-node common-$G$ estimator receives reports over six directed attacked links. Each of the three attack directions ($0^\circ$, $-45^\circ$, and $+45^\circ$) is tested at onset times $t_a\in\{50,65\}$, giving six equally weighted scenario cells. The attack waveform is normalized as in the W5 protocol and then scaled by $0.5$, so its amplitude is halved and its squared energy is one quarter of the corresponding unit-amplitude input.
+\subsection{Network, Schedules, and Evaluation Protocol}
+We compare three four-state schedules on a 50-node network estimating an unstable two-dimensional plant with a common-$G$ estimator. All methods use the same six directed measurement links, physical trajectories, attack inputs, matched-template detector, and link-specific healthy threshold calibration. The methods differ only in how successive rotations are selected: independent uniform draws, uniform selection from the three states other than the current state (no-repeat), or uniform selection from the three states other than its opposite (no-opposite).
 
-The state evolves as $x_{t+1}=A_Ux_t+w_t$, where
+The state and measurement models are
 \[
-A_U=\begin{bmatrix}1.08&0.05\\0.01&1.05\end{bmatrix},
-\qquad w_t\sim\mathcal{N}(0,I_2).
+x_{t+1}=A_Ux_t+w_t,\qquad y_{j,t}=H_jx_t+\epsilon_{j,t},
 \]
-Node $j$ reports $y_{j,t}=H_jx_t+\epsilon_{j,t}$, with node-specific diagonal $H_j$ and $\epsilon_{j,t}\sim\mathcal{N}(0,0.5I_2)$. The six attacked directed links, in the model's zero-based node indexing, are $1\!\to\!0$, $3\!\to\!2$, $16\!\to\!15$, $31\!\to\!17$, $49\!\to\!14$, and $34\!\to\!17$. The same physical process-noise and measurement-noise trajectories are used across methods within each paired path.
+where
+\[
+A_U=\begin{bmatrix}1.08&0.05\\0.01&1.05\end{bmatrix},\qquad
+w_t\sim\mathcal{N}(0,I_2),\qquad
+\epsilon_{j,t}\sim\mathcal{N}(0,0.5I_2),
+\]
+and $H_j$ is the node-specific diagonal measurement matrix. The attacked links are $1\to0$, $3\to2$, $16\to15$, $31\to17$, $49\to14$, and $34\to17$ among nodes numbered $0$ through $49$. We test three attack directions, $0^\circ$, $-45^\circ$, and $+45^\circ$, at onset times $t_a\in\{50,65\}$, giving six equally weighted conditions. After the input waveform is energy-normalized, its amplitude is scaled by $0.5$, so its squared energy is one quarter of the unit-amplitude value. Within each paired path, all methods share the same physical process and measurement noise, attack waveform, and initial conditions; key randomization follows the coupled sampling design.
 
-At the decision times of interest the scanner uses $L=8$ reports, so $p=16$, $\operatorname{rank}(O_8)=2$, and $p_\perp=14$. The composite map $W_j$ whitens the full parity support for sender $j$. On link $j\to i$ the whitened observation is $u_{ij,k}=W_jY_{ij,k}$, the W5 instance of $Z_k$ in \eqref{eq:Z_k}. For a candidate onset offset $\ell\in\{0,\ldots,7\}$, the template block at window index $r$ is zero for $r<\ell$ and equals $M_{j,k-7+r}D_j^{r-\ell}$ for $r\ge\ell$, where $D_j=H_jAH_j^{-1}$. The statistic $S_{ij,k}$ is the maximum squared projection in \eqref{eq:scanner_score} over these eight templates. For either onset $t_a$, the first three attacked reports are scored at $t_a,t_a+1,t_a+2$. Their true onset offsets are $7,6,5$, and the true template at the third report has rank two.
+At the evaluated decision times, the receiver uses an eight-report window. Thus $p=16$, $\operatorname{rank}(O_8)=2$, and the full parity dimension is $p_\perp=14$. For link $j\to i$, the whitened window is $u_{ij,k}=W_jY_{ij,k}$. For each candidate onset offset $\ell\in\{0,\ldots,7\}$, the template block at window index $r$ is zero for $r<\ell$ and equals $M_{j,k-7+r}D_j^{r-\ell}$ for $r\geq\ell$, where $D_j=H_jA_UH_j^{-1}$. The scanner maximizes the matched projection score over these eight candidates. For the first three affected reports, the true onset offsets are $7$, $6$, and $5$; the true-onset template at the third report has rank two.
 
-For each schedule, the receiver uses its own legitimate key sequence and a threshold calibrated on separate healthy trajectories for a target pathwise false-alarm rate of $5\%$. The thresholds and independent healthy-holdout rates are reported in Table~\ref{tab:health_fwer}. An alarm occurs only when the scanner score strictly exceeds the threshold. Key randomization is coupled according to the W5 sampling design. The primary endpoint is computed by averaging, within each path, the first-three-packet alarm indicators over the six attacked links and then averaging the path-level values equally across the six cells. Each cell contains $4{,}224$ paths, for $25{,}344$ paired paths per schedule. We form the $95\%$ interval with $20{,}000$ stratified paired bootstrap replicates, resampling complete 32-path batches within each cell. The interval is conditional on the separately calibrated thresholds.
-
-We also evaluate the no-opposite schedule in Fig.~\ref{fig:transition_support}. It excludes transitions between opposite states and allows self-transitions. Both constrained Markov schedules have entropy rate $\log_2 3$ bits per packet, so the comparison tests the effect of changing the allowed transitions at the same entropy rate.
+Each schedule uses a threshold calibrated on independent healthy trajectories for a target pathwise false-alarm rate of $5\%$. An alarm occurs only when the scan statistic strictly exceeds its threshold. The primary endpoint is the fraction of attacked links with at least one alarm by the third affected report: within each path, the six link indicators are averaged, and the path-level averages are then combined with equal weight across the six conditions. Each condition contains $4{,}224$ paired paths, for $25{,}344$ paths per schedule. The $95\%$ interval uses $20{,}000$ stratified paired bootstrap replicates, resampling complete independent simulation batches within each condition; it is conditional on the separately calibrated thresholds. The no-opposite schedule serves as an equal-entropy transition ablation.
 
 \subsection{Primary Detection Result and Healthy False-Alarm Rates}
-Table~\ref{tab:health_fwer} reports pathwise false-alarm rates on independent healthy holdout trajectories. For the unstable model, the rates were $4.614\%$ under no-repeat scheduling and $4.468\%$ under i.i.d. scheduling, based on $4{,}096$ paths per method. Their difference is $0.146$ percentage points, and both rates lie within the $4\%$--$6\%$ operating range. The table also reports the stable-model holdout results and the no-opposite arm.
+Table~\ref{tab:health_fwer} reports pathwise false-alarm rates on independent healthy holdout trajectories. For the unstable model, the rates are $4.614\%$ under no-repeat scheduling and $4.468\%$ under independent scheduling, based on $4{,}096$ paths per method. Their difference is $0.146$ percentage points, and both rates lie within the $4\%$--$6\%$ range around the target. The table also reports the stable-model holdout results and the no-opposite schedule.
 
 \begin{table}[!t]
 \centering
@@ -27,23 +30,23 @@ Table~\ref{tab:health_fwer} reports pathwise false-alarm rates on independent he
 \input{tables/health_fwer}
 \end{table}
 
-Table~\ref{tab:primary_results} gives the primary comparison. Across the six equally weighted cells, the causal scanner raises at least one alarm in the first three reports on $82.428\%$ of attacked links under no-repeat scheduling and $71.979\%$ under i.i.d. scheduling. The paired increase is $10.450$ percentage points, with a $95\%$ bootstrap interval of $[10.187,10.716]$ percentage points. All six cells contribute to this estimate, including the $-45^\circ$ cells, where both schedules reach the detection ceiling.
+Table~\ref{tab:primary_results} gives the primary comparison. Across the six equally weighted conditions, the causal scanner raises at least one alarm by the third affected report on $82.428\%$ of attacked links under no-repeat scheduling and $71.979\%$ under independent scheduling. The paired increase is $10.450$ percentage points, with a $95\%$ bootstrap interval of $[10.187,10.716]$ percentage points. All six conditions contribute to this estimate, including the $-45^\circ$ cases, where both schedules reach the detection ceiling.
 
 \begin{table}[!t]
 \centering
-\caption{Primary Three-Packet Per-Edge Detection Comparison on W5}
+\caption{Primary Three-Report Per-Link Detection Comparison}
 \label{tab:primary_results}
 \input{tables/primary_results}
 \end{table}
 
-\subsection{Directional Evolution, Ablation, and External Context}
-Table~\ref{tab:directional_detection} and Fig.~\ref{fig:cumulative_detection} show how detection accumulates across the first three attacked reports. At report one, the no-repeat and i.i.d. rates are close for $0^\circ$ ($1.454\%$ and $1.515\%$) and $+45^\circ$ ($0.801\%$ and $0.882\%$), consistent with their common uniform single-state distribution. The separation appears by report two. At $0^\circ$, the cumulative rates are $36.233\%$ and $28.007\%$, and at $+45^\circ$ they are $25.442\%$ and $20.015\%$. By report three, the rates reach $78.930\%$ versus $62.912\%$ at $0^\circ$ and $68.355\%$ versus $53.024\%$ at $+45^\circ$. Both schedules detect all $-45^\circ$ cases at the first report. The timing of the increase is consistent with the two-step transition mechanism, while the per-packet curves alone do not identify a causal mediation effect.
+The minimax result in Section~\ref{sec:scheduling} concerns two consecutive reports that are both affected and measures their unwhitened signal map. At the third affected report here, the eight-report window still contains five healthy measurements, which constrain the unknown initial state. At the separately calibrated thresholds, the geometry-based detection power of the true-onset template at that report, averaged over the allowed keys, is $80.75\%$ under no-repeat scheduling and $69.94\%$ under independent scheduling. The corresponding empirical fractions for the full unknown-onset scan, accumulated over the first three reports, are $82.428\%$ and $71.979\%$. The single-template power and cumulative scan rate describe different events, but together show how the two-report transition geometry carries into the finite-window receiver.
 
-The no-opposite arm reaches $60.371\%$ over the same half-amplitude paths, below both no-repeat and i.i.d. scheduling despite its equal entropy rate with no-repeat. Together, these results show that the identity of the excluded transitions matters for this W5 operating point.
+\subsection{Directional Evolution and Transition Ablation}
+Table~\ref{tab:directional_detection} and Fig.~\ref{fig:cumulative_detection} resolve the cumulative detection rate by direction and report. At $0^\circ$, both schedules detect about $1.5\%$ of links on the first affected report; by the second report, the rates are $36.2\%$ for no-repeat and $28.0\%$ for independent scheduling, and the separation widens by the third. At $-45^\circ$, both schedules detect every link on the first report, leaving no room for an improvement from later transitions. This progression is consistent with a mechanism that acts on successive rotations rather than on their common one-report marginal distribution.
 
 \begin{table}[!t]
 \centering
-\caption{Cumulative Per-Edge Detection Rates by Direction}
+\caption{Cumulative Per-Link Detection Rates by Direction}
 \label{tab:directional_detection}
 \input{tables/directional_detection}
 \end{table}
@@ -51,17 +54,31 @@ The no-opposite arm reaches $60.371\%$ over the same half-amplitude paths, below
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{cumulative_detection_by_direction.pdf}
-\caption{Cumulative per-edge detection over the first three attacked reports in the W5 half-amplitude benchmark. The no-opposite schedule has the same entropy rate as no-repeat scheduling but the lowest aggregate three-report detection rate, illustrating the role of transition support. All three methods reach $100\%$ on the $-45^\circ$ direction.}
+\caption{Per-report cumulative detection for the $0^\circ$ and $+45^\circ$ conditions and aggregate three-report detection across all six conditions. Diamonds show the mean true-onset template power at the third report for no-repeat and IID scheduling. No-repeat and no-opposite have equal entropy rates, but no-opposite has the lowest aggregate detection. In the $-45^\circ$ conditions, all methods detect every link on the first report.}
 \label{fig:cumulative_detection}
 \end{figure*}
 
-A sender-local adaptation of Baldoni et al.'s Pendubot codebook and $p$-Fibonacci schedule was evaluated at a separate W5 operating point~\cite{baldoni2021fibonacci}. Table~\ref{tab:baldoni_adaptation} reports the early-detection and healthy false-alarm results from that comparison. It uses the six-matrix codebook in a sender-local two-dimensional implementation with a common receiver, rather than reproducing the original centralized Pendubot architecture. The local schedule draws $p$ uniformly from $\{1,\ldots,1000\}$ and refreshes it every five reports, and draws $n$ uniformly from $\{0,\ldots,999\}$ at each report because the Pendubot example does not specify the support of $n$. The comparison is separate from the half-amplitude primary experiment.
+The no-opposite schedule has the same entropy rate, $\log_2 3$ bits per report, as no-repeat scheduling because each permits three successors from every state. However, it retains the zero-margin self-loops and removes the four transitions between opposite states, which have the largest two-report margin in the stated system class. Its three-report detection rate falls to $60.371\%$, below both no-repeat and independent scheduling. This equal-entropy ablation isolates the effect of the allowed transition support from a reduction in scheduling randomness.
+
+\subsection{Sender-Local Signed-Permutation Reference}
+A sender-local adaptation of the signed-permutation codebook and Fibonacci index schedule of Baldoni et al.~\cite{baldoni2021fibonacci} was evaluated at a separate operating point. It uses a six-matrix codebook, a local two-dimensional sender implementation, and the same receiver used for the no-repeat arm. The local schedule draws $p$ uniformly from $\{1,\ldots,1000\}$ and refreshes it every five reports; it draws $n$ uniformly from $\{0,\ldots,999\}$ at each report because the original Pendubot example does not specify the support of $n$. These results are not part of the half-amplitude primary comparison.
 
 \begin{table}[!t]
 \centering
-\caption{Baldoni Sender-Local Adaptation at a Separate W5 Operating Point}
+\caption{Sender-Local Signed-Permutation Adaptation at a Separate Operating Point}
 \label{tab:baldoni_adaptation}
 \input{tables/baldoni_adaptation}
 \par\smallskip
 \footnotesize Sender-local adaptation of the six-matrix Pendubot codebook and $p$-Fibonacci schedule. The comparison uses $3{,}648$ paths per method and a common receiver.
 \end{table}
+
+\clearpage
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{attack_mse_tail_ccdf.pdf}
+\caption{Empirical complementary cumulative distribution of the five-node attack-window MSE on the paired half-amplitude paths. Each curve uses all $25{,}344$ paths; the colored vertical lines mark the no-repeat maximum and the MSE threshold used to define a large-loss path. The vertical axis reports percentages and the horizontal axis is logarithmic.}
+\label{fig:attack_mse_tail}
+\end{figure*}
+
+\clearpage

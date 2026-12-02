@@ -1,43 +1,55 @@
-\section{Causal Scanner and Probability Interface}
+\section{Key-Matched Detection with Unknown Attack Onset}
 \label{sec:scanner}
 
-Theorem~\ref{thm:minimax_margin} characterizes the unwhitened two-report signal. The receiver uses the nominal covariance and the synchronized key sequence to form a generalized likelihood-ratio statistic on each sliding window.
+The preceding section characterizes the two-report signal before noise whitening. The receiver knows the rotations applied to the reports in its window, but not when the attack began. For each candidate onset, it uses the observed key sequence and plant model to form the subspace of possible attack-induced displacements, then projects the whitened parity residual onto that subspace. The largest projected energy over candidate onsets is compared with a threshold calibrated on healthy trajectories.
 
-\subsection{Causal Decoding}
-On link $e=(j\to i)$, the receiver decodes the current packet using \eqref{eq:decoded_meas} and appends the result to its sliding window ending at decision time $k$. Let $Y_k$ be the stack of decoded measurements on that link. The window and its synchronized key segment $\omega_k$ contain only current and past samples.
+\subsection{Causal Matched-Template Scanner}
+On link $e=(j\to i)$, the receiver decodes the arriving packet using \eqref{eq:decoded_meas} and appends it to the sliding window ending at decision time $k$. Let $Y_k$ be the stack of decoded measurements and let $\omega_k$ be the corresponding key segment; both contain only current and past samples. The candidate set $\mathcal{C}_k(\omega_k)$ contains every onset and attack template available from this information.
 
-\subsection{Whitened Matched-Template Scanner}
 Given an active sliding window $I_k$ with noise covariance $\Sigma_k$ and deployed whitening operator $W_k$ (satisfying $W_k O_L = 0$ and $W_k \Sigma_k W_k^\top = I_{p_\perp}$), the whitened window observation is
 \begin{equation}
 Z_k = W_k Y_k.
 \label{eq:Z_k}
 \end{equation}
-Let $\mathcal{C}_k(\omega_k)$ denote the finite set of candidate attack templates available at step $k$ under the legitimate key window $\omega_k$. For each candidate $c \in \mathcal{C}_k(\omega_k)$ with decoded-domain template matrix $F_{c,k,\omega_k}$, define its whitened design matrix, orthogonal projector, and effective rank as
+For each candidate $c \in \mathcal{C}_k(\omega_k)$ with decoded-domain template matrix $F_{c,k,\omega_k}$, define its whitened design matrix, orthogonal projector, and effective rank as
 \begin{align}
 X_{c,k,\omega_k} &\triangleq W_k F_{c,k,\omega_k}, &
 P_{c,k,\omega_k} &\triangleq X_{c,k,\omega_k} X_{c,k,\omega_k}^\dagger, \label{eq:X_P_def} \\
 r_{c,k,\omega_k} &\triangleq \operatorname{rank}(X_{c,k,\omega_k}). \label{eq:r_def}
 \end{align}
-Equivalently, if $U_{c,k,\omega_k}$ is a column-orthonormal basis of $\operatorname{im}(X_{c,k,\omega_k})$, then $\|P_{c,k,\omega_k} Z_k\|^2 = \|U_{c,k,\omega_k}^\top Z_k\|^2$. Under a whitened Gaussian mean-subspace alternative, this projected energy is twice the maximized log-likelihood ratio for candidate $c$. Maximizing over the available candidate set therefore gives a causal generalized likelihood-ratio scan:
+Equivalently, if $U_{c,k,\omega_k}$ is a column-orthonormal basis of $\operatorname{im}(X_{c,k,\omega_k})$, then $\|P_{c,k,\omega_k} Z_k\|^2 = \|U_{c,k,\omega_k}^\top Z_k\|^2$. Under a whitened Gaussian mean-subspace alternative, this projected energy is twice the maximized log-likelihood ratio for candidate $c$. Maximizing over the available candidates gives the causal generalized likelihood-ratio (GLRT) scan statistic:
 \begin{equation}
 S_k \triangleq \max_{c \in \mathcal{C}_k(\omega_k)} \|P_{c,k,\omega_k} Z_k\|^2.
 \label{eq:scanner_score}
 \end{equation}
 
-\paragraph{Online execution}
-\begin{enumerate}
-    \item Decode the arriving packet and update the measurement and key windows.
-    \item Form $Z_k$ by \eqref{eq:Z_k}. For each available template, form or retrieve its orthonormal basis and evaluate $\|U_{c,k,\omega_k}^{\top} Z_k\|^2$.
-    \item Compare the maximum in \eqref{eq:scanner_score} strictly with $\tau_k$. Pass the resulting alarm and decoded report to the downstream estimator.
-\end{enumerate}
-Ground-truth onset, cessation, and attack support are used in offline evaluation. Online scoring uses the public model, the available reports and keys, and the pre-calibrated threshold.
+Algorithm~\ref{alg:online} summarizes the sender and receiver operations. The online decision uses the public model, available reports and keys, and the pre-calibrated threshold; ground-truth onset, cessation, and attack support are used only in offline evaluation.
+
+\begin{center}
+\fbox{\begin{minipage}{0.94\columnwidth}
+\refstepcounter{algorithm}\label{alg:online}
+\small
+\textbf{Algorithm \thealgorithm. Online orthogonal watermarking and causal GLRT detection}
+\medskip
+
+\begin{tabular}{@{}r p{0.84\columnwidth}@{}}
+\toprule
+1 & At sender $j$, choose $M_{j,t}$ uniformly from $\mathcal{R}\setminus\{M_{j,t-1}\}$ and transmit $q_{j,t}=M_{j,t}^{\top}y_{j,t}$.\\
+2 & At receiver $i$, decode the received packet $q^{\mathrm{rx}}_{e,t}$ as $\widetilde y_{e,t}=M_{j,t}q^{\mathrm{rx}}_{e,t}$ using the synchronized key.\\
+3 & Append the decoded report and key to the length-$L$ window, and compute the whitened parity residual $Z_k=W_kY_k$.\\
+4 & For each available onset candidate $c$, form or retrieve $X_{c,k,\omega_k}=W_kF_{c,k,\omega_k}$ and evaluate $\|P_{c,k,\omega_k}Z_k\|^2$.\\
+5 & Set $S_k$ to the largest candidate score; declare an alarm exactly when $S_k>\tau_k$, then pass the alarm and decoded report to the estimator.\\
+\bottomrule
+\end{tabular}
+\end{minipage}}
+\end{center}
 
 \begin{remark}[Per-report computation]
-The sender updates its four-state key index with a three-choice draw and an $O(1)$ table lookup. Applying a rotation costs $O(m)$ sign changes and permutations for the canonical block quarter-turn, or $O(m^2)$ operations for a dense representation. With short, fixed windows, the receiver applies a precomputed whitener and evaluates low-rank template projections. Given their bases, whitening and scoring cost $O(p p_\perp+p_\perp\sum_c r_{c,k,\omega_k})$ per window. A basis that is assembled online adds a small matrix factorization whose size is set by $p_\perp$ and the template parameter dimension. Projection gives the maximum over the template amplitude in closed form.
+The sender needs an $O(1)$ table lookup to select the next key and no online optimization; applying a structured rotation costs $O(m)$. For a fixed window length, the receiver applies the precomputed whitener and low-rank orthogonal projections. Given the template bases, the per-window cost is $O(pp_\perp+p_\perp\sum_c r_{c,k,\omega_k})$.
 \end{remark}
 
-\subsection{Finite-Window and Multi-Step Detection Probability Bounds}
-We now establish the exact distributional interface between the whitened attack mean, candidate template rank, and causal scanner detection probability.
+\subsection{Detection Probability over Overlapping Windows}
+For a fixed candidate, the projected energy has a noncentral chi-square distribution under the nominal Gaussian noise model. Whenever that candidate exceeds threshold, the full scan also alarms; its exceedance probability therefore lower-bounds the scan's detection probability.
 
 \begin{theorem}[Single-Window and Multi-Step Scanner Probability Bounds]
 \label{thm:prob_D}
@@ -104,14 +116,12 @@ For part~(2), for every $i \in \{1,\dots,s\}$,
 This event inclusion does not require temporal independence across windows. Combining it with \eqref{eq:single_step_bound} and maximizing over $i$ gives \eqref{eq:multi_step_bound}.
 \end{proof}
 
-\begin{remark}[Scope, Dependencies, and Interface to Empirical Confirmation]
+\begin{remark}[Scope of the Probability Bound]
 \label{rem:prob_scope}
-Theorem~\ref{thm:prob_D} provides a conservative but assumption-light bridge from algebraic excitation to detection probability, subject to four clear boundaries:
+Theorem~\ref{thm:prob_D} connects template geometry to scan probability under the following conditions:
 \begin{enumerate}
-    \item \emph{Onset and sustained coverage:} Bound \eqref{eq:multi_step_bound} applies both to onset early-detection windows (attack start inside $I_k$) and to sustained post-onset windows, provided the scanner's offset-zero candidate matches the current reachable input image. Inactive windows or rank-zero templates ($r_{c,k,\omega_k} = 0$) yield no positive signal guarantee.
-    \item \emph{No independence or probability-summation assumptions:} Bound \eqref{eq:multi_step_bound} relies purely on event inclusion and neither assumes independence across sliding windows nor sums single-step probabilities. It is not conditioned on the absence of prior alarms, and all probabilities are conditional on the selected threshold $\tau_k$.
-    \item \emph{Cross-link correlation and whitening fidelity:} Shared process noise across links does not bias linear averaging of per-edge expected detection rates, whereas joint multi-edge detection requires separate false-alarm and correlation analysis. Any mismatch between the true physical noise covariance and the deployed whitening matrix $W_k$ falls outside \eqref{eq:Z_decomp} and requires separate perturbation analysis.
-    \item \emph{Separation of theoretical bound and empirical hit rate:} Theorem~\ref{thm:prob_D} distinguishes the single-template theoretical lower bound from the realized maximum-over-candidates scanner score $S_k$ and from the empirical detection rates measured under a fixed operating threshold in Section~\ref{sec:experiments}.
+    \item The noise is nominal Gaussian, the deployed whitening matrix matches its covariance, and the attack parameter is fixed independently of the noise and key sequence. Covariance mismatch and adaptive attacks require separate analysis.
+    \item The template family must contain the relevant attack displacement with positive effective rank. The multi-window bound uses event inclusion only, so it requires no independence assumption across overlapping windows and is conditional on the selected threshold.
 \end{enumerate}
 \end{remark}
 
