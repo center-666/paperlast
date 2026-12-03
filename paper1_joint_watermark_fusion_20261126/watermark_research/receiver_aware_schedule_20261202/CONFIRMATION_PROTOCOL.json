@@ -1,0 +1,179 @@
+{
+  "identity": "independent_confirmation",
+  "frozen_w5_sha": "b5d2bb9db633dc30a607a493ff4964fc30b9f5c3",
+  "research_base_sha": "d0093a8d06bf1837f1c3d83e9bcfbc78fa423a12",
+  "source_hashes": {
+    "runner": {
+      "root": "research",
+      "path": "run_confirmation.py",
+      "sha256": "0397aa60dc97d18fc8f0bda44f0165ae5adab181194e4b6cbe3244c1eb17912a"
+    },
+    "development_helper": {
+      "root": "research",
+      "path": "run_angle_development.py",
+      "sha256": "f1c8cba4b46f98b7cc38d7f6a8d6c75041371f7b60802e85873a1a4503e1aed4"
+    },
+    "development_policies": {
+      "root": "research",
+      "path": "ANGLE_POLICIES.json",
+      "sha256": "46850573e331b5eec61617505e65e679f5457efe93ce31d16268e9c7ee4455fd"
+    },
+    "planning_archive": {
+      "root": "research",
+      "path": "development_phi80/DEVELOPMENT_PATHS.npz",
+      "sha256": "d41a81cc93d0a79f9439e6b6dbd70be8feff1c755bc09f77e0ed14d682b06ab4"
+    },
+    "frozen_transfer_study": {
+      "root": "frozen_w5",
+      "path": "paper1_watermark_early_detection_20261125/comparators/transfer_validation/study_transfer.py",
+      "sha256": "7e07f5d11dd634bb37a523f7942e48237765af84b7f8e81035248141dfadeb49"
+    },
+    "frozen_experiment": {
+      "root": "frozen_w5",
+      "path": "paper1_watermark_early_detection_20261125/comparators/experiment.py",
+      "sha256": "5f0caf980da2a49b1bb5a979d54b5e7018f2b51eb4b2e412bd42c01efca5003b"
+    },
+    "frozen_projection": {
+      "root": "frozen_w5",
+      "path": "paper1_watermark_early_detection_20261125/comparators/projection.c",
+      "sha256": "7e4dda8c4f218873dfb6cc843d16af828d0d6946de119f8aaa57031ca9826f2b"
+    },
+    "frozen_online_scores": {
+      "root": "frozen_w5",
+      "path": "paper1_watermark_early_detection_20261125/online_scores.py",
+      "sha256": "3abdeef8251eba553566e1f2beac0c97d3c0260dbeb9b329cdde638f193f15db"
+    },
+    "frozen_physical_configuration.json": {
+      "root": "frozen_w5",
+      "path": "paper1_common_g50_gain_acceptance_20261121/physical_configuration.json",
+      "sha256": "c25437077cb73ac2332160e55f6183550bb8fc5318d93bb32c183a11d661b50d"
+    },
+    "frozen_gain_table.json": {
+      "root": "frozen_w5",
+      "path": "paper1_common_g50_gain_acceptance_20261121/gain_table.json",
+      "sha256": "57108c5f23138d5621138e4060e118144d34088b70bce1d9d3fc4a2914cd224e"
+    },
+    "frozen_run_common_g_50.py": {
+      "root": "frozen_w5",
+      "path": "paper1_common_g50_gain_acceptance_20261121/run_common_g_50.py",
+      "sha256": "22ea30c33321da57aac0bf56b987221b529fc5020ada74b6cc789615f42d096c"
+    },
+    "frozen_source_model.py": {
+      "root": "frozen_w5",
+      "path": "paper1_50node_tv_gate_theory_20261121/source_model.py",
+      "sha256": "21c2b1e58a4b88db1f44e9ba41660168c577e001873a522e3dc17d70dd83b336"
+    }
+  },
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "schedule_order": [
+    "uniform_phi90",
+    "schedule_phi90"
+  ],
+  "codebook_degrees": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "initial_state": "uniform",
+  "cyclic_successor_probabilities": {
+    "uniform_phi90": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "schedule_phi90": [
+      0.26972999537227826,
+      0.4605400092554434,
+      0.26972999537227826
+    ]
+  },
+  "entropy_bits_per_step": {
+    "uniform_phi90": 1.584962500721156,
+    "schedule_phi90": 1.5349625007213317
+  },
+  "development_rng_namespaces_excluded": [
+    [
+      20261202,
+      594370,
+      1
+    ],
+    [
+      20261203,
+      918274,
+      1
+    ]
+  ],
+  "rng_namespace": [
+    20261203,
+    736271,
+    2
+  ],
+  "rng_purpose_ids": {
+    "calibration": 1,
+    "holdout": 2,
+    "attack": 3,
+    "bootstrap": 4
+  },
+  "seed_suffix": "[purpose, scene, batch, component]; 0=physical, 1=key uniforms; bootstrap only uses purpose",
+  "batch_size": 32,
+  "scene_order": [
+    [
+      0.0,
+      50
+    ],
+    [
+      0.0,
+      65
+    ],
+    [
+      -45.0,
+      50
+    ],
+    [
+      -45.0,
+      65
+    ],
+    [
+      45.0,
+      50
+    ],
+    [
+      45.0,
+      65
+    ]
+  ],
+  "paths_per_scene": 1024,
+  "calibration_paths": 8192,
+  "holdout_paths": 8192,
+  "planning_nominal_95_half_width_pp": 0.3674394421073693,
+  "fixed_w5_fixture": {
+    "model": "unstable",
+    "nodes": 50,
+    "edges": 6,
+    "half_amplitude": 0.5,
+    "duration_steps": 60,
+    "full_window_steps": 8,
+    "scoring_steps_zero_based_inclusive": [
+      5,
+      149
+    ]
+  },
+  "healthy_fwer_target": 0.05,
+  "healthy_fwer_bounds": [
+    0.04,
+    0.06
+  ],
+  "healthy_fwer_max_abs_difference": 0.01,
+  "threshold_rule": "ceil((n+1)*(1-target)), ascending one-based rank; strict score > threshold",
+  "primary_metric": "Fraction of six monitored links alarming at least once in the first three perturbed measurements, averaged within scene then equally across six scenes.",
+  "comparison": "schedule_phi90 minus uniform_phi90",
+  "bootstrap_replicates": 20000,
+  "interval_rule": "95% percentile bootstrap, resampling paired whole batches within each scene, conditional on thresholds.",
+  "decision_rule": "Both healthy FWERs must lie in [0.04, 0.06] and differ by no more than 0.01; paired primary 95% interval lower endpoint must exceed 0.",
+  "stopping_rule": "One fixed sample. No outcome-dependent augmentation or tuning; scene rates are descriptive."
+}

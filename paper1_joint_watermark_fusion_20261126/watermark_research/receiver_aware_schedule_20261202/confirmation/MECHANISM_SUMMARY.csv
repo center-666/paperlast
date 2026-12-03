@@ -1,0 +1,95 @@
+﻿analysis,threshold,schedule,direction,metric,n_paths,path_link_episodes,estimate,ci95_low,ci95_high,note
+cross_threshold_detection,tau_U,uniform_phi90,six_scenes_equal,first_three_full_scan_cumulative,6144,36864,0.826144748264,,,Same fixed threshold for either scheduling policy.
+cross_threshold_detection,tau_U,uniform_phi90,0deg,first_three_full_scan_cumulative,2048,12288,0.79052734375,,,Same fixed threshold for either scheduling policy.
+cross_threshold_detection,tau_U,uniform_phi90,-45deg,first_three_full_scan_cumulative,2048,12288,1,,,Same fixed threshold for either scheduling policy.
+cross_threshold_detection,tau_U,uniform_phi90,+45deg,first_three_full_scan_cumulative,2048,12288,0.687906901042,,,Same fixed threshold for either scheduling policy.
+cross_threshold_health_fwer,tau_U,uniform_phi90,healthy_validation,whole_path_false_alarm,8192,,0.050048828125,0.0454268451675,0.0549941120296,Apply this threshold to healthy paths generated under this schedule.
+cross_threshold_detection,tau_U,schedule_phi90,six_scenes_equal,first_three_full_scan_cumulative,6144,36864,0.854600694444,,,Same fixed threshold for either scheduling policy.
+cross_threshold_detection,tau_U,schedule_phi90,0deg,first_three_full_scan_cumulative,2048,12288,0.827799479167,,,Same fixed threshold for either scheduling policy.
+cross_threshold_detection,tau_U,schedule_phi90,-45deg,first_three_full_scan_cumulative,2048,12288,1,,,Same fixed threshold for either scheduling policy.
+cross_threshold_detection,tau_U,schedule_phi90,+45deg,first_three_full_scan_cumulative,2048,12288,0.736002604167,,,Same fixed threshold for either scheduling policy.
+cross_threshold_health_fwer,tau_U,schedule_phi90,healthy_validation,whole_path_false_alarm,8192,,0.0489501953125,0.0443780154413,0.0538465224494,Apply this threshold to healthy paths generated under this schedule.
+cross_threshold_difference,tau_U,schedule_phi90 minus uniform_phi90,six_scenes_equal,first_three_full_scan_cumulative,6144,36864,0.0284559461806,0.0239800347222,0.0328776041667,Paired whole-batch bootstrap within each scenario.
+cross_threshold_detection,tau_W,uniform_phi90,six_scenes_equal,first_three_full_scan_cumulative,6144,36864,0.828423394097,,,Same fixed threshold for either scheduling policy.
+cross_threshold_detection,tau_W,uniform_phi90,0deg,first_three_full_scan_cumulative,2048,12288,0.793294270833,,,Same fixed threshold for either scheduling policy.
+cross_threshold_detection,tau_W,uniform_phi90,-45deg,first_three_full_scan_cumulative,2048,12288,1,,,Same fixed threshold for either scheduling policy.
+cross_threshold_detection,tau_W,uniform_phi90,+45deg,first_three_full_scan_cumulative,2048,12288,0.691975911458,,,Same fixed threshold for either scheduling policy.
+cross_threshold_health_fwer,tau_W,uniform_phi90,healthy_validation,whole_path_false_alarm,8192,,0.0537109375,0.048927393112,0.0588149766271,Apply this threshold to healthy paths generated under this schedule.
+cross_threshold_detection,tau_W,schedule_phi90,six_scenes_equal,first_three_full_scan_cumulative,6144,36864,0.856472439236,,,Same fixed threshold for either scheduling policy.
+cross_threshold_detection,tau_W,schedule_phi90,0deg,first_three_full_scan_cumulative,2048,12288,0.830322265625,,,Same fixed threshold for either scheduling policy.
+cross_threshold_detection,tau_W,schedule_phi90,-45deg,first_three_full_scan_cumulative,2048,12288,1,,,Same fixed threshold for either scheduling policy.
+cross_threshold_detection,tau_W,schedule_phi90,+45deg,first_three_full_scan_cumulative,2048,12288,0.739095052083,,,Same fixed threshold for either scheduling policy.
+cross_threshold_health_fwer,tau_W,schedule_phi90,healthy_validation,whole_path_false_alarm,8192,,0.0516357421875,0.0469429297453,0.0566506368678,Apply this threshold to healthy paths generated under this schedule.
+cross_threshold_difference,tau_W,schedule_phi90 minus uniform_phi90,six_scenes_equal,first_three_full_scan_cumulative,6144,36864,0.0280490451389,0.0235731336806,0.0324164496528,Paired whole-batch bootstrap within each scenario.
+event_decomposition,tau_U,uniform_phi90,six_scenes_equal,third_true_start_template,6144,36864,0.8076171875,,,Disjoint components use a shared threshold.
+event_decomposition,tau_U,uniform_phi90,six_scenes_equal,third_all_candidate_maximum,6144,36864,0.822808159722,,,Disjoint components use a shared threshold.
+event_decomposition,tau_U,uniform_phi90,six_scenes_equal,third_other_candidate_only,6144,36864,0.0151909722222,,,Disjoint components use a shared threshold.
+event_decomposition,tau_U,uniform_phi90,six_scenes_equal,earlier_hit_third_scan_miss,6144,36864,0.00333658854167,,,Disjoint components use a shared threshold.
+event_decomposition,tau_U,uniform_phi90,six_scenes_equal,first_three_full_scan_cumulative,6144,36864,0.826144748264,,,Disjoint components use a shared threshold.
+event_decomposition,tau_U,schedule_phi90,six_scenes_equal,third_true_start_template,6144,36864,0.838433159722,,,Disjoint components use a shared threshold.
+event_decomposition,tau_U,schedule_phi90,six_scenes_equal,third_all_candidate_maximum,6144,36864,0.851481119792,,,Disjoint components use a shared threshold.
+event_decomposition,tau_U,schedule_phi90,six_scenes_equal,third_other_candidate_only,6144,36864,0.0130479600694,,,Disjoint components use a shared threshold.
+event_decomposition,tau_U,schedule_phi90,six_scenes_equal,earlier_hit_third_scan_miss,6144,36864,0.00311957465278,,,Disjoint components use a shared threshold.
+event_decomposition,tau_U,schedule_phi90,six_scenes_equal,first_three_full_scan_cumulative,6144,36864,0.854600694444,,,Disjoint components use a shared threshold.
+event_component_difference,tau_U,schedule_phi90 minus uniform_phi90,six_scenes_equal,third_true_start_template,6144,36864,0.0308159722222,0.0262044270833,0.0353732638889,Contribution to the cumulative detection-rate difference.
+event_component_difference,tau_U,schedule_phi90 minus uniform_phi90,six_scenes_equal,third_other_candidate_only,6144,36864,-0.00214301215278,-0.00360785590278,-0.000678168402778,Contribution to the cumulative detection-rate difference.
+event_component_difference,tau_U,schedule_phi90 minus uniform_phi90,six_scenes_equal,earlier_hit_third_scan_miss,6144,36864,-0.000217013888889,-0.000868055555556,0.000434027777778,Contribution to the cumulative detection-rate difference.
+event_decomposition,tau_W,uniform_phi90,six_scenes_equal,third_true_start_template,6144,36864,0.810221354167,,,Disjoint components use a shared threshold.
+event_decomposition,tau_W,uniform_phi90,six_scenes_equal,third_all_candidate_maximum,6144,36864,0.825086805556,,,Disjoint components use a shared threshold.
+event_decomposition,tau_W,uniform_phi90,six_scenes_equal,third_other_candidate_only,6144,36864,0.0148654513889,,,Disjoint components use a shared threshold.
+event_decomposition,tau_W,uniform_phi90,six_scenes_equal,earlier_hit_third_scan_miss,6144,36864,0.00333658854167,,,Disjoint components use a shared threshold.
+event_decomposition,tau_W,uniform_phi90,six_scenes_equal,first_three_full_scan_cumulative,6144,36864,0.828423394097,,,Disjoint components use a shared threshold.
+event_decomposition,tau_W,schedule_phi90,six_scenes_equal,third_true_start_template,6144,36864,0.840033637153,,,Disjoint components use a shared threshold.
+event_decomposition,tau_W,schedule_phi90,six_scenes_equal,third_all_candidate_maximum,6144,36864,0.853271484375,,,Disjoint components use a shared threshold.
+event_decomposition,tau_W,schedule_phi90,six_scenes_equal,third_other_candidate_only,6144,36864,0.0132378472222,,,Disjoint components use a shared threshold.
+event_decomposition,tau_W,schedule_phi90,six_scenes_equal,earlier_hit_third_scan_miss,6144,36864,0.00320095486111,,,Disjoint components use a shared threshold.
+event_decomposition,tau_W,schedule_phi90,six_scenes_equal,first_three_full_scan_cumulative,6144,36864,0.856472439236,,,Disjoint components use a shared threshold.
+event_component_difference,tau_W,schedule_phi90 minus uniform_phi90,six_scenes_equal,third_true_start_template,6144,36864,0.0298122829861,0.0252821180556,0.0343424479167,Contribution to the cumulative detection-rate difference.
+event_component_difference,tau_W,schedule_phi90 minus uniform_phi90,six_scenes_equal,third_other_candidate_only,6144,36864,-0.00162760416667,-0.00306532118056,-0.000217013888889,Contribution to the cumulative detection-rate difference.
+event_component_difference,tau_W,schedule_phi90 minus uniform_phi90,six_scenes_equal,earlier_hit_third_scan_miss,6144,36864,-0.000135633680556,-0.000813802083333,0.000542534722222,Contribution to the cumulative detection-rate difference.
+old_geometry_threshold_true_template,22.40282852857648,uniform_phi90,six_scenes_equal,third_true_start_template_hit,6144,36864,0.808268229167,,,
+old_geometry_threshold_true_template,22.40282852857648,uniform_phi90,0deg,third_true_start_template_hit,2048,12288,0.766682942708,,,
+old_geometry_threshold_true_template,22.40282852857648,uniform_phi90,-45deg,third_true_start_template_hit,2048,12288,1,,,
+old_geometry_threshold_true_template,22.40282852857648,uniform_phi90,+45deg,third_true_start_template_hit,2048,12288,0.658121744792,,,
+old_geometry_enumeration,22.40282852857648,uniform_phi90,sender_direction_equal,single_template_power,,,0.807526543676,,,Frozen geometry table SHA-256 4b5d59dde8e7a4dd6b40c6ddcb931d1b4eac0d1e7316bca1a032e9d2175ad338.
+old_geometry_threshold_true_template,22.40282852857648,schedule_phi90,six_scenes_equal,third_true_start_template_hit,6144,36864,0.838921440972,,,
+old_geometry_threshold_true_template,22.40282852857648,schedule_phi90,0deg,third_true_start_template_hit,2048,12288,0.807861328125,,,
+old_geometry_threshold_true_template,22.40282852857648,schedule_phi90,-45deg,third_true_start_template_hit,2048,12288,1,,,
+old_geometry_threshold_true_template,22.40282852857648,schedule_phi90,+45deg,third_true_start_template_hit,2048,12288,0.708902994792,,,
+old_geometry_enumeration,22.40282852857648,schedule_phi90,sender_direction_equal,single_template_power,,,0.837885913733,,,Frozen geometry table SHA-256 4b5d59dde8e7a4dd6b40c6ddcb931d1b4eac0d1e7316bca1a032e9d2175ad338.
+opposite_transition_stratum,schedule_specific,uniform_phi90,0deg,true_template_hit_opposites_0,1988,5400,0.649074074074,,,"Descriptive path-link episodes, clustered by physical path."
+opposite_transition_stratum,schedule_specific,uniform_phi90,0deg,cumulative_scan_hit_opposites_0,1988,5400,0.678148148148,,,Eight-step scanner also uses keys preceding the attack.
+opposite_transition_stratum,schedule_specific,uniform_phi90,0deg,true_template_hit_opposites_1,1992,5489,0.839132811077,,,"Descriptive path-link episodes, clustered by physical path."
+opposite_transition_stratum,schedule_specific,uniform_phi90,0deg,cumulative_scan_hit_opposites_1,1992,5489,0.862634359628,,,Eight-step scanner also uses keys preceding the attack.
+opposite_transition_stratum,schedule_specific,uniform_phi90,0deg,true_template_hit_opposites_2,1051,1399,0.92994996426,,,"Descriptive path-link episodes, clustered by physical path."
+opposite_transition_stratum,schedule_specific,uniform_phi90,0deg,cumulative_scan_hit_opposites_2,1051,1399,0.941386704789,,,Eight-step scanner also uses keys preceding the attack.
+opposite_transition_stratum,schedule_specific,schedule_phi90,0deg,true_template_hit_opposites_0,1792,3559,0.658611969654,,,"Descriptive path-link episodes, clustered by physical path."
+opposite_transition_stratum,schedule_specific,schedule_phi90,0deg,cumulative_scan_hit_opposites_0,1792,3559,0.688114638944,,,Eight-step scanner also uses keys preceding the attack.
+opposite_transition_stratum,schedule_specific,schedule_phi90,0deg,true_template_hit_opposites_1,2016,6153,0.848691695108,,,"Descriptive path-link episodes, clustered by physical path."
+opposite_transition_stratum,schedule_specific,schedule_phi90,0deg,cumulative_scan_hit_opposites_1,2016,6153,0.868356899074,,,Eight-step scanner also uses keys preceding the attack.
+opposite_transition_stratum,schedule_specific,schedule_phi90,0deg,true_template_hit_opposites_2,1545,2576,0.924689440994,,,"Descriptive path-link episodes, clustered by physical path."
+opposite_transition_stratum,schedule_specific,schedule_phi90,0deg,cumulative_scan_hit_opposites_2,1545,2576,0.935947204969,,,Eight-step scanner also uses keys preceding the attack.
+opposite_transition_stratum,schedule_specific,uniform_phi90,-45deg,true_template_hit_opposites_0,1988,5454,1,,,"Descriptive path-link episodes, clustered by physical path."
+opposite_transition_stratum,schedule_specific,uniform_phi90,-45deg,cumulative_scan_hit_opposites_0,1988,5454,1,,,Eight-step scanner also uses keys preceding the attack.
+opposite_transition_stratum,schedule_specific,uniform_phi90,-45deg,true_template_hit_opposites_1,1995,5497,1,,,"Descriptive path-link episodes, clustered by physical path."
+opposite_transition_stratum,schedule_specific,uniform_phi90,-45deg,cumulative_scan_hit_opposites_1,1995,5497,1,,,Eight-step scanner also uses keys preceding the attack.
+opposite_transition_stratum,schedule_specific,uniform_phi90,-45deg,true_template_hit_opposites_2,1025,1337,1,,,"Descriptive path-link episodes, clustered by physical path."
+opposite_transition_stratum,schedule_specific,uniform_phi90,-45deg,cumulative_scan_hit_opposites_2,1025,1337,1,,,Eight-step scanner also uses keys preceding the attack.
+opposite_transition_stratum,schedule_specific,schedule_phi90,-45deg,true_template_hit_opposites_0,1783,3577,1,,,"Descriptive path-link episodes, clustered by physical path."
+opposite_transition_stratum,schedule_specific,schedule_phi90,-45deg,cumulative_scan_hit_opposites_0,1783,3577,1,,,Eight-step scanner also uses keys preceding the attack.
+opposite_transition_stratum,schedule_specific,schedule_phi90,-45deg,true_template_hit_opposites_1,2012,6103,1,,,"Descriptive path-link episodes, clustered by physical path."
+opposite_transition_stratum,schedule_specific,schedule_phi90,-45deg,cumulative_scan_hit_opposites_1,2012,6103,1,,,Eight-step scanner also uses keys preceding the attack.
+opposite_transition_stratum,schedule_specific,schedule_phi90,-45deg,true_template_hit_opposites_2,1572,2608,1,,,"Descriptive path-link episodes, clustered by physical path."
+opposite_transition_stratum,schedule_specific,schedule_phi90,-45deg,cumulative_scan_hit_opposites_2,1572,2608,1,,,Eight-step scanner also uses keys preceding the attack.
+opposite_transition_stratum,schedule_specific,uniform_phi90,+45deg,true_template_hit_opposites_0,1997,5501,0.506998727504,,,"Descriptive path-link episodes, clustered by physical path."
+opposite_transition_stratum,schedule_specific,uniform_phi90,+45deg,cumulative_scan_hit_opposites_0,1997,5501,0.54135611707,,,Eight-step scanner also uses keys preceding the attack.
+opposite_transition_stratum,schedule_specific,uniform_phi90,+45deg,true_template_hit_opposites_1,1997,5423,0.755117093859,,,"Descriptive path-link episodes, clustered by physical path."
+opposite_transition_stratum,schedule_specific,uniform_phi90,+45deg,cumulative_scan_hit_opposites_1,1997,5423,0.78535865757,,,Eight-step scanner also uses keys preceding the attack.
+opposite_transition_stratum,schedule_specific,uniform_phi90,+45deg,true_template_hit_opposites_2,1041,1364,0.870967741935,,,"Descriptive path-link episodes, clustered by physical path."
+opposite_transition_stratum,schedule_specific,uniform_phi90,+45deg,cumulative_scan_hit_opposites_2,1041,1364,0.891495601173,,,Eight-step scanner also uses keys preceding the attack.
+opposite_transition_stratum,schedule_specific,schedule_phi90,+45deg,true_template_hit_opposites_0,1813,3636,0.499724972497,,,"Descriptive path-link episodes, clustered by physical path."
+opposite_transition_stratum,schedule_specific,schedule_phi90,+45deg,cumulative_scan_hit_opposites_0,1813,3636,0.534378437844,,,Eight-step scanner also uses keys preceding the attack.
+opposite_transition_stratum,schedule_specific,schedule_phi90,+45deg,true_template_hit_opposites_1,2006,6020,0.76196013289,,,"Descriptive path-link episodes, clustered by physical path."
+opposite_transition_stratum,schedule_specific,schedule_phi90,+45deg,cumulative_scan_hit_opposites_1,2006,6020,0.790531561462,,,Eight-step scanner also uses keys preceding the attack.
+opposite_transition_stratum,schedule_specific,schedule_phi90,+45deg,true_template_hit_opposites_2,1564,2632,0.884118541033,,,"Descriptive path-link episodes, clustered by physical path."
+opposite_transition_stratum,schedule_specific,schedule_phi90,+45deg,cumulative_scan_hit_opposites_2,1564,2632,0.904255319149,,,Eight-step scanner also uses keys preceding the attack.

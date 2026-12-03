@@ -1,0 +1,16 @@
+{
+  "status": "PASS_independent_angle_geometry",
+  "geometry_sha256": "b18ad31d3b4acb14a41d745987fff8d7da4a654cdfabf69762a13d5c93d7b0cf",
+  "screen_script_sha256": "aee3e524183b3f22e15fa30cb7c2dc57bdd94a5c8b7ff83065bac7aa246f72f9",
+  "grid_sha256": "cb8355a7790ba1e14df5d2acec0a4f8c0dc232e33f9a7169eaad0ffb7d3f7b10",
+  "angles": 121,
+  "word_matrices_rebuilt": 26136,
+  "policy_grid_points_per_angle": 1601,
+  "maximum_generalized_minimum_error": 7.66053886991358e-14,
+  "maximum_direct_scipy_generalized_error": 7.671641100159832e-14,
+  "maximum_two_packet_margin_error": 0.0,
+  "maximum_whitening_gram_error": 3.1086244689504383e-15,
+  "actual_implementation": "symmetric energy congruence E^(-1/2) G E^(-1/2)",
+  "independent_implementation": "unnormalized generalized 2x2 determinant equation and scipy.linalg.eigh",
+  "previous_bug_warning": "A draft used eigvalsh(solve(E,G)), but that draft failed before producing outputs and was removed. The executed screen uses symmetric congruence and passes this independent check."
+}
