@@ -6,10 +6,10 @@
 \usepackage[hidelinks]{hyperref}
 
 \newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
 \theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remark}{Remark}
 \newtheorem{assumption}{Assumption}
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
@@ -17,19 +17,20 @@
 
 \renewcommand{\dbltopfraction}{0.9}
 \renewcommand{\textfraction}{0.07}
-\renewcommand{\dblfloatpagefraction}{0.8}
-\setcounter{dbltopnumber}{1}
-\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\renewcommand{\floatpagefraction}{0.7}
+\setcounter{dbltopnumber}{2}
+\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
 \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
 \graphicspath{{figures/}}
-\hypersetup{pdftitle={No-Repeat Orthogonal Watermarking for Early Detection of Model-Consistent Attacks on Measurement Links}}
+\hypersetup{pdftitle={Two-Layer Orthogonal Switching Watermarking for Early Detection of Model-Consistent Link Attacks}}
 \makeatletter
 \let\ps@pprintTitle\ps@plain
 \makeatother
 
 \begin{document}
 \begin{frontmatter}
-\title{No-Repeat Orthogonal Watermarking for Early Detection of Model-Consistent Attacks on Measurement Links}
+\title{Two-Layer Orthogonal Switching Watermarking for Early Detection of Model-Consistent Link Attacks}
 \author{Xin Zhong}
 \input{sections/00_abstract}
 \end{frontmatter}
@@ -43,6 +44,6 @@
 \input{sections/07_conclusion}
 
 \bibliographystyle{elsarticle-num}
-{\footnotesize\bibliography{refs}}
+\bibliography{refs}
 
 \end{document}

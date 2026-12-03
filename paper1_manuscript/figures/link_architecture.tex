@@ -1,33 +1,36 @@
 \begin{tikzpicture}[
-  function/.style={draw=black!65, densely dashed, rounded corners=2pt,
-    fill=black!2, align=center, inner sep=5pt, minimum height=18mm},
-  flow/.style={-{Stealth[length=2mm]}, semithick, draw=black!75},
-  key/.style={-{Stealth[length=2mm]}, densely dashed, thick, draw=violet!65!black},
-  font=\footnotesize
+  panel/.style={draw=black!25, rounded corners=3pt, align=center,
+    minimum height=22mm, inner xsep=5pt, font=\small},
+  flow/.style={-{Stealth[length=2.2mm]}, line width=1pt, draw=black!75},
+  key/.style={-{Stealth[length=1.8mm]}, densely dashed, thick, draw=blue!50!black},
+  font=\small
 ]
-\node[function, text width=3.0cm] (sender) at (1.55,0) {\textbf{Transmitter (sender $j$)}\\[2pt]
+\node[panel, minimum width=31mm, fill=blue!5] (sender) at (1.55,0) {
+  \textbf{Sender $j$}\\[4pt]
   Measurement $y_{j,t}$\\
-  No-repeat key $M_{j,t}\in\mathcal{R}$\\
-  Encode $q_{j,t}=M_{j,t}^{-1}y_{j,t}$};
-\node[function, text width=2.45cm] (link) at (4.75,0) {\textbf{Insecure link}\\
-  $e=(j\to i)$\\
-  Injection $a_{e,t}$\\
-  Received $q_{j,t}+a_{e,t}$};
-\node[function, text width=4.35cm] (receiver) at (9.0,0) {\textbf{Receiver detector (node $i$)}\\[2pt]
-  Synchronized decode\\
-  $\widetilde y_{e,t}=M_{j,t}(q_{j,t}+a_{e,t})$\\
-  Parity whitening $Z_k=W_kY_k$\\
-  Key-matched GLRT $S_k>\tau_k$};
-\node[function, text width=3.15cm] (estimator) at (13.35,0) {\textbf{Downstream consumer}\\[2pt]
-  Decoded measurement and alarm\\
-  Alarm-gated common-$G$\\
-  state-estimate update};
+  $q_{j,t}=M_{j,t}^{\top}y_{j,t}$
+};
+\node[panel, minimum width=30mm, fill=red!4] (link) at (5.12,0) {
+  \textbf{Untrusted link $j\to i$}\\[4pt]
+  Perturbation $a_{e,t}$\\
+  Deliver $q_{j,t}+a_{e,t}$
+};
+\node[panel, minimum width=34mm, fill=teal!6] (receiver) at (9.05,0) {
+  \textbf{Detector at node $i$}\\[4pt]
+  Decode and whiten\\
+  Key-matched GLRT\\
+  Alarm if $S_k>\tau_k$
+};
+\node[panel, minimum width=33mm, fill=black!4] (estimator) at (13.18,0) {
+  \textbf{State estimator}\\[4pt]
+  Measurement and alarm\\
+  Gated common-$G$ update
+};
 
 \draw[flow] (sender.east) -- (link.west);
 \draw[flow] (link.east) -- (receiver.west);
 \draw[flow] (receiver.east) -- (estimator.west);
-
-\coordinate (key-left) at (1.55,1.35);
-\coordinate (key-right) at (8.75,1.35);
-\draw[key] (sender.north) -- (key-left) -- node[above] {Synchronized key stream} (key-right) -- (receiver.north);
+\draw[key] (sender.north) -- (1.55,1.52)
+  -- node[above=1pt] {Synchronized rotation $M_{j,t}$} (9.05,1.52)
+  -- (receiver.north);
 \end{tikzpicture}

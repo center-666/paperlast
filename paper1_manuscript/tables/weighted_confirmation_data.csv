@@ -1,0 +1,4 @@
+schedule,policy_id,opposite_transition_probability,each_side_transition_probability,one_step_entropy_bits,step1_detection_rate,steps1_2_detection_rate,steps1_3_detection_rate,threshold,healthy_fwer,false_alarm_paths,independent_validation_paths,attack_confirmation_paths,paths_per_scene,paired_ci95_low,paired_ci95_high
+Uniform no-repeat,uniform_phi90,0.3333333333333333,0.3333333333333333,1.584962500721156,0.340793185763887,0.5401746961805513,0.8261447482638871,22.43214038144299,0.050048828125,410,8192,6144,1024,,
+Weighted no-repeat,schedule_phi90,0.4605400092554434,0.26972999537227826,1.5349625007213317,0.3411187065972203,0.5667860243055542,0.8564724392361023,22.311125441607384,0.0516357421875,423,8192,6144,1024,,
+Weighted minus uniform,paired_primary_difference,,,,,,0.030327690972222224,,,,,6144,1024,0.025851779513888895,0.034722222222222224

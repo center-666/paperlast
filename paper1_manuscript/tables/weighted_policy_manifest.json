@@ -1,0 +1,82 @@
+{
+  "status": "PASS_weighted_policy_confirmation_outputs",
+  "evidence_scope": "Independent W5 weighted-policy confirmation and frozen true-onset geometry only",
+  "frozen_w5_commit": "b5d2bb9db633dc30a607a493ff4964fc30b9f5c3",
+  "research_base_commit": "d0093a8d06bf1837f1c3d83e9bcfbc78fa423a12",
+  "confirmation_paths": 6144,
+  "paths_per_scene": 1024,
+  "scene_order": [
+    [
+      0.0,
+      50
+    ],
+    [
+      0.0,
+      65
+    ],
+    [
+      -45.0,
+      50
+    ],
+    [
+      -45.0,
+      65
+    ],
+    [
+      45.0,
+      50
+    ],
+    [
+      45.0,
+      65
+    ]
+  ],
+  "schedule_order": [
+    "uniform_phi90",
+    "schedule_phi90"
+  ],
+  "entropy_loss_budget_bits_per_step": 0.05,
+  "feasible_p_interval_under_entropy_budget_and_probability_floor": [
+    0.21388962278726625,
+    0.46054000925544314
+  ],
+  "pareto_metric": "Equal-weight mean Gaussian true-onset single-template power from the frozen geometry table at its common no-repeat threshold",
+  "geometry_power_crosscheck_from_mechanism_analysis": {
+    "uniform_phi90": 0.807526543676,
+    "schedule_phi90": 0.837885913733
+  },
+  "not_full_scanner_detection": true,
+  "geometry_groups": 18,
+  "legal_words_per_group": 36,
+  "script_sha256": "730109688790615f64fd72b8ade54c712280e6e4736d3184b53e1eeb6dd086b5",
+  "input_sha256": {
+    "confirmation_protocol": "087ae3f3196e36e17d4b946e873f258b6a968dd8d0f6a3252c9c713bf88f8a8b",
+    "confirmation_summary": "453bf5ccf7f924ffc47efaba81b730380fe27941ce28405562b689242989618d",
+    "confirmation_archive": "3e5b17f7e93c64080e06acae52b1dbc6da4a9443e362f6669751f00a8be36baf",
+    "mechanism_summary": "2b380ae11433a97a801f3eecc9a9b5e5f605480da748ed311476550a2d8aa030",
+    "geometry_table": "4b5d59dde8e7a4dd6b40c6ddcb931d1b4eac0d1e7316bca1a032e9d2175ad338",
+    "geometry_lock": "79d8f8298be3ace948284ab99f48d785bebf9a6e48702873519a5f16593fd030",
+    "schedule_policies": "46850573e331b5eec61617505e65e679f5457efe93ce31d16268e9c7ee4455fd",
+    "locked_runner": "0397aa60dc97d18fc8f0bda44f0165ae5adab181194e4b6cbe3244c1eb17912a",
+    "locked_development_helper": "f1c8cba4b46f98b7cc38d7f6a8d6c75041371f7b60802e85873a1a4503e1aed4",
+    "locked_development_policies": "46850573e331b5eec61617505e65e679f5457efe93ce31d16268e9c7ee4455fd",
+    "locked_planning_archive": "d41a81cc93d0a79f9439e6b6dbd70be8feff1c755bc09f77e0ed14d682b06ab4",
+    "locked_frozen_transfer_study": "7e07f5d11dd634bb37a523f7942e48237765af84b7f8e81035248141dfadeb49",
+    "locked_frozen_experiment": "5f0caf980da2a49b1bb5a979d54b5e7018f2b51eb4b2e412bd42c01efca5003b",
+    "locked_frozen_projection": "7e4dda8c4f218873dfb6cc843d16af828d0d6946de119f8aaa57031ca9826f2b",
+    "locked_frozen_online_scores": "3abdeef8251eba553566e1f2beac0c97d3c0260dbeb9b329cdde638f193f15db",
+    "locked_frozen_physical_configuration.json": "c25437077cb73ac2332160e55f6183550bb8fc5318d93bb32c183a11d661b50d",
+    "locked_frozen_gain_table.json": "57108c5f23138d5621138e4060e118144d34088b70bce1d9d3fc4a2914cd224e",
+    "locked_frozen_run_common_g_50.py": "22ea30c33321da57aac0bf56b987221b529fc5020ada74b6cc789615f42d096c",
+    "locked_frozen_source_model.py": "21c2b1e58a4b88db1f44e9ba41660168c577e001873a522e3dc17d70dd83b336"
+  },
+  "outputs": {
+    "tables/weighted_confirmation.tex": "8d03afbfae441fee60ddd7a2958ab3a06d1b3494161a8f6627b749250a4c86b7",
+    "tables/weighted_confirmation_data.csv": "b27f082b519b46a050aa4ba3e0fa1d65a142fa3b1a0962e27c439339921b8339",
+    "tables/weighted_mechanism.tex": "cc9e326c5c9477ff43113678cfd22f184332de2a277b74310e7244fefe4dd452",
+    "tables/weighted_mechanism_data.csv": "8bf857704a7a2b08a790c2cb49a25446748b1f82152e39e440f57500a341b936",
+    "figures/switching_entropy_pareto.pdf": "63e8fb1c8954897aedc526deadf2cce5a4e09cdf521a5118767d4403e1a5f956",
+    "figures/switching_entropy_pareto.png": "5c3ad67458289d4479da099072495ae6dd6b2ac17e26da4c70d5a6762e6a9b45",
+    "figures/switching_entropy_pareto_data.csv": "ee95df3a6a626f12fce238db0d7d3f413ebabf8922bca3a741b6aba8e1c7cbac"
+  }
+}

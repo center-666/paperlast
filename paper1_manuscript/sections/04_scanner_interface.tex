@@ -1,128 +1,66 @@
 \section{Key-Matched Detection with Unknown Attack Onset}
 \label{sec:scanner}
 
-The preceding section characterizes the two-packet signal before noise whitening. The receiver knows the rotations applied to the packets in its window, but not when the attack began. For each candidate onset, it uses the observed key sequence and plant model to form the subspace of possible attack-induced displacements, then projects the whitened parity residual onto that subspace. The largest projected energy over candidate onsets is compared with a threshold calibrated on healthy trajectories.
-
 \subsection{Causal Matched-Template Scanner}
-On link $e=(j\to i)$, the receiver decodes the arriving packet using \eqref{eq:decoded_meas} and appends it to the sliding window ending at decision time $k$. Let $Y_k$ be the stack of decoded measurements and let $\omega_k$ be the corresponding key segment; both contain only current and past samples. The candidate set $\mathcal{C}_k(\omega_k)$ is a finite collection of hypotheses specified by the detector.
-
-For a complete sliding window $I_k$ with noise covariance $\Sigma_k$ and deployed whitening operator $W_k$ (satisfying $W_k O_L = 0$ and $W_k \Sigma_k W_k^\top = I_{p_\perp}$), the whitened window observation is
+Fix the complete window $I_k$ ending at step $k$ and its key segment $\omega_k$. We suppress the indices $(k,\omega_k)$ on candidate-specific quantities. The receiver forms $Z_k=W_kY_k$ from the stack $Y_k$ of decoded measurements, using $W_kO_L=0$ and $W_k\Sigma_k W_k^\top=I$, where $\Sigma_k$ is the window noise covariance. The finite set $\mathcal C_k(\omega_k)$ contains the candidate onsets and associated perturbation templates available at step $k$. For candidate $c$, let $F_c$ be the decoded template matrix and define
 \begin{equation}
-Z_k = W_k Y_k.
-\label{eq:Z_k}
+X_c=W_kF_c,\qquad P_c=X_cX_c^\dagger,\qquad
+r_c=\operatorname{rank}(X_c).
 \end{equation}
-For each candidate $c \in \mathcal{C}_k(\omega_k)$ with decoded-domain template matrix $F_{c,k,\omega_k}$, define its whitened design matrix, orthogonal projector, and effective rank as
-\begin{align}
-X_{c,k,\omega_k} &\triangleq W_k F_{c,k,\omega_k}, &
-P_{c,k,\omega_k} &\triangleq X_{c,k,\omega_k} X_{c,k,\omega_k}^\dagger, \label{eq:X_P_def} \\
-r_{c,k,\omega_k} &\triangleq \operatorname{rank}(X_{c,k,\omega_k}). \label{eq:r_def}
-\end{align}
-Equivalently, if $U_{c,k,\omega_k}$ is a column-orthonormal basis of $\operatorname{im}(X_{c,k,\omega_k})$, then $\|P_{c,k,\omega_k} Z_k\|^2 = \|U_{c,k,\omega_k}^\top Z_k\|^2$. The generalized likelihood ratio for an unknown change in a linear system maximizes over its candidate onset and magnitude~\cite{willsky1976glr,basseville1993abrupt}. For each candidate here, the receiver fits the Gaussian mean over the full subspace $\operatorname{im}(X_{c,k,\omega_k})$. This unconstrained fit yields twice the maximized log-likelihood ratio as the projected energy. Maximizing over onsets gives the causal generalized likelihood-ratio test (GLRT) statistic
+In the Gaussian generalized likelihood-ratio test (GLRT)~\cite{willsky1976glr,basseville1993abrupt}, fitting the mean over the full candidate subspace $\operatorname{im}(X_c)$ gives $\|P_cZ_k\|^2$ as twice the maximized log-likelihood ratio. The causal scan statistic is
 \begin{equation}
-S_k \triangleq \max_{c \in \mathcal{C}_k(\omega_k)} \|P_{c,k,\omega_k} Z_k\|^2.
+S_k=\max_{c\in\mathcal C_k(\omega_k)}\|P_cZ_k\|^2 .
 \label{eq:scanner_score}
 \end{equation}
-
-Algorithm~\ref{alg:online} uses the plant model, synchronized keys, and measurements available at the current step. Ground-truth onset, cessation, and link support enter only the offline evaluation.
+The detector compares $S_k$ with a threshold $\tau_k$ calibrated on independent healthy trajectories. Algorithm~\ref{alg:online} gives the online operations.
 
 \par\smallskip\noindent
 \begin{minipage}{\columnwidth}
 \refstepcounter{algorithm}\label{alg:online}
 \small
-\hrule\smallskip
-\textbf{Algorithm \thealgorithm. Orthogonal encoding and causal detection}\par
-\smallskip\hrule\smallskip
-\textbf{Input} \ Plant model, initial synchronized key, window length $L$, threshold $\tau_k$.\\
-\textbf{Output} \ Decoded measurement $\widetilde y_{e,k}$ and alarm $\mathbb{1}_{\{S_k>\tau_k\}}$ once the window is complete.\\
-\textbf{For each step} $k=1,2,\ldots$ \textbf{do}
+\hrule height .8pt
+\smallskip
+\noindent\textbf{Algorithm \thealgorithm. Orthogonal encoding and causal detection}\par
+\smallskip\hrule height .4pt
+\smallskip
+\noindent\textbf{Input} \ Plant model, initial synchronized key, transition matrix $P$, window length $L$, thresholds $\tau_k$.\\
+\textbf{Output} \ Decoded measurements and alarms for complete windows.\\[2pt]
+\textbf{for} $k=1,2,\ldots$ \textbf{do}
 \begin{enumerate}
   \setlength{\topsep}{2pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
-  \item Select the next synchronized rotation $M_{j,k}$ uniformly from the three alternatives and transmit $q_{j,k}=M_{j,k}^{\top}y_{j,k}$.
-  \item Decode the received packet as $\widetilde y_{e,k}=M_{j,k}q_{e,k}^{\mathrm{rx}}$ and update the measurement and key windows.
-  \item Once the window is complete, compute $Z_k=W_kY_k$ and the maximum candidate projection energy $S_k$ in \eqref{eq:scanner_score}.
-  \item Set the alarm using the strict test $S_k>\tau_k$ and pass it with the decoded measurement to the estimator.
+  \item Draw $M_{j,k}$ from the row $P(M_{j,k-1},\cdot)$ and send
+  $q_{j,k}=M_{j,k}^{\top}y_{j,k}$.
+  \item Decode $\widetilde y_{e,k}=M_{j,k}q_{e,k}^{\mathrm{rx}}$ and update the measurement and key windows.
+  \item For a complete window, whiten the residual and compute $S_k$ from \eqref{eq:scanner_score}.
+  \item For a complete window, pass the decoded measurement and the alarm $\mathbf{1}_{\{S_k>\tau_k\}}$ to the estimator.
 \end{enumerate}
-\smallskip\hrule
+\smallskip\hrule height .8pt
 \end{minipage}
 \par\smallskip
 
-\begin{remark}[Computation per packet]
-The sender needs an $O(1)$ table lookup to select the next key and no online optimization; applying a structured rotation costs $O(m)$. For a fixed window length, the receiver applies the precomputed whitener and low-rank orthogonal projections. Given the template bases, the per-window cost is $O(pp_\perp+p_\perp\sum_c r_{c,k,\omega_k})$.
-\end{remark}
+The sender samples from a three-entry transition row and applies one structured orthogonal transformation, requiring constant-time state selection and $O(m)$ arithmetic per measurement packet. The receiver stores one fixed window of decoded measurements and key states. With candidate bases available, whitening and scoring cost $O(pp_\perp+p_\perp\sum_c r_c)$ per complete window, where $p$ is the stacked measurement dimension and $p_\perp$ is the retained parity dimension.
 
 \subsection{Detection Probability over Overlapping Windows}
-For a fixed candidate, the projected energy has a noncentral chi-square distribution under the nominal Gaussian noise model. Whenever that candidate exceeds threshold, the full scan also alarms; its exceedance probability therefore lower-bounds the scan's detection probability.
-
-\begin{theorem}[Single-Window and Multi-Step Scanner Probability Bounds]
-\label{thm:prob_D}
-Fix a complete valid window $I_k$, its nominal noise covariance $\Sigma_k$, the deployed whitening matrix $W_k$ satisfying $W_k \Sigma_k W_k^\top = I$, and a pre-calibrated threshold $\tau_k$. Conditioned on a pre-selected finite-duration attack parameter $\theta$ and legitimate key window $\omega_k$, assume the physical noise obeys the nominal Gaussian model independently of $(\theta, \omega_k)$, so that
+\begin{proposition}[Detection Probability Lower Bounds]
+\label{prop:detection_probability}
+Condition on the realized keys, a fixed perturbation parameter $\theta$ chosen independently of the keys and noise, and the calibrated threshold. Under the nominal Gaussian model with exact whitening, write $Z_k=\mu_k+\xi_k$, where $\mu_k=W_kF_{\mathrm{true}}\theta$, $F_{\mathrm{true}}$ is the actual decoded perturbation map, and $\xi_k\sim\mathcal N(0,I)$. For $r_c>0$, set $\lambda_c=\|P_c\mu_k\|^2$ and define the standard upper-tail probability $\bar F_{\chi'^2_{r_c}(\lambda_c)}(u)\triangleq\Pr(V>u)$ for $V\sim\chi'^2_{r_c}(\lambda_c)$. Then
 \begin{equation}
-\begin{aligned}
-Z_k &= W_k Y_k = \mu_{k,\omega_k} + \xi_k,\\
-\mu_{k,\omega_k} &= W_k F_{k,\omega_k} \theta,
-\qquad \xi_k \sim \mathcal{N}(0, I).
-\end{aligned}
-\label{eq:Z_decomp}
+\Pr(S_k>\tau_k\mid\omega_k,\theta)
+\ge\max_{c:\,r_c>0}\bar F_{\chi'^2_{r_c}(\lambda_c)}(\tau_k) .
+\label{eq:single_step_bound}
 \end{equation}
-For each candidate $c \in \mathcal{C}_k(\omega_k)$ with $r_{c,k,\omega_k} > 0$, define the noncentrality parameter
+For complete windows ending at $k_1,\ldots,k_s$ with common threshold $\tau$ and conditioned key trajectory $\omega$,
 \begin{equation}
-\lambda_{c,k,\omega_k} \triangleq \|P_{c,k,\omega_k} \mu_{k,\omega_k}\|^2.
-\label{eq:lambda_def}
+\Pr\!\left(\max_i S_{k_i}>\tau\mid\omega,\theta\right)
+\ge\max_i \max_{c:\,r_{c,i}>0}
+\bar F_{\chi'^2_{r_{c,i}}(\lambda_{c,i})}(\tau) .
+\label{eq:multi_step_bound}
 \end{equation}
-For compactness, define
-\[
-\bar F_{c,k,\omega_k}(\tau)
-\triangleq
-\bar F_{\chi'^2_{r_{c,k,\omega_k}}(\lambda_{c,k,\omega_k})}(\tau).
-\]
-Then:
-\begin{enumerate}
-    \item Each candidate projection score follows a noncentral chi-square distribution, $\|P_{c,k,\omega_k} Z_k\|^2 \sim \chi'^2_{r_{c,k,\omega_k}}(\lambda_{c,k,\omega_k})$, and the single-window detection probability satisfies
-    \begin{equation}
-    \Pr(S_k > \tau_k \mid \omega_k, \theta)
-    \ge \max_{c \in \mathcal{C}_k(\omega_k)}
-    \bar F_{c,k,\omega_k}(\tau_k),
-    \label{eq:single_step_bound}
-    \end{equation}
-    where $\bar F_{\chi'^2_r(\lambda)}(\tau) \triangleq \Pr(V > \tau)$ for $V \sim \chi'^2_r(\lambda)$. Whenever the true whitened mean lies in $\operatorname{im}(X_{c,k,\omega_k})$, the corresponding candidate achieves the full noncentrality $\lambda_{c,k,\omega_k} = \|\mu_{k,\omega_k}\|^2$ with degrees of freedom $r_{c,k,\omega_k}$.
-    \item For multi-step early detection across windows $k_1, \dots, k_s$ under a common fixed threshold $\tau$ and key trajectory $\omega$,
-    \begin{equation}
-    \begin{aligned}
-    \Pr\!\left(\max_{1 \le i \le s} S_{k_i} > \tau \;\Big|\; \omega, \theta\right)
-    &\ge \max_{1 \le i \le s}\max_{c \in \mathcal{C}_{k_i}(\omega)}\\
-    &\quad \bar F_{\chi'^2_{r_{c,i}}(\lambda_{c,i})}(\tau),
-    \end{aligned}
-    \label{eq:multi_step_bound}
-    \end{equation}
-    where $r_{c,i}$ and $\lambda_{c,i}$ denote the effective rank and noncentrality parameter of candidate $c$ at window $k_i$.
-\end{enumerate}
-\end{theorem}
+Here $c$ ranges over the candidates at each window, and a maximum over an empty set on the right is assigned zero.
+\end{proposition}
 
 \begin{proof}
-Each candidate score has the noncentral chi-square law stated above because $P_{c,k,\omega_k}$ is an orthogonal projector and $Z_k$ is isotropic Gaussian after whitening. For each candidate, its threshold-exceedance event is contained in the scanner's threshold-exceedance event. Therefore,
-\[
-\begin{aligned}
-\Pr(S_k > \tau_k \mid \omega_k, \theta)
-&\ge \Pr(\|P_{c,k,\omega_k} Z_k\|^2 > \tau_k \mid \omega_k, \theta)\\
-&= \bar F_{c,k,\omega_k}(\tau_k).
-\end{aligned}
-\]
-Taking the maximum over $c \in \mathcal{C}_k(\omega_k)$ proves \eqref{eq:single_step_bound}. If $\mu_{k,\omega_k} \in \operatorname{im}(X_{c,k,\omega_k})$, then $P_{c,k,\omega_k} \mu_{k,\omega_k} = \mu_{k,\omega_k}$, so $\lambda_{c,k,\omega_k} = \|\mu_{k,\omega_k}\|^2$.
-
-For part~(2), for every $i \in \{1,\dots,s\}$,
-\[
-\{\max_{1 \le j \le s} S_{k_j} > \tau\}
-\supseteq
-\{S_{k_i} > \tau\}.
-\]
-This event inclusion does not require temporal independence across windows. Combining it with \eqref{eq:single_step_bound} and maximizing over $i$ gives \eqref{eq:multi_step_bound}.
+In an orthonormal basis for $\operatorname{im}(X_c)$, the projected residual has $r_c$ independent unit-variance Gaussian coordinates with squared mean norm $\lambda_c$. Its squared norm has the stated noncentral chi-square law. A candidate exceedance implies a scan exceedance in its window, which in turn implies an exceedance over the collection of windows. Taking the largest candidate probability gives both bounds without an independence assumption across windows.
 \end{proof}
 
-\begin{remark}[Scope of the Probability Bound]
-\label{rem:prob_scope}
-Theorem~\ref{thm:prob_D} connects template geometry to scan probability under the following conditions:
-\begin{enumerate}
-    \item The noise is nominal Gaussian, the deployed whitening matrix matches its covariance, and the attack parameter is fixed independently of the noise and key sequence. Covariance mismatch and adaptive attacks require separate analysis.
-    \item Full noncentrality requires a positive-rank candidate whose span contains the true whitened mean. A partially matched candidate retains only the energy projected onto its span. The multi-window bound uses event inclusion only, so it requires no independence assumption across overlapping windows and is conditional on the selected threshold.
-\end{enumerate}
-\end{remark}
+A candidate spanning the whitened onset displacement retains the full noncentrality $\|\mu_k\|^2$. In a sustained window, the same holds if the offset-zero template spans the whitened displacement. The probability bounds use the nominal Gaussian noise model and the attack fixed independently of keys and physical noise in Assumption~\ref{ass:adversary}. In the network study, key generation requires only a transition-row draw, while the receiver applies fixed window whitening and projections into low-dimensional candidate subspaces.

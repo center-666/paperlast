@@ -451,7 +451,7 @@ def write_direction_figure(
     for index, arm in enumerate(("no_repeat", "iid")):
         power = 100 * powers[arm]
         axis.plot(
-            index - 0.16,
+            index,
             power,
             marker="D",
             markersize=5,
@@ -463,15 +463,13 @@ def write_direction_figure(
         )
         axis.annotate(
             f"{power:.2f}%",
-            xy=(index - 0.16, power),
-            xytext=(14, -11 if arm == "no_repeat" else -14),
+            xy=(index, power),
+            xytext=(0, -6),
             textcoords="offset points",
             ha="center",
             va="top",
             fontsize=6.8,
-            color="#111827",
-            bbox={"boxstyle": "round,pad=0.12", "facecolor": "white",
-                  "edgecolor": "#cbd5e1", "linewidth": 0.45, "alpha": 0.96},
+            color="white" if arm == "no_repeat" else "#111827",
         )
 
     axis.set_title("Detection by packet 3")
@@ -619,7 +617,7 @@ def write_attack_mse_ccdf(
     )
     axis.annotate(
         f"No-repeat max = {no_repeat_max:.4f}",
-        xy=(no_repeat_max, 0.32),
+        xy=(no_repeat_max, 1 / expected_paths),
         xytext=(0.12, 0.50),
         textcoords="data",
         arrowprops={"arrowstyle": "->", "color": ARM_COLORS["no_repeat"], "lw": 1.0, "shrinkB": 0},

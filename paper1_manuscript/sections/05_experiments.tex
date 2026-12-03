@@ -2,7 +2,14 @@
 \label{sec:experiments}
 
 \subsection{Network, Schedules, and Evaluation Protocol}
-We compare three four-state schedules on a 50-node network estimating an unstable two-dimensional plant with a common-$G$ estimator. All methods use the same six directed measurement links, physical trajectories, attack inputs, and matched-template detector. The schedules differ in how they select successive rotations. IID draws uniformly from all four rotations. No-repeat excludes the current rotation, and no-opposite excludes its opposite. Both constrained schedules select uniformly among the three admissible successors.
+We first compare three four-state switching policies on a 50-node network estimating an unstable two-dimensional plant with a common-$G$ estimator. All policies use the same six directed measurement links, physical paths, attack inputs, and matched-template detector. Independent switching draws uniformly from all four rotations. No-repeat excludes the current rotation, and no-opposite excludes its opposite. Both constrained policies select uniformly among the three admissible successors.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth,height=2.3in,keepaspectratio]{cumulative_detection_by_direction.pdf}
+\caption{Cumulative per-link detection at $0^\circ$ and $+45^\circ$. The right panel pools all six conditions. Bars show detection by packet three, and diamonds show true-onset template power at packet three.}
+\label{fig:cumulative_detection}
+\end{figure*}
 
 The state and measurement models are
 \[
@@ -14,21 +21,14 @@ A_U=\begin{bmatrix}1.08&0.05\\0.01&1.05\end{bmatrix},\qquad
 w_t\sim\mathcal{N}(0,I_2),\qquad
 \epsilon_{j,t}\sim\mathcal{N}(0,0.5I_2),
 \]
-and $H_j$ is the node-specific diagonal measurement matrix. The attacked links are $1\to0$, $3\to2$, $16\to15$, $31\to17$, $49\to14$, and $34\to17$ among nodes numbered $0$ through $49$. We test three attack directions, $0^\circ$, $-45^\circ$, and $+45^\circ$, at onset times $t_a\in\{50,65\}$, giving six equally weighted conditions. After the input waveform is energy-normalized, its amplitude is scaled by $0.5$, so its squared energy is one quarter of the unit-amplitude value. Within each paired path, all methods share the same physical process and measurement noise, attack waveform, and initial conditions; key randomization follows the coupled sampling design.
+and $H_j$ is the node-specific diagonal measurement matrix. We monitor the six directed links specified by the benchmark topology. We test three attack directions, $0^\circ$, $-45^\circ$, and $+45^\circ$, at onset times $t_a\in\{50,65\}$, giving six equally weighted conditions. After the input waveform is energy-normalized, its amplitude is scaled by $0.5$, so its squared energy is one quarter of the unit-amplitude value. Within each paired path, the policies share the same physical process and measurement noise, attack waveform, and initial conditions; key randomization follows the paired sampling design.
 
-At the evaluated decision times, the receiver uses an eight-packet window. Thus $p=16$, $\operatorname{rank}(O_8)=2$, and the full parity dimension is $p_\perp=14$. For link $j\to i$, the whitened window is $u_{ij,k}=W_jY_{ij,k}$. For each candidate onset offset $\ell\in\{0,\ldots,7\}$, the template block at window index $r$ is zero for $r<\ell$ and equals $M_{j,k-7+r}D_j^{r-\ell}$ for $r\geq\ell$, where $D_j=H_jA_UH_j^{-1}$. The scanner maximizes the matched projection score over these eight candidates. For the first three affected packets, the true onset offsets are $7$, $6$, and $5$; the true-onset template at the third packet has rank two.
+At the evaluated decision times, the receiver uses an eight-measurement window. Thus $p=16$, $\operatorname{rank}(O_8)=2$, and the full parity dimension is $p_\perp=14$. For link $j\to i$, the whitened window is $u_{ij,k}=W_jY_{ij,k}$. For each candidate onset offset $\ell\in\{0,\ldots,7\}$, the template block at window index $r$ is zero for $r<\ell$ and equals $M_{j,k-7+r}D_j^{r-\ell}$ for $r\geq\ell$, where $D_j=H_jA_UH_j^{-1}$. The scanner maximizes the matched projection score over these eight candidate onsets. For the first three affected measurement packets, the true onset offsets are $7$, $6$, and $5$; the true-onset template at the third packet has rank two.
 
-For each schedule and plant model, one threshold is calibrated from the maximum detector score across all six monitored links and monitored times on each healthy calibration trajectory, targeting a pathwise false-alarm rate of $5\%$. An alarm occurs only when the scan statistic strictly exceeds its threshold. The primary detection metric is the fraction of attacked links with at least one alarm by the third affected packet. We average the six link indicators within each path and assign equal weight to the six conditions. Each condition contains $4{,}224$ paired paths, for $25{,}344$ paths per schedule. The $95\%$ interval conditions on the calibrated thresholds and uses $20{,}000$ stratified paired bootstrap replicates of complete batches. The no-opposite schedule serves as an equal-entropy transition ablation.
-
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=\textwidth,height=2.3in,keepaspectratio]{cumulative_detection_by_direction.pdf}
-\caption{Cumulative per-link detection at $0^\circ$ and $+45^\circ$. The right panel pools all six conditions. Bars show detection by packet three, and diamonds show true-onset template power at packet three.}
-\label{fig:cumulative_detection}
-\end{figure*}
+For each policy and plant model, one threshold is calibrated from the maximum detector score across all six monitored links and monitored times on each healthy calibration path, targeting a pathwise false-alarm rate of $5\%$. An alarm occurs only when the scan statistic strictly exceeds its threshold. The primary early-detection metric is the fraction of attacked links with at least one alarm by the third affected measurement packet. We average the six link indicators within each path and assign equal weight to the six conditions. Each condition contains $4{,}224$ paired paths, for $25{,}344$ paths per policy. The $95\%$ interval conditions on the calibrated thresholds and uses $20{,}000$ stratified paired bootstrap replicates of complete batches. The no-opposite policy serves as an equal-switching-entropy transition ablation.
 
 \subsection{Primary Detection Result and Healthy False-Alarm Rates}
-Table~\ref{tab:health_fwer} reports pathwise false-alarm rates on independent healthy validation trajectories. For the unstable model, the rates are $4.614\%$ under no-repeat scheduling and $4.468\%$ under independent scheduling, based on $4{,}096$ paths per method. Their difference is $0.146$ percentage points, and both rates lie within the $4\%$--$6\%$ range around the target. The table also reports the stable-model validation results and the no-opposite schedule.
+Table~\ref{tab:health_fwer} reports pathwise false-alarm rates on independent healthy validation paths. For the unstable model, the rates are $4.614\%$ under no-repeat switching and $4.468\%$ under independent switching, based on $4{,}096$ paths per policy. Their difference is $0.146$ percentage points, and both rates lie within the $4\%$--$6\%$ range around the target. The table also reports the stable-model validation results and the no-opposite policy.
 
 \begin{table}[!t]
 \centering
@@ -37,7 +37,7 @@ Table~\ref{tab:health_fwer} reports pathwise false-alarm rates on independent he
 \input{tables/health_fwer}
 \end{table}
 
-Table~\ref{tab:primary_results} gives the primary comparison. Across the six equally weighted conditions, the causal scanner raises at least one alarm by the third affected packet on $82.428\%$ of attacked links under no-repeat scheduling and $71.979\%$ under independent scheduling. The paired increase is $10.450$ percentage points, with a $95\%$ bootstrap interval of $[10.187,10.716]$ percentage points. All six conditions contribute to this estimate, including the $-45^\circ$ cases, where both schedules reach the detection ceiling.
+Table~\ref{tab:primary_results} gives this benchmark's primary comparison. Across the six equally weighted conditions, the causal scanner raises at least one alarm by the third affected measurement packet on $82.428\%$ of attacked links under no-repeat switching and $71.979\%$ under independent switching. The paired increase is $10.450$ percentage points, with a $95\%$ bootstrap interval of $[10.187,10.716]$ percentage points. All six conditions contribute to this estimate, including the $-45^\circ$ cases, where both policies reach the detection ceiling.
 
 \begin{table}[!t]
 \centering
@@ -46,10 +46,17 @@ Table~\ref{tab:primary_results} gives the primary comparison. Across the six equ
 \input{tables/primary_results}
 \end{table}
 
-The unwhitened margin in Section~\ref{sec:scheduling} concerns two consecutive affected packets. The window at the third affected packet also contains five healthy measurements, which constrain the initial state. At the calibrated thresholds, the mean true-onset template power at that packet is $80.75\%$ for no-repeat scheduling and $69.94\%$ for IID. Figure~\ref{fig:cumulative_detection} places this single-candidate power alongside the observed fraction of links detected by the third packet with the full scan.
+The unwhitened margin in Section~\ref{sec:scheduling} concerns two consecutive affected measurements. The window at the third affected packet also contains five healthy measurements, which constrain the initial state. At the calibrated thresholds, the mean true-onset template power at that packet is $80.75\%$ for no-repeat switching and $69.94\%$ for independent switching. Figure~\ref{fig:cumulative_detection} places this single-candidate power alongside the observed fraction of links detected by the third packet with the full scan.
 
 \subsection{Directional Evolution and Transition Ablation}
-Table~\ref{tab:directional_detection} and Fig.~\ref{fig:cumulative_detection} resolve the cumulative detection rate by direction and packet. At $0^\circ$, both schedules detect about $1.5\%$ of links on the first affected packet; by the second packet, the rates are $36.2\%$ for no-repeat and $28.0\%$ for independent scheduling, and the separation widens by the third. At $-45^\circ$, both schedules detect every link on the first packet, leaving no room for an improvement from later transitions. This progression is consistent with a mechanism that acts on successive rotations rather than on their common one-packet marginal distribution.
+Table~\ref{tab:directional_detection} and Fig.~\ref{fig:cumulative_detection} resolve the cumulative detection rate by direction and measurement packet. At $0^\circ$, both policies detect about $1.5\%$ of links on the first affected packet; by the second packet, the rates are $36.2\%$ for no-repeat and $28.0\%$ for independent switching, and the separation widens by the third. At $-45^\circ$, both policies detect every link on the first packet, leaving no room for an improvement from later transitions. This progression is consistent with a mechanism that acts on successive rotations rather than on their common one-step marginal distribution.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth,height=2.3in,keepaspectratio]{attack_mse_tail_ccdf.pdf}
+\caption{Empirical complementary cumulative distribution of the five-node attack-window MSE. Each curve uses all $25{,}344$ paths for its schedule. The red region marks attack-window MSE values above one; the paired large-loss event also requires a tenfold increase over the same-path reference.}
+\label{fig:attack_mse_tail}
+\end{figure*}
 
 \begin{table}[!t]
 \centering
@@ -58,11 +65,40 @@ Table~\ref{tab:directional_detection} and Fig.~\ref{fig:cumulative_detection} re
 \input{tables/directional_detection}
 \end{table}
 
+The no-opposite policy has the same one-step switching entropy as no-repeat switching because each allows three successors from every state. At the boundary matrix $D=\alpha I_m$, opposite-state transitions give a margin of $2\alpha$, quarter-turn changes give $\sqrt{2}\alpha$, and repetitions give zero. The no-opposite policy excludes opposite-state transitions but retains repetitions. Its three-packet detection rate is $60.371\%$, below both no-repeat and independent switching. This equal-entropy ablation isolates the effect of the allowed transition support.
 
-The no-opposite schedule has the same entropy rate as no-repeat scheduling because each allows three successors from every state. At the boundary matrix $D=\alpha I_m$, opposite-state transitions give a margin of $2\alpha$, quarter-turn changes give $\sqrt{2}\alpha$, and repetitions give zero. The no-opposite policy excludes opposite-state transitions but retains repetitions. Its three-packet detection rate is $60.371\%$, below both no-repeat and independent scheduling. This equal-entropy ablation isolates the effect of the allowed transition support.
+\subsection{Receiver-Aware Transition Confirmation}
+The second design layer changes transition probabilities while retaining the same four rotations and all twelve directed no-repeat transitions. For a sender, the offline calculation enumerates the 36 admissible three-step key sequences, forms their whitened information matrices in unit-energy attack coordinates, and selects a common opposite-transition probability to maximize the weakest sender-direction information subject to an entropy-loss budget and positive probability on every transition. The selected policy assigns probability $p=0.460540$ to the opposite rotation and $(1-p)/2=0.269730$ to each side rotation. Its one-step switching entropy is $1.534963$ bits, compared with $\log_2 3=1.584963$ bits for uniform no-repeat switching; the loss is $0.05$ bits per step. Since all twelve transition probabilities remain positive, the worst-case margin in Theorem~\ref{thm:minimax_margin} is unchanged.
+
+The geometry calculation groups three-step sequences by the number of opposite transitions. At the fixed single-template threshold used for this calculation, the nominal Gaussian exceedance probabilities for zero, one, and two opposite transitions are $q_0=0.7137$, $q_1=0.8700$, and $q_2=0.9331$. Since $q_1>q_0$ and $q_2>q_1$, \eqref{eq:short_sequence_probability} predicts that increasing $p$ improves the average true-onset template power. It predicts an increase from $80.753\%$ at $p=1/3$ to $83.789\%$ at $p=0.460540$. Figure~\ref{fig:switching_entropy_pareto} shows this short-sequence geometry against the corresponding entropy loss. These values are model-based single-template powers, not full-scanner detection rates.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.88\textwidth,height=2.45in,keepaspectratio]{switching_entropy_pareto.pdf}
+\caption{Nominal Gaussian true-onset template power versus one-step switching-entropy loss for the receiver-specific three-step geometry. The marked policy satisfies the $0.05$-bit entropy-loss budget; the plotted power is not the full-scan confirmation metric.}
+\label{fig:switching_entropy_pareto}
+\end{figure*}
+
+We evaluated the selected policy on a separate set of 6,144 paired paths, with 1,024 paths in each of the six direction-onset conditions. Each policy had its own threshold, calibrated from 8,192 healthy paths, and its own false-alarm rate was estimated on 8,192 independent healthy validation paths. Table~\ref{tab:weighted_confirmation} reports the results for this confirmation batch; its path count and thresholds are separate from the first benchmark above. First-packet detection was nearly unchanged, at $34.079\%$ and $34.112\%$. The rates separated by the second packet, $54.017\%$ versus $56.679\%$, and reached $82.614\%$ versus $85.647\%$ by the third. The paired increase in the primary early-detection metric was $3.033$ percentage points, with a $95\%$ interval of $[2.585,3.472]$ percentage points; the complementary miss fraction fell from $17.386\%$ to $14.353\%$. Healthy pathwise false-alarm rates were $5.005\%$ and $5.164\%$.
+
+\begin{table*}[!t]
+\centering
+\caption{Independent Confirmation of Uniform and Weighted No-Repeat Switching}
+\label{tab:weighted_confirmation}
+\input{tables/weighted_confirmation}
+\end{table*}
+
+A deterministic replay of the same confirmation paths applies each calibrated threshold to both schedules and separates candidate-template effects from threshold calibration. The common thresholds are $22.432140$ for the uniform policy and $22.311125$ for the weighted policy. Under a common threshold, the full-scan advantage remains between $2.805$ and $2.846$ percentage points. At the uniform-policy threshold, the true-onset template contributes $+3.082$ percentage points, while detections unique to other onset candidates contribute $-0.214$ points to the between-policy difference; earlier detections retained when the third-step scan misses contribute a further $-0.022$ points. The corresponding components at the weighted-policy threshold are $+2.981$, $-0.163$, and $-0.014$ points. These disjoint components sum to the cumulative full-scan difference and locate the gain primarily in the true-onset template.
+
+\begin{table*}[!t]
+\centering
+\caption{Post-Confirmation Decomposition at Common Thresholds ($\tau_U=22.432140$, $\tau_W=22.311125$)}
+\label{tab:weighted_mechanism}
+\input{tables/weighted_mechanism}
+\end{table*}
 
 \subsection{Sender-Local Signed-Permutation Reference}
-A sender-local adaptation of the signed-permutation codebook and Fibonacci index schedule of Baldoni et al.~\cite{baldoni2021fibonacci} was evaluated at a separate operating point. It uses a six-matrix codebook, a local two-dimensional sender implementation, and the same receiver used with the no-repeat schedule. The local schedule draws $p$ uniformly from $\{1,\ldots,1000\}$ and refreshes it every five packets; it draws $n$ uniformly from $\{0,\ldots,999\}$ at each packet because the original Pendubot example does not specify the support of $n$. These results are not part of the half-amplitude primary comparison.
+A sender-local adaptation of the signed-permutation switching set and Fibonacci index sequence of Baldoni et al.~\cite{baldoni2021fibonacci} was evaluated at a separate operating point. It uses six orthogonal transformations, a local two-dimensional sender implementation, and the same receiver used with the no-repeat policy. The local schedule draws $p$ uniformly from $\{1,\ldots,1000\}$ and refreshes it every five steps; it draws $n$ uniformly from $\{0,\ldots,999\}$ at each step because the original Pendubot example does not specify the support of $n$. These results are not part of either half-amplitude confirmation.
 
 \begin{table}[!t]
 \centering
@@ -70,5 +106,5 @@ A sender-local adaptation of the signed-permutation codebook and Fibonacci index
 \label{tab:baldoni_adaptation}
 \input{tables/baldoni_adaptation}
 \par\smallskip
-\footnotesize Sender-local adaptation of the six-matrix Pendubot codebook and $p$-Fibonacci schedule. The comparison uses $3{,}648$ paths per method and a common receiver.
+\footnotesize Sender-local adaptation of the six-matrix Pendubot switching set and $p$-Fibonacci sequence. The comparison uses $3{,}648$ paths per policy and a common receiver.
 \end{table}

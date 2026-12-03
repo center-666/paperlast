@@ -1,8 +1,6 @@
 \section{System Model and Finite-Window Detectability}
 \label{sec:problem}
 
-This section specifies the sender-specific measurement link, the finite-duration attack family, and the nominal window statistics used by the receiver. The central finite-window question is whether an attack-induced mean displacement has a component outside the set of healthy output trajectories.
-
 \subsection{System Dynamics and Orthogonal Link Encoding}
 Consider a discrete-time linear stochastic system monitored over a directed communication link $e = (j \to i)$:
 \begin{equation}
@@ -18,12 +16,12 @@ To protect transmissions without degrading nominal estimation accuracy, sender $
 \end{equation}
 At each time step $t$, sender $j$ reuses the same key state $M_{j,t}$ across all outgoing edges, while the injection may differ across links. Synchronized decoding therefore recovers every healthy measurement exactly and preserves its norm. The receiver evaluates each decoded measurement with the public plant model and the realized key sequence before passing the decoded measurement and alarm to the downstream estimator.
 
-Figure~\ref{fig:link_architecture} separates the link detector from the estimator that consumes its alarm and decoded measurement. The common-$G$ estimator is the downstream implementation evaluated in Section~\ref{sec:experiments}.
+Figure~\ref{fig:link_architecture} shows the signal flow to the estimator evaluated in Section~\ref{sec:experiments}.
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.96\textwidth]{system_architecture.pdf}
-\caption{Measurement-link architecture. Synchronized four-state rotations encode and decode each measurement packet; the receiver whitens a sliding-window parity residual and scans key-matched attack templates before sending its alarm and decoded measurement to the downstream estimator.}
+\caption{Signal flow on a measurement link. The detector passes the decoded measurement and alarm to the estimator.}
 \label{fig:link_architecture}
 \end{figure*}
 
@@ -46,6 +44,7 @@ H_j A^{t-t_a}B_e\theta, & e\in\mathcal S,\quad t_a\leq t<t_a+d_a,\\
 The maps $\{B_e\}$ accommodate link-specific inputs as well as perturbations driven by a shared virtual state.
 
 \begin{assumption}[Attacker Knowledge and Capabilities]
+\label{ass:adversary}
 The adversary knows the plant matrices $(A,H_j)$ and noise covariances $(Q,R_j^{\mathrm{noise}})$. The synchronized key sequence $M_{j,t}$ is private to the sender and authorized receivers. The adversary may corrupt selected links with finite-duration waveforms as in Definition~\ref{def:model_consistent}. For the probability analysis in Section~\ref{sec:scanner}, the perturbation parameters and timing are fixed before the event independently of the keys and physical noise.
 \end{assumption}
 
@@ -66,7 +65,7 @@ Only the effective attack space $\operatorname{im}(T_{e,I})$ affects the measure
 \begin{equation}
 E_I(\theta) \triangleq \|T_{e,I}\theta\|^2 = \|F_{\omega,e,I}\theta\|^2.
 \end{equation}
-All directional margins below are normalized by $E_I(\theta)$ rather than by $\|\theta\|^2$.
+The finite-window margin uses $E_I(\theta)$ as its energy normalization.
 
 \subsection{Parity Space and Window Whitening}
 Parity-space fault detection eliminates the unknown state by constructing residuals from redundant measurements~\cite{chow1984parity,frank1990diagnosis,hwang2010survey,chen1999diagnosis,ding2013diagnosis}. Here the residual must also account for the temporal covariance introduced by process noise.
@@ -96,84 +95,31 @@ W_L \triangleq \Theta_L^{-1/2} Z_L
 \end{equation}
 satisfies $W_L \Sigma_L W_L^\top = I_{p_\perp}$ and $\ker(W_L) = \operatorname{im}(O_L)$. If an implementation discards any nonredundant parity directions, the detectability conditions below must be re-evaluated using the actual rank and null space of the deployed whitening operator $W_{\mathrm{act}}$.
 
-\subsection{Finite-Window Detectability Conditions}
-Fix a window $I$, link $e$, attack family, covariance $\Sigma_L$, and key schedule $\omega$. For brevity, write $F = F_{\omega,e,I}$ and $W = W_L$. Assuming $k \triangleq \operatorname{rank}(F) > 0$, let $U \in \mathbb{R}^{p \times k}$ be an orthonormal basis of $\operatorname{im}(F)$ and define the energy-normalized whitened margin
+\subsection{Finite-Window Detectability}
+Fix a link, a window, and a key sequence $\omega$. Write $F=F_{\omega,e,I}$ and $W=W_L$. For $\operatorname{rank}(F)>0$, define the whitened residual energy per unit of decoded perturbation energy by
 \begin{equation}
-g(\omega) \triangleq \inf_{F\theta \neq 0} \frac{\|W F \theta\|^2}{\|F \theta\|^2} = \lambda_{\min}(U^\top W^\top W U) \ge 0.
+g(\omega)=\inf_{F\theta\ne0}\frac{\|WF\theta\|^2}{\|F\theta\|^2}.
 \label{eq:g_omega}
 \end{equation}
 
-\begin{theorem}[Finite-Window Positive-Margin Characterization]
-\label{thm:B1}
-Suppose $p_\perp > 0$, $\Theta_L \succ 0$, $\ker(W) = \operatorname{im}(O_L)$, and $\operatorname{rank}(F) > 0$. Then the following four statements are equivalent:
-\begin{enumerate}
-    \item $g(\omega) > 0$;
-    \item $\operatorname{im}(F) \cap \operatorname{im}(O_L) = \{0\}$;
-    \item $\operatorname{rank}([O_L\;\; F]) = \operatorname{rank}(O_L) + \operatorname{rank}(F)$;
-    \item $\ker(W F) = \ker(F)$.
-\end{enumerate}
-A necessary (but not sufficient) dimension condition for $g(\omega) > 0$ is $\operatorname{rank}(F) \le L m_j - \operatorname{rank}(O_L)$. Furthermore, over any finite admissible set $\Omega$ of key schedules,
-\begin{equation}
-\min_{\omega \in \Omega} g(\omega) > 0 \iff \forall \omega \in \Omega,\; \operatorname{im}(F_\omega) \cap \operatorname{im}(O_L) = \{0\}.
-\label{eq:omega_equiv}
-\end{equation}
-\end{theorem}
-
-\begin{proof}
-Since $\ker(W) = \operatorname{im}(O_L)$ and $U$ has orthonormal columns spanning $\operatorname{im}(F)$, $g(\omega) = \lambda_{\min}(U^\top W^\top W U) > 0$ holds if and only if $W U z \neq 0$ for all nonzero $z \in \mathbb{R}^k$, which is equivalent to $\operatorname{im}(F) \cap \ker(W) = \{0\}$, i.e., (2). The subspace identity $\operatorname{dim}(\operatorname{im}(O_L) + \operatorname{im}(F)) = \operatorname{rank}(O_L) + \operatorname{rank}(F) - \operatorname{dim}(\operatorname{im}(O_L) \cap \operatorname{im}(F))$ gives the equivalence of (2) and (3), and implies $\operatorname{rank}(F) \le p - \operatorname{rank}(O_L)$ because $\operatorname{im}(O_L) + \operatorname{im}(F) \subseteq \mathbb{R}^p$. Finally, $\ker(F) \subseteq \ker(WF)$ always holds, and equality holds if and only if $F\theta \in \ker(W) = \operatorname{im}(O_L)$ implies $F\theta = 0$, proving (2) $\Leftrightarrow$ (4). Equivalence \eqref{eq:omega_equiv} follows directly by applying (1) $\Leftrightarrow$ (2) to each $\omega \in \Omega$.
-\end{proof}
-
-Note that $\operatorname{rank}(F) = 0$ corresponds to no active attack input in $I$ rather than a positive margin, and if $p_\perp = 0$ with $\operatorname{rank}(F) > 0$, then $g(\omega) = 0$. Restricting a nonempty schedule set $\Omega$ cannot decrease $\min_{\omega \in \Omega} g(\omega)$, although strict improvement requires a dedicated lower-bound analysis (developed in Section~\ref{sec:scheduling}).
-
-A window that straddles onset or cessation contains unaffected measurements. The observability rank of those measurements gives the following sufficient conditions.
-
-\begin{proposition}[Detectability in Windows Containing Attack Onset or Cessation]
-\label{prop:regimes}
-Under the assumptions of Theorem~\ref{thm:B1} with $\operatorname{rank}(F) > 0$:
-\begin{enumerate}
-    \item \emph{Onset window:} Suppose the first $h$ packets in $I$ ($1 \le h < L$) are healthy, so the top $h m_j$ rows of $F$ vanish. If $\operatorname{rank}(O_h) = \operatorname{rank}(O_L)$, then $g(\omega) > 0$.
-    \item \emph{Cessation transition window:} Suppose the trailing $h$ packets in $I$ ($1 \le h < L$) are healthy, so the bottom $h m_j$ rows of $F$ vanish, and define $O_{\mathrm{tail}} \triangleq \operatorname{col}(H_j A^{L-h}, \dots, H_j A^{L-1})$. If $\operatorname{rank}(O_{\mathrm{tail}}) = \operatorname{rank}(O_L)$, then $g(\omega) > 0$.
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-In the onset regime, let $y = F\theta \in \operatorname{im}(F) \cap \operatorname{im}(O_L)$ so $y = O_L x$ for some $x \in \mathbb{R}^n$. Because the top $h m_j$ entries of $y$ are zero, $O_h x = 0$. Since $\operatorname{rank}(O_h) = \operatorname{rank}(O_L)$ and $\ker(O_L) \subseteq \ker(O_h)$, we have $\ker(O_h) = \ker(O_L)$, whence $y = O_L x = 0$. Theorem~\ref{thm:B1} then yields $g(\omega) > 0$. The cessation case follows identically using $\ker(O_{\mathrm{tail}}) = \ker(O_L)$.
-\end{proof}
-
-\begin{remark}[Onset, Interior, and Cessation Windows]
-\label{rem:regimes}
-The onset condition in Proposition~\ref{prop:regimes} permits locally unobservable states because it requires only $\operatorname{rank}(O_h)=\operatorname{rank}(O_L)$. When $A$ is singular, the corresponding tail rank can be smaller, so a cessation window need not inherit the onset guarantee. A fully active interior window must be checked directly with Theorem~\ref{thm:B1}. For a sustained post-onset window, the offset-zero displacement can be parameterized by the state-mapped input $v_k$:
+\begin{proposition}[Finite-Window Detectability]
+\label{prop:finite_window}
+If $\operatorname{rank}(F)>0$ and $\ker(W)=\operatorname{im}(O_L)$, then
 \begin{equation}
 \begin{aligned}
-\delta Y_{k,\omega}
-&= \operatorname{col}\!\big(R_k H_j v_k,\; R_{k+1} H_j A v_k,\; \dots,\\
-&\hspace{4.0em} R_{k+L-1} H_j A^{L-1} v_k\big),
+g(\omega)>0
+&\iff \operatorname{im}(F)\cap\operatorname{im}(O_L)=\{0\}\\
+&\iff \operatorname{rank}([O_L\;\;F])
+   =\operatorname{rank}(O_L)+\operatorname{rank}(F).
 \end{aligned}
-\label{eq:sustained_template}
 \end{equation}
-which under output closure $H_jA=D_jH_j$ becomes $\operatorname{col}(R_ku_k,R_{k+1}D_ju_k,\dots,R_{k+L-1}D_j^{L-1}u_k)$, where $u_k=H_jv_k$. This parameterization does not assume that the reachable input image is fixed or invertible across consecutive windows.
-\end{remark}
-
-\subsection{Output Closure and a Two-Packet Margin}
-The finite-window criterion does not require a recursion in the measured output. To obtain an explicit scheduling rule, we now consider systems whose noise-free local output is closed under the plant dynamics, including arbitrary state dimensions.
-
-\begin{proposition}[Output Closure and a Two-Packet Whitened Margin]
-\label{prop:closure_2d}
-Let $H \in \mathbb{R}^{2 \times n}$ ($n \ge 2$) have full row rank, and let $A \in \mathbb{R}^{n \times n}$ be arbitrary (possibly singular).
-\begin{enumerate}
-    \item There exists $D \in \mathbb{R}^{2 \times 2}$ satisfying $HA = DH$ if and only if $\ker(H)$ is $A$-invariant; in that case $D$ is unique and given by $D = H A H^\dagger$, where $H^\dagger = H^\top (H H^\top)^{-1}$.
-    \item Suppose further that consecutive encoded-domain perturbations satisfy $a_{t+1} = D a_t$ with $\det(D) > 0$, $\operatorname{tr}(D) > 0$, and $V_2 \triangleq H Q H^\top + R^{\mathrm{noise}} + D R^{\mathrm{noise}} D^\top \succ 0$. For the four-state orthogonal alphabet $\mathcal{R} = \{I_2, J_2, -I_2, -J_2\}$ (where $J_2^\top = -J_2$, $J_2^\top J_2 = I_2$), all $12$ distinct-state maps $N_{ab} = R_b D - D R_a$ ($a \neq b$) are invertible, and
-    \begin{equation}
-    \gamma \triangleq \min_{a \neq b} \lambda_{\min}\!\left(N_{ab}^\top V_2^{-1} N_{ab},\; I_2 + D^\top D\right) > 0
-    \label{eq:gamma_2d}
-    \end{equation}
-    satisfies $(N_{ab} v)^\top V_2^{-1} (N_{ab} v) \ge \gamma(\|v\|^2 + \|Dv\|^2) > 0$ for every nonzero $v \in \mathbb{R}^2$.
-\end{enumerate}
+If the first $h$ packets in the window are unaffected, with $1\le h<L$, then $\operatorname{rank}(O_h)=\operatorname{rank}(O_L)$ suffices for $g(\omega)>0$.
 \end{proposition}
 
 \begin{proof}
-For (1), if $HA = DH$ then $Hx = 0 \Rightarrow HAx = DHx = 0$, so $\ker(H)$ is $A$-invariant; post-multiplying by $H^\dagger$ gives $D = H A H^\dagger$. Conversely, if $A\ker(H) \subseteq \ker(H)$, decomposing any $x \in \mathbb{R}^n$ as $x = H^\dagger H x + (I_n - H^\dagger H)x$ with $(I_n - H^\dagger H)x \in \ker(H)$ yields $HAx = H A H^\dagger H x = DHx$. For (2), every $2 \times 2$ matrix $D$ with $\det(D) > 0$ and $\operatorname{tr}(D) > 0$ has no purely imaginary or zero eigenvalues and satisfies $\det(R_b D - D R_a) > 0$ for all $12$ transitions $a \neq b$: specifically, $\det(\pm 2D) = 4\det(D) > 0$, $\det((qJ_2 - sI_2)D) = \det(D(sI_2 - qJ_2)) = 2\det(D) > 0$, and, for $D=\left[\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right]$, $\det(\pm(J_2 D + D J_2)) = (a+d)^2 + (b-c)^2 > 0$. The last inequality follows from $\operatorname{tr}(D)>0$. Since $V_2 \succ 0$ and $I_2 + D^\top D \succ 0$, each $N_{ab}^\top V_2^{-1} N_{ab}$ is positive definite, so the minimum generalized eigenvalue $\gamma$ in \eqref{eq:gamma_2d} is strictly positive and yields the stated quadratic lower bound.
+The minimum of $\|Wv\|^2$ on the unit sphere of $\operatorname{im}(F)$ exists by compactness. It is positive exactly when $\operatorname{im}(F)$ intersects $\ker(W)$ only at zero. Rank additivity then follows from the dimension formula for the sum of two subspaces. For an unaffected prefix, any $v=O_Lx\in\operatorname{im}(F)$ has $O_hx=0$. Since $\ker(O_L)\subseteq\ker(O_h)$ and the ranks agree, the kernels coincide and $v=0$.
 \end{proof}
 
-Note that full row rank of $H$ alone does not ensure closure; one must check $HA - (HAH^\dagger)H = 0$. Moreover, $\gamma$ in \eqref{eq:gamma_2d} is a worst-case bound over the full output space $\mathbb{R}^2$ (an edge constrained to a proper input subspace may admit a sharper value), and $\det(D) > 0, \operatorname{tr}(D) > 0$ are sufficient rather than claimed necessary.
+After cessation, the same argument applies to the last $h$ block rows, $O_h A^{L-h}$, if their rank equals that of $O_L$. A singular $A$ can lower this rank even when the unaffected prefix would suffice. Fully affected windows lack either unaffected segment and are governed directly by Proposition~\ref{prop:finite_window}.
 
+For a full-row-rank measurement matrix $H$, an output matrix $D$ satisfying $HA=DH$ exists if and only if $\ker(H)$ is $A$-invariant. In that case, $HA(I-H^\dagger H)=0$ and the unique closed output matrix is $D=HAH^\dagger$.
