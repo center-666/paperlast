@@ -1,0 +1,134 @@
+{
+  "replay_errors": {
+    "first_or_second_vs_linear": 8.21779710252768e-13,
+    "four_world_superposition": 4.547473508864641e-13,
+    "all_four_single_step_inputs": 2.2737367544323206e-12,
+    "actual_vs_upstream_post": 1.3642420526593924e-12
+  },
+  "tail_size": [
+    16,
+    16
+  ],
+  "shared_tail": 2,
+  "by_scene": [
+    11,
+    7,
+    0,
+    0,
+    9,
+    3
+  ],
+  "groups": {
+    "all": {
+      "n": 1536,
+      "key": 0.0004548898685464821,
+      "gate": -0.004165337005161054,
+      "delta": -0.0037104471366141817,
+      "W_readmit_paths": 37,
+      "open_worse": 741,
+      "w_rejection_opportunity": 306
+    },
+    "union": {
+      "n": 30,
+      "key": 0.004205339747074946,
+      "gate": -0.01798466279065523,
+      "delta": -0.013779323043578099,
+      "W_readmit_paths": 2,
+      "open_worse": 15,
+      "w_rejection_opportunity": 9
+    },
+    "worse_tail": {
+      "n": 15,
+      "key": 0.034279733683918165,
+      "gate": 0.04772008754671512,
+      "delta": 0.08199982123063072,
+      "W_readmit_paths": 1,
+      "open_worse": 11,
+      "w_rejection_opportunity": 4
+    },
+    "better_tail": {
+      "n": 15,
+      "key": -0.02586905418976827,
+      "gate": -0.08368941312802557,
+      "delta": -0.10955846731778693,
+      "W_readmit_paths": 1,
+      "open_worse": 4,
+      "w_rejection_opportunity": 5
+    },
+    "all_improved": {
+      "n": 553,
+      "key": -0.01181816256975918,
+      "gate": -0.027282204445305307,
+      "delta": -0.03910036701506492,
+      "W_readmit_paths": 23,
+      "open_worse": 220,
+      "w_rejection_opportunity": 154
+    },
+    "all_worsened": {
+      "n": 472,
+      "key": 0.015326599023653015,
+      "gate": 0.018409113174378874,
+      "delta": 0.03373571219803366,
+      "W_readmit_paths": 14,
+      "open_worse": 267,
+      "w_rejection_opportunity": 152
+    },
+    "unchanged": {
+      "n": 511,
+      "key": 0.0,
+      "gate": 3.841231970739174e-14,
+      "delta": 3.840981946504329e-14,
+      "W_readmit_paths": 0,
+      "open_worse": 254,
+      "w_rejection_opportunity": 0
+    }
+  },
+  "pair2": {
+    "all_open": {
+      "episodes": 9216,
+      "U": -0.009101206449069832,
+      "W": -0.013503293281850697,
+      "delta": -0.004402086832780863,
+      "negative_U": 0.6546223958333334,
+      "negative_W": 0.7250434027777778
+    },
+    "U_mask": {
+      "episodes": 4225,
+      "U": -0.0006571979536176138,
+      "W": -0.0011337156775602692,
+      "delta": -0.00047651772394265526,
+      "negative_U": 0.6137278106508876,
+      "negative_W": 0.6736094674556213
+    },
+    "W_mask": {
+      "episodes": 4027,
+      "U": -0.0007261705216453353,
+      "W": -0.0009598634047285848,
+      "delta": -0.00023369288308324948,
+      "negative_U": 0.6240377452197666,
+      "negative_W": 0.6627762602433573
+    },
+    "joint_keep": {
+      "episodes": 3151,
+      "U": -0.0005128517841354688,
+      "W": -0.0007411530447674013,
+      "delta": -0.0002283012606319324,
+      "negative_U": 0.5988575055537925,
+      "negative_W": 0.6261504284354173
+    }
+  },
+  "factor_ci": [
+    [
+      -0.0005465709659311077,
+      0.00148983035154187
+    ],
+    [
+      -0.005325135149248167,
+      -0.0030309475889911427
+    ]
+  ],
+  "prefix_readmissions_all_W": 1,
+  "prefix_readmissions_worse_tail_W": 0,
+  "input_hash": "a351607484199526423850918af62317e45b3270af603295def3452cd873b012",
+  "geometry_hash": "b18ad31d3b4acb14a41d745987fff8d7da4a654cdfabf69762a13d5c93d7b0cf"
+}

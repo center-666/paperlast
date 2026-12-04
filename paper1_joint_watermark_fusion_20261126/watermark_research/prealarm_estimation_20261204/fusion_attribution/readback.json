@@ -1,0 +1,159 @@
+{
+  "cross_term_delta": {
+    "0": {
+      "n": 9216,
+      "delta": -0.004402086832780919,
+      "ci": [
+        -0.004780594919317924,
+        -0.004044871942406812
+      ]
+    },
+    "3": {
+      "n": 3151,
+      "delta": -0.00022830126063162003,
+      "ci": [
+        -0.000275444134947139,
+        -0.00017965792088041864
+      ]
+    }
+  },
+  "worse_tail_peak_counterfactuals": [
+    {
+      "scene": 0,
+      "path": 8,
+      "step": 2,
+      "helpful": true,
+      "W_kept": true,
+      "W_readmit": false,
+      "best_single_flip_benefit": 0.02903682729040826
+    },
+    {
+      "scene": 0,
+      "path": 45,
+      "step": 2,
+      "helpful": true,
+      "W_kept": true,
+      "W_readmit": false,
+      "best_single_flip_benefit": 0.028754864868419643
+    },
+    {
+      "scene": 0,
+      "path": 76,
+      "step": 2,
+      "helpful": true,
+      "W_kept": true,
+      "W_readmit": false,
+      "best_single_flip_benefit": 0.03739657527565899
+    },
+    {
+      "scene": 0,
+      "path": 243,
+      "step": 1,
+      "helpful": false,
+      "W_kept": null,
+      "W_readmit": null,
+      "best_single_flip_benefit": null
+    },
+    {
+      "scene": 0,
+      "path": 253,
+      "step": 3,
+      "helpful": true,
+      "W_kept": true,
+      "W_readmit": false,
+      "best_single_flip_benefit": 0.04003669845861686
+    },
+    {
+      "scene": 1,
+      "path": 106,
+      "step": 2,
+      "helpful": true,
+      "W_kept": true,
+      "W_readmit": false,
+      "best_single_flip_benefit": 0.04122248459106051
+    },
+    {
+      "scene": 1,
+      "path": 154,
+      "step": 4,
+      "helpful": true,
+      "W_kept": true,
+      "W_readmit": false,
+      "best_single_flip_benefit": 0.006445586957952082
+    },
+    {
+      "scene": 1,
+      "path": 188,
+      "step": 3,
+      "helpful": true,
+      "W_kept": true,
+      "W_readmit": false,
+      "best_single_flip_benefit": 0.04187920158986613
+    },
+    {
+      "scene": 1,
+      "path": 233,
+      "step": 2,
+      "helpful": true,
+      "W_kept": true,
+      "W_readmit": false,
+      "best_single_flip_benefit": 0.027661408164378117
+    },
+    {
+      "scene": 4,
+      "path": 57,
+      "step": 2,
+      "helpful": false,
+      "W_kept": null,
+      "W_readmit": null,
+      "best_single_flip_benefit": null
+    },
+    {
+      "scene": 4,
+      "path": 112,
+      "step": 3,
+      "helpful": true,
+      "W_kept": true,
+      "W_readmit": false,
+      "best_single_flip_benefit": 0.04717135891703507
+    },
+    {
+      "scene": 4,
+      "path": 171,
+      "step": 1,
+      "helpful": false,
+      "W_kept": null,
+      "W_readmit": null,
+      "best_single_flip_benefit": null
+    },
+    {
+      "scene": 4,
+      "path": 254,
+      "step": 2,
+      "helpful": true,
+      "W_kept": true,
+      "W_readmit": false,
+      "best_single_flip_benefit": 0.02434308694198861
+    },
+    {
+      "scene": 5,
+      "path": 35,
+      "step": 4,
+      "helpful": true,
+      "W_kept": true,
+      "W_readmit": false,
+      "best_single_flip_benefit": 0.04798476618978158
+    },
+    {
+      "scene": 5,
+      "path": 154,
+      "step": 3,
+      "helpful": true,
+      "W_kept": true,
+      "W_readmit": false,
+      "best_single_flip_benefit": 0.005957725020166588
+    }
+  ],
+  "healthy_mean_cost_verified": 6,
+  "max_controlled_reconstruction_error": 4.547473508864641e-13
+}
