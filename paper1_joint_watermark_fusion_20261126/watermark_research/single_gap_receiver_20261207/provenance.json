@@ -1,0 +1,74 @@
+{
+  "historical_commit": "1a208cfd4c2aaefa36898bc2d4e89fe6cd3e6135",
+  "backend_commit": "b5d2bb9db633dc30a607a493ff4964fc30b9f5c3",
+  "array_source_geometry": "b18ad31d3b4acb14a41d745987fff8d7da4a654cdfabf69762a13d5c93d7b0cf",
+  "source_functions": {
+    "physical_paths": {
+      "file": "run_common_g_50.py",
+      "file_sha256": "22ea30c33321da57aac0bf56b987221b529fc5020ada74b6cc789615f42d096c",
+      "function_sha256": "63c2f1a5b7cae81dfa84ac5f7477010833ca20599251cf23765407612e389b86"
+    },
+    "sample_codes": {
+      "file": "run_angle_development.py",
+      "file_sha256": "f1c8cba4b46f98b7cc38d7f6a8d6c75041371f7b60802e85873a1a4503e1aed4",
+      "function_sha256": "d68f8b94377141f7fbe932ba706e112f7a6afbfcfd2cc6f3a914aa87e238d71b"
+    },
+    "kernel": {
+      "file": "online_scores.py",
+      "file_sha256": "3abdeef8251eba553566e1f2beac0c97d3c0260dbeb9b329cdde638f193f15db",
+      "function_sha256": "6d4ab53732dfe5ba2aad53dbeee4e0487fc9e38114ae01e0298836ec68c3818b"
+    },
+    "matched": {
+      "file": "online_scores.py",
+      "file_sha256": "3abdeef8251eba553566e1f2beac0c97d3c0260dbeb9b329cdde638f193f15db",
+      "function_sha256": "85168365fa970b83e72d935779c0f5656bf9a384cbb61d09a805db8b8727cd26"
+    },
+    "mv": {
+      "file": "receiver.py",
+      "file_sha256": "18f5c7f0ddde6272662d8ffcb00fc45bd14eee889b393a643160c48d0bc146d4",
+      "function_sha256": "b137509f076818679dab9d27d6be7e7cb79891c25fcec7a84bed761b7d40df74"
+    },
+    "design": {
+      "file": "receiver.py",
+      "file_sha256": "18f5c7f0ddde6272662d8ffcb00fc45bd14eee889b393a643160c48d0bc146d4",
+      "function_sha256": "79beda82ed50dc4dea110534eb09355dd47b3d9b9fc0c5e6d1525b174c8ec7cd"
+    },
+    "forecast": {
+      "file": "receiver.py",
+      "file_sha256": "18f5c7f0ddde6272662d8ffcb00fc45bd14eee889b393a643160c48d0bc146d4",
+      "function_sha256": "5ef3365b070e11bc60d9b77cfd49d42edea526150437fee2d197c6e404e6e738"
+    },
+    "scalar": {
+      "file": "projection.py",
+      "file_sha256": "5375cb04d0b69f886448af1880be4d4a8245e7fc166bd19d8f25015a0608dc4d",
+      "function_sha256": "9bf492c4cd8c48e8b9986c946d39b1982a764b275b06d794dfe91469ca638b75"
+    },
+    "perpendicular": {
+      "file": "projection.py",
+      "file_sha256": "5375cb04d0b69f886448af1880be4d4a8245e7fc166bd19d8f25015a0608dc4d",
+      "function_sha256": "c956e5eaabb43669da028d61b7039af0802dbbb954e06d5f279c7f7141387f3f"
+    },
+    "setup": {
+      "file": "projection.py",
+      "file_sha256": "5375cb04d0b69f886448af1880be4d4a8245e7fc166bd19d8f25015a0608dc4d",
+      "function_sha256": "a6a73f08222dc903eda44336c5fed3ceff3ed773100c89c674b3a03837868895"
+    },
+    "run": {
+      "file": "projection.py",
+      "file_sha256": "5375cb04d0b69f886448af1880be4d4a8245e7fc166bd19d8f25015a0608dc4d",
+      "function_sha256": "c623926d183cc900ed6f63135732758987f2a9f5a4b37d6cd6abca1e746703ef"
+    }
+  },
+  "inputs": {
+    "ANGLE_POLICIES.json": "0dd0324baccdfdee6648ea59876005dad18c249eb4c0bb9eab6f96a05b08b620",
+    "dropout_paths.csv": "66e45535dd0e6b0dde3d2c07c73556520063363e617f3963ecc649fb661aa0ca",
+    "FINAL_CLOSURE_RECEIPT.json": "339faa8a6b2720e13e4833fef2678d77dcd3a8e967048f8775c2f0eac0312ce4",
+    "frozen_arrays.npz": "f8063875129755302b275a70312357dc45aa47f71e6d2da4bf357152daee0b1e",
+    "FROZEN_GEOMETRY.npz": "b18ad31d3b4acb14a41d745987fff8d7da4a654cdfabf69762a13d5c93d7b0cf",
+    "geometry.csv": "7f79b71e409702f08f921a1d080d4e9ade0760caad4fdf1e4ebee653d09d7bac",
+    "historical_paths.csv": "58ee5557753f683a0438cb88b0e6d604be7b446ad8ac7cb9979ac3e79fdf9597",
+    "projection.c": "7e4dda8c4f218873dfb6cc843d16af828d0d6946de119f8aaa57031ca9826f2b"
+  },
+  "protocol_sha256": "87915e92ff5298aaac61e39501356eca5ab8734459579455a43fc9995b666b39",
+  "historical_opportunity_commit": "1a208cfd4c2aaefa36898bc2d4e89fe6cd3e6135"
+}

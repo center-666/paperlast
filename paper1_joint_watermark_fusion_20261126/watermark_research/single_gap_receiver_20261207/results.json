@@ -1,0 +1,313 @@
+{
+  "experiment": "single-gap timestamp-aware W5 receiver",
+  "frozen_W5_commit": "1a208cfd4c2aaefa36898bc2d4e89fe6cd3e6135",
+  "prior_opportunity_commit": "1a208cfd4c2aaefa36898bc2d4e89fe6cd3e6135",
+  "frozen_backend_commit": "b5d2bb9db633dc30a607a493ff4964fc30b9f5c3",
+  "protocol": {
+    "seed_root": [
+      20261207,
+      743019,
+      8291
+    ],
+    "roles": {
+      "calibration": 10,
+      "healthy_evaluation": 20,
+      "attack_development": 30,
+      "attack_confirmation": 40,
+      "parity": 90
+    },
+    "batch_size": 32,
+    "calibration_paths": 2048,
+    "healthy_evaluation_paths": 2048,
+    "development_paths_per_scene": 128,
+    "confirmation_paths_per_scene": 512,
+    "attack_angles_deg": [
+      0,
+      -45,
+      45
+    ],
+    "onsets": [
+      50,
+      65
+    ],
+    "dropout_rates": [
+      0,
+      0.05,
+      0.1
+    ],
+    "alarm_fwer_target": 0.05,
+    "frozen_threshold": 22.420484007803218,
+    "protection_fraction": 0.4,
+    "rho_max": 4,
+    "scalar_nis_max": 3.841,
+    "primary_endpoints": [
+      "first3_cumulative_edge_detection",
+      "first4_five_receiver_mse"
+    ],
+    "calibration": "one healthy path maximum over all 150 physical ticks and all six monitored edges; order ceil((n+1)*0.95), by rate and scanner",
+    "deployment_reference": "fixed W5 alarm threshold for both arms",
+    "history": "same in both arms: current present and protected, previous alarm on a complete previous eight-slot history, winning length >=2, rank two, nonzero direction, rho<=4; same scalar NIS gate",
+    "startup": "d=0 uses original W5 startup at k=5,6,7; d>0 uses closure complete-window rule k>=7; single-gap scoring starts at k=7 when current is received and one of eight physical slots is missing; windows use the seven timestamped arrivals; k=7 has no pre-onset estimator effect",
+    "bootstrap_replicates": 5000,
+    "bootstrap_seed": 2026120708
+  },
+  "pinned_source_provenance": {
+    "historical_commit": "1a208cfd4c2aaefa36898bc2d4e89fe6cd3e6135",
+    "backend_commit": "b5d2bb9db633dc30a607a493ff4964fc30b9f5c3",
+    "array_source_geometry": "b18ad31d3b4acb14a41d745987fff8d7da4a654cdfabf69762a13d5c93d7b0cf",
+    "source_functions": {
+      "physical_paths": {
+        "file": "run_common_g_50.py",
+        "file_sha256": "22ea30c33321da57aac0bf56b987221b529fc5020ada74b6cc789615f42d096c",
+        "function_sha256": "63c2f1a5b7cae81dfa84ac5f7477010833ca20599251cf23765407612e389b86"
+      },
+      "sample_codes": {
+        "file": "run_angle_development.py",
+        "file_sha256": "f1c8cba4b46f98b7cc38d7f6a8d6c75041371f7b60802e85873a1a4503e1aed4",
+        "function_sha256": "d68f8b94377141f7fbe932ba706e112f7a6afbfcfd2cc6f3a914aa87e238d71b"
+      },
+      "kernel": {
+        "file": "online_scores.py",
+        "file_sha256": "3abdeef8251eba553566e1f2beac0c97d3c0260dbeb9b329cdde638f193f15db",
+        "function_sha256": "6d4ab53732dfe5ba2aad53dbeee4e0487fc9e38114ae01e0298836ec68c3818b"
+      },
+      "matched": {
+        "file": "online_scores.py",
+        "file_sha256": "3abdeef8251eba553566e1f2beac0c97d3c0260dbeb9b329cdde638f193f15db",
+        "function_sha256": "85168365fa970b83e72d935779c0f5656bf9a384cbb61d09a805db8b8727cd26"
+      },
+      "mv": {
+        "file": "receiver.py",
+        "file_sha256": "18f5c7f0ddde6272662d8ffcb00fc45bd14eee889b393a643160c48d0bc146d4",
+        "function_sha256": "b137509f076818679dab9d27d6be7e7cb79891c25fcec7a84bed761b7d40df74"
+      },
+      "design": {
+        "file": "receiver.py",
+        "file_sha256": "18f5c7f0ddde6272662d8ffcb00fc45bd14eee889b393a643160c48d0bc146d4",
+        "function_sha256": "79beda82ed50dc4dea110534eb09355dd47b3d9b9fc0c5e6d1525b174c8ec7cd"
+      },
+      "forecast": {
+        "file": "receiver.py",
+        "file_sha256": "18f5c7f0ddde6272662d8ffcb00fc45bd14eee889b393a643160c48d0bc146d4",
+        "function_sha256": "5ef3365b070e11bc60d9b77cfd49d42edea526150437fee2d197c6e404e6e738"
+      },
+      "scalar": {
+        "file": "projection.py",
+        "file_sha256": "5375cb04d0b69f886448af1880be4d4a8245e7fc166bd19d8f25015a0608dc4d",
+        "function_sha256": "9bf492c4cd8c48e8b9986c946d39b1982a764b275b06d794dfe91469ca638b75"
+      },
+      "perpendicular": {
+        "file": "projection.py",
+        "file_sha256": "5375cb04d0b69f886448af1880be4d4a8245e7fc166bd19d8f25015a0608dc4d",
+        "function_sha256": "c956e5eaabb43669da028d61b7039af0802dbbb954e06d5f279c7f7141387f3f"
+      },
+      "setup": {
+        "file": "projection.py",
+        "file_sha256": "5375cb04d0b69f886448af1880be4d4a8245e7fc166bd19d8f25015a0608dc4d",
+        "function_sha256": "a6a73f08222dc903eda44336c5fed3ceff3ed773100c89c674b3a03837868895"
+      },
+      "run": {
+        "file": "projection.py",
+        "file_sha256": "5375cb04d0b69f886448af1880be4d4a8245e7fc166bd19d8f25015a0608dc4d",
+        "function_sha256": "c623926d183cc900ed6f63135732758987f2a9f5a4b37d6cd6abca1e746703ef"
+      }
+    },
+    "inputs": {
+      "ANGLE_POLICIES.json": "0dd0324baccdfdee6648ea59876005dad18c249eb4c0bb9eab6f96a05b08b620",
+      "dropout_paths.csv": "66e45535dd0e6b0dde3d2c07c73556520063363e617f3963ecc649fb661aa0ca",
+      "FINAL_CLOSURE_RECEIPT.json": "339faa8a6b2720e13e4833fef2678d77dcd3a8e967048f8775c2f0eac0312ce4",
+      "frozen_arrays.npz": "f8063875129755302b275a70312357dc45aa47f71e6d2da4bf357152daee0b1e",
+      "FROZEN_GEOMETRY.npz": "b18ad31d3b4acb14a41d745987fff8d7da4a654cdfabf69762a13d5c93d7b0cf",
+      "geometry.csv": "7f79b71e409702f08f921a1d080d4e9ade0760caad4fdf1e4ebee653d09d7bac",
+      "historical_paths.csv": "58ee5557753f683a0438cb88b0e6d604be7b446ad8ac7cb9979ac3e79fdf9597",
+      "projection.c": "7e4dda8c4f218873dfb6cc843d16af828d0d6946de119f8aaa57031ca9826f2b"
+    },
+    "protocol_sha256": "87915e92ff5298aaac61e39501356eca5ab8734459579455a43fc9995b666b39",
+    "historical_opportunity_commit": "1a208cfd4c2aaefa36898bc2d4e89fe6cd3e6135"
+  },
+  "parity": {
+    "shared_complete_max_error": 0.0,
+    "all_complete_array_elements": 11904,
+    "reconstructed_complete_windows": 10368,
+    "independently_rebuilt_complete_error": 2.177102942368947e-11,
+    "gap_svd_oracle_error": 8.526512829121202e-14
+  },
+  "sample_counts": {
+    "healthy_calibration_paths_per_rate_arm": 2048,
+    "healthy_holdout_paths_per_rate_arm": 2048,
+    "attack_development_paths": 768,
+    "attack_confirmation_paths_per_rate_arm": 3072
+  },
+  "heldout_FWER": {
+    "0.0:full": {
+      "n": 2048.0,
+      "mean": 0.05322265625,
+      "low95": 0.04431027425758888,
+      "high95": 0.06380795186900405
+    },
+    "0.0:single_gap": {
+      "n": 2048.0,
+      "mean": 0.05322265625,
+      "low95": 0.04431027425758888,
+      "high95": 0.06380795186900405
+    },
+    "0.05:full": {
+      "n": 2048.0,
+      "mean": 0.046875,
+      "low95": 0.03853827891729546,
+      "high95": 0.05690840288104142
+    },
+    "0.05:single_gap": {
+      "n": 2048.0,
+      "mean": 0.05078125,
+      "low95": 0.042085396335995506,
+      "high95": 0.06115915889511432
+    },
+    "0.1:full": {
+      "n": 2048.0,
+      "mean": 0.05078125,
+      "low95": 0.042085396335995506,
+      "high95": 0.06115915889511432
+    },
+    "0.1:single_gap": {
+      "n": 2048.0,
+      "mean": 0.05419921875,
+      "low95": 0.04520182191577233,
+      "high95": 0.06486587256901383
+    }
+  },
+  "thresholds": {
+    "0:full": 22.219352070180882,
+    "0:single_gap": 22.219352070180882,
+    "0.05:full": 21.489269770195055,
+    "0.05:single_gap": 22.014044562287957,
+    "0.1:full": 20.568808281863856,
+    "0.1:single_gap": 21.50794253829542
+  },
+  "confirmation_contrasts": {
+    "0.05:edge_pod": {
+      "estimate": 0.17686631944444445,
+      "low95": 0.17106119791666669,
+      "high95": 0.18261718750000003
+    },
+    "0.05:mse4": {
+      "estimate": -0.13939352716569942,
+      "low95": -0.14565786674321296,
+      "high95": -0.1331463022137728
+    },
+    "0.05:mse12": {
+      "estimate": -0.2324411385887659,
+      "low95": -0.24001349731063698,
+      "high95": -0.22508303636383503
+    },
+    "0.05:node0": {
+      "estimate": -0.4504283455929494,
+      "low95": -0.47843345639944,
+      "high95": -0.42287513552147227
+    },
+    "0.1:edge_pod": {
+      "estimate": 0.2662217881944444,
+      "low95": 0.259765625,
+      "high95": 0.2728407118055556
+    },
+    "0.1:mse4": {
+      "estimate": -0.19251612225908968,
+      "low95": -0.199404611853792,
+      "high95": -0.18564655594425672
+    },
+    "0.1:mse12": {
+      "estimate": -0.3165397251903141,
+      "low95": -0.3233772495837876,
+      "high95": -0.30939662478314933
+    },
+    "0.1:node0": {
+      "estimate": -0.63966577668483,
+      "low95": -0.6659503390862977,
+      "high95": -0.6117241059172388
+    }
+  },
+  "historical_coverage": [
+    {
+      "rate": 0.05,
+      "all_edge_paths": 18432,
+      "lost_no_opportunity": 4258,
+      "covered": 3706,
+      "fraction_all": 0.20106336805555555,
+      "fraction_target": 0.8703616721465477
+    },
+    {
+      "rate": 0.1,
+      "all_edge_paths": 18432,
+      "lost_no_opportunity": 7564,
+      "covered": 5521,
+      "fraction_all": 0.2995334201388889,
+      "fraction_target": 0.7299048122686409
+    }
+  ],
+  "geometry": {
+    "rows": 384,
+    "gap_lambda_min": 0.17506225704013872
+  },
+  "csv_rows": {
+    "attack_confirmation.csv": 36864,
+    "attack_development.csv": 9216,
+    "coverage.csv": 2,
+    "coverage_by_lag.csv": 14,
+    "detection_changes.csv": 36,
+    "dropout_opportunity_paths.csv": 9216,
+    "dropout_opportunity_summary.csv": 270,
+    "endpoint_summary.csv": 48,
+    "endpoint_words.csv": 1008,
+    "geometry_summary.csv": 384,
+    "healthy_calibration_maxima.csv": 12288,
+    "healthy_evaluation.csv": 24576,
+    "onset_contrasts.csv": 264,
+    "paired_contrasts.csv": 324,
+    "scene_means.csv": 156,
+    "summary.csv": 576,
+    "thresholds.csv": 6
+  },
+  "artifact_files": {
+    "attack_confirmation.csv": "529557cf2581cdcc7e018ba41c089e6f253155c3049dc24973b2ba255847582a",
+    "attack_development.csv": "119fdb632aa4254bd82f9b00b6dc05c6187d907028f7cce01a45613027718387",
+    "coverage.csv": "eb1635b5c34b206df142a35ce8216a0201b40257c03fa1f6014d36522b015fa4",
+    "coverage.py": "cbeac1f9aa4bd8bd63a5cafdf70b073660057bd02c8ddae95d388e2ad9af2359",
+    "coverage_by_lag.csv": "82fad6b662feb062fb5efae36ffef8b95e34320d4439135deab31e573add270c",
+    "detection_changes.csv": "88b8d07db87c4fe2391d0cd7198d21d625146c2ab128cb887946a7da76b743e9",
+    "dropout_opportunity_paths.csv": "58ee5557753f683a0438cb88b0e6d604be7b446ad8ac7cb9979ac3e79fdf9597",
+    "dropout_opportunity_summary.csv": "6683029cda8a01f07a32c93d9aca399259515c61f7038c4e5d2009df4d68cba5",
+    "endpoint_summary.csv": "ec68c1b42c0522c4bc281bb7124d2c4810523f9ad5f6e4888d9206f201357b04",
+    "endpoint_words.csv": "1e9c18107e8dd4bad2319b0e9d5fd9cb404e94306163f3e561381a084ba8fd90",
+    "experiment.py": "1f6960dc3ddbdb4d57007cd4dd1bbf2f3152bca9c5fc05b672f85c66e747454e",
+    "frozen.py": "0bf5332d45bdc594eb7336bd2f9f1d6c28f80d09428c22c7338098694a8e8584",
+    "geometry_spectra.npz": "2340bf56a7fa1df4181ea399ac1718a4df202a960801585da06931b34335fc54",
+    "geometry_summary.csv": "05d9890e668d54ad77537dcf9c57cc713ab975d775f31219801b6dda3fd8c141",
+    "healthy_calibration_maxima.csv": "7948a8cdc0ce4b08f3db562534ebcc46bdbf109838f6e524d3c73bd88aa1ede5",
+    "healthy_evaluation.csv": "8153fd1a043f1d46d76304232a5f92ad904da47ee8adbac6f87e8e0746f505ac",
+    "historical_endpoint_results.json": "01982d6fcd2804b6aecddd2272c6c0776f0243093e98aae0fe8ea23e0b08c798",
+    "inputs/ANGLE_POLICIES.json": "0dd0324baccdfdee6648ea59876005dad18c249eb4c0bb9eab6f96a05b08b620",
+    "inputs/dropout_paths.csv": "66e45535dd0e6b0dde3d2c07c73556520063363e617f3963ecc649fb661aa0ca",
+    "inputs/FINAL_CLOSURE_RECEIPT.json": "339faa8a6b2720e13e4833fef2678d77dcd3a8e967048f8775c2f0eac0312ce4",
+    "inputs/frozen_arrays.npz": "f8063875129755302b275a70312357dc45aa47f71e6d2da4bf357152daee0b1e",
+    "inputs/FROZEN_GEOMETRY.npz": "b18ad31d3b4acb14a41d745987fff8d7da4a654cdfabf69762a13d5c93d7b0cf",
+    "inputs/geometry.csv": "7f79b71e409702f08f921a1d080d4e9ade0760caad4fdf1e4ebee653d09d7bac",
+    "inputs/historical_paths.csv": "58ee5557753f683a0438cb88b0e6d604be7b446ad8ac7cb9979ac3e79fdf9597",
+    "inputs/projection.c": "7e4dda8c4f218873dfb6cc843d16af828d0d6946de119f8aaa57031ca9826f2b",
+    "make_receipt.py": "18ab40ea4a58ec28a617bec55fdd01a55b0cc95cbbb19337ef27fb241bea46e1",
+    "onset_contrasts.csv": "685f2d1aa1c152c1e7df08338a81e254071f67a6164adcbaf1aeeedfdbbef4b5",
+    "package.py": "5b75c0a1372deb044923ee1a019b6bcf9def37e410912ef6c3fbcdc18e736b25",
+    "paired_contrasts.csv": "e0b66e11923f46a5916752c5c2b7a5612fb392bbbf9d8d39f1289dfed02f5da9",
+    "parity.json": "feddb73caaaf05e0352b21304ff8015dab342eb253eda5f9af9d1b5259c06731",
+    "protocol.json": "87915e92ff5298aaac61e39501356eca5ab8734459579455a43fc9995b666b39",
+    "provenance.json": "f39b1a51b50e6df21c6b9570fc224babb7e5fc908c9eea52de8845c91c5a331f",
+    "README.md": "363ebc497083f9c257198593a11f567c4976b2ba9e00c98777279ecf760ded4f",
+    "readout.json": "f18077c03658e8abfde46a3edd8529fa00eaed3370a9155c14269ca1daff0757",
+    "replay_first_three.py": "c16915885f6bcba41bf102e44e6ac89515a41d113a56e3f35cac1182985b91e2",
+    "run_validation.py": "84826b6fc5d9fdbeaf49068779e64ec5a5926d8f0bf314a31254b839b44a4d97",
+    "scanner.py": "507ccf2137192edfda5108c2feda238a4a87134d10dea86c7791ce5a8ac06c25",
+    "scene_means.csv": "f68f03214f5c3d0970c3ae967d566cec972bb14d55a6ff435d306f8512db492e",
+    "summarize.py": "c4ad1c769b72e12edd9e0d796ba046fe91063d89d1b0ee5544d4beed78bbe895",
+    "summary.csv": "88f490b64eb216abd4faa4150c4f2bc7fcc899bfe538ad1b89e540e554aa0699",
+    "thresholds.csv": "c4deaa5b699dc6ac8776ecb114291543b32776dfc2acf255743b0927456c268e"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "screening_commit": "ef601ced7e99b236c7a35cef38820216e16e7c65",
+  "frozen_backend_commit": "b5d2bb9db633dc30a607a493ff4964fc30b9f5c3",
+  "frozen_rule": {
+    "opposite_probability": 0.4605400092554434,
+    "alarm": 22.420484007803218,
+    "protection_ratio": 0.4,
+    "scalar_gate": 3.841,
+    "rho_max": 4.0,
+    "minimum_template_length": 2
+  },
+  "evaluated_path_manifest": "locked_inputs.json",
+  "no_core_source_mutations": true,
+  "inputs": {
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\prealarm_estimation_20261204\\directional_confirmation_20261205\\locked_inputs.json": "ecd52357c1451bf451a197cff8dcdd764e175a5ece4f509112d15a227c145304",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\prealarm_estimation_20261204\\directional_confirmation_20261205\\new_paths.npz": "708760074f3e6d3d4fce56056eaa6b28a310f6c1463f36ce44b16bdba80161ca",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\prealarm_estimation_20261204\\directional_confirmation_20261205\\run_receipt.json": "afcd170ce474233ce10e3dd51290bd6d02d6fb1c11a39adc742910115d521c7c",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\prealarm_estimation_20261204\\soft_fusion\\split.csv": "6e21a01aa3667e10c6cceb4106e8dd71afdeee53bf48dabcdd32009cf42c4d6e",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\prealarm_estimation_20261204\\development_records.npz": "a351607484199526423850918af62317e45b3270af603295def3452cd873b012",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\prealarm_estimation_20261204\\directional_fusion\\projection.py": "5375cb04d0b69f886448af1880be4d4a8245e7fc166bd19d8f25015a0608dc4d",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\prealarm_estimation_20261204\\compensation_deepening\\receiver.py": "18f5c7f0ddde6272662d8ffcb00fc45bd14eee889b393a643160c48d0bc146d4",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_watermark_early_detection_20261125\\comparators\\projection.c": "7e4dda8c4f218873dfb6cc843d16af828d0d6946de119f8aaa57031ca9826f2b"
+  },
+  "outputs": {
+    "arm_means.py": "f2f3a49fdfb569c4aeb1cc68d766334127049c1848fe08dfcb5c63a0bc3f853f",
+    "arm_mean_intervals.csv": "4568d20776bb96eb5d34b6549c1e5dc960d41f491219c58d72185dc2a8aea7e5",
+    "codebook_modelmatched_paths.csv": "b1e081a68ed2453a5ee7fcbde4b8d9c294cfc16166edfb36113d8625fc95a30f",
+    "codebook_modelmatched_paths.py": "5f9d21ea568e1752301bf29a3e777698823996434e973a8fb86ac1a0afb5b68e",
+    "codebook_modelmatched_summary.csv": "084fee510e4645c89d348812e494023006d3ba63aaf4fc47ad3882023afde949",
+    "codebook_paired_paths.csv": "a626d9f503d25c674061c1c019e6763e71b949c31173af0e9ace0760e7ce5af6",
+    "codebook_paths.py": "33bc2c9bb303671510dacfdc57326b1094d5d28d644c14e475bc76e4690f0775",
+    "codebook_summary.csv": "d8f1cd70906555da5d4d8777381e12de2c9c16d57991b54bdad2cf66b4394d7d",
+    "dropout.py": "76eba9e7bf6371c0ca2d6916ba4cca827e412a7eaf685d21e7bec7cdc4fcee71",
+    "dropout_paths.csv": "66e45535dd0e6b0dde3d2c07c73556520063363e617f3963ecc649fb661aa0ca",
+    "FINAL_CLOSURE_REPORT_ZH.md": "16890c29d2947f8ea89a7b6236bd305c368d8e702a04db41adb7c5315c1eef46",
+    "FINAL_CLOSURE_SUMMARY.csv": "c9e587d27cb36c848ca9e1c0294b6a09e8603eee7a331a1dd5c98a5dc736bd7a",
+    "final_readout.py": "281cf9365ff8f2827f69c0c0f016a8e74862b23f2b5200b40c457966737ff29d",
+    "geometry.csv": "7f79b71e409702f08f921a1d080d4e9ade0760caad4fdf1e4ebee653d09d7bac",
+    "geometry.py": "8370e6bb33e568af1ac0e193499e0923168638bdf3ce35a2c9cf2057fb1407f6",
+    "information.csv": "9eac9beb9231cfbada640fdea3934d19da9624a3fa35d246595fd000c4f1129e",
+    "periodic.py": "bd0cd6fc7c277884904712a42542833cc4f6c18f49a1c3bad0cf7cb615abb621",
+    "periodic_health.csv": "c404094048750f4f5e777860587c9a44cc631f326cc834b7f92aad9f9a299c64",
+    "periodic_paths.csv": "47c3fe1147294c325c68ccbb2ab0a898037a91a3fc6d3ffaf290cb622fb22384",
+    "plot_sensitivity.py": "4f1165e0bfb2eac7cfdc1a4a9acb9f1a46a2f4e5525526a5fc11924f72cafde3",
+    "readout.py": "28f0ad000fa32df5971ab417d1cdb7e3eebcc1f77adda87ec5ccb6be3bdd9b87",
+    "readout_modelmatched.py": "32224317f5c4b55d48dc0dffc77ffd3a194a0445040bf0e608b667c218b4bf4d",
+    "REPRODUCE_ZH.md": "dd343c556f99e199a6f38d976f39064447e82f26bef8307ab26e5c71331e77f4",
+    "sensitivity.py": "7699c7ed5aa3a59a6bb2f16692a9f9a4862650fbb7d684ed98efb1e026790ca9",
+    "sensitivity_2x2.pdf": "f280e54248279cfbc08837ad7d11f4c8ff278b50c305a9096b8231b859fc287a",
+    "sensitivity_2x2.png": "3ea350a58305df47e8720d5674c909de5ed8ffec834fa2ed6375dcf8b578c053",
+    "sensitivity_paths.csv": "bbb7c4c550acf119e145f051fea1d6d5fbbb4f53b4ebcfdcf005011e7fe51b26",
+    "sensitivity_plot_data.csv": "52b3bd1d8f673dcbf5ed18227548c91887eabe76440f66b60b95d8af5c8cea2d",
+    "supplementary_summary.csv": "808a43768cc3c3d286a2d914f4c894c81f9be60be54dca7455124769f1e9bce3",
+    "synthetic_ladder_c.csv": "3ceaf78243953e7374d06a66a219bef1304ac0368b852b8ba535fef4fd2eb866",
+    "synthetic_ladder_c.py": "5a04d7741717bf96ed8c11a7fe301360dc64e803adc14911ed36828cae9e93e5",
+    "unwatermarked_gate.py": "7c7dde97772bdf418815bd8c93d197b99aaf8b0e93839109f929a3f2d06b2cb5",
+    "unwatermarked_paths.csv": "8f80407292c091f19ad23e28425f1277e4ff3b619cbf18c146e32df99dc341f8",
+    "unwatermarked_threshold_train.csv": "542c32e8f970debe7cb98e7dc6166f786539279b3bef179a67c4e848d727377c"
+  },
+  "scripts": {
+    "arm_means.py": "f2f3a49fdfb569c4aeb1cc68d766334127049c1848fe08dfcb5c63a0bc3f853f",
+    "codebook_modelmatched_paths.py": "5f9d21ea568e1752301bf29a3e777698823996434e973a8fb86ac1a0afb5b68e",
+    "codebook_paths.py": "33bc2c9bb303671510dacfdc57326b1094d5d28d644c14e475bc76e4690f0775",
+    "dropout.py": "76eba9e7bf6371c0ca2d6916ba4cca827e412a7eaf685d21e7bec7cdc4fcee71",
+    "final_readout.py": "281cf9365ff8f2827f69c0c0f016a8e74862b23f2b5200b40c457966737ff29d",
+    "geometry.py": "8370e6bb33e568af1ac0e193499e0923168638bdf3ce35a2c9cf2057fb1407f6",
+    "periodic.py": "bd0cd6fc7c277884904712a42542833cc4f6c18f49a1c3bad0cf7cb615abb621",
+    "plot_sensitivity.py": "4f1165e0bfb2eac7cfdc1a4a9acb9f1a46a2f4e5525526a5fc11924f72cafde3",
+    "readout.py": "28f0ad000fa32df5971ab417d1cdb7e3eebcc1f77adda87ec5ccb6be3bdd9b87",
+    "readout_modelmatched.py": "32224317f5c4b55d48dc0dffc77ffd3a194a0445040bf0e608b667c218b4bf4d",
+    "sensitivity.py": "7699c7ed5aa3a59a6bb2f16692a9f9a4862650fbb7d684ed98efb1e026790ca9",
+    "synthetic_ladder_c.py": "5a04d7741717bf96ed8c11a7fe301360dc64e803adc14911ed36828cae9e93e5",
+    "unwatermarked_gate.py": "7c7dde97772bdf418815bd8c93d197b99aaf8b0e93839109f929a3f2d06b2cb5"
+  },
+  "paired_bootstrap_replicates": 20000,
+  "synthetic_single_link_bootstrap_replicates": 10000,
+  "path_roots": {
+    "confirmation": [
+      20261205,
+      1787941587,
+      80297355,
+      867
+    ],
+    "packet_loss": [
+      20261205,
+      1787941587,
+      80297355,
+      867,
+      5
+    ],
+    "synthetic_ladder": [
+      20261205,
+      91,
+      731
+    ]
+  }
+}

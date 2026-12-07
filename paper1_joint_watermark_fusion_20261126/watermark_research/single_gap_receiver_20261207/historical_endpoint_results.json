@@ -1,0 +1,434 @@
+{
+  "source_commit": "e4773da402d6730d6a8da2385cc03de7125c780c",
+  "inputs": {
+    "paper1_joint_watermark_fusion_20261126/watermark_research/first3_receiver_theory_20261129/FROZEN_GEOMETRY.npz": "b18ad31d3b4acb14a41d745987fff8d7da4a654cdfabf69762a13d5c93d7b0cf",
+    "paper1_joint_watermark_fusion_20261126/watermark_research/prealarm_estimation_20261204/final_closure_20261205/dropout_paths.csv": "66e45535dd0e6b0dde3d2c07c73556520063363e617f3963ecc649fb661aa0ca",
+    "paper1_joint_watermark_fusion_20261126/watermark_research/prealarm_estimation_20261204/final_closure_20261205/geometry.csv": "7f79b71e409702f08f921a1d080d4e9ade0760caad4fdf1e4ebee653d09d7bac",
+    "paper1_joint_watermark_fusion_20261126/watermark_research/prealarm_estimation_20261204/final_closure_20261205/FINAL_CLOSURE_RECEIPT.json": "339faa8a6b2720e13e4833fef2678d77dcd3a8e967048f8775c2f0eac0312ce4",
+    "paper1_joint_watermark_fusion_20261126/watermark_research/receiver_aware_schedule_20261202/ANGLE_POLICIES.json": "0dd0324baccdfdee6648ea59876005dad18c249eb4c0bb9eab6f96a05b08b620"
+  },
+  "schedules": {
+    "action_order": [
+      "-I",
+      "+J",
+      "-J"
+    ],
+    "stationary": [
+      0.4605400092554434,
+      0.26972999537227826,
+      0.26972999537227826
+    ],
+    "transitions": {
+      "W5": [
+        [
+          0.4605400092554434,
+          0.26972999537227826,
+          0.26972999537227826
+        ],
+        [
+          0.4605400092554434,
+          0.26972999537227826,
+          0.26972999537227826
+        ],
+        [
+          0.4605400092554434,
+          0.26972999537227826,
+          0.26972999537227826
+        ]
+      ],
+      "second_order": [
+        [
+          0.0,
+          0.5,
+          0.5
+        ],
+        [
+          0.8537055892130413,
+          0.1462944107869587,
+          0.0
+        ],
+        [
+          0.8537055892130413,
+          0.0,
+          0.1462944107869587
+        ]
+      ]
+    },
+    "entropy_bits_per_action": {
+      "W5": 1.5349625007213317,
+      "second_order": 0.7844797163786331
+    }
+  },
+  "W5_entropy_floor_bits": 1.534962500721156,
+  "matched_dropout_csv_rows": 6144,
+  "distinct_physical_paths": 3072,
+  "geometry_rows": 1008,
+  "all_paths": [
+    {
+      "rate": 0.0,
+      "group": "all",
+      "metric": "complete_windows",
+      "paths": 3072,
+      "numerator": 55296,
+      "denominator": 55296,
+      "proportion": 1.0,
+      "low95": 1.0,
+      "high95": 1.0,
+      "ci_method": "stratified path-cluster normal"
+    },
+    {
+      "rate": 0.0,
+      "group": "all",
+      "metric": "edges_no_opportunity",
+      "paths": 3072,
+      "numerator": 0,
+      "denominator": 18432,
+      "proportion": 0.0,
+      "low95": 0.0,
+      "high95": 0.0,
+      "ci_method": "stratified path-cluster normal"
+    },
+    {
+      "rate": 0.0,
+      "group": "all",
+      "metric": "edges_scored_miss",
+      "paths": 3072,
+      "numerator": 2708,
+      "denominator": 18432,
+      "proportion": 0.1469184027777778,
+      "low95": 0.1420681349691788,
+      "high95": 0.15176867058637677,
+      "ci_method": "stratified path-cluster normal"
+    },
+    {
+      "rate": 0.0,
+      "group": "all",
+      "metric": "edges_hit",
+      "paths": 3072,
+      "numerator": 15724,
+      "denominator": 18432,
+      "proportion": 0.8530815972222222,
+      "low95": 0.8482313294136232,
+      "high95": 0.8579318650308212,
+      "ci_method": "stratified path-cluster normal"
+    },
+    {
+      "rate": 0.0,
+      "group": "all",
+      "metric": "baseline_hits",
+      "paths": 3072,
+      "numerator": 15724,
+      "denominator": 18432,
+      "proportion": 0.8530815972222222,
+      "low95": 0.8482313294136232,
+      "high95": 0.8579318650308212,
+      "ci_method": "stratified path-cluster normal"
+    },
+    {
+      "rate": 0.0,
+      "group": "all",
+      "metric": "lost_no_opportunity",
+      "paths": 3072,
+      "numerator": 0,
+      "denominator": 18432,
+      "proportion": 0.0,
+      "low95": 0.0,
+      "high95": 0.0,
+      "ci_method": "stratified path-cluster normal"
+    },
+    {
+      "rate": 0.0,
+      "group": "all",
+      "metric": "lost_despite_opportunity",
+      "paths": 3072,
+      "numerator": 0,
+      "denominator": 18432,
+      "proportion": 0.0,
+      "low95": 0.0,
+      "high95": 0.0,
+      "ci_method": "stratified path-cluster normal"
+    },
+    {
+      "rate": 0.0,
+      "group": "all",
+      "metric": "path_no_opportunity",
+      "paths": 3072,
+      "numerator": 0,
+      "denominator": 3072,
+      "proportion": 0.0,
+      "low95": 1.0828480981436795e-19,
+      "high95": 0.0012489131420209726,
+      "ci_method": "Wilson (path)"
+    },
+    {
+      "rate": 0.0,
+      "group": "all",
+      "metric": "path_scored_miss",
+      "paths": 3072,
+      "numerator": 0,
+      "denominator": 3072,
+      "proportion": 0.0,
+      "low95": 1.0828480981436795e-19,
+      "high95": 0.0012489131420209726,
+      "ci_method": "Wilson (path)"
+    },
+    {
+      "rate": 0.0,
+      "group": "all",
+      "metric": "path_hit",
+      "paths": 3072,
+      "numerator": 3072,
+      "denominator": 3072,
+      "proportion": 1.0,
+      "low95": 0.998751086857979,
+      "high95": 1.0,
+      "ci_method": "Wilson (path)"
+    },
+    {
+      "rate": 0.05,
+      "group": "all",
+      "metric": "complete_windows",
+      "paths": 3072,
+      "numerator": 36373,
+      "denominator": 55296,
+      "proportion": 0.6577871817129629,
+      "low95": 0.6515182314453977,
+      "high95": 0.6640561319805282,
+      "ci_method": "stratified path-cluster normal"
+    },
+    {
+      "rate": 0.05,
+      "group": "all",
+      "metric": "edges_no_opportunity",
+      "paths": 3072,
+      "numerator": 4991,
+      "denominator": 18432,
+      "proportion": 0.2707790798611111,
+      "low95": 0.2643920821258498,
+      "high95": 0.2771660775963724,
+      "ci_method": "stratified path-cluster normal"
+    },
+    {
+      "rate": 0.05,
+      "group": "all",
+      "metric": "edges_scored_miss",
+      "paths": 3072,
+      "numerator": 2468,
+      "denominator": 18432,
+      "proportion": 0.13389756944444445,
+      "low95": 0.12927580263373273,
+      "high95": 0.13851933625515617,
+      "ci_method": "stratified path-cluster normal"
+    },
+    {
+      "rate": 0.05,
+      "group": "all",
+      "metric": "edges_hit",
+      "paths": 3072,
+      "numerator": 10973,
+      "denominator": 18432,
+      "proportion": 0.5953233506944444,
+      "low95": 0.5884024129830705,
+      "high95": 0.6022442884058183,
+      "ci_method": "stratified path-cluster normal"
+    },
+    {
+      "rate": 0.05,
+      "group": "all",
+      "metric": "baseline_hits",
+      "paths": 3072,
+      "numerator": 15724,
+      "denominator": 18432,
+      "proportion": 0.8530815972222222,
+      "low95": 0.8482313294136232,
+      "high95": 0.8579318650308212,
+      "ci_method": "stratified path-cluster normal"
+    },
+    {
+      "rate": 0.05,
+      "group": "all",
+      "metric": "lost_no_opportunity",
+      "paths": 3072,
+      "numerator": 4258,
+      "denominator": 18432,
+      "proportion": 0.2310112847222222,
+      "low95": 0.22490893025115663,
+      "high95": 0.2371136391932878,
+      "ci_method": "stratified path-cluster normal"
+    },
+    {
+      "rate": 0.05,
+      "group": "all",
+      "metric": "lost_despite_opportunity",
+      "paths": 3072,
+      "numerator": 493,
+      "denominator": 18432,
+      "proportion": 0.026746961805555556,
+      "low95": 0.024491528744821574,
+      "high95": 0.029002394866289537,
+      "ci_method": "stratified path-cluster normal"
+    },
+    {
+      "rate": 0.05,
+      "group": "all",
+      "metric": "path_no_opportunity",
+      "paths": 3072,
+      "numerator": 0,
+      "denominator": 3072,
+      "proportion": 0.0,
+      "low95": 1.0828480981436795e-19,
+      "high95": 0.0012489131420209726,
+      "ci_method": "Wilson (path)"
+    },
+    {
+      "rate": 0.05,
+      "group": "all",
+      "metric": "path_scored_miss",
+      "paths": 3072,
+      "numerator": 27,
+      "denominator": 3072,
+      "proportion": 0.0087890625,
+      "low95": 0.006047448026292584,
+      "high95": 0.0127576365644038,
+      "ci_method": "Wilson (path)"
+    },
+    {
+      "rate": 0.05,
+      "group": "all",
+      "metric": "path_hit",
+      "paths": 3072,
+      "numerator": 3045,
+      "denominator": 3072,
+      "proportion": 0.9912109375,
+      "low95": 0.9872423634355962,
+      "high95": 0.9939525519737074,
+      "ci_method": "Wilson (path)"
+    },
+    {
+      "rate": 0.1,
+      "group": "all",
+      "metric": "complete_windows",
+      "paths": 3072,
+      "numerator": 23587,
+      "denominator": 55296,
+      "proportion": 0.42655888310185186,
+      "low95": 0.41986249318990615,
+      "high95": 0.43325527301379757,
+      "ci_method": "stratified path-cluster normal"
+    },
+    {
+      "rate": 0.1,
+      "group": "all",
+      "metric": "edges_no_opportunity",
+      "paths": 3072,
+      "numerator": 8929,
+      "denominator": 18432,
+      "proportion": 0.4844292534722222,
+      "low95": 0.47701185750592984,
+      "high95": 0.4918466494385146,
+      "ci_method": "stratified path-cluster normal"
+    },
+    {
+      "rate": 0.1,
+      "group": "all",
+      "metric": "edges_scored_miss",
+      "paths": 3072,
+      "numerator": 1984,
+      "denominator": 18432,
+      "proportion": 0.1076388888888889,
+      "low95": 0.1033539248248492,
+      "high95": 0.11192385295292859,
+      "ci_method": "stratified path-cluster normal"
+    },
+    {
+      "rate": 0.1,
+      "group": "all",
+      "metric": "edges_hit",
+      "paths": 3072,
+      "numerator": 7519,
+      "denominator": 18432,
+      "proportion": 0.4079318576388889,
+      "low95": 0.40083531487991925,
+      "high95": 0.41502840039785854,
+      "ci_method": "stratified path-cluster normal"
+    },
+    {
+      "rate": 0.1,
+      "group": "all",
+      "metric": "baseline_hits",
+      "paths": 3072,
+      "numerator": 15724,
+      "denominator": 18432,
+      "proportion": 0.8530815972222222,
+      "low95": 0.8482313294136232,
+      "high95": 0.8579318650308212,
+      "ci_method": "stratified path-cluster normal"
+    },
+    {
+      "rate": 0.1,
+      "group": "all",
+      "metric": "lost_no_opportunity",
+      "paths": 3072,
+      "numerator": 7564,
+      "denominator": 18432,
+      "proportion": 0.4103732638888889,
+      "low95": 0.40312642756676986,
+      "high95": 0.4176201002110079,
+      "ci_method": "stratified path-cluster normal"
+    },
+    {
+      "rate": 0.1,
+      "group": "all",
+      "metric": "lost_despite_opportunity",
+      "paths": 3072,
+      "numerator": 641,
+      "denominator": 18432,
+      "proportion": 0.03477647569444445,
+      "low95": 0.03214741547929013,
+      "high95": 0.03740553590959877,
+      "ci_method": "stratified path-cluster normal"
+    },
+    {
+      "rate": 0.1,
+      "group": "all",
+      "metric": "path_no_opportunity",
+      "paths": 3072,
+      "numerator": 47,
+      "denominator": 3072,
+      "proportion": 0.015299479166666666,
+      "low95": 0.011525121445307996,
+      "high95": 0.020284534588851655,
+      "ci_method": "Wilson (path)"
+    },
+    {
+      "rate": 0.1,
+      "group": "all",
+      "metric": "path_scored_miss",
+      "paths": 3072,
+      "numerator": 120,
+      "denominator": 3072,
+      "proportion": 0.0390625,
+      "low95": 0.032767117388454475,
+      "high95": 0.04650922441434611,
+      "ci_method": "Wilson (path)"
+    },
+    {
+      "rate": 0.1,
+      "group": "all",
+      "metric": "path_hit",
+      "paths": 3072,
+      "numerator": 2905,
+      "denominator": 3072,
+      "proportion": 0.9456380208333334,
+      "low95": 0.9370495006234042,
+      "high95": 0.9531134146816566,
+      "ci_method": "Wilson (path)"
+    }
+  ],
+  "output_sha256": {
+    "endpoint_words.csv": "1e9c18107e8dd4bad2319b0e9d5fd9cb404e94306163f3e561381a084ba8fd90",
+    "endpoint_summary.csv": "ec68c1b42c0522c4bc281bb7124d2c4810523f9ad5f6e4888d9206f201357b04",
+    "dropout_opportunity_paths.csv": "58ee5557753f683a0438cb88b0e6d604be7b446ad8ac7cb9979ac3e79fdf9597",
+    "dropout_opportunity_summary.csv": "6683029cda8a01f07a32c93d9aca399259515c61f7038c4e5d2009df4d68cba5"
+  }
+}
