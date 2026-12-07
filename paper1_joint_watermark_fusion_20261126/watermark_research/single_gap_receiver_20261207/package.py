@@ -21,15 +21,13 @@ def main():
         candidate=Path(temp)/TARGET.name
         with zipfile.ZipFile(candidate,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
             for name,data in expected.items():
-                archive.writestr(name,data)
+                archive.writestr(zipfile.ZipInfo(name, date_time=(2026,12,7,0,0,0)),
+                                 data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
         with zipfile.ZipFile(candidate) as archive:
             assert archive.testzip() is None
             assert set(archive.namelist())==set(expected)
             for name,data in expected.items():
                 assert sha(archive.read(name))==sha(data),name
-        digest=sha(candidate.read_bytes())
-        if TARGET.exists():
-            TARGET.unlink()
         os.replace(candidate,TARGET)
     CHECKSUM.write_text(f"{sha(TARGET.read_bytes())}  {TARGET.name}\n",encoding="ascii")
     print(f"Verified {len(expected)} files, {TARGET.stat().st_size} bytes, SHA-256 {sha(TARGET.read_bytes())}")

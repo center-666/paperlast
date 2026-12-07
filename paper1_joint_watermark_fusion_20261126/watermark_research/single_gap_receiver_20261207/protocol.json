@@ -1,24 +1,50 @@
 {
-  "seed_root": [20261207, 743019, 8291],
-  "roles": {"calibration": 10, "healthy_evaluation": 20, "attack_development": 30, "attack_confirmation": 40, "parity": 90},
+  "seed_root": [
+    20261207,
+    743019,
+    8291
+  ],
+  "roles": {
+    "calibration": 10,
+    "healthy_evaluation": 180,
+    "attack_development": 30,
+    "attack_confirmation": 190,
+    "parity": 90
+  },
   "batch_size": 32,
   "calibration_paths": 2048,
-  "healthy_evaluation_paths": 2048,
+  "healthy_evaluation_paths": 8192,
   "development_paths_per_scene": 128,
   "confirmation_paths_per_scene": 512,
-  "attack_angles_deg": [0, -45, 45],
-  "onsets": [50, 65],
-  "dropout_rates": [0, 0.05, 0.10],
+  "attack_angles_deg": [
+    0,
+    -45,
+    45
+  ],
+  "onsets": [
+    50,
+    65
+  ],
+  "dropout_rates": [
+    0,
+    0.05,
+    0.1
+  ],
   "alarm_fwer_target": 0.05,
   "frozen_threshold": 22.420484007803218,
-  "protection_fraction": 0.40,
+  "protection_fraction": 0.4,
   "rho_max": 4,
   "scalar_nis_max": 3.841,
-  "primary_endpoints": ["first3_cumulative_edge_detection", "first4_five_receiver_mse"],
-  "calibration": "one healthy path maximum over all 150 physical ticks and all six monitored edges; order ceil((n+1)*0.95), by rate and scanner",
+  "primary_endpoints": [
+    "first3_cumulative_edge_detection",
+    "first4_five_receiver_mse"
+  ],
+  "calibration": "For each scanner and dropout rate, choose the smallest empirical-maxima order statistic whose exact one-sided 95% beta tolerance upper bound on whole-path FWER is <= 0.05. Report the independent holdout FWER and Wilson CI; no multiplicity adjustment across the six calibrated conditions.",
   "deployment_reference": "fixed W5 alarm threshold for both arms",
   "history": "same in both arms: current present and protected, previous alarm on a complete previous eight-slot history, winning length >=2, rank two, nonzero direction, rho<=4; same scalar NIS gate",
-  "startup": "d=0 uses original W5 startup at k=5,6,7; d>0 uses closure complete-window rule k>=7; single-gap scoring starts at k=7 when current is received and one of eight physical slots is missing; windows use the seven timestamped arrivals; k=7 has no pre-onset estimator effect",
+  "startup": "d=0 uses original W5 startup at k=5,6,7; d>0 uses closure complete-window rule k>=7; single-gap scoring starts k>=8, when all physical slots are communicated",
   "bootstrap_replicates": 5000,
-  "bootstrap_seed": 2026120708
+  "bootstrap_seed": 2026120708,
+  "final_holdout": "Final healthy and attack confirmation use fresh seed domains 180/190, generated only after the finite-sample threshold rule was frozen. Earlier domains 20/40, 120/140, and 160/170 are excluded from the final tables.",
+  "threshold_fwer_confidence": 0.95
 }

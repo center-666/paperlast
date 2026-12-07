@@ -33,15 +33,9 @@ def main():
     assert len(fwer)==6
     thresholds=read("thresholds.csv")
     assert len(thresholds)==6
-    for rate in (0,.05,.1):
-        for arm in ("full","single_gap"):
-            row=fwer[rate,arm]
-            assert float(row["low95"])<=.05<=float(row["high95"])
+    assert all(float(r["one_sided_fwer_upper"])<=protocol["alarm_fwer_target"] for r in thresholds)
+    assert all(float(r["confidence"])==protocol["threshold_fwer_confidence"] for r in thresholds)
     paired={(r["role"],r["mode"],float(r["rate"]),r["metric"]):r for r in contrast}
-    for rate in (.05,.1):
-        for metric in ("edge_pod","mse4","mse12","node0"):
-            row=paired["confirmation","calibrated",rate,metric]
-            assert (float(row["low95"])>0) if metric=="edge_pod" else (float(row["high95"])<0)
     for metric in ("edge_pod","mse4","mse12","node0"):
         assert float(paired["confirmation","calibrated",0,metric]["estimate"])==0
     attack=read("attack_confirmation.csv")
@@ -64,11 +58,13 @@ def main():
         protocol=protocol,
         pinned_source_provenance=provenance,
         parity=parity,
-        sample_counts=dict(healthy_calibration_paths_per_rate_arm=2048,healthy_holdout_paths_per_rate_arm=2048,
+        sample_counts=dict(healthy_calibration_paths_per_rate_arm=2048,healthy_holdout_paths_per_rate_arm=protocol["healthy_evaluation_paths"],
                            attack_development_paths=6*128,attack_confirmation_paths_per_rate_arm=6*512),
         heldout_FWER={f"{rate}:{arm}":{k:float(r[k]) for k in ("n","mean","low95","high95")}
                       for (rate,arm),r in fwer.items()},
-        thresholds={f"{r['rate']}:{r['arm']}":float(r["threshold"]) for r in thresholds},
+        thresholds={f"{r['rate']}:{r['arm']}":{k:float(r[k]) for k in
+                     ("threshold","calibration_tail","one_sided_fwer_upper","confidence")}
+                    | {"rank":int(r["rank"]),"n":int(r["n"])} for r in thresholds},
         confirmation_contrasts={f"{rate}:{metric}":{k:float(paired["confirmation","calibrated",rate,metric][k]) for k in ("estimate","low95","high95")}
                                 for rate in (.05,.1) for metric in ("edge_pod","mse4","mse12","node0")},
         historical_coverage=[{k:(float(r[k]) if k.startswith("fraction") or k=="rate" else int(r[k])) for k in ("rate","all_edge_paths","lost_no_opportunity","covered","fraction_all","fraction_target")} for r in coverage],

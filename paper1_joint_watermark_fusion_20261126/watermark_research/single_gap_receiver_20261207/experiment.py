@@ -11,6 +11,7 @@ from functools import lru_cache
 from pathlib import Path
 from types import FunctionType
 import numpy as np
+from scipy.stats import beta as beta_dist
 import frozen as w5
 from coverage import HERE, write_csv
 from scanner import scan, packed_score, geometry
@@ -133,6 +134,20 @@ def parity():
     arms=scan(x["packets"],x["keys"],x["raw"],x["u"]<0,0)
     for score,_ in arms:
         np.testing.assert_array_equal(score,x["raw"])
+    # Payloads of lost packets and of the never-transmitted slot zero must be irrelevant.
+    drop=x["u"] < .1
+    drop[:,3,:]=True
+    drop[:,7,:]=False
+    observed=x["packets"].copy()
+    observed[drop]=np.nan
+    observed[:,0]=np.nan
+    poisoned=w5.matched(observed,x["keys"],w5.ops)
+    original=scan(x["packets"],x["keys"],x["raw"],drop,.1)
+    received=scan(observed,x["keys"],poisoned,drop,.1)
+    for (scores,eligible),(check,check_eligible) in zip(original,received):
+        np.testing.assert_array_equal(scores,check)
+        np.testing.assert_array_equal(eligible,check_eligible)
+        assert not eligible[drop].any() and not eligible[:,7].any()
     for edge in range(6):
         for k in range(8,x["end"]):
             report=x["packets"][:,k-7:k+1,edge]
@@ -161,7 +176,7 @@ def parity():
     assert max_gap<2e-8
     (HERE/"parity.json").write_text(json.dumps(dict(shared_complete_max_error=0.,all_complete_array_elements=x["raw"].size,
                  reconstructed_complete_windows=rebuilt,independently_rebuilt_complete_error=max(errors),
-                 gap_svd_oracle_error=max_gap),indent=2))
+                 gap_svd_oracle_error=max_gap,missing_payload_invariance=True),indent=2))
 
 
 def calibrate():
@@ -177,8 +192,15 @@ def calibrate():
     for rate in RATES:
         for arm in ARMS:
             values=sorted(r["score"] for r in maxima if r["rate"]==rate and r["arm"]==arm)
-            rank=math.ceil((len(values)+1)*(1-P["alarm_fwer_target"]))
-            cuts.append(dict(rate=rate,arm=arm,n=len(values),rank=rank,threshold=values[rank-1]))
+            n=len(values)
+            ranks=[r for r in range(1,n+1)
+                   if beta_dist.ppf(P["threshold_fwer_confidence"],n+1-r,r)
+                   <= P["alarm_fwer_target"]]
+            rank=min(ranks)
+            upper=beta_dist.ppf(P["threshold_fwer_confidence"],n+1-rank,rank)
+            cuts.append(dict(rate=rate,arm=arm,n=n,rank=rank,threshold=values[rank-1],
+                             calibration_tail=(n+1-rank)/(n+1),one_sided_fwer_upper=upper,
+                             confidence=P["threshold_fwer_confidence"]))
     write_csv(HERE/"thresholds.csv",cuts)
 
 

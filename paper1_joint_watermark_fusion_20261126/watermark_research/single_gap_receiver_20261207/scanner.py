@@ -53,14 +53,16 @@ def scan(packets, keys, raw_scores, drop, rate):
     expanded = original.copy()
     eligible = complete.copy()
     if rate:
-        missing = dropped_windows
+        # The window ending at k=7 includes slot zero, when W5 sent no report.
+        # Its startup convention is handled only by the unchanged complete arm.
+        missing = dropped_windows[:,1:]
         single = (missing.sum(-1)==1) & ~missing[...,-1]
         for edge in range(6):
             for lag in range(1,8):
                 p,k = np.nonzero(single[:,:,edge] & missing[:,:,edge,7-lag])
                 if not len(p):
                     continue
-                k += 7
+                k += 8
                 times,_,_ = geometry(edge,lag)
                 cols = k[:,None]-7+times
                 expanded[p,k,edge] = packed_score(packets[p[:,None],cols,edge],
@@ -98,3 +100,10 @@ def information_tables():
                              rank2=int(sum(rank==2)),min_lambda=float(lam.min()),median_lambda=float(np.median(lam)),
                              max_lambda=float(lam.max())))
     return rows,spectra
+
+
+if __name__ == "__main__":
+    from coverage import HERE, write_csv
+    rows, spectra = information_tables()
+    write_csv(HERE/"geometry_summary.csv", rows)
+    np.savez_compressed(HERE/"geometry_spectra.npz", **spectra)
