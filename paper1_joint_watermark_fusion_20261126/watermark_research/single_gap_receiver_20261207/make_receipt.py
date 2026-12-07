@@ -20,6 +20,13 @@ def sha(path):
 def main():
     protocol=json.loads((HERE/"protocol.json").read_bytes())
     provenance=json.loads((HERE/"provenance.json").read_bytes())
+    audit_files={}
+    for name in ("first_holdout","development_snapshot_domains160_170"):
+        folder=HERE/name
+        audit_files[name]={p.relative_to(HERE).as_posix():sha(p)
+                           for p in sorted(folder.rglob("*")) if p.is_file()}
+    (HERE/"development_audits.json").write_text(
+        json.dumps(audit_files,indent=2)+"\n",encoding="utf8")
     for name,digest in provenance["inputs"].items():
         assert sha(HERE/"inputs"/name)==digest
     assert sha(HERE/"protocol.json")==provenance["protocol_sha256"]
@@ -70,7 +77,10 @@ def main():
         historical_coverage=[{k:(float(r[k]) if k.startswith("fraction") or k=="rate" else int(r[k])) for k in ("rate","all_edge_paths","lost_no_opportunity","covered","fraction_all","fraction_target")} for r in coverage],
         geometry=dict(rows=len(geometry),gap_lambda_min=min(float(x.min()) for x in gaps)),
         csv_rows={f.name:sum(1 for _ in f.open(newline=""))-1 for f in sorted(HERE.glob("*.csv"))},
-        artifact_files={p.relative_to(HERE).as_posix():sha(p) for p in sorted(HERE.rglob("*")) if p.is_file() and p.name!="results.json" and "__pycache__" not in p.parts})
+        development_audits=audit_files,
+        artifact_files={p.relative_to(HERE).as_posix():sha(p) for p in sorted(HERE.rglob("*"))
+                        if p.is_file() and p.name!="results.json" and "__pycache__" not in p.parts
+                        and not {"first_holdout","development_snapshot_domains160_170"}.intersection(p.parts)})
     (HERE/"results.json").write_text(json.dumps(receipt,indent=2,allow_nan=False)+"\n",encoding="utf8")
     print(f"Validated {len(attack)} paired attack rows, {len(geometry)} geometry strata and {len(receipt['artifact_files'])} hashed files.")
 
