@@ -1,6 +1,8 @@
 \documentclass[final,5p,times,twocolumn]{elsarticle}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{booktabs}
+\usepackage{balance,booktabs,placeins,capt-of}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
 \usepackage{graphicx}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
@@ -13,7 +15,8 @@
 \newtheorem{assumption}{Assumption}
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
-\newcounter{algorithm}
+\floatstyle{ruled}
+\restylefloat{algorithm}
 
 \renewcommand{\dbltopfraction}{0.9}
 \renewcommand{\textfraction}{0.07}
@@ -23,15 +26,17 @@
 \setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
 \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
 \graphicspath{{figures/}}
-\hypersetup{pdftitle={Two-Layer Orthogonal Switching Watermarking for Early Detection of Model-Consistent Link Attacks}}
+\hypersetup{pdftitle={Two-Layer Orthogonal Switching Watermarking Against Model-Consistent Attacks in Distributed State Estimation}}
 \makeatletter
 \let\ps@pprintTitle\ps@plain
 \makeatother
 
 \begin{document}
+\raggedbottom
 \begin{frontmatter}
-\title{Two-Layer Orthogonal Switching Watermarking for Early Detection of Model-Consistent Link Attacks}
+\title{Two-Layer Orthogonal Switching Watermarking Against Model-Consistent Attacks in Distributed State Estimation}
 \author{Xin Zhong}
+\ead{y30240989@mail.ecust.edu.cn}
 \input{sections/00_abstract}
 \end{frontmatter}
 
@@ -40,10 +45,17 @@
 \input{sections/03_scheduling_optimality}
 \input{sections/04_scanner_interface}
 \input{sections/05_experiments}
-\input{sections/06_estimation_and_limitations}
+\FloatBarrier
 \input{sections/07_conclusion}
 
+\begingroup
+\footnotesize
+\setlength{\bibsep}{3pt}
+\interlinepenalty=10000
+% Balance the continuation page of the bibliography.
+\AddToHookNext{shipout/after}{\balance}
 \bibliographystyle{elsarticle-num}
 \bibliography{refs}
+\endgroup
 
 \end{document}

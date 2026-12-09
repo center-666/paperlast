@@ -1,0 +1,274 @@
+{
+  "topology": {
+    "configuration_snapshot_sha256": "c25437077cb73ac2332160e55f6183550bb8fc5318d93bb32c183a11d661b50d",
+    "topology_data_sha256": "ea72eb3de18cd90bb337f0e14800b4b2e6952c12ec448150b08d876313834078"
+  },
+  "paired_path": {
+    "scene": 0,
+    "onset": 50,
+    "attack_stop_tick": 110,
+    "batch": 29,
+    "path_id": 955,
+    "selected_from": "median IID attack-window MSE among scene-0 registered-tail paths",
+    "no_repeat_attack_five_mse": 0.061945065984309454,
+    "iid_attack_five_mse": 2.518981999958587,
+    "no_repeat_detection_by_packet_3": 0.8333333333333334,
+    "iid_detection_by_packet_3": 0.5,
+    "link_3_to_2_first_alarm_ticks": {
+      "no_repeat": 52,
+      "iid": 53
+    },
+    "iid_peak_tick": 100,
+    "iid_peak_instantaneous_mse": 146.94918937435287,
+    "no_repeat_instantaneous_mse_at_iid_peak": 0.06236227218745179,
+    "link_states_at_iid_peak": [
+      {
+        "policy": "no_repeat",
+        "sender": 1,
+        "receiver": 0,
+        "score": 351136.131580252,
+        "threshold": 22.40282852857648,
+        "accepted": false,
+        "decoded_displacement_norm": 331.9799868227476,
+        "key_word_ending_at_spike": [
+          2,
+          0,
+          1,
+          2,
+          1,
+          3,
+          0,
+          3
+        ]
+      },
+      {
+        "policy": "no_repeat",
+        "sender": 3,
+        "receiver": 2,
+        "score": 225948.51062504615,
+        "threshold": 22.40282852857648,
+        "accepted": false,
+        "decoded_displacement_norm": 256.9942398819783,
+        "key_word_ending_at_spike": [
+          2,
+          3,
+          1,
+          2,
+          1,
+          0,
+          3,
+          2
+        ]
+      },
+      {
+        "policy": "no_repeat",
+        "sender": 16,
+        "receiver": 15,
+        "score": 260151.36207173424,
+        "threshold": 22.40282852857648,
+        "accepted": false,
+        "decoded_displacement_norm": 258.52223962256716,
+        "key_word_ending_at_spike": [
+          2,
+          0,
+          3,
+          1,
+          3,
+          0,
+          3,
+          1
+        ]
+      },
+      {
+        "policy": "no_repeat",
+        "sender": 31,
+        "receiver": 17,
+        "score": 377150.95845654584,
+        "threshold": 22.40282852857648,
+        "accepted": false,
+        "decoded_displacement_norm": 341.7715178342073,
+        "key_word_ending_at_spike": [
+          2,
+          3,
+          0,
+          1,
+          2,
+          3,
+          0,
+          1
+        ]
+      },
+      {
+        "policy": "no_repeat",
+        "sender": 49,
+        "receiver": 14,
+        "score": 211840.74527764868,
+        "threshold": 22.40282852857648,
+        "accepted": false,
+        "decoded_displacement_norm": 247.3045595572691,
+        "key_word_ending_at_spike": [
+          1,
+          0,
+          3,
+          2,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "policy": "no_repeat",
+        "sender": 34,
+        "receiver": 17,
+        "score": 289131.80836857995,
+        "threshold": 22.40282852857648,
+        "accepted": false,
+        "decoded_displacement_norm": 259.9349342830598,
+        "key_word_ending_at_spike": [
+          3,
+          1,
+          0,
+          3,
+          1,
+          3,
+          0,
+          2
+        ]
+      },
+      {
+        "policy": "iid",
+        "sender": 1,
+        "receiver": 0,
+        "score": 294076.1407703747,
+        "threshold": 22.191840898827973,
+        "accepted": false,
+        "decoded_displacement_norm": 331.9799868227476,
+        "key_word_ending_at_spike": [
+          1,
+          1,
+          0,
+          0,
+          3,
+          1,
+          0,
+          3
+        ]
+      },
+      {
+        "policy": "iid",
+        "sender": 3,
+        "receiver": 2,
+        "score": 160775.03358549366,
+        "threshold": 22.191840898827973,
+        "accepted": false,
+        "decoded_displacement_norm": 256.9942398819783,
+        "key_word_ending_at_spike": [
+          0,
+          0,
+          1,
+          1,
+          3,
+          3,
+          2,
+          3
+        ]
+      },
+      {
+        "policy": "iid",
+        "sender": 16,
+        "receiver": 15,
+        "score": 221781.45612906874,
+        "threshold": 22.191840898827973,
+        "accepted": false,
+        "decoded_displacement_norm": 258.52223962256716,
+        "key_word_ending_at_spike": [
+          1,
+          2,
+          3,
+          1,
+          2,
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "policy": "iid",
+        "sender": 31,
+        "receiver": 17,
+        "score": 8.098199239132317,
+        "threshold": 22.191840898827973,
+        "accepted": true,
+        "decoded_displacement_norm": 341.7715178342073,
+        "key_word_ending_at_spike": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "policy": "iid",
+        "sender": 49,
+        "receiver": 14,
+        "score": 159468.23089302162,
+        "threshold": 22.191840898827973,
+        "accepted": false,
+        "decoded_displacement_norm": 247.3045595572691,
+        "key_word_ending_at_spike": [
+          0,
+          2,
+          2,
+          3,
+          3,
+          3,
+          0,
+          3
+        ]
+      },
+      {
+        "policy": "iid",
+        "sender": 34,
+        "receiver": 17,
+        "score": 227387.82758377795,
+        "threshold": 22.191840898827973,
+        "accepted": false,
+        "decoded_displacement_norm": 259.9349342830598,
+        "key_word_ending_at_spike": [
+          2,
+          2,
+          2,
+          3,
+          2,
+          1,
+          0,
+          2
+        ]
+      }
+    ],
+    "thresholds": {
+      "no_repeat": 22.40282852857648,
+      "iid": 22.191840898827973
+    },
+    "confirmation_lock_sha256": "79d8f8298be3ace948284ab99f48d785bebf9a6e48702873519a5f16593fd030",
+    "confirmation_paths_sha256": "137a5274ff236c2a499eca283d79e296214e78cfa62119980bf6d167f6c47928",
+    "trace_data_sha256": "0530dfb6deebaa31eb43c9048504a029329b5bd49d536fe917deb2bd0df03a02",
+    "link_diagnostics_sha256": "510d6beeaebca1c169cb7d7f0f4f623afe0fd0a25a3fe4fdf55e63e2f6935d63"
+  },
+  "presentation": {
+    "score_display": "minimum score across the six monitored links",
+    "plot_script_sha256": "225aa5567238b7468dfb3f2dfae627aa899570953c2e1a1d407a73b84854ce89",
+    "export_script_sha256": "75af7fdd00d92c1dcb484f0c09bf5393b2670d0de9309c2f990116000e1f3c94",
+    "outputs": {
+      "transition_topologies.pdf": "7794b2dcf6db8021b437a0658c58af74157f857103e5015376167e90d3f0b3e5",
+      "anisotropy_margin.pdf": "02789435832aa95e18ac5db4e80682df8fa903b6c74765847fe0f13241004001",
+      "network_topology.pdf": "bfecb2364b65ef832a7766123bdb86c7ad2a3ae01759ebac485c4422c5de2a93",
+      "typical_paired_path.pdf": "8c62d9ea4a51a51ccd7a6979bb0772826f671d28574a228d33e915d50b2d8ab0"
+    }
+  }
+}

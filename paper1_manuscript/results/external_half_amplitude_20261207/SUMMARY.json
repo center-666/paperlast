@@ -1,0 +1,190 @@
+{
+  "status": "complete",
+  "protocol_sha256": "a9d3623150ac15c1446bc98679ba9070b77644b143cbee44ab33e9c4c95aa6e9",
+  "wall_seconds_this_invocation": 155.23135889996774,
+  "healthy": [
+    {
+      "arm": "Baldoni sender-local adaptation",
+      "paths": 8192,
+      "threshold": 21.96267445446091,
+      "false_alarm_paths": 398,
+      "far": 0.048583984375,
+      "far_lo95": 0.04402854913987973,
+      "far_hi95": 0.053463849478521
+    },
+    {
+      "arm": "Uniform no-repeat",
+      "paths": 8192,
+      "threshold": 22.16621455962219,
+      "false_alarm_paths": 422,
+      "far": 0.051513671875,
+      "far_lo95": 0.04682626245956382,
+      "far_hi95": 0.05652325712464956
+    },
+    {
+      "arm": "Weighted no-repeat",
+      "paths": 8192,
+      "threshold": 22.10703946773063,
+      "false_alarm_paths": 431,
+      "far": 0.0526123046875,
+      "far_lo95": 0.04787653405179818,
+      "far_hi95": 0.05766940966333283
+    }
+  ],
+  "overall": [
+    {
+      "group": "Overall",
+      "arm": "Baldoni sender-local adaptation",
+      "paths": 6144,
+      "detection": 0.698079427083334,
+      "detection_lo95": 0.6939290364583354,
+      "detection_hi95": 0.7021484375,
+      "mean_mse": 0.057663104302094446,
+      "mean_mse_lo95": 0.057467931146106876,
+      "mean_mse_hi95": 0.05790108207874867,
+      "pre_attack_far": 0.015950520833333332,
+      "pre_attack_far_lo95": 0.012858072916666666,
+      "pre_attack_far_hi95": 0.019205729166666668,
+      "max_mse": 0.557651768814013
+    },
+    {
+      "group": "Overall",
+      "arm": "Uniform no-repeat",
+      "paths": 6144,
+      "detection": 0.8303765190972222,
+      "detection_lo95": 0.8269042968749982,
+      "detection_hi95": 0.8339301215277755,
+      "mean_mse": 0.05671073721696108,
+      "mean_mse_lo95": 0.056604017404135974,
+      "mean_mse_hi95": 0.05681615243608454,
+      "pre_attack_far": 0.017903645833333332,
+      "pre_attack_far_lo95": 0.0146484375,
+      "pre_attack_far_hi95": 0.021321614583333332,
+      "max_mse": 0.07481958213507321
+    },
+    {
+      "group": "Overall",
+      "arm": "Weighted no-repeat",
+      "paths": 6144,
+      "detection": 0.8589138454861028,
+      "detection_lo95": 0.8555772569444423,
+      "detection_hi95": 0.8622782389322868,
+      "mean_mse": 0.05663672828588431,
+      "mean_mse_lo95": 0.0565300257653303,
+      "mean_mse_hi95": 0.05674181593680746,
+      "pre_attack_far": 0.019694010416666668,
+      "pre_attack_far_lo95": 0.016276041666666668,
+      "pre_attack_far_hi95": 0.023274739583333332,
+      "max_mse": 0.07298853792657597
+    }
+  ],
+  "overall_contrasts": [
+    {
+      "group": "Overall",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": 6144,
+      "difference_left_minus_right": 0.13229709201388817,
+      "lo95": 0.1268988715277728,
+      "hi95": 0.13775024414062467
+    },
+    {
+      "group": "Overall",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": 6144,
+      "difference_left_minus_right": -0.0009523670851333682,
+      "lo95": -0.001173932227158654,
+      "hi95": -0.0007914609461091514
+    },
+    {
+      "group": "Overall",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": 6144,
+      "difference_left_minus_right": 0.001953125,
+      "lo95": -0.0017903645833333356,
+      "hi95": 0.005696614583333334
+    },
+    {
+      "group": "Overall",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": 6144,
+      "difference_left_minus_right": 0.1608344184027688,
+      "lo95": 0.15565321180554959,
+      "hi95": 0.1660427517361043
+    },
+    {
+      "group": "Overall",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": 6144,
+      "difference_left_minus_right": -0.0010263760162101399,
+      "lo95": -0.0012473742003373872,
+      "hi95": -0.0008659818661010413
+    },
+    {
+      "group": "Overall",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": 6144,
+      "difference_left_minus_right": 0.0037434895833333356,
+      "lo95": -0.00016276041666666782,
+      "hi95": 0.007649739583333332
+    },
+    {
+      "group": "Overall",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "detection",
+      "paths": 6144,
+      "difference_left_minus_right": 0.028537326388880624,
+      "lo95": 0.024061414930552246,
+      "hi95": 0.032958984374993346
+    },
+    {
+      "group": "Overall",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "mean_mse",
+      "paths": 6144,
+      "difference_left_minus_right": -7.400893107677164e-05,
+      "lo95": -0.00010290611342888244,
+      "hi95": -4.476113123624768e-05
+    },
+    {
+      "group": "Overall",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "pre_attack_far",
+      "paths": 6144,
+      "difference_left_minus_right": 0.0017903645833333356,
+      "lo95": -0.00048828125,
+      "hi95": 0.004231770833333332
+    }
+  ],
+  "outputs": {
+    "ARM_SUMMARY.csv": "f43d76b379609955c2288b525499aa6f70150dd2eaa87e308d3ca43b94db54fa",
+    "calibration_maxima.npz": "aead1714006f208d94ce4216ae4e64837ca179fe92a8124a6908d42239a2452c",
+    "HEALTH.csv": "eeb5da12fb761a9fe1615c78face61b1b7981ac8a23b114c50e8974588c88bc3",
+    "holdout_maxima.npz": "275fff1f2838f7435dd629a61021b4d0191f111ce714753d6fa1ee9424e7922a",
+    "original_baldoni_runner_v10.py": "16b418862acda5af049785388de73fb2faf8f2f3e099ff7a8d56b8f3eabe5994",
+    "PAIRED_DIFFERENCES.csv": "864b5b484b947fd5b22af81d91f9eb2148564527d165bcd1abad1525a8532304",
+    "PATHS.csv": "f20ebb03a1a5dba0b9451e406b68b442ce720aa80cdaf26508e75c9abb0726bc",
+    "PROTOCOL.json": "a9d3623150ac15c1446bc98679ba9070b77644b143cbee44ab33e9c4c95aa6e9",
+    "scene_0.npz": "ca9d525d473f2f3591baa0d28f82849f289e9bfb75216072c58e98dc95ec616a",
+    "scene_1.npz": "203e64e39fd1268b3fb2d1917e72a6ed99284bb6f588d83079dfcdb22724b2c2",
+    "scene_2.npz": "354545521f79e7c24c82a5e92d573e9836605047035c6c97fc5a1e9c7ba3b8c4",
+    "scene_3.npz": "0a9e2d1f59ef870f2f688112947eb67b5b34222ca4779f67d7304bdd121605c0",
+    "scene_4.npz": "73fed3db75c51b968df47a53c3f57f306866843b329b990501971397dbc7a526",
+    "scene_5.npz": "035e416bdeb3b7309078c27b53f180168ee3f425523874786303dbcf969e894d",
+    "THRESHOLDS.json": "866888569d7f656a0db3933aa0fe087d3e392f26e2fa74cc443b0ef5ec7ebe9f"
+  }
+}

@@ -229,43 +229,22 @@ def write_direction_table(
 
 def write_estimation_table(
     mse_rows: list[dict[str, str]],
-    event_rows: list[dict[str, str]],
 ) -> Path:
-    mse_by_arm = {row["arm"]: row for row in mse_rows}
-    paired_paths = int(mse_by_arm["no_repeat"]["paths"])
     output = PROJECT / "tables" / "estimation_and_tail.tex"
     lines = [
-        r"\resizebox{\columnwidth}{!}{%",
-        r"\begin{tabular}{lrrrrr}",
+        r"\begin{tabular}{lrr}",
         r"\toprule",
-        r"Method & Mean & Median & P99 & Maximum & Recovery mean \\",
+        r"Method & Mean MSE & Max MSE \\",
         r"\midrule",
     ]
     for arm in ARMS:
-        row = mse_by_arm[arm]
+        row = next(item for item in mse_rows if item["arm"] == arm)
         body = (
             f"{ARM_LABELS[arm]} & {float(row['attack_mean']):.5f} & "
-            f"{float(row['attack_median']):.5f} & {float(row['attack_p99']):.5f} & "
-            f"{float(row['attack_max']):.5f} & {float(row['recovery_mean']):.5f}"
+            f"{float(row['attack_max']):.5f}"
         )
         lines.append(body + LATEX_ROW_END)
-    lines.extend([
-        r"\bottomrule", r"\end{tabular}%", "}", "",
-        r"\resizebox{\columnwidth}{!}{%",
-        r"\begin{tabular}{lrrr}", r"\toprule",
-        r"Event & No-repeat only & IID only & Paired paths \\", r"\midrule",
-    ])
-    for event, label in (
-        ("late", "Post-alarm large acceptance"),
-        ("registered_tail", "Large-loss event"),
-    ):
-        row = next(item for item in event_rows
-                   if item["comparison"] == "A_minus_B" and item["event"] == event)
-        lines.append(
-            f"{label} & {row['left_only']} & {row['right_only']} & {paired_paths}"
-            + LATEX_ROW_END
-        )
-    lines.extend([r"\bottomrule", r"\end{tabular}%", "}", ""])
+    lines.extend([r"\bottomrule", r"\end{tabular}", ""])
     output.write_text("\n".join(lines), encoding="utf-8", newline="\n")
     return output
 
@@ -349,7 +328,7 @@ def write_direction_figure(
         3,
         figsize=(7.1, 2.3),
         sharey=True,
-        gridspec_kw={"width_ratios": [1.1, 1.1, 1.0]},
+        gridspec_kw={"width_ratios": [1.0, 1.0, 1.16]},
     )
     styles = {
         "no_repeat": ("-", "o", 1.9, 4.0),
@@ -403,7 +382,7 @@ def write_direction_figure(
             annotation_clip=False,
         )
         axis.text(
-            3.08,
+            3.06,
             (rates["no_repeat"][2] + rates["iid"][2]) / 2,
             f"+{difference:.1f} pp",
             ha="left",
@@ -464,7 +443,7 @@ def write_direction_figure(
         axis.annotate(
             f"{power:.2f}%",
             xy=(index, power),
-            xytext=(0, -6),
+            xytext=(0, -9),
             textcoords="offset points",
             ha="center",
             va="top",
@@ -473,7 +452,9 @@ def write_direction_figure(
         )
 
     axis.set_title("Detection by packet 3")
-    axis.set_xticks(positions, [ARM_LABELS[arm] for arm in ARMS], rotation=16, ha="right")
+    axis.set_xticks(positions, [ARM_LABELS[arm] for arm in ARMS], rotation=0, ha="center")
+    axis.tick_params(axis="x", labelsize=7.5)
+    axis.margins(x=0.075)
     axis.set_ylim(0, 103)
     axis.grid(True, axis="y", alpha=0.25, linewidth=0.55, zorder=0)
     axis.spines["top"].set_visible(False)
@@ -486,7 +467,7 @@ def write_direction_figure(
         ha="right",
         va="top",
         fontsize=6.8,
-        color="#475569",
+        color="#27364a",
     )
 
     from matplotlib.lines import Line2D
@@ -511,7 +492,7 @@ def write_direction_figure(
         columnspacing=1.0,
         handletextpad=0.4,
     )
-    figure.subplots_adjust(left=0.10, right=0.99, bottom=0.23, top=0.83, wspace=0.30)
+    figure.subplots_adjust(left=0.10, right=0.99, bottom=0.23, top=0.83, wspace=0.36)
     pdf = PROJECT / "figures" / "cumulative_detection_by_direction.pdf"
     png = PROJECT / "figures" / "cumulative_detection_by_direction.png"
     metadata = {
@@ -572,7 +553,7 @@ def write_attack_mse_ccdf(
             linestyle=line_style,
             linewidth=line_width,
             color=color,
-            label=f"{ARM_LABELS[arm]} (observed max {values[-1]:.4g})",
+            label=ARM_LABELS[arm],
         )
         ccdf_rows.extend({
             "arm": arm,
@@ -599,7 +580,7 @@ def write_attack_mse_ccdf(
     no_repeat_max = float(summary_by_arm["no_repeat"]["attack_max"])
     iid_max = float(summary_by_arm["iid"]["attack_max"])
     no_opposite_max = float(summary_by_arm["no_opposite"]["attack_max"])
-    axis.axvspan(1.0, 50, color="#b91c1c", alpha=0.07, zorder=0)
+    axis.axvspan(1.0, 50, color="#b91c1c", alpha=0.06, zorder=0)
     axis.axvline(1.0, color="#991b1b", linestyle="--", linewidth=1.0, zorder=1)
     axis.axvline(no_repeat_max, color=ARM_COLORS["no_repeat"],
                  linestyle="--", linewidth=1.0, alpha=0.85, zorder=1)
@@ -618,7 +599,7 @@ def write_attack_mse_ccdf(
     axis.annotate(
         f"No-repeat max = {no_repeat_max:.4f}",
         xy=(no_repeat_max, 1 / expected_paths),
-        xytext=(0.12, 0.50),
+        xytext=(0.18, 0.0004),
         textcoords="data",
         arrowprops={"arrowstyle": "->", "color": ARM_COLORS["no_repeat"], "lw": 1.0, "shrinkB": 0},
         fontsize=8,
@@ -637,7 +618,7 @@ def write_attack_mse_ccdf(
         ha="left",
         va="center",
     )
-    axis.legend(frameon=False, loc="lower left", fontsize=8)
+    axis.legend(frameon=False, loc="upper right", bbox_to_anchor=(0.98, 0.82), fontsize=8)
     figure.subplots_adjust(left=0.12, right=0.98, bottom=0.16, top=0.92)
 
     pdf = PROJECT / "figures" / "attack_mse_tail_ccdf.pdf"
@@ -712,7 +693,7 @@ def write_baldoni_table() -> tuple[Path, dict[str, str]]:
         r"\resizebox{\columnwidth}{!}{%",
         r"\begin{tabular}{lrrr}",
         r"\toprule",
-        r"Method & Attack paths & Three-packet detection (\%) & Healthy FWER (\%) \\",
+        r"Method & Attack paths & Three-packet detection (\%) & Attack-free FWER (\%) \\",
         r"\midrule",
         f"No-repeat & {paths} & {no_repeat_rate} & {no_repeat_fwer}" + LATEX_ROW_END,
         f"Baldoni sender-local adaptation & {paths} & {baldoni_rate} & {baldoni_fwer}" + LATEX_ROW_END,
@@ -799,10 +780,7 @@ def main() -> None:
     direction_tex, direction_csv = write_direction_table(directional_data, directions)
     outputs.extend([direction_tex, direction_csv])
     mse_rows = read_csv("HALF_AMPLITUDE_CONFIRM_MSE.csv")
-    outputs.append(write_estimation_table(
-        mse_rows,
-        read_csv("HALF_AMPLITUDE_CONFIRM_EVENT_PAIRS.csv"),
-    ))
+    outputs.append(write_estimation_table(mse_rows))
     outputs.extend(write_direction_figure(directional_data, path_rows, directions, scene_count))
     outputs.extend(write_attack_mse_ccdf(path_rows, mse_rows))
     baldoni_table, baldoni_source = write_baldoni_table()

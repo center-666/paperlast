@@ -1,0 +1,1302 @@
+{
+  "orientation": {
+    "paths": 3072,
+    "axial": 0.8530815972222284,
+    "rot45": 0.8548177083333371,
+    "difference_rot45_minus_axial": 0.0017361111111111095,
+    "paired_ci95_recomputed": [
+      -0.0029839409722222233,
+      0.006618923611111108
+    ],
+    "published_ci95_pp": [
+      -0.3,
+      0.65
+    ],
+    "resampling_seed": 2026120522,
+    "replicates": 20000,
+    "scope": "Same encoded model-consistent attack, keys and physical paths; receiver-independent scores.",
+    "path_rows_sha256": "d887b9d4c61d237e553447847fc6b00cb6669c6052a345ada0d71cc9b5b50b5d",
+    "arm_mean_crosscheck_sha256": "4568d20776bb96eb5d34b6549c1e5dc960d41f491219c58d72185dc2a8aea7e5",
+    "separate_aggregate_summary_row": {
+      "mode": "exact",
+      "metric": "early3_edge",
+      "paths": "3072",
+      "axial": "0.8530815972222223",
+      "rot45": "0.8531358506944445",
+      "rot45_minus_axial": "5.4253472222222226e-05",
+      "diff_lo": "-0.0008680555555555557",
+      "diff_hi": "0.0009765624999999999",
+      "rel_pct": "0.00635970490969219",
+      "rel_lo": "-0.10157456446934637",
+      "rel_hi": "0.10835634578858831",
+      "fwer_lo": "",
+      "fwer_hi": ""
+    },
+    "separate_aggregate_summary_scope": "codebook_summary.csv summarizes fixed decoded-physical attacks, while the manuscript comparison uses codebook_modelmatched_paths.csv with codebook-matched attack generation.",
+    "summary_table_consistent_with_paths": null
+  },
+  "information": [
+    {
+      "p": 0.3333333333333333,
+      "Phi": 0.6596460702298038,
+      "sender_values": [
+        0.6596460702298038,
+        0.7315811131114655,
+        0.7201728062378447,
+        0.6833079419848226,
+        0.8524688752711082,
+        0.7139103132549479
+      ]
+    },
+    {
+      "p": 0.4605400092554434,
+      "Phi": 0.70492190351657,
+      "sender_values": [
+        0.70492190351657,
+        0.7797653933449031,
+        0.7677541266951363,
+        0.7296372655717901,
+        0.9062155289567551,
+        0.7611754852434292
+      ]
+    },
+    {
+      "p": 0.46054,
+      "Phi": 0.7049219002702916,
+      "sender_values": [
+        0.7049219002702916,
+        0.7797653899013084,
+        0.7677541232937628,
+        0.7296372622531127,
+        0.9062155251292864,
+        0.7611754818640918
+      ]
+    },
+    {
+      "p": 0.461,
+      "Phi": 0.7050832332557367,
+      "sender_values": [
+        0.7050832332557367,
+        0.7799365270441386,
+        0.767923162317636,
+        0.7298021927460115,
+        0.9064057372323723,
+        0.7613434258490239
+      ]
+    }
+  ],
+  "code_provenance": {
+    "analysis_tree_commit": "ef601ced7e99b236c7a35cef38820216e16e7c65",
+    "analysis_source_path": "paper1_joint_watermark_fusion_20261126/watermark_research/receiver_aware_schedule_20261202/run_angle_development.py",
+    "analysis_source_sha256": "f1c8cba4b46f98b7cc38d7f6a8d6c75041371f7b60802e85873a1a4503e1aed4",
+    "analysis_source_matches_commit_blob": true,
+    "frozen_backend_commit": "b5d2bb9db633dc30a607a493ff4964fc30b9f5c3",
+    "numbers_lock_sha256": "cfe2a7e9ea4c3aa676a53c804bf209f9a35901a04e5f600c7cdb7e9a766e0d32"
+  },
+  "entropy_budget": 0.05,
+  "entropy_at_selected_p": 1.5349625007213317,
+  "entropy_if_one_edge_deleted_upper": 1.438721875540867,
+  "common_threshold_replay": [
+    {
+      "analysis": "cross_threshold_detection",
+      "threshold": "tau_U",
+      "schedule": "uniform_phi90",
+      "direction": "six_scenes_equal",
+      "metric": "first_three_full_scan_cumulative",
+      "n_paths": "6144",
+      "path_link_episodes": "36864",
+      "estimate": "0.826144748264",
+      "ci95_low": "",
+      "ci95_high": "",
+      "note": "Same fixed threshold for either scheduling policy."
+    },
+    {
+      "analysis": "cross_threshold_detection",
+      "threshold": "tau_U",
+      "schedule": "uniform_phi90",
+      "direction": "+45deg",
+      "metric": "first_three_full_scan_cumulative",
+      "n_paths": "2048",
+      "path_link_episodes": "12288",
+      "estimate": "0.687906901042",
+      "ci95_low": "",
+      "ci95_high": "",
+      "note": "Same fixed threshold for either scheduling policy."
+    },
+    {
+      "analysis": "cross_threshold_health_fwer",
+      "threshold": "tau_U",
+      "schedule": "uniform_phi90",
+      "direction": "healthy_validation",
+      "metric": "whole_path_false_alarm",
+      "n_paths": "8192",
+      "path_link_episodes": "",
+      "estimate": "0.050048828125",
+      "ci95_low": "0.0454268451675",
+      "ci95_high": "0.0549941120296",
+      "note": "Apply this threshold to healthy paths generated under this schedule."
+    },
+    {
+      "analysis": "cross_threshold_detection",
+      "threshold": "tau_U",
+      "schedule": "schedule_phi90",
+      "direction": "six_scenes_equal",
+      "metric": "first_three_full_scan_cumulative",
+      "n_paths": "6144",
+      "path_link_episodes": "36864",
+      "estimate": "0.854600694444",
+      "ci95_low": "",
+      "ci95_high": "",
+      "note": "Same fixed threshold for either scheduling policy."
+    },
+    {
+      "analysis": "cross_threshold_detection",
+      "threshold": "tau_U",
+      "schedule": "schedule_phi90",
+      "direction": "+45deg",
+      "metric": "first_three_full_scan_cumulative",
+      "n_paths": "2048",
+      "path_link_episodes": "12288",
+      "estimate": "0.736002604167",
+      "ci95_low": "",
+      "ci95_high": "",
+      "note": "Same fixed threshold for either scheduling policy."
+    },
+    {
+      "analysis": "cross_threshold_health_fwer",
+      "threshold": "tau_U",
+      "schedule": "schedule_phi90",
+      "direction": "healthy_validation",
+      "metric": "whole_path_false_alarm",
+      "n_paths": "8192",
+      "path_link_episodes": "",
+      "estimate": "0.0489501953125",
+      "ci95_low": "0.0443780154413",
+      "ci95_high": "0.0538465224494",
+      "note": "Apply this threshold to healthy paths generated under this schedule."
+    },
+    {
+      "analysis": "cross_threshold_difference",
+      "threshold": "tau_U",
+      "schedule": "schedule_phi90 minus uniform_phi90",
+      "direction": "six_scenes_equal",
+      "metric": "first_three_full_scan_cumulative",
+      "n_paths": "6144",
+      "path_link_episodes": "36864",
+      "estimate": "0.0284559461806",
+      "ci95_low": "0.0239800347222",
+      "ci95_high": "0.0328776041667",
+      "note": "Paired whole-batch bootstrap within each scenario."
+    },
+    {
+      "analysis": "cross_threshold_detection",
+      "threshold": "tau_W",
+      "schedule": "uniform_phi90",
+      "direction": "six_scenes_equal",
+      "metric": "first_three_full_scan_cumulative",
+      "n_paths": "6144",
+      "path_link_episodes": "36864",
+      "estimate": "0.828423394097",
+      "ci95_low": "",
+      "ci95_high": "",
+      "note": "Same fixed threshold for either scheduling policy."
+    },
+    {
+      "analysis": "cross_threshold_detection",
+      "threshold": "tau_W",
+      "schedule": "uniform_phi90",
+      "direction": "+45deg",
+      "metric": "first_three_full_scan_cumulative",
+      "n_paths": "2048",
+      "path_link_episodes": "12288",
+      "estimate": "0.691975911458",
+      "ci95_low": "",
+      "ci95_high": "",
+      "note": "Same fixed threshold for either scheduling policy."
+    },
+    {
+      "analysis": "cross_threshold_health_fwer",
+      "threshold": "tau_W",
+      "schedule": "uniform_phi90",
+      "direction": "healthy_validation",
+      "metric": "whole_path_false_alarm",
+      "n_paths": "8192",
+      "path_link_episodes": "",
+      "estimate": "0.0537109375",
+      "ci95_low": "0.048927393112",
+      "ci95_high": "0.0588149766271",
+      "note": "Apply this threshold to healthy paths generated under this schedule."
+    },
+    {
+      "analysis": "cross_threshold_detection",
+      "threshold": "tau_W",
+      "schedule": "schedule_phi90",
+      "direction": "six_scenes_equal",
+      "metric": "first_three_full_scan_cumulative",
+      "n_paths": "6144",
+      "path_link_episodes": "36864",
+      "estimate": "0.856472439236",
+      "ci95_low": "",
+      "ci95_high": "",
+      "note": "Same fixed threshold for either scheduling policy."
+    },
+    {
+      "analysis": "cross_threshold_detection",
+      "threshold": "tau_W",
+      "schedule": "schedule_phi90",
+      "direction": "+45deg",
+      "metric": "first_three_full_scan_cumulative",
+      "n_paths": "2048",
+      "path_link_episodes": "12288",
+      "estimate": "0.739095052083",
+      "ci95_low": "",
+      "ci95_high": "",
+      "note": "Same fixed threshold for either scheduling policy."
+    },
+    {
+      "analysis": "cross_threshold_health_fwer",
+      "threshold": "tau_W",
+      "schedule": "schedule_phi90",
+      "direction": "healthy_validation",
+      "metric": "whole_path_false_alarm",
+      "n_paths": "8192",
+      "path_link_episodes": "",
+      "estimate": "0.0516357421875",
+      "ci95_low": "0.0469429297453",
+      "ci95_high": "0.0566506368678",
+      "note": "Apply this threshold to healthy paths generated under this schedule."
+    },
+    {
+      "analysis": "cross_threshold_difference",
+      "threshold": "tau_W",
+      "schedule": "schedule_phi90 minus uniform_phi90",
+      "direction": "six_scenes_equal",
+      "metric": "first_three_full_scan_cumulative",
+      "n_paths": "6144",
+      "path_link_episodes": "36864",
+      "estimate": "0.0280490451389",
+      "ci95_low": "0.0235731336806",
+      "ci95_high": "0.0324164496528",
+      "note": "Paired whole-batch bootstrap within each scenario."
+    }
+  ],
+  "higher_dimension": {
+    "configurations": 12,
+    "paths_per_configuration": 512,
+    "state_dimension": 4,
+    "measurement_dimension": 2,
+    "rank_H": 2,
+    "rank_O_8": 2,
+    "parity_dimension": 14,
+    "empirical_detection_range": [
+      0.986328125,
+      1.0
+    ],
+    "key_average_bound_range": [
+      0.9786612260317908,
+      0.999995166459876
+    ],
+    "score_replay_error": 3.6685730009367035e-09,
+    "scope": "Deterministic replay of existing receiver data, continuous-input records only"
+  },
+  "external_overall": [
+    {
+      "group": "Overall",
+      "arm": "Baldoni sender-local adaptation",
+      "paths": 6144,
+      "detection": 0.698079427083334,
+      "detection_lo95": 0.6939290364583354,
+      "detection_hi95": 0.7021484375,
+      "mean_mse": 0.057663104302094446,
+      "mean_mse_lo95": 0.057467931146106876,
+      "mean_mse_hi95": 0.05790108207874867,
+      "pre_attack_far": 0.015950520833333332,
+      "pre_attack_far_lo95": 0.012858072916666666,
+      "pre_attack_far_hi95": 0.019205729166666668,
+      "max_mse": 0.557651768814013
+    },
+    {
+      "group": "Overall",
+      "arm": "Uniform no-repeat",
+      "paths": 6144,
+      "detection": 0.8303765190972222,
+      "detection_lo95": 0.8269042968749982,
+      "detection_hi95": 0.8339301215277755,
+      "mean_mse": 0.05671073721696108,
+      "mean_mse_lo95": 0.056604017404135974,
+      "mean_mse_hi95": 0.05681615243608454,
+      "pre_attack_far": 0.017903645833333332,
+      "pre_attack_far_lo95": 0.0146484375,
+      "pre_attack_far_hi95": 0.021321614583333332,
+      "max_mse": 0.07481958213507321
+    },
+    {
+      "group": "Overall",
+      "arm": "Weighted no-repeat",
+      "paths": 6144,
+      "detection": 0.8589138454861028,
+      "detection_lo95": 0.8555772569444423,
+      "detection_hi95": 0.8622782389322868,
+      "mean_mse": 0.05663672828588431,
+      "mean_mse_lo95": 0.0565300257653303,
+      "mean_mse_hi95": 0.05674181593680746,
+      "pre_attack_far": 0.019694010416666668,
+      "pre_attack_far_lo95": 0.016276041666666668,
+      "pre_attack_far_hi95": 0.023274739583333332,
+      "max_mse": 0.07298853792657597
+    }
+  ],
+  "external_health": [
+    {
+      "arm": "Baldoni sender-local adaptation",
+      "paths": 8192,
+      "threshold": 21.96267445446091,
+      "false_alarm_paths": 398,
+      "far": 0.048583984375,
+      "far_lo95": 0.04402854913987973,
+      "far_hi95": 0.053463849478521
+    },
+    {
+      "arm": "Uniform no-repeat",
+      "paths": 8192,
+      "threshold": 22.16621455962219,
+      "false_alarm_paths": 422,
+      "far": 0.051513671875,
+      "far_lo95": 0.04682626245956382,
+      "far_hi95": 0.05652325712464956
+    },
+    {
+      "arm": "Weighted no-repeat",
+      "paths": 8192,
+      "threshold": 22.10703946773063,
+      "false_alarm_paths": 431,
+      "far": 0.0526123046875,
+      "far_lo95": 0.04787653405179818,
+      "far_hi95": 0.05766940966333283
+    }
+  ],
+  "external_differences": [
+    {
+      "group": "Overall",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": "6144",
+      "difference_left_minus_right": "0.13229709201388817",
+      "lo95": "0.1268988715277728",
+      "hi95": "0.13775024414062467"
+    },
+    {
+      "group": "Overall",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": "6144",
+      "difference_left_minus_right": "-0.0009523670851333682",
+      "lo95": "-0.001173932227158654",
+      "hi95": "-0.0007914609461091514"
+    },
+    {
+      "group": "Overall",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": "6144",
+      "difference_left_minus_right": "0.001953125",
+      "lo95": "-0.0017903645833333356",
+      "hi95": "0.005696614583333334"
+    },
+    {
+      "group": "Overall",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": "6144",
+      "difference_left_minus_right": "0.1608344184027688",
+      "lo95": "0.15565321180554959",
+      "hi95": "0.1660427517361043"
+    },
+    {
+      "group": "Overall",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": "6144",
+      "difference_left_minus_right": "-0.0010263760162101399",
+      "lo95": "-0.0012473742003373872",
+      "hi95": "-0.0008659818661010413"
+    },
+    {
+      "group": "Overall",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": "6144",
+      "difference_left_minus_right": "0.0037434895833333356",
+      "lo95": "-0.00016276041666666782",
+      "hi95": "0.007649739583333332"
+    },
+    {
+      "group": "Overall",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "detection",
+      "paths": "6144",
+      "difference_left_minus_right": "0.028537326388880624",
+      "lo95": "0.024061414930552246",
+      "hi95": "0.032958984374993346"
+    },
+    {
+      "group": "Overall",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "mean_mse",
+      "paths": "6144",
+      "difference_left_minus_right": "-7.400893107677164e-05",
+      "lo95": "-0.00010290611342888244",
+      "hi95": "-4.476113123624768e-05"
+    },
+    {
+      "group": "Overall",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "pre_attack_far",
+      "paths": "6144",
+      "difference_left_minus_right": "0.0017903645833333356",
+      "lo95": "-0.00048828125",
+      "hi95": "0.004231770833333332"
+    },
+    {
+      "group": "0deg",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": "2048",
+      "difference_left_minus_right": "0.22884114583332982",
+      "lo95": "0.21752929687499756",
+      "hi95": "0.23999023437499567"
+    },
+    {
+      "group": "0deg",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": "2048",
+      "difference_left_minus_right": "-0.0016096084571099942",
+      "lo95": "-0.0022213673714803974",
+      "hi95": "-0.0012054616853150145"
+    },
+    {
+      "group": "0deg",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": "2048",
+      "difference_left_minus_right": "0.0",
+      "lo95": "-0.0068359375",
+      "hi95": "0.0068359375"
+    },
+    {
+      "group": "0deg",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": "2048",
+      "difference_left_minus_right": "0.2657877604166611",
+      "lo95": "0.2548828124999958",
+      "hi95": "0.27652994791665975"
+    },
+    {
+      "group": "0deg",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": "2048",
+      "difference_left_minus_right": "-0.0017219303090470206",
+      "lo95": "-0.00234002644430041",
+      "hi95": "-0.0013173630509267385"
+    },
+    {
+      "group": "0deg",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": "2048",
+      "difference_left_minus_right": "0.00341796875",
+      "lo95": "-0.00341796875",
+      "hi95": "0.0107421875"
+    },
+    {
+      "group": "0deg",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "detection",
+      "paths": "2048",
+      "difference_left_minus_right": "0.03694661458333126",
+      "lo95": "0.028564453125000992",
+      "hi95": "0.045328776041667636"
+    },
+    {
+      "group": "0deg",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "mean_mse",
+      "paths": "2048",
+      "difference_left_minus_right": "-0.00011232185193702643",
+      "lo95": "-0.0001746958054802919",
+      "hi95": "-5.002051102552385e-05"
+    },
+    {
+      "group": "0deg",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "pre_attack_far",
+      "paths": "2048",
+      "difference_left_minus_right": "0.00341796875",
+      "lo95": "-0.0009765625",
+      "hi95": "0.0078125"
+    },
+    {
+      "group": "-45deg",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": "2048",
+      "difference_left_minus_right": "0.0",
+      "lo95": "0.0",
+      "hi95": "0.0"
+    },
+    {
+      "group": "-45deg",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": "2048",
+      "difference_left_minus_right": "-0.000220530313886122",
+      "lo95": "-0.00048088779665542077",
+      "hi95": "-4.214203148042197e-05"
+    },
+    {
+      "group": "-45deg",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": "2048",
+      "difference_left_minus_right": "0.0029296875",
+      "lo95": "-0.00341796875",
+      "hi95": "0.00927734375"
+    },
+    {
+      "group": "-45deg",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": "2048",
+      "difference_left_minus_right": "0.0",
+      "lo95": "0.0",
+      "hi95": "0.0"
+    },
+    {
+      "group": "-45deg",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": "2048",
+      "difference_left_minus_right": "-0.0002205302884169813",
+      "lo95": "-0.0004808877378825729",
+      "hi95": "-4.2142129228553786e-05"
+    },
+    {
+      "group": "-45deg",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": "2048",
+      "difference_left_minus_right": "0.00537109375",
+      "lo95": "-0.0009765625",
+      "hi95": "0.01171875"
+    },
+    {
+      "group": "-45deg",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "detection",
+      "paths": "2048",
+      "difference_left_minus_right": "0.0",
+      "lo95": "0.0",
+      "hi95": "0.0"
+    },
+    {
+      "group": "-45deg",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "mean_mse",
+      "paths": "2048",
+      "difference_left_minus_right": "2.5469140685352443e-11",
+      "lo95": "-1.0446443727413213e-10",
+      "hi95": "1.807395413888635e-10"
+    },
+    {
+      "group": "-45deg",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "pre_attack_far",
+      "paths": "2048",
+      "difference_left_minus_right": "0.00244140625",
+      "lo95": "-0.00146484375",
+      "hi95": "0.0068359375"
+    },
+    {
+      "group": "+45deg",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": "2048",
+      "difference_left_minus_right": "0.16805013020833393",
+      "lo95": "0.15608723958333437",
+      "hi95": "0.18001302083333315"
+    },
+    {
+      "group": "+45deg",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": "2048",
+      "difference_left_minus_right": "-0.00102696248440403",
+      "lo95": "-0.0011186323464193377",
+      "hi95": "-0.0009384150189085897"
+    },
+    {
+      "group": "+45deg",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": "2048",
+      "difference_left_minus_right": "0.0029296875",
+      "lo95": "-0.00341796875",
+      "hi95": "0.00927734375"
+    },
+    {
+      "group": "+45deg",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": "2048",
+      "difference_left_minus_right": "0.21671549479166563",
+      "lo95": "0.20515950520833212",
+      "hi95": "0.2282714843749991"
+    },
+    {
+      "group": "+45deg",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": "2048",
+      "difference_left_minus_right": "-0.0011366674511666397",
+      "lo95": "-0.001229953901147077",
+      "hi95": "-0.001047525531685197"
+    },
+    {
+      "group": "+45deg",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": "2048",
+      "difference_left_minus_right": "0.00244140625",
+      "lo95": "-0.00390625",
+      "hi95": "0.0087890625"
+    },
+    {
+      "group": "+45deg",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "detection",
+      "paths": "2048",
+      "difference_left_minus_right": "0.048665364583331705",
+      "lo95": "0.03833007812499889",
+      "hi95": "0.05908203124999956"
+    },
+    {
+      "group": "+45deg",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "mean_mse",
+      "paths": "2048",
+      "difference_left_minus_right": "-0.0001097049667626096",
+      "lo95": "-0.00017107303320013472",
+      "hi95": "-4.849470662858531e-05"
+    },
+    {
+      "group": "+45deg",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "pre_attack_far",
+      "paths": "2048",
+      "difference_left_minus_right": "-0.00048828125",
+      "lo95": "-0.00439453125",
+      "hi95": "0.0029296875"
+    },
+    {
+      "group": "0deg_onset50",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": "1024",
+      "difference_left_minus_right": "0.23111979166666718",
+      "lo95": "0.21533203125000167",
+      "hi95": "0.24674479166666807"
+    },
+    {
+      "group": "0deg_onset50",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": "1024",
+      "difference_left_minus_right": "-0.0016902195929273597",
+      "lo95": "-0.002771026084556284",
+      "hi95": "-0.0010775347425431925"
+    },
+    {
+      "group": "0deg_onset50",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": "1024",
+      "difference_left_minus_right": "0.001953125",
+      "lo95": "-0.0068359375",
+      "hi95": "0.0107421875"
+    },
+    {
+      "group": "0deg_onset50",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": "1024",
+      "difference_left_minus_right": "0.2649739583333339",
+      "lo95": "0.2498372395833368",
+      "hi95": "0.27978515625000266"
+    },
+    {
+      "group": "0deg_onset50",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": "1024",
+      "difference_left_minus_right": "-0.0017754271222157544",
+      "lo95": "-0.002855027056155983",
+      "hi95": "-0.0011676732554560415"
+    },
+    {
+      "group": "0deg_onset50",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": "1024",
+      "difference_left_minus_right": "0.0048828125",
+      "lo95": "-0.00390625",
+      "hi95": "0.013671875"
+    },
+    {
+      "group": "0deg_onset50",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "detection",
+      "paths": "1024",
+      "difference_left_minus_right": "0.03385416666666674",
+      "lo95": "0.02213541666666563",
+      "hi95": "0.04557291666666741"
+    },
+    {
+      "group": "0deg_onset50",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "mean_mse",
+      "paths": "1024",
+      "difference_left_minus_right": "-8.52075292883947e-05",
+      "lo95": "-0.00017459051390839812",
+      "hi95": "4.807497017276247e-06"
+    },
+    {
+      "group": "0deg_onset50",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "pre_attack_far",
+      "paths": "1024",
+      "difference_left_minus_right": "0.0029296875",
+      "lo95": "-0.0029296875",
+      "hi95": "0.0087890625"
+    },
+    {
+      "group": "0deg_onset65",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": "1024",
+      "difference_left_minus_right": "0.22656250000000155",
+      "lo95": "0.21061197916666796",
+      "hi95": "0.24235026041666885"
+    },
+    {
+      "group": "0deg_onset65",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": "1024",
+      "difference_left_minus_right": "-0.0015289973212925315",
+      "lo95": "-0.0020178148750175087",
+      "hi95": "-0.0011718353381667856"
+    },
+    {
+      "group": "0deg_onset65",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": "1024",
+      "difference_left_minus_right": "-0.001953125",
+      "lo95": "-0.0126953125",
+      "hi95": "0.0087890625"
+    },
+    {
+      "group": "0deg_onset65",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": "1024",
+      "difference_left_minus_right": "0.2666015625000018",
+      "lo95": "0.25130208333333404",
+      "hi95": "0.2819010416666683"
+    },
+    {
+      "group": "0deg_onset65",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": "1024",
+      "difference_left_minus_right": "-0.0016684334958781896",
+      "lo95": "-0.0021613187925895797",
+      "hi95": "-0.0013100942136831295"
+    },
+    {
+      "group": "0deg_onset65",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": "1024",
+      "difference_left_minus_right": "0.001953125",
+      "lo95": "-0.0087890625",
+      "hi95": "0.0126953125"
+    },
+    {
+      "group": "0deg_onset65",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "detection",
+      "paths": "1024",
+      "difference_left_minus_right": "0.04003906250000022",
+      "lo95": "0.028157552083334796",
+      "hi95": "0.05192057291666763"
+    },
+    {
+      "group": "0deg_onset65",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "mean_mse",
+      "paths": "1024",
+      "difference_left_minus_right": "-0.00013943617458565816",
+      "lo95": "-0.00022497288216619566",
+      "hi95": "-5.462583226498196e-05"
+    },
+    {
+      "group": "0deg_onset65",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "pre_attack_far",
+      "paths": "1024",
+      "difference_left_minus_right": "0.00390625",
+      "lo95": "-0.0029296875",
+      "hi95": "0.0107421875"
+    },
+    {
+      "group": "-45deg_onset50",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": "1024",
+      "difference_left_minus_right": "0.0",
+      "lo95": "0.0",
+      "hi95": "0.0"
+    },
+    {
+      "group": "-45deg_onset50",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": "1024",
+      "difference_left_minus_right": "-0.000175554046077199",
+      "lo95": "-0.0004202427495070469",
+      "hi95": "-1.1833688865953151e-05"
+    },
+    {
+      "group": "-45deg_onset50",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": "1024",
+      "difference_left_minus_right": "0.0068359375",
+      "lo95": "0.0",
+      "hi95": "0.0146484375"
+    },
+    {
+      "group": "-45deg_onset50",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": "1024",
+      "difference_left_minus_right": "0.0",
+      "lo95": "0.0",
+      "hi95": "0.0"
+    },
+    {
+      "group": "-45deg_onset50",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": "1024",
+      "difference_left_minus_right": "-0.0001755540456165952",
+      "lo95": "-0.0004202427485658104",
+      "hi95": "-1.1833688406431494e-05"
+    },
+    {
+      "group": "-45deg_onset50",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": "1024",
+      "difference_left_minus_right": "0.0087890625",
+      "lo95": "0.0009765625",
+      "hi95": "0.0166015625"
+    },
+    {
+      "group": "-45deg_onset50",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "detection",
+      "paths": "1024",
+      "difference_left_minus_right": "0.0",
+      "lo95": "0.0",
+      "hi95": "0.0"
+    },
+    {
+      "group": "-45deg_onset50",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "mean_mse",
+      "paths": "1024",
+      "difference_left_minus_right": "4.606037773413618e-13",
+      "lo95": "0.0",
+      "hi95": "1.3801668141688594e-12"
+    },
+    {
+      "group": "-45deg_onset50",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "pre_attack_far",
+      "paths": "1024",
+      "difference_left_minus_right": "0.001953125",
+      "lo95": "-0.0029296875",
+      "hi95": "0.0078125"
+    },
+    {
+      "group": "-45deg_onset65",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": "1024",
+      "difference_left_minus_right": "0.0",
+      "lo95": "0.0",
+      "hi95": "0.0"
+    },
+    {
+      "group": "-45deg_onset65",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": "1024",
+      "difference_left_minus_right": "-0.00026550658169502417",
+      "lo95": "-0.0007181837923975287",
+      "hi95": "-1.690306604799907e-05"
+    },
+    {
+      "group": "-45deg_onset65",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": "1024",
+      "difference_left_minus_right": "-0.0009765625",
+      "lo95": "-0.01171875",
+      "hi95": "0.009765625"
+    },
+    {
+      "group": "-45deg_onset65",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": "1024",
+      "difference_left_minus_right": "0.0",
+      "lo95": "0.0",
+      "hi95": "0.0"
+    },
+    {
+      "group": "-45deg_onset65",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": "1024",
+      "difference_left_minus_right": "-0.0002655065312173466",
+      "lo95": "-0.0007181839909833548",
+      "hi95": "-1.6903015701238802e-05"
+    },
+    {
+      "group": "-45deg_onset65",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": "1024",
+      "difference_left_minus_right": "0.001953125",
+      "lo95": "-0.0087890625",
+      "hi95": "0.0126953125"
+    },
+    {
+      "group": "-45deg_onset65",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "detection",
+      "paths": "1024",
+      "difference_left_minus_right": "0.0",
+      "lo95": "0.0",
+      "hi95": "0.0"
+    },
+    {
+      "group": "-45deg_onset65",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "mean_mse",
+      "paths": "1024",
+      "difference_left_minus_right": "5.0477677593363524e-11",
+      "lo95": "-2.097158419145373e-10",
+      "hi95": "3.610189786007467e-10"
+    },
+    {
+      "group": "-45deg_onset65",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "pre_attack_far",
+      "paths": "1024",
+      "difference_left_minus_right": "0.0029296875",
+      "lo95": "-0.0029296875",
+      "hi95": "0.009765625"
+    },
+    {
+      "group": "45deg_onset50",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": "1024",
+      "difference_left_minus_right": "0.16699218749999867",
+      "lo95": "0.14989827473958217",
+      "hi95": "0.18440755208333381"
+    },
+    {
+      "group": "45deg_onset50",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": "1024",
+      "difference_left_minus_right": "-0.0010097319364409801",
+      "lo95": "-0.0011315800060969039",
+      "hi95": "-0.0008898360637027352"
+    },
+    {
+      "group": "45deg_onset50",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": "1024",
+      "difference_left_minus_right": "-0.001953125",
+      "lo95": "-0.009765625",
+      "hi95": "0.005859375"
+    },
+    {
+      "group": "45deg_onset50",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": "1024",
+      "difference_left_minus_right": "0.21256510416666652",
+      "lo95": "0.19677734375000022",
+      "hi95": "0.2285156250000009"
+    },
+    {
+      "group": "45deg_onset50",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": "1024",
+      "difference_left_minus_right": "-0.0011001494639428303",
+      "lo95": "-0.00122426556769108",
+      "hi95": "-0.0009789483181158465"
+    },
+    {
+      "group": "45deg_onset50",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": "1024",
+      "difference_left_minus_right": "-0.0009765625",
+      "lo95": "-0.009765625",
+      "hi95": "0.0078125"
+    },
+    {
+      "group": "45deg_onset50",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "detection",
+      "paths": "1024",
+      "difference_left_minus_right": "0.04557291666666785",
+      "lo95": "0.03059895833333426",
+      "hi95": "0.0602213541666682"
+    },
+    {
+      "group": "45deg_onset50",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "mean_mse",
+      "paths": "1024",
+      "difference_left_minus_right": "-9.041752750185011e-05",
+      "lo95": "-0.00017492913555802026",
+      "hi95": "-5.111360157718845e-06"
+    },
+    {
+      "group": "45deg_onset50",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "pre_attack_far",
+      "paths": "1024",
+      "difference_left_minus_right": "0.0009765625",
+      "lo95": "-0.0048828125",
+      "hi95": "0.0068359375"
+    },
+    {
+      "group": "45deg_onset65",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": "1024",
+      "difference_left_minus_right": "0.16910807291666619",
+      "lo95": "0.15234375000000033",
+      "hi95": "0.18554687500000078"
+    },
+    {
+      "group": "45deg_onset65",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": "1024",
+      "difference_left_minus_right": "-0.0010441930323668025",
+      "lo95": "-0.0011789714566975795",
+      "hi95": "-0.0009114837654495337"
+    },
+    {
+      "group": "45deg_onset65",
+      "left": "Uniform no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": "1024",
+      "difference_left_minus_right": "0.0078125",
+      "lo95": "-0.001953125",
+      "hi95": "0.017578125"
+    },
+    {
+      "group": "45deg_onset65",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "detection",
+      "paths": "1024",
+      "difference_left_minus_right": "0.22086588541666674",
+      "lo95": "0.2044270833333327",
+      "hi95": "0.2374674479166673"
+    },
+    {
+      "group": "45deg_onset65",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "mean_mse",
+      "paths": "1024",
+      "difference_left_minus_right": "-0.0011731854383900675",
+      "lo95": "-0.0013067595257435583",
+      "hi95": "-0.0010429490066104828"
+    },
+    {
+      "group": "45deg_onset65",
+      "left": "Weighted no-repeat",
+      "right": "Baldoni sender-local adaptation",
+      "metric": "pre_attack_far",
+      "paths": "1024",
+      "difference_left_minus_right": "0.005859375",
+      "lo95": "-0.00390625",
+      "hi95": "0.015625"
+    },
+    {
+      "group": "45deg_onset65",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "detection",
+      "paths": "1024",
+      "difference_left_minus_right": "0.051757812500000555",
+      "lo95": "0.037109374999998446",
+      "hi95": "0.06656901041666685"
+    },
+    {
+      "group": "45deg_onset65",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "mean_mse",
+      "paths": "1024",
+      "difference_left_minus_right": "-0.000128992406023265",
+      "lo95": "-0.0002152173364313446",
+      "hi95": "-4.1796985253485145e-05"
+    },
+    {
+      "group": "45deg_onset65",
+      "left": "Weighted no-repeat",
+      "right": "Uniform no-repeat",
+      "metric": "pre_attack_far",
+      "paths": "1024",
+      "difference_left_minus_right": "-0.001953125",
+      "lo95": "-0.0068359375",
+      "hi95": "0.0029296875"
+    }
+  ],
+  "source_sha256": {
+    "D:\\paperlast-manuscript-control-refinement\\paper1_manuscript\\results\\external_half_amplitude_20261207\\PROTOCOL.json": "a9d3623150ac15c1446bc98679ba9070b77644b143cbee44ab33e9c4c95aa6e9",
+    "D:\\paperlast-manuscript-control-refinement\\paper1_manuscript\\results\\external_half_amplitude_20261207\\SUMMARY.json": "4a23df228b300ce16e6df5d90e2547674e37f21b2df75743d985961cf7b1a034",
+    "D:\\paperlast-manuscript-control-refinement\\paper1_manuscript\\results\\external_half_amplitude_20261207\\HEALTH.csv": "eeb5da12fb761a9fe1615c78face61b1b7981ac8a23b114c50e8974588c88bc3",
+    "D:\\paperlast-manuscript-control-refinement\\paper1_manuscript\\results\\external_half_amplitude_20261207\\ARM_SUMMARY.csv": "f43d76b379609955c2288b525499aa6f70150dd2eaa87e308d3ca43b94db54fa",
+    "D:\\paperlast-manuscript-control-refinement\\paper1_manuscript\\results\\external_half_amplitude_20261207\\PAIRED_DIFFERENCES.csv": "864b5b484b947fd5b22af81d91f9eb2148564527d165bcd1abad1525a8532304",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\receiver_aware_schedule_20261202\\confirmation\\MECHANISM_SUMMARY.csv": "835f7fe1aa316ecf57c2ec3d315015fff323add85f5b311b8bd0cd3897651e48",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\prealarm_estimation_20261204\\final_closure_20261205\\codebook_modelmatched_paths.csv": "d887b9d4c61d237e553447847fc6b00cb6669c6052a345ada0d71cc9b5b50b5d",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\prealarm_estimation_20261204\\final_closure_20261205\\codebook_modelmatched_summary.csv": "e44f46c1d2a971fcf73aac885be37f6e7d7e0e5cd85b7476a6b4ec80f8f7acfd",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\prealarm_estimation_20261204\\final_closure_20261205\\codebook_summary.csv": "d8f1cd70906555da5d4d8777381e12de2c9c16d57991b54bdad2cf66b4394d7d",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\prealarm_estimation_20261204\\final_closure_20261205\\arm_mean_intervals.csv": "4568d20776bb96eb5d34b6549c1e5dc960d41f491219c58d72185dc2a8aea7e5",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\prealarm_estimation_20261204\\final_closure_20261205\\FINAL_CLOSURE_REPORT_ZH.md": "27f02186a057bc0edb94d3fa8af8aa63e66dbe254ab3132b84925c708f1f70ca",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\receiver_aware_schedule_20261202\\design_schedule.py": "f12d9d9b6d9574a719b895714a10613e6f9db9b521be55c6e5181fa60c296aad",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\first3_receiver_theory_20261129\\FROZEN_GEOMETRY.npz": "b18ad31d3b4acb14a41d745987fff8d7da4a654cdfabf69762a13d5c93d7b0cf",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\receiver_aware_schedule_20261202\\ANGLE_POLICIES.json": "46850573e331b5eec61617505e65e679f5457efe93ce31d16268e9c7ee4455fd",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\prealarm_estimation_20261204\\final_closure_20261205\\paper_numbers_lock.json": "cfe2a7e9ea4c3aa676a53c804bf209f9a35901a04e5f600c7cdb7e9a766e0d32",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\receiver_aware_schedule_20261202\\run_angle_development.py": "f1c8cba4b46f98b7cc38d7f6a8d6c75041371f7b60802e85873a1a4503e1aed4",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\general_dimension_theory_20261129\\batch3_20261129\\E2_4D_GEOMETRY.csv": "f04a8e4d54507e1957892dfdcd719d30b90d988858d13ba6f2a75c6fc52dee01",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\general_dimension_theory_20261129\\batch3_20261129\\E2_4D_EARLY3_EMPIRICAL.csv": "8b5c8f5a8c674c01c72f18d34ebdad23215e028918e68175d55a92b55761937e",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\general_dimension_theory_20261129\\batch3_20261129\\E2_4D_EARLY3_BOUNDS.csv": "c4bc950518482edeb490fda18d3f0339494175c35f30d350246d158d56903608",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\general_dimension_theory_20261129\\batch3_20261129\\D_E_RUN.json": "c5338ca073a82f4f0108bb1af20500979abfb561eadb684a06cf0d4be4b82646"
+  }
+}

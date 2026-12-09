@@ -1,17 +1,18 @@
 \section{Two-Layer Orthogonal Switching Design}
 \label{sec:scheduling}
 
-\subsection{Two-Step Parity-Residual Dynamics}
-Fix a full-row-rank measurement matrix $H$ with closed output dynamics $HA=DH$ and even output dimension $m=2d$. Let $J$ be skew-symmetric and orthogonal, so $J^2=-I_m$, and define the orthogonal switching set
-\[
-\mathcal R=\{I_m,J,-I_m,-J\}.
-\]
-Each switching matrix preserves measurement energy. The closed-output dynamics belong to
+\subsection{Worst-Case Optimal Orthogonal Switching Set}
+\begin{assumption}[Output-closed dynamics]
+\label{ass:output_closure}
+On each monitored link, $H_j$ has full row rank, its output dimension is even, and $\ker(H_j)$ is $A$-invariant. Thus $D_j=H_jAH_j^\dagger$ uniquely satisfies $H_jA=D_jH_j$. For a common $\alpha>0$, these matrices belong to
 \begin{equation}
 \mathcal D_\alpha
 =\{D\in\mathbb R^{m\times m}:\operatorname{sym}(D)\succeq\alpha I_m\},
-\qquad \alpha>0 .
+\label{eq:D_alpha}
 \end{equation}
+where $m$ is the output dimension of the link under consideration.
+\end{assumption}
+Fix such a link and suppress its index. Let $J$ be skew-symmetric and orthogonal, so $J^2=-I_m$, and set $\mathcal R=\{I_m,J,-I_m,-J\}$. Each switching matrix preserves measurement energy.
 
 Output closure gives $y_{t+1}=Dy_t+\zeta_{t+1}$, where $\zeta_{t+1}=Hw_t+\epsilon_{t+1}-D\epsilon_t$. During two consecutive affected steps, Definition~\ref{def:model_consistent} gives $a_{t+1}=Da_t$. Substituting $\widetilde y_t=y_t+M_ta_t$ into the one-step parity residual yields
 \begin{equation}
@@ -23,7 +24,7 @@ N_{ab}(D)&\triangleq R_bD-DR_a ,
 \end{aligned}
 \label{eq:Nab_def}
 \end{equation}
-where $M_t=R_a$ and $M_{t+1}=R_b$. The first residual term is the healthy process and measurement noise; the second is the difference between the attack propagated by the plant and the receiver's one-step model prediction of the preceding corrupted measurement. This two-step cancellation mechanism motivates the transition constraints in Fig.~\ref{fig:transition_support}.
+where $M_t=R_a$ and $M_{t+1}=R_b$. The first residual term is attack-free process and measurement noise. The second is the difference between the attack propagated by the plant and the receiver's one-step model prediction of the preceding corrupted measurement. This two-step cancellation mechanism motivates the transition constraints in Fig.~\ref{fig:two_layer_geometry}.
 
 For a stationary switching policy $\pi$, let $\operatorname{supp}_2(\pi)$ be the adjacent state pairs with positive probability. Its worst-case unwhitened margin is
 \begin{equation}
@@ -33,24 +34,21 @@ For a stationary switching policy $\pi$, let $\operatorname{supp}_2(\pi)$ be the
 \label{eq:Gamma_alpha}
 \end{equation}
 
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.96\textwidth]{transition_topologies.pdf}
-\caption{Transition supports for independent, no-repeat, and no-opposite switching. Directed side transitions have margin at least $\sqrt{2}\alpha$, opposite transitions at least $2\alpha$, and self-transitions have zero worst-case margin.}
-\label{fig:transition_support}
-\end{figure*}
-
-\subsection{Worst-Case Optimal Switching Set}
 \begin{lemma}[Singular Values by Transition Class]
 \label{lem:fixed_D}
 For every $D\in\mathbb R^{m\times m}$, the twelve transitions between distinct states have the following smallest singular values:
-\[
-\begin{array}{l@{\quad}r@{\quad}l}
-\text{Scalar opposites} & 2 & 2\sigma_{\min}(D)\\
-\text{Mixed scalar and quarter-turn states} & 8 & \sqrt{2}\,\sigma_{\min}(D)\\
-\text{Quarter-turn opposites} & 2 & \sigma_{\min}(JD+DJ).
-\end{array}
-\]
+\par\smallskip
+{\centering\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Transition class & Count & Smallest singular value\\
+\midrule
+Scalar opposites & 2 & $2\sigma_{\min}(D)$\\
+Scalar and quarter-turn & 8 & $\sqrt{2}\,\sigma_{\min}(D)$\\
+Quarter-turn opposites & 2 & $\sigma_{\min}(JD+DJ)$\\
+\bottomrule
+\end{tabular}\par}
+\smallskip
 The counts are for directed transitions. The minimum over the twelve transitions is
 \[
 \min\{\sqrt{2}\,\sigma_{\min}(D),\sigma_{\min}(JD+DJ)\}.
@@ -58,50 +56,68 @@ The counts are for directed transitions. The minimum over the twelve transitions
 \end{lemma}
 
 \begin{proof}
-The opposite-state maps are $\pm2D$ and $\pm(JD+DJ)$. A mixed map has the form $(qJ-sI_m)D$ or $D(sI_m-qJ)$, with $s,q\in\{-1,1\}$. Since $(qJ-sI_m)^\top(qJ-sI_m)=2I_m$, either product scales the singular values of $D$ by $\sqrt{2}$.
+The opposite-state maps are $\pm2D$ and $\pm(JD+DJ)$. A mixed map has the form $(\sigma_1J-\sigma_2I_m)D$ or $D(\sigma_2I_m-\sigma_1J)$, with $\sigma_1,\sigma_2\in\{-1,1\}$. Since $(\sigma_1J-\sigma_2I_m)^\top(\sigma_1J-\sigma_2I_m)=2I_m$, either product scales the singular values of $D$ by $\sqrt{2}$~\cite{horn2013matrix}.
 \end{proof}
 
-\begin{theorem}[Minimax Margin and Maximum-Entropy No-Repeat Policy]
+\begin{theorem}[Worst-Case Residual Margin and Planar Uniqueness]
 \label{thm:minimax_margin}
 \leavevmode
 \begin{enumerate}
 \renewcommand{\labelenumi}{(\alph{enumi})}
-\item Among stationary policies on $\mathcal R$ with uniform one-step marginals and positive entropy rate, the supremum of $\Gamma_\alpha$ is $\sqrt{2}\alpha$. A policy in this class attains the supremum precisely when consecutive repetitions are excluded.
-\item Among stationary no-repeat policies, the unique law attaining the maximum entropy rate $\log_2 3$ bits per step is the first-order Markov chain that selects each of the three admissible successors with probability $1/3$.
+\item For any even dimension $m=2d$, every no-repeat policy on $\mathcal R$ that assigns positive probability to all twelve directed non-self transitions has $\Gamma_\alpha=\sqrt{2}\alpha$. Any policy whose support contains a self-transition has $\Gamma_\alpha=0$.
+\item For $m=2$, among all sets of four distinct proper planar rotations $\{R(\theta_1),\ldots,R(\theta_4)\}$ with all twelve non-self transitions supported, the maximum worst-case margin over $\mathcal D_\alpha$ is $\sqrt{2}\alpha$. Equality holds only for $\{I_2,J,-I_2,-J\}$ up to relabeling.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-For part~(a), $\operatorname{sym}(D)\succeq\alpha I_m$ gives $\|Dx\|\|x\|\ge x^\top D x\ge\alpha\|x\|^2$, hence $\sigma_{\min}(D)\ge\alpha$. Also, $-J(JD+DJ)=D+J^\top DJ$ has symmetric part at least $2\alpha I_m$. Orthogonality of $J$ therefore gives $\sigma_{\min}(JD+DJ)\ge2\alpha$. Lemma~\ref{lem:fixed_D} bounds each distinct-state transition below by $\sqrt{2}\alpha$.
+For part~(a), $\operatorname{sym}(D)\succeq\alpha I_m$ implies $\|Dx\|\|x\|\geq x^\top Dx\geq\alpha\|x\|^2$, so $\sigma_{\min}(D)\geq\alpha$~\cite{horn2013matrix}. Also, $-J(JD+DJ)=D+J^\top DJ$ has symmetric part at least $2\alpha I_m$, giving $\sigma_{\min}(JD+DJ)\geq2\alpha$. Lemma~\ref{lem:fixed_D} therefore bounds each non-self transition below by $\sqrt{2}\alpha$. At $D=\alpha I_m$, every mixed transition has margin $\sqrt{2}\alpha$, so the minimum over all twelve transitions equals this bound. A self-transition has zero margin at the same matrix.
 
-At $D=\alpha I_m$, a repeated state has zero margin and a mixed transition has margin $\sqrt{2}\alpha$. A no-repeat policy with no mixed transitions must always choose the unique opposite successor, making its entropy rate zero. Thus every positive-entropy no-repeat policy has a mixed transition in its support and attains the stated worst-case margin.
-
-For part~(b), $h(\pi)\le H(R_{t+1}\mid R_t)\le\log_2 3$. Equality in the first inequality requires conditional independence of the next state from the earlier past given the current state. Equality in the second requires a uniform conditional distribution over the three other states. These transitions have the uniform distribution as their unique invariant distribution and specify the unique stationary law attaining both equalities.
+For part~(b), consider $D_t=\alpha\operatorname{diag}(1,t)$ for $t\ge1$. With $\Delta=(\theta_b-\theta_a)/2$, direct expansion gives
+\[
+\frac{\det N_{ab}(D_t)}{\alpha^2}
+=4t\sin^2\Delta-(t-1)^2\sin\theta_a\sin\theta_b .
+\]
+For two distinct angles whose sines have the same nonzero sign the determinant is positive at $t=1$ and eventually negative. Hence one allowed transition is singular for some $t>1$. Positive margin on all twelve transitions therefore requires both $I_2$ and $-I_2$, with one angle in each open semicircle. At $D=\alpha I_2$ the margin of a pair equals $2\alpha|\sin\Delta|$. The shortest of four circular gaps is at most $\pi/2$, giving the upper bound $\sqrt2\alpha$. Equality forces all four gaps to be $\pi/2$. With $I_2$ present this is precisely the axial set, which attains the bound by part~(a).
 \end{proof}
 
 \begin{remark}
-Independent switching admits self-transitions and therefore has zero worst-case margin. Deterministic alternation between opposite states has margin $2\alpha$ at the scalar boundary matrix but zero switching entropy, so the next state is predictable from the current one. The $\sqrt{2}\alpha$ bound is tight for noncommuting dynamics: at $m=4$, let $J=\operatorname{blkdiag}(J_2,J_2)$, $B=\operatorname{diag}(1,-1)$, $K=\left[\begin{smallmatrix}0&B\\-B&0\end{smallmatrix}\right]$, and $D=I_4+3K$. Then $\operatorname{sym}(D)=I_4$, $DJ\ne JD$, and $\sigma_{\min}(JD+DJ)=2<\sqrt{20}=\sqrt{2}\sigma_{\min}(D)$. Block-diagonal copies give the same tightness example in higher even dimensions.
+Independent switching allows self-transitions and has zero worst-case margin. Deterministic alternation between $I_m$ and $-I_m$ has margin $2\alpha$ at $D=\alpha I_m$, and the current matrix determines its successor. To compare transition classes for noncommuting dynamics, take $m=4$, $J=\operatorname{blkdiag}(J_2,J_2)$, $B=\operatorname{diag}(1,-1)$, $U=\left[\begin{smallmatrix}0&B\\-B&0\end{smallmatrix}\right]$, and $D=I_4+3U$. Then $\operatorname{sym}(D)=I_4$, $DJ\ne JD$, and $\sigma_{\min}(JD+DJ)=2<\sqrt{20}=\sqrt{2}\sigma_{\min}(D)$. For $D=\operatorname{diag}(1,t)$, an overall rotation by $\phi$ gives
+\[
+\det\!\left(R_{\phi+\pi/2}D-DR_\phi\right)=2t-\frac{1}{2}\sin(2\phi)(t-1)^2.
+\]
 \end{remark}
 
-\subsection{Receiver-Aware Transition Weighting}
-The minimax result fixes which transitions must remain possible, but it does not determine how frequently they should occur for a finite-window detector. For the four-state set, assign probability $p$ to the opposite successor and probability $q_{\mathrm{s}}=(1-p)/2$ to each of the two side successors. Every off-diagonal transition remains available when $0<p<1$, so the $\sqrt{2}\alpha$ margin is unchanged. The corresponding one-step switching entropy is
-\begin{equation}
-h(p)=-p\log_2 p-(1-p)\log_2\!\left(\frac{1-p}{2}\right).
-\label{eq:opposite_entropy}
-\end{equation}
-It is maximal at $p=1/3$ and decreases as the policy moves away from uniform switching. We impose $h(p)\ge\log_2 3-\Delta h_{\max}$ and $\min\{p,(1-p)/2\}\ge\varepsilon$, where $\Delta h_{\max}$ is the allowed entropy loss and $\varepsilon>0$ keeps every transition supported.
 
-The probability effect of $p$ can be read directly from three-step sequences. Let $q_b$ denote the receiver-model probability that the true-onset template exceeds a fixed threshold, averaged over the admissible three-state sequences with exactly $b$ opposite transitions, for $b\in\{0,1,2\}$. Under the stationary uniform marginal, the probabilities of these three classes are $(1-p)^2$, $2p(1-p)$, and $p^2$. Thus the average true-onset exceedance probability is
+For uniform stationary key marginals without self-transitions, deleting any directed transition leaves at most two successors at one state and at most three at each other state. Hence the one-step conditional entropy is at most $(\log_2 2+3\log_2 3)/4\approx1.439$ bits per step. The design in Section~\ref{sec:experiments} requires $1.535$ bits per step and hence all twelve transitions.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.98\textwidth]{transition_topologies.pdf}
+\caption{Transition support for the three axial switching policies. Double arrows indicate both directions. Side and opposite transitions have residual margins of at least $\sqrt{2}\alpha$ and $2\alpha$, respectively, over $\mathcal D_\alpha$. An allowed self-transition gives zero worst-case margin.}
+\label{fig:two_layer_geometry}
+\end{figure*}
+
+\subsection{Receiver-Aware Markov Transition Weighting}
+Assign probability $p$ to the opposite successor and $p_s=(1-p)/2$ to each side successor. The symmetric no-repeat chain has one-step conditional entropy
+\begin{equation}
+h(p)=-p\log_2p-(1-p)\log_2\!\left(\frac{1-p}{2}\right).
+\label{eq:conditional_entropy}
+\end{equation}
+The designer specifies a randomness-loss budget $\Delta h_{\max}$ relative to uniform three-successor switching. The constraints are
 \begin{equation}
 \begin{aligned}
-\bar q(p)&=(1-p)^2q_0+2p(1-p)q_1+p^2q_2,\\
-\frac{1}{2}\bar q'(p)&=(1-p)(q_1-q_0)+p(q_2-q_1).
+h(p)&\geq\log_2 3-\Delta h_{\max},\\
+p&\geq\epsilon,\qquad p_s=\frac{1-p}{2}\geq\epsilon.
 \end{aligned}
-\label{eq:short_sequence_probability}
+\label{eq:probability_bounds}
 \end{equation}
-The sign of the second expression determines whether increasing the opposite-transition probability improves this short-sequence probability. This expression is a design-direction test for the specified template and threshold; the full scanner also maximizes over candidate onsets and accumulates decisions across correlated windows.
+The positive floor $\epsilon$ retains all twelve non-self transitions. On the branch $p\geq1/3$, $h(p)$ strictly decreases, so the budget equation defines a unique upper endpoint $p_{\max}$. The budget controls conditional randomness, while the probability floor preserves the transition support. Section~\ref{sec:experiments} gives the selected budget and probabilities.
 
-For offline design, enumerate the 36 admissible three-state sequences. For sender $j$ and sequence $(a,b,c)$, let $K_{j,abc}$ be the receiver-whitened information matrix in unit-energy attack coordinates. With transition matrix $P(p)$, define
+For offline design, enumerate the 36 admissible three-state sequences. For sender $j$, let $U_j=\operatorname{col}(I,D_j,D_j^2)$ and $E_j=U_j^\top U_j$. The candidate covers the final three packets of the window, with the offset at onset as its parameter. For keys $(a,b,c)$ on that suffix, let $X_{j,abc}$ be the whitened design from Section~\ref{sec:scanner}. Its information in unit-energy coordinates is
+\[
+K_{j,abc}=E_j^{-1/2}X_{j,abc}^\top X_{j,abc}E_j^{-1/2}.
+\]
+The transition matrix $P(p)$ is doubly stochastic and irreducible, so its unique stationary distribution is uniform~\cite{norris1997markov}. Define
 \begin{equation}
 \begin{aligned}
 \mathcal M_j(p)&=\frac{1}{4}\sum_{a\ne b,\ b\ne c}
@@ -110,4 +126,4 @@ P_{ab}(p)P_{bc}(p)K_{j,abc},\\
 \end{aligned}
 \label{eq:receiver_aware_objective}
 \end{equation}
-We select $p$ by maximizing $\Phi(p)$ subject to the entropy and positive-transition constraints. The objective is the weakest sender's expected whitened signal information, not the empirical full-scan alarm rate. Section~\ref{sec:experiments} evaluates the selected policy with independently calibrated thresholds and the complete causal scanner.
+We select $p$ offline by maximizing $\Phi(p)$ subject to \eqref{eq:probability_bounds}. The objective is the smallest eigenvalue of the expected whitened information for the weakest sender. Each $\mathcal M_j(p)$ is a quadratic matrix function and its minimum eigenvalue can vary nonmonotonically on a general network. The offline solution therefore uses the specified receiver model. Independent simulations then evaluate the selected policy with the full causal scanner and separately calibrated thresholds.

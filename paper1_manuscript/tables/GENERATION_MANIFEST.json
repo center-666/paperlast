@@ -193,32 +193,32 @@
       "bytes": 672
     },
     "tables\\estimation_and_tail.tex": {
-      "sha256": "60765b9ece604ebd36e65a85a4f49cfd534ea4a1d7dddbdc7deaea0f4fd6ebe7",
-      "bytes": 583
+      "sha256": "129395a8173004a240e22ea7b73e3a52db656ea37768b6422723ccacb156136b",
+      "bytes": 193
     },
     "figures\\cumulative_detection_by_direction.pdf": {
-      "sha256": "1eb00d515605715f31b29f883a454bcef3e0c7bf2638afef68deb0823a6349d7",
-      "bytes": 43232
+      "sha256": "4ec8eb5a1c9fdc24274731840d61c4d26647ebf9d694a66d1cb381234df083e5",
+      "bytes": 44279
     },
     "figures\\cumulative_detection_by_direction.png": {
-      "sha256": "be39b94e2c0bc004dda6dea44c2ff5d5a372b7ca488ef0a2239521a420642d46",
-      "bytes": 136619
+      "sha256": "61d4ae64b9eab2d0bb5b341bdd00ee472d2da52cc8bf74f78227bc1a30e5aad8",
+      "bytes": 131483
     },
     "figures\\attack_mse_tail_ccdf.pdf": {
-      "sha256": "2c4b48ec258d3dc244d93769bbf3544904f2bf2eb171c3653255d8125035c18e",
-      "bytes": 53744
+      "sha256": "d562111a391853c7b1426f07d3692c6a9d3b3061a64053adb60f1cd5cea2a8d0",
+      "bytes": 54647
     },
     "figures\\attack_mse_tail_ccdf.png": {
-      "sha256": "e2c078b8e8fa3691291150b7084af520b219ca7f0910d528468fd2d50de95f3b",
-      "bytes": 181815
+      "sha256": "80bd4e14f39bab198608ab6af032548dc0cca359acb2d6039266269973cbc069",
+      "bytes": 151793
     },
     "tables\\attack_mse_ccdf_data.csv": {
       "sha256": "9d6fbf31214cd91d796347f0388c75de81d916ce761ba503b4f68fdf8bacf356",
       "bytes": 4109155
     },
     "tables\\baldoni_adaptation.tex": {
-      "sha256": "a85a7c7bbd16674433ca6c962befb3493d7e0e4c42b162ba7c60a5dd00baffbc",
-      "bytes": 374
+      "sha256": "2344b4df1fa546b948e9f9f26b4b10a1ebea5417f1ff29bf2e8d7b913f72455a",
+      "bytes": 378
     }
   },
   "path_rows_consumed": 76032,
@@ -226,5 +226,14 @@
     "no_repeat",
     "iid",
     "no_opposite"
-  ]
+  ],
+  "presentation_revision_20261207": {
+    "script_sha256": "258671569982c5aa7495cbaf73d1772a5f81b8fdc172a4661a08d31199a1fc7e",
+    "scope": "Detection and CCDF figure layout"
+  },
+  "compact_mse_table_revision_20261207": {
+    "script_sha256": "e0d95a5975de4a728f164a8d3954a35836fa0bb3067e459999d7169cf7e4b16d",
+    "output_sha256": "129395a8173004a240e22ea7b73e3a52db656ea37768b6422723ccacb156136b",
+    "scope": "Attack-window mean and maximum MSE only"
+  }
 }

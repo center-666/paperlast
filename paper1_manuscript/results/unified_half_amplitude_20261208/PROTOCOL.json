@@ -1,0 +1,192 @@
+{
+  "namespace": [
+    20261207,
+    904631,
+    1
+  ],
+  "arms": [
+    "Baldoni sender-local adaptation",
+    "Uniform no-repeat",
+    "Weighted no-repeat"
+  ],
+  "scenes": [
+    [
+      0.0,
+      50
+    ],
+    [
+      0.0,
+      65
+    ],
+    [
+      -45.0,
+      50
+    ],
+    [
+      -45.0,
+      65
+    ],
+    [
+      45.0,
+      50
+    ],
+    [
+      45.0,
+      65
+    ]
+  ],
+  "calibration_paths": 8192,
+  "holdout_paths": 8192,
+  "attack_paths_per_scene": 1024,
+  "batch_size": 32,
+  "physical_seed": "namespace + [0, scene, population, batch, 0]",
+  "markov_seed": "namespace + [0, scene, population, batch, 1]",
+  "external_seed": "namespace + [0, scene, population, batch, 3]",
+  "population_ids": {
+    "calibration": 0,
+    "holdout": 1,
+    "attack": 2
+  },
+  "bootstrap_seed": [
+    20261207,
+    904631,
+    1,
+    4
+  ],
+  "bootstrap_replicates": 20000,
+  "bootstrap_unit": "whole physical path, stratified by direction and onset",
+  "confidence_level": 0.95,
+  "target_pathwise_far": 0.05,
+  "threshold_rule": "ascending rank ceil((n+1)*0.95), strict exceedance",
+  "score_horizon": [
+    5,
+    149
+  ],
+  "duration": 60,
+  "amplitude_scale": 0.5,
+  "weighted_opposite_probability": 0.4605400092554434,
+  "external_source_commit": "5004167343d7da884d2bb60363cd35bb7819d0d6",
+  "external_source_path": "paper1_joint_watermark_fusion_20261126/watermark_research/run_baldoni_w5_confirmation_v10.py",
+  "external_matrices": [
+    [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    [
+      [
+        0.0,
+        -1.0
+      ],
+      [
+        -1.0,
+        0.0
+      ]
+    ],
+    [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        -1.0,
+        0.0
+      ]
+    ],
+    [
+      [
+        0.0,
+        -1.0
+      ],
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0
+      ]
+    ],
+    [
+      [
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ]
+  ],
+  "external_p_range": [
+    1,
+    1000
+  ],
+  "external_p_refresh": 5,
+  "external_n_range": [
+    0,
+    999
+  ],
+  "external_n_refresh": 1,
+  "backend_commit": "b5d2bb9db633dc30a607a493ff4964fc30b9f5c3",
+  "versions": {
+    "python": "3.15.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "source_hashes": {
+    "D:\\paperlast-manuscript-control-refinement\\paper1_manuscript\\scripts\\run_external_half_amplitude.py": "d28ab7386173498191c8deaea96344b790ca07bdcf665462b4a44a38fa4b44cc",
+    "D:\\paperlast-receiver-aware-schedule\\paper1_joint_watermark_fusion_20261126\\watermark_research\\receiver_aware_schedule_20261202\\run_angle_development.py": "f1c8cba4b46f98b7cc38d7f6a8d6c75041371f7b60802e85873a1a4503e1aed4",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_watermark_early_detection_20261125\\comparators\\transfer_validation\\study_transfer.py": "7e07f5d11dd634bb37a523f7942e48237765af84b7f8e81035248141dfadeb49",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_watermark_early_detection_20261125\\comparators\\experiment.py": "5f0caf980da2a49b1bb5a979d54b5e7018f2b51eb4b2e412bd42c01efca5003b",
+    "D:\\paperlast-manuscript-control-refinement\\paper1_manuscript\\results\\external_half_amplitude_20261207\\original_baldoni_runner_v10.py": "16b418862acda5af049785388de73fb2faf8f2f3e099ff7a8d56b8f3eabe5994",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_watermark_early_detection_20261125\\comparators\\projection.c": "7e4dda8c4f218873dfb6cc843d16af828d0d6946de119f8aaa57031ca9826f2b",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_watermark_early_detection_20261125\\online_scores.py": "3abdeef8251eba553566e1f2beac0c97d3c0260dbeb9b329cdde638f193f15db",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_watermark_early_detection_20261125\\matched_glrt.py": "b1e61ed9cabf10f3d35bad203733459548d97d7409083a940b94864ce02e3e78",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_common_g50_gain_acceptance_20261121\\gain_table.json": "57108c5f23138d5621138e4060e118144d34088b70bce1d9d3fc4a2914cd224e",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_common_g50_gain_acceptance_20261121\\run_common_g_50.py": "22ea30c33321da57aac0bf56b987221b529fc5020ada74b6cc789615f42d096c",
+    "D:\\paperlast-w5-frozen-b5d2bb9\\paper1_original50_source_20261121\\configuration_snapshot.json": "c25437077cb73ac2332160e55f6183550bb8fc5318d93bb32c183a11d661b50d"
+  },
+  "methods": [
+    "Passive",
+    "Haar",
+    "Diagonal",
+    "Periodic",
+    "Fibonacci",
+    "IID",
+    "Uniform",
+    "Weighted"
+  ],
+  "fusion_methods": [
+    "Unprotected",
+    "Passive",
+    "Haar",
+    "Diagonal",
+    "Periodic",
+    "Fibonacci",
+    "IID",
+    "Uniform",
+    "Weighted"
+  ],
+  "parent_protocol_sha256": "a9d3623150ac15c1446bc98679ba9070b77644b143cbee44ab33e9c4c95aa6e9",
+  "runner_sha256": "87dccc781c1c41510683967ef641891deafd28c71fed4132ef81b10e5471ae44",
+  "keys": "Shared uniform quantiles for the Markov, IID, diagonal and Haar laws; fixed periodic phase I at tick zero",
+  "nominal_interval": [
+    20,
+    149
+  ],
+  "recovery_interval": "onset+60 through 149, equal path weights",
+  "max_mse": "maximum of five-receiver 60-tick path averages",
+  "template_power": "third affected packet, actual threshold, key-averaged true-onset rank-two power"
+}

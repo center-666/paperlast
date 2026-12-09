@@ -1,36 +1,51 @@
 \begin{tikzpicture}[
-  panel/.style={draw=black!25, rounded corners=3pt, align=center,
-    minimum height=22mm, inner xsep=5pt, font=\small},
-  flow/.style={-{Stealth[length=2.2mm]}, line width=1pt, draw=black!75},
-  key/.style={-{Stealth[length=1.8mm]}, densely dashed, thick, draw=blue!50!black},
-  font=\small
-]
-\node[panel, minimum width=31mm, fill=blue!5] (sender) at (1.55,0) {
-  \textbf{Sender $j$}\\[4pt]
-  Measurement $y_{j,t}$\\
-  $q_{j,t}=M_{j,t}^{\top}y_{j,t}$
-};
-\node[panel, minimum width=30mm, fill=red!4] (link) at (5.12,0) {
-  \textbf{Untrusted link $j\to i$}\\[4pt]
-  Perturbation $a_{e,t}$\\
-  Deliver $q_{j,t}+a_{e,t}$
-};
-\node[panel, minimum width=34mm, fill=teal!6] (receiver) at (9.05,0) {
-  \textbf{Detector at node $i$}\\[4pt]
-  Decode and whiten\\
-  Key-matched GLRT\\
-  Alarm if $S_k>\tau_k$
-};
-\node[panel, minimum width=33mm, fill=black!4] (estimator) at (13.18,0) {
-  \textbf{State estimator}\\[4pt]
-  Measurement and alarm\\
-  Gated common-$G$ update
-};
+  block/.style={draw=black!62, rounded corners=1.2mm, fill=white, line width=.48pt,
+    minimum height=9.5mm, align=center, inner sep=2.7pt, font=\small},
+  flow/.style={-{Stealth[length=1.65mm]}, line width=.63pt, draw=black!76},
+  wire/.style={line width=.63pt,draw=black!76},
+  key/.style={-{Stealth[length=1.55mm]},densely dashed,line width=.55pt,draw=blue!45!black},
+  area/.style={rounded corners=2mm,line width=.35pt},
+  heading/.style={anchor=north west,inner sep=2pt,font=\footnotesize\bfseries},
+  font=\small]
+\path[area,densely dashed,draw=black!42,fill=black!1] (6.59,-1.04) rectangle (17.28,3.10);
+\node[heading,text=black!68,anchor=north east] at (17.14,3.04) {Receiver $i$};
+\path[area,fill=blue!4,draw=blue!19] (2.41,-1.04) rectangle (4.5,.72);
+\path[area,fill=red!4,draw=red!18] (4.56,-1.27) rectangle (6.58,1.04);
+\path[area,fill=teal!4,draw=teal!22] (8.29,.84) rectangle (13.67,2.82);
+\path[area,fill=black!4,draw=black!18] (13.79,-.72) rectangle (17.10,1.04);
+\node[anchor=center,inner sep=1pt,font=\footnotesize\bfseries,text=blue!48!black] at (3.47,-.80) {Sender $j$};
+\node[heading,text=red!58!black] at (4.61,1.00) {Untrusted link};
+\node[heading,text=teal!55!black] at (8.38,2.79) {Detector};
+\node[heading,text=black!72] at (13.85,1.00) {Distributed estimator};
 
-\draw[flow] (sender.east) -- (link.west);
-\draw[flow] (link.east) -- (receiver.west);
-\draw[flow] (receiver.east) -- (estimator.west);
-\draw[key] (sender.north) -- (1.55,1.52)
-  -- node[above=1pt] {Synchronized rotation $M_{j,t}$} (9.05,1.52)
-  -- (receiver.north);
+\node[block,text width=23mm] (plant) at (.67,0) {Plant\\$x_{t+1}=Ax_t+w_t$};
+\node[block,text width=16mm] (encoder) at (3.47,0) {Encoder\\$M_{j,t}^{\top}$};
+\node[circle,draw=red!58!black,fill=white,line width=.55pt,minimum size=5mm,inner sep=0pt] (sum) at (5.55,0) {$+$};
+\node[block,text width=15mm] (decoder) at (7.55,0) {Decoder\\$M_{j,t}$};
+\node[block,text width=23mm] (whitener) at (9.63,1.90) {Parity whitening\\$Z_t=W_{L_t}\widetilde Y_{I_t}$};
+\node[block,text width=22mm] (glrt) at (12.41,1.90) {Key-matched GLRT\\$S_{e,t}\gtrless\tau$};
+\node[block,text width=13mm] (gate) at (12.41,0) {Gate\\$\times\,\varphi_{ji,t}$};
+\node[block,text width=22mm] (estimator) at (15.43,0) {State update\\$\hat x_{i,t}^{-}\mapsto\hat x_{i,t}$};
+\draw[flow] (plant.east) -- node[above] {$y_{j,t}$} (encoder.west);
+\draw[flow] (encoder.east) -- node[above] {$q_{j,t}$} (sum.west);
+\draw[flow] (sum.east) -- (decoder.west);
+\draw[-{Stealth[length=1.8mm]},red!62!black,line width=.72pt] (5.55,-.85) -- (sum.south);
+\node[font=\footnotesize,text=red!62!black] at (5.55,-1.02) {$a_{e,t}$};
+\draw[flow] (decoder.east) -- node[pos=.64,above] {$\widetilde y_{e,t}$} (gate.west);
+\fill[black!75] (9.00,0) circle[radius=.9pt];
+\draw[flow] (9.00,0) -- (9.00,.66) -| (whitener.south);
+\draw[flow] (whitener.east) -- (glrt.west);
+\draw[flow] (glrt.south) -- node[pos=.60,right=1.6pt] {$\varphi_{ji,t}$} (gate.north);
+\draw[flow] (gate.east) -- (estimator.west);
+\draw[flow] (estimator.east) -- ++(1.05,0) node[right] {$\hat x_{i,t}$};
+\draw[wire] (plant.south) |- (15.43,-1.55);
+\draw[flow] (15.43,-1.55) -- (estimator.south);
+\node[fill=white,inner sep=2pt] at (9,-1.55) {Local measurement $y_{i,t}$};
+
+\draw[densely dashed,line width=.55pt,draw=blue!45!black] (3.47,3.30) -- (12.41,3.30);
+\node[anchor=south,text=blue!45!black,font=\small,inner sep=2pt] at (7.9,3.35)
+  {Synchronized Markov key generator (shared seed and packet index $t$)};
+\draw[key] (3.47,3.30) -- (encoder.north);
+\draw[key] (7.55,3.30) -- (decoder.north);
+\draw[key] (12.41,3.30) -- (glrt.north);
 \end{tikzpicture}

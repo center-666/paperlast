@@ -263,10 +263,10 @@ def write_confirmation_table(rows: list[dict[str, object]]) -> None:
     body = [
         r"\footnotesize",
         r"\resizebox{\textwidth}{!}{%",
-        r"\begin{tabular}{lrrrrrrrr}",
+        r"\begin{tabular}{lrrrrrrr}",
         r"\toprule",
-        r"Switching policy & $p$ & $q$ & Entropy & Step 1 & Steps 1--2 & Steps 1--3 & Healthy FWER & Threshold \\",
-        r" & & & (bits/step) & (\%) & (\%) & (\%) & (\%) & \\",
+        r"Switching policy & $p$ & $p_s$ & Step 1 & Steps 1--2 & Steps 1--3 & Attack-free FWER & Threshold \\",
+        r" & & & (\%) & (\%) & (\%) & (\%) & \\",
         r"\midrule",
     ]
     for row in data_rows:
@@ -274,7 +274,6 @@ def write_confirmation_table(rows: list[dict[str, object]]) -> None:
             f"{row['schedule']} & "
             f"{float(row['opposite_transition_probability']):.6f} & "
             f"{float(row['each_side_transition_probability']):.6f} & "
-            f"{float(row['one_step_entropy_bits']):.5f} & "
             f"{100*float(row['step1_detection_rate']):.3f} & "
             f"{100*float(row['steps1_2_detection_rate']):.3f} & "
             f"{100*float(row['steps1_3_detection_rate']):.3f} & "
@@ -289,8 +288,8 @@ def write_confirmation_table(rows: list[dict[str, object]]) -> None:
         r"\begin{minipage}{0.98\textwidth}",
         r"\footnotesize",
         (
-            "Each schedule was calibrated on 8,192 independent healthy paths and evaluated on a separate "
-            "8,192-path validation set. The healthy false-alarm counts were "
+            "Each schedule was calibrated on 8,192 independent attack-free paths and evaluated on a separate "
+            "8,192-path validation set. The attack-free false-alarm counts were "
             f"{data_rows[0]['false_alarm_paths']}/8,192 and "
             f"{data_rows[1]['false_alarm_paths']}/8,192. The three-step primary early-detection metric "
             f"increased by {100*float(difference['steps1_3_detection_rate']):.3f} percentage points "

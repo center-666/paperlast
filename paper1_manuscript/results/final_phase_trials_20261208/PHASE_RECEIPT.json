@@ -1,0 +1,20 @@
+{
+  "parent_protocol_sha256": "b2b9e3f5e49df998bc3a3c4aa8e8c4f0f76bda959dfb3877085789734856c699",
+  "source_sha256": "263f97294ba870cf0fa5d0961f343c9fec615d639c15ff51815447dc5d5e3e5c",
+  "phase_seed": "[20261207,904631,1,0,scene,population,batch,6]",
+  "phase_rule": "one uniform draw in {0,1,2,3} per trial, common to all six senders; phase advances once per tick",
+  "calibration_trials": 8192,
+  "validation_trials": 8192,
+  "attacked_trials": 6144,
+  "threshold": 22.171101938134218,
+  "npz_sha256": {
+    "periodic_calibration.npz": "69f0bf84c7d233030af5eb28179ec8ad3b5becc0b167466e5f4300d67933f58e",
+    "periodic_validation.npz": "d07e80234a1beab4fd910d4cc4b03bf2148ec298834ab998b97ef2d7758bcc39",
+    "periodic_scene_0.npz": "1cbf73b9e89249ad49b0c2df063b90325301a79661d8f05aa4710fa7708ce183",
+    "periodic_scene_1.npz": "19d39c2d2cf9279e79ae55cbc867b7704a470e8f551b33e333bc181f5af4422f",
+    "periodic_scene_2.npz": "590727565d8c910083644ba766b3154c4b811487aa1c6615c13f71e30435d79f",
+    "periodic_scene_3.npz": "427d6eb5d8c24f63cbe0301e7d97bd55b766585e99d89e8cc4438f6aa0c24e8c",
+    "periodic_scene_4.npz": "0a95601888e59cecbe3e5a211bf10beab0bdc6e5e69ccd94173ac9c734f52118",
+    "periodic_scene_5.npz": "3b1d1f9bae5ff48eb99b64d374328a74d06829dad857dbd00005f136e13c4591"
+  }
+}
