@@ -1,0 +1,18 @@
+# Preserve the byte hashes used by the new experiment protocols on Windows.
+scripts/run_periodic_sender_phase_benchmark.py text eol=lf
+scripts/run_innovation_saturation_benchmark.py text eol=crlf
+scripts/audit_switching_stability.py text eol=lf
+scripts/analyze_review_benchmarks.py text eol=crlf
+scripts/audit_nonclosed_window_example.py text eol=lf
+scripts/profile_glrt_runtime.py text eol=crlf
+scripts/review_detector_controls.py text eol=lf
+scripts/review_information_design.py text eol=crlf
+scripts/review_amplitude_trials.py text eol=lf
+scripts/integrate_sender_phase_periodic.py text eol=crlf
+scripts/review_missing_windows.py text eol=lf
+scripts/review_geometry_trials.py text eol=lf
+scripts/review_statistical_summary.py text eol=lf
+scripts/audit_review_manuscript.py text eol=lf
+results/sender_independent_phase/** -text
+results/innovation_saturation_review/** -text
+review_audit_20261210/** -text

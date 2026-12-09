@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-10",
+  "baseline_commit": "132c169b6b74da4e0406b0d555a88f815665b795",
+  "main_seed_namespace": [
+    20261207,
+    904631,
+    1
+  ],
+  "main_population_roles": {
+    "0": "calibration",
+    "1": "independent health validation",
+    "2": "attack"
+  },
+  "new_experiments": {
+    "periodic": "results/sender_independent_phase/PROTOCOL.json",
+    "saturation": "results/innovation_saturation_review/PROTOCOL.json",
+    "fixed_weights_and_innovation": {
+      "script": "scripts/review_detector_controls.py",
+      "population_sizes": {
+        "calibration": 8192,
+        "validation": 8192,
+        "attacked": 6144
+      },
+      "attack_scenes": 6,
+      "bootstrap_replicates": 2000,
+      "bootstrap_seed": 915
+    },
+    "synthetic": {
+      "script": "scripts/review_geometry_trials.py",
+      "calibration_seed": 56101,
+      "validation_seed": 56102,
+      "attack_seed": 56103,
+      "trials_per_population": 4096,
+      "directions_degrees": [
+        0,
+        22.5,
+        45,
+        67.5,
+        90,
+        112.5,
+        135,
+        157.5
+      ],
+      "dynamics_t": [
+        1,
+        3,
+        5.82842712474619
+      ],
+      "Q": "I_2",
+      "R": "0.5 I_2",
+      "H": "I_2",
+      "signal": "unit initial output displacement norm",
+      "onset": 8,
+      "decisions": [
+        8,
+        9,
+        10
+      ],
+      "far_horizon": "decisions 8,9,10 only",
+      "bootstrap_seed": 615,
+      "bootstrap_replicates": 3000
+    },
+    "amplitude": {
+      "script": "scripts/review_amplitude_trials.py",
+      "attacked_trials": 1536,
+      "subset": "first 256 physical trials of each main scene",
+      "scales_relative_to_main": [
+        0.5,
+        1,
+        2
+      ],
+      "energy_protocols": [
+        "fixed total energy across directions",
+        "fixed initial energy across directions"
+      ],
+      "threshold": "main Weighted threshold",
+      "bootstrap_seed": 761,
+      "bootstrap_replicates": 10000
+    },
+    "missing": {
+      "script": "scripts/review_missing_windows.py",
+      "calibration_trials": 8192,
+      "validation_trials": 8192,
+      "attack_trials": 1536,
+      "loss_seed": [
+        20261210,
+        341,
+        "population",
+        "scene",
+        "batch"
+      ],
+      "probabilities": [
+        0,
+        0.05,
+        0.1
+      ],
+      "policy": "skip scoring any incomplete window; no imputation",
+      "onset_clock": "physical packet index",
+      "bootstrap_seed": 573,
+      "bootstrap_replicates": 10000
+    },
+    "paired_main": {
+      "script": "scripts/review_statistical_summary.py",
+      "bootstrap_seed": 202612104,
+      "replicates": 20000,
+      "unit": "whole physical trial with all six links and all methods",
+      "strata": "direction and onset"
+    }
+  },
+  "script_sha256": {
+    "scripts/audit_switching_stability.py": "799aed9f97fa6229814da93e651cc7d049abc73240dc49d24889245e31922fc7",
+    "scripts/run_innovation_saturation_benchmark.py": "538bc234bbcf9e19cf87505bc99cb15d69b624506213e4d511c579c9676ce440",
+    "scripts/analyze_review_benchmarks.py": "15ff5889e55d4aef3b635198941dc27e71ddc5aa58a34821ee97fe5636a86fb6",
+    "scripts/audit_nonclosed_window_example.py": "fb0086c0b7a4be217a328a9a0ffd9c6b5ecf55cb0418851b63a4143c32dd11a9",
+    "scripts/profile_glrt_runtime.py": "3ae363542eac52eac050ab53704bb981fe1516cb74a1d653849e7c7436c2a37e",
+    "scripts/run_periodic_sender_phase_benchmark.py": "35253e4243daf63c53fe68b772427f14e449305c412f1fc2632a8eb3941d92b6",
+    "scripts/review_detector_controls.py": "f72af07031cd8fabda2d36bae7753d5baa4d9c95773259591a72d610f2447222",
+    "scripts/review_information_design.py": "5f802f200f815b01cfe9ff5d76b53d7c28cd814227764b96cebb41f388f4386f",
+    "scripts/review_amplitude_trials.py": "87f9503eb9994f249a48d49077ef1a126f564f403abc3a61f3c798fb27c38b00",
+    "scripts/integrate_sender_phase_periodic.py": "6721ab6ffb7a0699e9781e53ce4fa5fd53a10d554d918183b28d43b3dc99492a",
+    "scripts/review_missing_windows.py": "ba6e3fa5dd3e1d085e2c09cc532d9c4f393f7dfda4a673172488183ebc673831",
+    "scripts/review_geometry_trials.py": "6b83725e39e11b411b089f4f05bd39d5972e90f12e0c7db9a64f74a1bb70cd2c",
+    "scripts/review_statistical_summary.py": "6255483142d9390d5cd96d114c22acaf495bcd0a069fe21a01dc17c9ec433673",
+    "scripts/audit_review_manuscript.py": "3a76e9e81e7a13adabb6daff063a8fc344c7c32161d5fed422570d78e582b170"
+  },
+  "literature_access_receipt": "review_audit_20261210/sources/current_access_check.json"
+}

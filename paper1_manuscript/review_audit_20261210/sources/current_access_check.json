@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Zhou2023_IEEE",
+    "url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9765754",
+    "error": "HTTP Error 418: Unknown Code"
+  },
+  {
+    "name": "Ding2024_Wiley",
+    "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/rnc.7688",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "Ji2026_metadata",
+    "url": "https://api.crossref.org/works/10.1016/j.automatica.2026.113094",
+    "status": 200,
+    "content_type": "application/json",
+    "bytes": 13305,
+    "file": "review_audit_20261210\\sources\\Ji2026_metadata.json"
+  },
+  {
+    "name": "Ji2026_TDM",
+    "url": "https://api.elsevier.com/content/article/PII:S0005109826002785?httpAccept=text/plain",
+    "error": "HTTP Error 400: Bad Request"
+  },
+  {
+    "name": "Ji2026_OpenAlex",
+    "url": "https://api.openalex.org/works/doi:10.1016/j.automatica.2026.113094",
+    "status": 200,
+    "bytes": 21566,
+    "oa": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": []
+  }
+]

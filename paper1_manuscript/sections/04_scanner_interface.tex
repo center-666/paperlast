@@ -146,5 +146,25 @@ For the true onset $\ell$ in Theorem~\ref{thm:whitened_information}, the noise-f
 \lambda_\ell=\|X_{\ell,\omega}v\|^2
 \ \ge\ (2\alpha^2/\kappa_L^2)\|v\|^2 .
 \]
-The true template has rank $m_j$. At fixed threshold its noncentral chi-square crossing probability increases with $\lambda_\ell$. Substitution of the right-hand side in Proposition~\ref{prop:detection_probability} gives a lower bound on the scan power in this window and on cumulative detection over any collection containing it. This argument requires the matched model and at least two affected suffix packets.
+The true template has rank $m_j$. At fixed threshold its noncentral chi-square crossing probability increases with $\lambda_\ell$. Substitution of the right-hand side in Proposition~\ref{prop:detection_probability} gives a lower bound on the scan power in this window and on cumulative detection over any collection containing it. For a target probability $\pi$, let $\lambda_\pi$ be the smallest noncentrality with $\Pr(\chi'^2_{m_j}(\lambda_\pi)>\tau)\ge\pi$. Then $\|v\|\ge\kappa_L\sqrt{\lambda_\pi}/(\sqrt{2}\alpha)$ suffices. This is a sufficient amplitude for the matched template with at least two affected suffix packets. An attack already active at window start uses its current output displacement as $v$.
 \end{remark}
+
+\begin{proposition}[Error under data-dependent link gating]
+\label{prop:gate_uniform}
+For receiver $i$ and retained set $\mathcal R$, write $K=K_i(\mathcal R)$, $G=G_i(\mathcal R)$, $L_{\mathcal R}=I-KH_i-G\sum_{j\in\mathcal R}H_j$, and $F_{\mathcal R}=L_{\mathcal R}A$. With $e_t=\hat x_{i,t}-x_t$ and decoded displacement $\delta_{ji,t}$, Eq.~\eqref{eq:estimator} gives
+\[
+\begin{aligned}
+e_t&=F_{\mathcal R}e_{t-1}+d_t,\\
+d_t&=-L_{\mathcal R}w_{t-1}+K\epsilon_{i,t}
+        +G\sum_{j\in\mathcal R}(\epsilon_{j,t}+\delta_{ji,t}).
+\end{aligned}
+\]
+Suppose $F_{\mathcal R}^{\top}PF_{\mathcal R}\preceq\rho^2P$ for every admissible mode, with common $P\succ0$ and $\rho<1$, $\rho\ge0$. For $b(z)=(\mathbb E[z^\top Pz])^{1/2}$,
+\[
+b(e_t)\le\rho^t b(e_0)+\sum_{s=1}^t \rho^{t-s} b(d_s).
+\]
+Finite initial and uniformly bounded input second moments thus give a uniform mean-square error bound. After the last affected step $t_c$, if $b(d_t)\le\sigma$, the bound is $\rho^r b(e_{t_c})+\sigma(1-\rho^r)/(1-\rho)$ at $t=t_c+r$.
+\end{proposition}
+\begin{proof}
+Subtraction of the plant state from Eq.~\eqref{eq:estimator} gives the displayed recursion. The common matrix inequality bounds the homogeneous term for each realized gate. Minkowski's inequality gives $b(e_t)\le\rho b(e_{t-1})+b(d_t)$ without conditioning on the current noise. Iteration yields both claims.
+\end{proof}

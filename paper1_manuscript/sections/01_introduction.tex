@@ -13,9 +13,9 @@ Three issues arise when this matrix need not commute with the encoder. First, in
 
 We address these issues through a two-layer orthogonal watermark integrated with a key-matched GLRT and a gated distributed estimator. The first layer selects the encoding orientation and no-repeat transition support. The second assigns probabilities offline using the receiver's information model under a conditional entropy budget. The detector removes the window's unknown initial state, scans candidate onsets using the realized keys, and gates the current packet. The contributions are as follows.
 \begin{enumerate}
-\item \emph{Attack geometry and optimal switching.} We characterize passive parity blindness and unstable-mode bias growth under sustained forcing with nonzero gain coupling. We give a finite-window rank criterion and prove that the axial four-rotation set uniquely maximizes the worst-case two-packet margin among sets supporting all twelve non-self transitions. Under output closure, this margin yields a positive whitened information bound.
-\item \emph{Receiver-aware Markov weighting.} We maximize the weakest sender's minimum eigenvalue of expected short-window information under a conditional entropy budget and positive transition floor. The selected weights preserve all non-self transitions and the worst-case margin without online optimization.
-\item \emph{Causal detection and fusion.} We derive noncentral chi-square detection bounds over overlapping windows without assuming temporal independence. Unified Monte Carlo trials compare eight energy-preserving encoders through three-packet detection, transient fusion error, attack-window mean and maximum MSE, and recovery.
+\item We prove that the axial set uniquely maximizes the two-packet residual margin among four planar rotations with all twelve non-self transitions, over an output-dynamics class with unrestricted anisotropy.
+\item We show how a two-block extraction from the full parity whitener gives an information bound for every admissible word and a matched-template power bound even when successive detection windows overlap.
+\item We formulate transition weighting under a conditional entropy budget, evaluate its early-detection and fusion benefits on paired trials, and verify a common contraction for the receiver gains under data-dependent gating.
 \end{enumerate}
 
 Section~2 gives the model and finite-window detectability conditions. Sections~3 and~4 develop the switching design and detector. Section~5 reports detection and fusion results, and Section~6 concludes.

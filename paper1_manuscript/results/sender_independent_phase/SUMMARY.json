@@ -1,0 +1,64 @@
+{
+  "status": "complete",
+  "protocol_sha256": "370a84b04682c8d53e3475df49b8cbf591dd37fb0d81f39945f9159fdc40f5e4",
+  "threshold": 22.171101938134218,
+  "validation_trials": 8192,
+  "validation_false_alarm_trials": 445,
+  "validation_far": 0.0543212890625,
+  "validation_far_ci95_exact": [
+    0.04951145127148227,
+    0.05945115593077095
+  ],
+  "attack_trials": 6144,
+  "per_direction_three_packet_detection": {
+    "0": 0.7562662760416667,
+    "-45": 1.0,
+    "+45": 0.6085611979166667
+  },
+  "overall_three_packet_detection": 0.7882758246527778,
+  "weighted_overall_three_packet_detection": 0.858913845486111,
+  "paired_detection_difference_periodic_minus_weighted": {
+    "mean": -0.07063802083333334,
+    "ci95": [
+      -0.07554796006944445,
+      -0.0657009548611111
+    ]
+  },
+  "attack_window_mean_mse": 0.05687171146571466,
+  "attack_window_max_trial_mean_observed": 0.07412796674906433,
+  "weighted_attack_window_mean_mse": 0.05663672828588426,
+  "paired_attack_window_mean_mse_difference_periodic_minus_weighted": {
+    "mean": 0.00023498317983041488,
+    "ci95": [
+      0.0002025504277319703,
+      0.0002672291873144922
+    ]
+  },
+  "onset_k52_mean_mse": 0.06964259144014881,
+  "weighted_onset_k52_mean_mse": 0.06392002349597505,
+  "paired_onset_mse_difference_periodic_minus_weighted": {
+    "mean": 0.005722567944173768,
+    "ci95": [
+      0.004600662006877744,
+      0.006851817375733078
+    ]
+  },
+  "recovery_mse": 0.05044020776568071,
+  "weighted_recovery_mse": 0.05044059487645516,
+  "third_packet_true_onset_power_by_direction_0_minus45_plus45": [
+    0.7274897911282778,
+    1.0,
+    0.5713905036504752
+  ],
+  "bootstrap": {
+    "unit": "paired physical trial, stratified across the six direction-onset conditions",
+    "replicates": 20000,
+    "seed_root": [
+      20261211,
+      20261212,
+      20261213
+    ],
+    "confidence_level": 0.95
+  },
+  "interpretation": "The periodic sequence remains deterministic after its initial phase. This phase randomization is an interface-matched adaptation, not a full reproduction of the cited periodic method."
+}

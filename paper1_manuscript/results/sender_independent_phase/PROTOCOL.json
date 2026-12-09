@@ -1,0 +1,40 @@
+{
+  "parent_unified_protocol_sha256": "b2b9e3f5e49df998bc3a3c4aa8e8c4f0f76bda959dfb3877085789734856c699",
+  "runner_sha256": "35253e4243daf63c53fe68b772427f14e449305c412f1fc2632a8eb3941d92b6",
+  "method": "four-step axial periodic cycle with one independent uniform initial phase per monitored sender and trial",
+  "phase_rule": "independent phase in {0,1,2,3} for each sender; deterministic quarter-turn increments thereafter",
+  "phase_seed": "[20261207,904631,1,0,scene,population,batch,7]",
+  "phase_stream": 7,
+  "calibration_trials": 8192,
+  "independent_validation_trials": 8192,
+  "attack_trials": 6144,
+  "attack_conditions": [
+    [
+      0.0,
+      50
+    ],
+    [
+      0.0,
+      65
+    ],
+    [
+      -45.0,
+      50
+    ],
+    [
+      -45.0,
+      65
+    ],
+    [
+      45.0,
+      50
+    ],
+    [
+      45.0,
+      65
+    ]
+  ],
+  "threshold_rule": "parent benchmark trajectory maximum order statistic at 5% target, strict exceedance",
+  "paired_physical_paths": true,
+  "parent_backend_commit": "b5d2bb9db633dc30a607a493ff4964fc30b9f5c3"
+}

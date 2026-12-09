@@ -1,0 +1,47 @@
+{
+  "parent_unified_protocol_sha256": "b2b9e3f5e49df998bc3a3c4aa8e8c4f0f76bda959dfb3877085789734856c699",
+  "runner_sha256": "538bc234bbcf9e19cf87505bc99cb15d69b624506213e4d511c579c9676ce440",
+  "method": "per-link radial Huber influence applied to each received remote innovation before the all-neighbor sum; nominal DARE gains fixed at the all-neighbor mask; local innovation unchanged",
+  "baseline_relation": "receiver-interface adaptation inspired by robust distributed filtering in He et al.; not a reproduction of the full consensus observer",
+  "calibration": "ten candidate radii tuned on the unified attack-free calibration population, choose the smallest radius with at most 1% increase in five-receiver mean MSE relative to the ordinary estimator",
+  "radii": [
+    3.0,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0,
+    7.0,
+    8.0,
+    10.0,
+    "infinity"
+  ],
+  "validation_population": 8192,
+  "attack_trials": 6144,
+  "attack_conditions": [
+    [
+      0.0,
+      50
+    ],
+    [
+      0.0,
+      65
+    ],
+    [
+      -45.0,
+      50
+    ],
+    [
+      -45.0,
+      65
+    ],
+    [
+      45.0,
+      50
+    ],
+    [
+      45.0,
+      65
+    ]
+  ]
+}

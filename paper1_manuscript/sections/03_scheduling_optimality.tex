@@ -77,7 +77,7 @@ For part~(b), consider $D_t=\alpha\operatorname{diag}(1,t)$ for $t\ge1$. With $\
 \frac{\det N_{ab}(D_t)}{\alpha^2}
 =4t\sin^2\Delta-(t-1)^2\sin\theta_a\sin\theta_b .
 \]
-For two distinct angles whose sines have the same nonzero sign the determinant is positive at $t=1$ and eventually negative. Hence one allowed transition is singular for some $t>1$. Positive margin on all twelve transitions therefore requires both $I_2$ and $-I_2$, with one angle in each open semicircle. At $D=\alpha I_2$ the margin of a pair equals $2\alpha|\sin\Delta|$. The shortest of four circular gaps is at most $\pi/2$, giving the upper bound $\sqrt2\alpha$. Equality forces all four gaps to be $\pi/2$. With $I_2$ present this is precisely the axial set, which attains the bound by part~(a).
+For two distinct angles whose sines have the same nonzero sign the determinant is positive at $t=1$ and eventually negative. Hence one allowed transition is singular for some $t>1$. Positive margin on all twelve transitions therefore requires both $I_2$ and $-I_2$, with one angle in each open semicircle. At $D=\alpha I_2$ the margin of a pair equals $2\alpha|\sin\Delta|$. The shortest of four circular gaps is at most $\pi/2$, giving the upper bound $\sqrt2\alpha$. Equality forces all four gaps to be $\pi/2$. This exclusion uses the absence of an upper bound on anisotropy. With $I_2$ present the equally spaced set is precisely the axial set, which attains the bound by part~(a).
 \end{proof}
 
 \begin{remark}
@@ -97,7 +97,7 @@ For uniform stationary key marginals without self-transitions, deleting any dire
 \label{fig:two_layer_geometry}
 \end{figure*}
 
-\subsection{Receiver-Aware Markov Transition Weighting}
+\subsection{Markov Transition Weighting}
 Assign probability $p$ to the opposite successor and $p_s=(1-p)/2$ to each side successor. The symmetric no-repeat chain has one-step conditional entropy
 \begin{equation}
 h(p)=-p\log_2p-(1-p)\log_2\!\left(\frac{1-p}{2}\right).
@@ -112,6 +112,8 @@ p&\geq\epsilon,\qquad p_s=\frac{1-p}{2}\geq\epsilon.
 \label{eq:probability_bounds}
 \end{equation}
 The positive floor $\epsilon$ retains all twelve non-self transitions. On the branch $p\geq1/3$, $h(p)$ strictly decreases, so the budget equation defines a unique upper endpoint $p_{\max}$. The budget controls conditional randomness, while the probability floor preserves the transition support. Section~\ref{sec:experiments} gives the selected budget and probabilities.
+
+The conditional entropy in~\eqref{eq:conditional_entropy} is a property of the scheduler's transition law. Posterior key uncertainty given observed packets requires a separate information model. The detection probability analysis instead assumes that attack timing and parameters are fixed independently of the realized keys and physical noise, as stated in Assumption~\ref{ass:adversary}.
 
 For offline design, enumerate the 36 admissible three-state sequences. For sender $j$, let $U_j=\operatorname{col}(I,D_j,D_j^2)$ and $E_j=U_j^\top U_j$. The candidate covers the final three packets of the window, with the offset at onset as its parameter. For keys $(a,b,c)$ on that suffix, let $X_{j,abc}$ be the whitened design from Section~\ref{sec:scanner}. Its information in unit-energy coordinates is
 \[

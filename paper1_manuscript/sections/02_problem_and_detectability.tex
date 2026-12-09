@@ -30,6 +30,7 @@ If an adversary injects $a_{e,t}\in\mathbb R^{m_j}$ on link $e$, receiver $i$ de
 Each sender and its authorized receivers share a private initial seed, independent of the physical state and noise. They generate $M_{j,t}$ locally from the shared seed and explicit packet index $t$, without receiver feedback. Packets arrive without loss or reordering and have intact indices. The same key is used on all outgoing links of a sender.
 \end{assumption}
 Under attack-free operation, synchronized decoding recovers each measurement exactly and preserves its energy. Key generation and decoding require no online optimization.
+A message authentication code verifies the origin and integrity of a packet under a shared secret. The parity test assesses its consistency with physical measurements and dynamics.
 
 We use a measurement-sharing receiver to evaluate how link decisions affect distributed estimation~\cite{cattivelli2010diffusion,battistelli2014kl,niu2023innovation,he2022secure}. When exchanged measurements have a common dimension, as in Section~\ref{sec:experiments}, receiver $i$ uses
 \begin{equation}
@@ -170,10 +171,14 @@ If the first $h$ packets in the window are unaffected, $1\le h<L$, then $\operat
 The minimum of $\|Wv\|^2$ on the unit sphere in $\operatorname{im}(F)$ is attained by compactness. It is positive exactly when $\operatorname{im}(F)\cap\ker(W)=\{0\}$, which gives the rank equality. For an unaffected prefix, any $v=O_Lx\in\operatorname{im}(F)$ satisfies $O_hx=0$. Since $\ker(O_L)\subseteq\ker(O_h)$ and the ranks agree, the kernels coincide and $v=0$.
 \end{proof}
 
-After cessation, the same argument applies to the last $h$ block rows, $O_hA^{L-h}$, if their rank equals that of $O_L$. A singular $A$ can reduce this rank. Fully affected windows have no unaffected segment and are governed directly by Proposition~\ref{prop:finite_window}. For full-row-rank $H_j$, a closed output matrix $D_j$ satisfying $H_jA=D_jH_j$ exists exactly when $\ker(H_j)$ is $A$-invariant. In that case $D_j=H_jAH_j^\dagger$ is unique.
+\begin{remark}[Finite-window certification without output closure]
+The output-closure assumption gives the analytic bound in Section~\ref{sec:scanner}, but it is not required to apply Proposition~\ref{prop:finite_window} to a specified model. For $A=\operatorname{diag}(1.08,1.02,0.90)$, $H=\left[\begin{smallmatrix}1&0&1\\0&1&1\end{smallmatrix}\right]$, $Q=I_3$, and $R=0.5I_2$, the relative least-squares output-closure residual is $0.064$. For a fully affected eight-packet window and a free initial state offset $\theta\in\mathbb R^3$, exhaustive enumeration of the $4\cdot3^7=8{,}748$ axial no-repeat key words gives full rank for every whitened attack design and minimum information eigenvalue $0.200$. This numerical certificate concerns the stated system and finite key set.
+\end{remark}
+
+After cessation, the same argument applies to the last $h$ block rows, $O_hA^{L-h}$, if their rank equals that of $O_L$. A singular $A$ can reduce this rank. Fully affected windows have no unaffected segment and are governed directly by Proposition~\ref{prop:finite_window}. For full-row-rank $H_j$, a closed output matrix $D_j$ satisfying $H_jA=D_jH_j$ exists exactly when $\ker(H_j)$ is $A$-invariant. In that case $D_j=H_jAH_j^\dagger$ is unique. Physically, two states with the same measured output then have the same next noise-free output. Unmeasured modes may evolve independently of this output.
 
 We address two coupled problems for early attack detection over unstable distributed networks:
 \begin{enumerate}
-\item \textbf{Problem 1 (Orthogonal switching design, Section~\ref{sec:scheduling}):} For output-closed dynamics in which encoding matrices need not commute with $D_j$, select a finite orthogonal encoding set and no-repeat transition rule that maximize the worst-case two-step residual margin. Optimize the transition probabilities offline within explicit bounds to improve early detection while preventing predictable switching.
+\item \textbf{Problem 1 (Orthogonal switching design, Section~\ref{sec:scheduling}):} For output-closed dynamics in which encoding matrices need not commute with $D_j$, select a finite orthogonal encoding set and no-repeat transition rule that maximize the worst-case two-step residual margin. Optimize the transition probabilities offline within explicit bounds to improve early detection while retaining nonzero transition randomness.
 \item \textbf{Problem 2 (Causal detection, Section~\ref{sec:scanner}):} Construct a key-matched GLRT without online optimization, connect the two-step residual margin to a uniform lower bound on whitened finite-window information, and bound detection probabilities over overlapping windows without assuming temporal independence.
 \end{enumerate}
