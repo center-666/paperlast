@@ -102,20 +102,37 @@ An innovation test compares the present measurement with a state predictor. A Ku
 \subsection{Finite-Window Information and Detection Bounds}
 \begin{theorem}[Whitened information for a fixed onset]
 \label{thm:whitened_information}
-Fix a complete $L$-packet window, $L\ge2$, at a link satisfying $H_jA=D_jH_j$ and $D_j\in\mathcal D_\alpha$. Let $W_L$ be its full parity whitener. For onset $0\le\ell\le L-2$, let $F_{\ell,\omega}$ have zero blocks before $\ell$ and blocks $M_{j,t_0+r}D_j^{\,r-\ell}$ for $r\ge\ell$. Set $X_{\ell,\omega}=W_L F_{\ell,\omega}$. Let $C_\ell$ select blocks $\ell,\ell+1$ with coefficients $[-D_j,I]$, and define $\kappa_L=\max_{0\le\ell\le L-2}\|C_\ell W_L^\dagger\|_2$. For every no-repeat word on $\mathcal R$,
+Fix a complete $L$-packet window, $L\ge2$, at a link satisfying $H_jA=D_jH_j$ and $D_j\in\mathcal D_\alpha$. Let $W_L$ be its full parity whitener. For onset $0\le\ell\le L-2$, let $F_{\ell,\omega}$ have zero blocks before $\ell$ and blocks $M_{j,t_0+r}D_j^{\,r-\ell}$ for $r\ge\ell$. Set $X_{\ell,\omega}=W_LF_{\ell,\omega}$. Let $C_\ell$ select blocks $\ell,\ell+1$ with coefficients $[-D_j,I]$. Under the fixed noise covariances in Assumption~\ref{ass:system}, define
 \begin{equation}
-\lambda_{\min}(X_{\ell,\omega}^{\top}X_{\ell,\omega})
-\ge 2\alpha^2/\kappa_L^2>0 .
+\Omega_j=H_jQH_j^\top+R_j^{\mathrm{noise}}+D_jR_j^{\mathrm{noise}}D_j^\top\succ0.
+\label{eq:two_step_noise_covariance}
+\end{equation}
+For the realized transition $a\to b$ at the onset, set $B_\ell=C_\ell W_L^\dagger$ and $N_{ab}(D_j)=R_bD_j-D_jR_a$. For every no-repeat word on $\mathcal R$,
+\begin{equation}
+\begin{aligned}
+B_\ell B_\ell^\top&=\Omega_j,\\
+\kappa_L^2\triangleq\max_{0\le\ell\le L-2}\|B_\ell\|_2^2
+&=\lambda_{\max}(\Omega_j),\\
+X_{\ell,\omega}^\top X_{\ell,\omega}
+&\succeq N_{ab}(D_j)^\top\Omega_j^{-1}N_{ab}(D_j),\\
+\lambda_{\min}(X_{\ell,\omega}^\top X_{\ell,\omega})
+&\ge\frac{2\alpha^2}{\lambda_{\max}(\Omega_j)}>0.
+\end{aligned}
 \label{eq:whitened_information_bound}
 \end{equation}
+The matrix bound is specific to the fixed link dynamics and noise covariance. The scalar bound follows from the class-wide residual margin in Theorem~\ref{thm:minimax_margin}.
 \end{theorem}
 \begin{proof}
-Output closure gives $C_\ell O_L=0$. Since $\ker W_L=\operatorname{im}O_L$, the rows of $C_\ell$ lie in the row space of $W_L$, so $C_\ell=C_\ell W_L^\dagger W_L$. For the transition $R_a\to R_b$ at the onset, the two affected blocks give
+Output closure gives $C_\ell O_L=0$. Since $\ker W_L=\operatorname{im}O_L$, the rows of $C_\ell$ lie in the row space of $W_L$, so $C_\ell=C_\ell W_L^\dagger W_L$. Because $W_L\Sigma_LW_L^\top=I$,
+\[
+B_\ell B_\ell^\top=C_\ell\Sigma_LC_\ell^\top=\Omega_j.
+\]
+Indeed, $C_\ell Y$ is the one-step output residual $H_jw_t+\epsilon_{j,t+1}-D_j\epsilon_{j,t}$. Hence $\|B_\ell\|_2^2=\lambda_{\max}(\Omega_j)$ for every $\ell$. For the transition $R_a\to R_b$ at the onset, the two affected blocks give
 \[
 N_{ab}(D_j)=C_\ell F_{\ell,\omega}
            =(C_\ell W_L^\dagger)X_{\ell,\omega}.
 \]
-Lemma~\ref{lem:fixed_D} and the bound in Theorem~\ref{thm:minimax_margin} give $\sqrt2\alpha\|v\|\le\|N_{ab}(D_j)v\|\le\kappa_L\|X_{\ell,\omega}v\|$ for every suffix-initial output offset $v$. Minimizing over unit vectors proves the claim.
+Since $B_\ell B_\ell^\top=\Omega_j\succ0$, the matrix $B_\ell^\top(B_\ell B_\ell^\top)^{-1}B_\ell$ is an orthogonal projector and is bounded above by the identity. From $N_{ab}(D_j)=B_\ell X_{\ell,\omega}$ this gives the matrix inequality in~\eqref{eq:whitened_information_bound}. Theorem~\ref{thm:minimax_margin} then yields $\lambda_{\min}(N_{ab}^\top\Omega_j^{-1}N_{ab})\ge2\alpha^2/\lambda_{\max}(\Omega_j)$, proving the scalar bound.
 \end{proof}
 \begin{proposition}[Detection Probability Lower Bounds]
 \label{prop:detection_probability}

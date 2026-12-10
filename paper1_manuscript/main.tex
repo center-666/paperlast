@@ -45,15 +45,14 @@
 \input{sections/03_scheduling_optimality}
 \input{sections/04_scanner_interface}
 \input{sections/05_experiments}
-\FloatBarrier
 \input{sections/07_conclusion}
 
 \begingroup
 \footnotesize
-\setlength{\bibsep}{3pt}
+\setlength{\bibsep}{2pt}
 \interlinepenalty=10000
-% Balance the continuation page of the bibliography.
-\AddToHookNext{shipout/after}{\balance}
+% Balance the final two columns after the bibliography has been entered.
+\balance
 \bibliographystyle{elsarticle-num}
 \bibliography{refs}
 \endgroup

@@ -1,0 +1,480 @@
+{
+  "status": "PASS",
+  "window_length": 8,
+  "legal_no_repeat_words": 8748,
+  "rows": [
+    {
+      "system": "50-node edge 0 (1->0)",
+      "state_dimension": 2,
+      "output_dimension": 2,
+      "window_length": 8,
+      "legal_words": 8748,
+      "output_closure_relative_error": 8.627819636752447e-19,
+      "alpha": 1.0305268021090097,
+      "omega": [
+        [
+          2.9505292886899905,
+          0.03273332225963175
+        ],
+        [
+          0.03273332225963175,
+          2.7395517179515365
+        ]
+      ],
+      "lambda_max_omega": 2.9554911901671015,
+      "old_scalar_bound": 0.7186524482957285,
+      "matrix_bound_min_transition": 0.7240850243517359,
+      "kappa_squared_from_whitener": 2.955491190167108,
+      "kappa_squared_identity_error": 2.2538852999843696e-15,
+      "covariance_identity_error": 4.63325189386435e-16,
+      "whitened_covariance_identity_error": 3.2299352872506926e-15,
+      "minimum_actual_window_information": 0.9985751802689959,
+      "minimum_matrix_bound_slack_over_words_and_onsets": 0.1267669974338598,
+      "actual_to_matrix_bound_ratio": 1.3790855309609635,
+      "worst_word": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        3
+      ],
+      "worst_onset": 6,
+      "matrix_bound_valid": true,
+      "kappa_identity_valid": true,
+      "covariance_identity_valid": true
+    },
+    {
+      "system": "50-node edge 1 (3->2)",
+      "state_dimension": 2,
+      "output_dimension": 2,
+      "window_length": 8,
+      "legal_words": 8748,
+      "output_closure_relative_error": 3.8219241847084486e-18,
+      "alpha": 1.0359183590099503,
+      "omega": [
+        [
+          2.142771549600167,
+          0.02636932234697702
+        ],
+        [
+          0.02636932234697702,
+          3.1050883974063233
+        ]
+      ],
+      "lambda_max_omega": 3.10581042553874,
+      "old_scalar_bound": 0.6910446546960262,
+      "matrix_bound_min_transition": 0.6946928840597717,
+      "kappa_squared_from_whitener": 3.1058104255387464,
+      "kappa_squared_identity_error": 2.0018121153748203e-15,
+      "covariance_identity_error": 6.421099121609253e-16,
+      "whitened_covariance_identity_error": 2.663142272536965e-15,
+      "minimum_actual_window_information": 1.0315791472482607,
+      "minimum_matrix_bound_slack_over_words_and_onsets": 0.10906221454891657,
+      "actual_to_matrix_bound_ratio": 1.4849427292528639,
+      "worst_word": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        3,
+        2
+      ],
+      "worst_onset": 6,
+      "matrix_bound_valid": true,
+      "kappa_identity_valid": true,
+      "covariance_identity_valid": true
+    },
+    {
+      "system": "50-node edge 2 (16->15)",
+      "state_dimension": 2,
+      "output_dimension": 2,
+      "window_length": 8,
+      "legal_words": 8748,
+      "output_closure_relative_error": 1.1633175447209716e-16,
+      "alpha": 1.0361473370850087,
+      "omega": [
+        [
+          2.1499225141000484,
+          0.026093582388571252
+        ],
+        [
+          0.026093582388571252,
+          3.225333436592754
+        ]
+      ],
+      "lambda_max_omega": 3.225966194402063,
+      "old_scalar_bound": 0.6655998478913683,
+      "matrix_bound_min_transition": 0.6692958151134596,
+      "kappa_squared_from_whitener": 3.225966194402067,
+      "kappa_squared_identity_error": 1.238947542471497e-15,
+      "covariance_identity_error": 9.75586523226688e-16,
+      "whitened_covariance_identity_error": 2.2233785694895523e-15,
+      "minimum_actual_window_information": 1.0039163748684157,
+      "minimum_matrix_bound_slack_over_words_and_onsets": 0.10954059526115956,
+      "actual_to_matrix_bound_ratio": 1.499959139440056,
+      "worst_word": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        3,
+        2
+      ],
+      "worst_onset": 6,
+      "matrix_bound_valid": true,
+      "kappa_identity_valid": true,
+      "covariance_identity_valid": true
+    },
+    {
+      "system": "50-node edge 3 (31->17)",
+      "state_dimension": 2,
+      "output_dimension": 2,
+      "window_length": 8,
+      "legal_words": 8748,
+      "output_closure_relative_error": 0.0,
+      "alpha": 1.0276803457313604,
+      "omega": [
+        [
+          3.085439780438871,
+          0.03600604843412486
+        ],
+        [
+          0.03600604843412486,
+          2.439856267391681
+        ]
+      ],
+      "lambda_max_omega": 3.0874417332192405,
+      "old_scalar_bound": 0.6841436919370243,
+      "matrix_bound_min_transition": 0.6890675753877928,
+      "kappa_squared_from_whitener": 3.08744173321925,
+      "kappa_squared_identity_error": 3.0205828037205845e-15,
+      "covariance_identity_error": 1.5890010724497632e-15,
+      "whitened_covariance_identity_error": 4.482628105641529e-15,
+      "minimum_actual_window_information": 0.9934097661324276,
+      "minimum_matrix_bound_slack_over_words_and_onsets": 0.12472753398858072,
+      "actual_to_matrix_bound_ratio": 1.4416724884687213,
+      "worst_word": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        3
+      ],
+      "worst_onset": 6,
+      "matrix_bound_valid": true,
+      "kappa_identity_valid": true,
+      "covariance_identity_valid": true
+    },
+    {
+      "system": "50-node edge 4 (49->14)",
+      "state_dimension": 2,
+      "output_dimension": 2,
+      "window_length": 8,
+      "legal_words": 8748,
+      "output_closure_relative_error": 1.4270010826059615e-16,
+      "alpha": 1.032149927501705,
+      "omega": [
+        [
+          2.1099347595077256,
+          0.030842836320898355
+        ],
+        [
+          0.030842836320898355,
+          2.1621057217617317
+        ]
+      ],
+      "lambda_max_omega": 2.1764149541248,
+      "old_scalar_bound": 0.9789801074677661,
+      "matrix_bound_min_transition": 0.9802970736028269,
+      "kappa_squared_from_whitener": 2.1764149541248075,
+      "kappa_squared_identity_error": 3.468785469031546e-15,
+      "covariance_identity_error": 1.88000304469721e-15,
+      "whitened_covariance_identity_error": 2.715842154045995e-15,
+      "minimum_actual_window_information": 1.326510064766012,
+      "minimum_matrix_bound_slack_over_words_and_onsets": 0.10353196562033509,
+      "actual_to_matrix_bound_ratio": 1.3531715032982494,
+      "worst_word": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "worst_onset": 6,
+      "matrix_bound_valid": true,
+      "kappa_identity_valid": true,
+      "covariance_identity_valid": true
+    },
+    {
+      "system": "50-node edge 5 (34->17)",
+      "state_dimension": 2,
+      "output_dimension": 2,
+      "window_length": 8,
+      "legal_words": 8748,
+      "output_closure_relative_error": 3.59916043655947e-18,
+      "alpha": 1.0362193457091364,
+      "omega": [
+        [
+          2.159743097763944,
+          0.026006797675668644
+        ],
+        [
+          0.026006797675668644,
+          3.2817270406656203
+        ]
+      ],
+      "lambda_max_omega": 3.282329536386282,
+      "old_scalar_bound": 0.6542612620206493,
+      "matrix_bound_min_transition": 0.6579557508899007,
+      "kappa_squared_from_whitener": 3.2823295363862943,
+      "kappa_squared_identity_error": 3.788314895856452e-15,
+      "covariance_identity_error": 1.1520004822290276e-15,
+      "whitened_covariance_identity_error": 4.329726526827839e-15,
+      "minimum_actual_window_information": 0.9905287358973104,
+      "minimum_matrix_bound_slack_over_words_and_onsets": 0.11008168545404576,
+      "actual_to_matrix_bound_ratio": 1.5054640597906424,
+      "worst_word": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        3,
+        2
+      ],
+      "worst_onset": 6,
+      "matrix_bound_valid": true,
+      "kappa_identity_valid": true,
+      "covariance_identity_valid": true
+    },
+    {
+      "system": "Archived 4D output-closed model, sender 35",
+      "state_dimension": 4,
+      "output_dimension": 2,
+      "window_length": 8,
+      "legal_words": 8748,
+      "output_closure_relative_error": 1.173798376245392e-16,
+      "alpha": 1.0264732449338345,
+      "omega": [
+        [
+          2.4639288501971555,
+          0.018690038138785656
+        ],
+        [
+          0.018690038138785656,
+          1.7342283879380116
+        ]
+      ],
+      "lambda_max_omega": 2.4644072501395695,
+      "old_scalar_bound": 0.8550918867044588,
+      "matrix_bound_min_transition": 0.8606335014284183,
+      "kappa_squared_from_whitener": 2.464407250139574,
+      "kappa_squared_identity_error": 1.8020122681627073e-15,
+      "covariance_identity_error": 2.345988649661378e-15,
+      "whitened_covariance_identity_error": 2.344089965881885e-15,
+      "minimum_actual_window_information": 1.2925590444990762,
+      "minimum_matrix_bound_slack_over_words_and_onsets": 0.23914111870896587,
+      "actual_to_matrix_bound_ratio": 1.5018693117962274,
+      "worst_word": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        3
+      ],
+      "worst_onset": 6,
+      "matrix_bound_valid": true,
+      "kappa_identity_valid": true,
+      "covariance_identity_valid": true
+    },
+    {
+      "system": "Geometry diag(1,1.500000000)",
+      "state_dimension": 2,
+      "output_dimension": 2,
+      "window_length": 8,
+      "legal_words": 8748,
+      "output_closure_relative_error": 0.0,
+      "alpha": 1.0,
+      "omega": [
+        [
+          2.0,
+          0.0
+        ],
+        [
+          0.0,
+          2.625
+        ]
+      ],
+      "lambda_max_omega": 2.625,
+      "old_scalar_bound": 0.7619047619047619,
+      "matrix_bound_min_transition": 0.8527187399173592,
+      "kappa_squared_from_whitener": 2.625000000000031,
+      "kappa_squared_identity_error": 1.1842378929335004e-14,
+      "covariance_identity_error": 0.0,
+      "whitened_covariance_identity_error": 1.218187915128488e-14,
+      "minimum_actual_window_information": 1.2329132937388707,
+      "minimum_matrix_bound_slack_over_words_and_onsets": 0.009381675727831773,
+      "actual_to_matrix_bound_ratio": 1.445861614180495,
+      "worst_word": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "worst_onset": 6,
+      "matrix_bound_valid": true,
+      "kappa_identity_valid": true,
+      "covariance_identity_valid": true
+    },
+    {
+      "system": "Geometry diag(1,3.000000000)",
+      "state_dimension": 2,
+      "output_dimension": 2,
+      "window_length": 8,
+      "legal_words": 8748,
+      "output_closure_relative_error": 0.0,
+      "alpha": 1.0,
+      "omega": [
+        [
+          2.0,
+          0.0
+        ],
+        [
+          0.0,
+          6.0
+        ]
+      ],
+      "lambda_max_omega": 6.0,
+      "old_scalar_bound": 0.3333333333333333,
+      "matrix_bound_min_transition": 0.48533208489415613,
+      "kappa_squared_from_whitener": 6.000000000034332,
+      "kappa_squared_identity_error": 5.72194143918144e-12,
+      "covariance_identity_error": 0.0,
+      "whitened_covariance_identity_error": 5.722385533147784e-12,
+      "minimum_actual_window_information": 0.9141757846323927,
+      "minimum_matrix_bound_slack_over_words_and_onsets": -1.525801707202845e-11,
+      "actual_to_matrix_bound_ratio": 1.8836087971224098,
+      "worst_word": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "worst_onset": 6,
+      "matrix_bound_valid": true,
+      "kappa_identity_valid": true,
+      "covariance_identity_valid": true
+    },
+    {
+      "system": "Geometry diag(1,5.828427125)",
+      "state_dimension": 2,
+      "output_dimension": 2,
+      "window_length": 8,
+      "legal_words": 8748,
+      "output_closure_relative_error": 0.0,
+      "alpha": 1.0,
+      "omega": [
+        [
+          2.0,
+          0.0
+        ],
+        [
+          0.0,
+          18.485281374238568
+        ]
+      ],
+      "lambda_max_omega": 18.485281374238568,
+      "old_scalar_bound": 0.10819418755438785,
+      "matrix_bound_min_transition": 0.19157252237671496,
+      "kappa_squared_from_whitener": 18.48528137821112,
+      "kappa_squared_identity_error": 2.149035215993679e-10,
+      "covariance_identity_error": 7.631303092663693e-09,
+      "whitened_covariance_identity_error": 1.4578434480436751e-08,
+      "minimum_actual_window_information": 0.6777944342443765,
+      "minimum_matrix_bound_slack_over_words_and_onsets": 0.00033345678649032706,
+      "actual_to_matrix_bound_ratio": 3.53805663690922,
+      "worst_word": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "worst_onset": 6,
+      "matrix_bound_valid": true,
+      "kappa_identity_valid": true,
+      "covariance_identity_valid": true
+    },
+    {
+      "system": "Geometry rotated anisotropy plus skew",
+      "state_dimension": 2,
+      "output_dimension": 2,
+      "window_length": 8,
+      "legal_words": 8748,
+      "output_closure_relative_error": 0.0,
+      "alpha": 0.9999999999999999,
+      "omega": [
+        [
+          2.1016179656440355,
+          -0.22980970388562788
+        ],
+        [
+          -0.22980970388562788,
+          2.525882034355964
+        ]
+      ],
+      "lambda_max_omega": 2.62649990007992,
+      "old_scalar_bound": 0.7614696653668797,
+      "matrix_bound_min_transition": 0.8539427996492512,
+      "kappa_squared_from_whitener": 2.6264999000799256,
+      "kappa_squared_identity_error": 2.1980430031142004e-15,
+      "covariance_identity_error": 7.627659383125483e-15,
+      "whitened_covariance_identity_error": 8.769517972002708e-15,
+      "minimum_actual_window_information": 1.2314731100956708,
+      "minimum_matrix_bound_slack_over_words_and_onsets": 0.009295962435943213,
+      "actual_to_matrix_bound_ratio": 1.4421025747877803,
+      "worst_word": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        3
+      ],
+      "worst_onset": 6,
+      "matrix_bound_valid": true,
+      "kappa_identity_valid": true,
+      "covariance_identity_valid": true
+    }
+  ]
+}

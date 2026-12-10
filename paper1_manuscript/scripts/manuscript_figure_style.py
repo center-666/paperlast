@@ -11,8 +11,8 @@ GRID = "#E5E7EB"
 ORDER = ("Weighted", "Uniform", "Periodic", "Haar", "Fibonacci", "Diagonal", "IID", "Passive")
 METHOD_LABELS = {
     "Weighted": "Weighted no-repeat (ours)", "Uniform": "Uniform no-repeat (ours)",
-    "Periodic": "Periodic cycle [25]", "Haar": "Haar rotation [21], [22]",
-    "Fibonacci": "Fibonacci permutation [27]", "Diagonal": "Diagonal signs [26]",
+    "Periodic": "Periodic cycle [25]", "Haar": "Haar rotation",
+    "Fibonacci": "Fibonacci permutation [27]", "Diagonal": "Diagonal signs",
     "IID": "IID axial", "Passive": "Passive parity [11]–[13]",
     "Unprotected": "Unprotected", "Nominal": "Attack-free nominal",
 }

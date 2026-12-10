@@ -25,8 +25,7 @@ LABEL = dict(zip(FUSION, ("Unprotected", "Passive parity", "Haar rotation", "Dia
                           "Uniform no-repeat", "Weighted no-repeat")))
 CITES = {
     "Passive": r"~\cite{chow1984parity}--\cite{ding2013diagnosis}",
-    "Haar": r"~\cite{miao2017coding},\cite{zhou2023watermarking}",
-    "Diagonal": r"~\cite{wang2025reverse}", "Periodic": r"~\cite{ding2024periodic}",
+    "Periodic": r"~\cite{ding2024periodic}",
     "Fibonacci": r"~\cite{baldoni2021fibonacci}",
 }
 NBOOT = 20000

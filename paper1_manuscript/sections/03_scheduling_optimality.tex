@@ -12,7 +12,7 @@ On each monitored link, $H_j$ has full row rank, its output dimension is even, a
 \end{equation}
 where $m$ is the output dimension of the link under consideration.
 \end{assumption}
-Fix such a link and suppress its index. Let $J$ be skew-symmetric and orthogonal, so $J^2=-I_m$, and set $\mathcal R=\{I_m,J,-I_m,-J\}$. Each switching matrix preserves measurement energy.
+Fix such a link and suppress its index. A no-repeat $M$-state Markov chain has at most $M-1$ successors per row, giving $h=\sum_a\mu_a H(P_{a,\cdot})\leq\log_2(M-1)$ for stationary distribution $\mu$. Thus a prescribed $h_{\min}\in(1,\log_2 3]$ requires at least four states, with uniform four-state switching feasible. Let $J$ be skew-symmetric and orthogonal, so $J^2=-I_m$, and set $\mathcal R=\{I_m,J,-I_m,-J\}$. Each switching matrix preserves measurement energy.
 
 Output closure gives $y_{t+1}=Dy_t+\zeta_{t+1}$, where $\zeta_{t+1}=Hw_t+\epsilon_{t+1}-D\epsilon_t$. During two consecutive affected steps, Definition~\ref{def:model_consistent} gives $a_{t+1}=Da_t$. Substituting $\widetilde y_t=y_t+M_ta_t$ into the one-step parity residual yields
 \begin{equation}
@@ -81,14 +81,14 @@ For two distinct angles whose sines have the same nonzero sign the determinant i
 \end{proof}
 
 \begin{remark}
-Independent switching allows self-transitions and has zero worst-case margin. Deterministic alternation between $I_m$ and $-I_m$ has margin $2\alpha$ at $D=\alpha I_m$, and the current matrix determines its successor. To compare transition classes for noncommuting dynamics, take $m=4$, $J=\operatorname{blkdiag}(J_2,J_2)$, $B=\operatorname{diag}(1,-1)$, $U=\left[\begin{smallmatrix}0&B\\-B&0\end{smallmatrix}\right]$, and $D=I_4+3U$. Then $\operatorname{sym}(D)=I_4$, $DJ\ne JD$, and $\sigma_{\min}(JD+DJ)=2<\sqrt{20}=\sqrt{2}\sigma_{\min}(D)$. For $D=\operatorname{diag}(1,t)$, an overall rotation by $\phi$ gives
+Independent switching has zero class-wide worst-case margin. Alternating between $I_m$ and $-I_m$ gives margin $2\alpha$ and conditional entropy zero. Theorem~\ref{thm:minimax_margin}(b) restricts the comparison to four proper planar rotations with all twelve edges over the unbounded class~\eqref{eq:D_alpha}. For $D=\operatorname{diag}(1,t)$, an overall rotation by $\phi$ gives
 \[
 \det\!\left(R_{\phi+\pi/2}D-DR_\phi\right)=2t-\frac{1}{2}\sin(2\phi)(t-1)^2.
 \]
 \end{remark}
 
 
-For uniform stationary key marginals without self-transitions, deleting any directed transition leaves at most two successors at one state and at most three at each other state. Hence the one-step conditional entropy is at most $(\log_2 2+3\log_2 3)/4\approx1.439$ bits per step. The design in Section~\ref{sec:experiments} requires $1.535$ bits per step and hence all twelve transitions.
+The state count, encoding orientation and transition probabilities enter in that order. A requirement $h_{\min}>1$ establishes the count. For uniform stationary key marginals without self-transitions, deleting any directed transition leaves at most two successors at one state and at most three at each other state. Hence the one-step conditional entropy is at most $(\log_2 2+3\log_2 3)/4\approx1.439$ bits per step. The design in Section~\ref{sec:experiments} requires $1.535$ bits per step and hence all twelve transitions under these marginals.
 
 \begin{figure*}[!t]
 \centering
@@ -128,4 +128,4 @@ P_{ab}(p)P_{bc}(p)K_{j,abc},\\
 \end{aligned}
 \label{eq:receiver_aware_objective}
 \end{equation}
-We select $p$ offline by maximizing $\Phi(p)$ subject to \eqref{eq:probability_bounds}. The objective is the smallest eigenvalue of the expected whitened information for the weakest sender. Each $\mathcal M_j(p)$ is a quadratic matrix function and its minimum eigenvalue can vary nonmonotonically on a general network. The offline solution therefore uses the specified receiver model. Independent simulations then evaluate the selected policy with the full causal scanner and separately calibrated thresholds.
+We select $p$ offline by maximizing $\Phi(p)$ subject to \eqref{eq:probability_bounds}. The objective is the smallest eigenvalue of the expected whitened information for the weakest sender. Each $\mathcal M_j(p)$ is a quadratic matrix function. When its derivative is positive semidefinite throughout the feasible interval at every sender, the criterion selects the feasible upper endpoint. All three information models tested below satisfy this condition. For these models, the design reduces to endpoint weighting. Its role is to enhance early detection while retaining Theorem~\ref{thm:minimax_margin}'s margin. Independent simulations evaluate the selected policy with the full causal scanner and separately calibrated thresholds.

@@ -72,6 +72,7 @@ The maps $\{B_e\}$ allow link-specific attack inputs as well as perturbations dr
 \label{ass:adversary}
 The adversary knows $(A,H_j)$, $(Q,R_j^{\mathrm{noise}})$, and the network topology~\cite{teixeira2015secure}. The initial seed and instantaneous keys are private to authorized nodes. The adversary may corrupt selected links with finite-duration waveforms of the form in Definition~\ref{def:model_consistent}. For the probability analysis in Section~\ref{sec:scanner}, attack parameters and timing are fixed before the event, independently of keys and physical noise.
 \end{assumption}
+The probability bounds cover this fixed model-consistent attack class. They do not claim protection against attacks adapted after observing the instantaneous key, compromised seeds, packet-index manipulation, or model mismatch. Reliable key synchronization and intact packet indices are required. The orthogonal watermark changes physical consistency after a link modification; it does not authenticate a sender or replace a message authentication code.
 
 For a finite window $I=(t_0,t_0+1,\ldots,t_0+L-1)$, define $T_{e,I}\in\mathbb R^{Lm_j\times n_\theta}$ whose $r$th block, $r=0,\ldots,L-1$, is
 \begin{equation}

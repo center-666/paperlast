@@ -24,18 +24,18 @@ def rows(path: Path) -> list[dict]:
         return list(csv.DictReader(stream))
 
 
-def main() -> None:
-    pdf = ROOT / (JOB + ".pdf")
+def main(job: str = JOB, output: Path = AUDIT) -> None:
+    pdf = ROOT / (job + ".pdf")
     text = subprocess.check_output(
         ["pdftotext", "-layout", str(pdf), "-"], encoding="utf-8"
     )
     compact = " ".join(text.split())
-    log = (ROOT / (JOB + ".log")).read_text("utf-8", errors="replace")
-    aux = (ROOT / (JOB + ".aux")).read_text("utf-8")
+    log = (ROOT / (job + ".log")).read_text("utf-8", errors="replace")
+    aux = (ROOT / (job + ".aux")).read_text("utf-8")
     info = subprocess.check_output(["pdfinfo", str(pdf)], encoding="utf-8", errors="replace")
     pages = int(re.search(r"Pages:\s+(\d+)", info)[1])
     sources = "\n".join(p.read_text("utf-8") for p in (ROOT / "sections").glob("*.tex"))
-    assert pages <= 11, pages
+    assert pages <= 12, pages
     assert "??" not in text
     assert not re.search(r"undefined|multiply defined|Overfull \\[hv]box", log, re.I)
     assert sources.count(r"\section{") == 6
@@ -49,7 +49,7 @@ def main() -> None:
     section_four = (ROOT / "sections/04_scanner_interface.tex").read_text("utf-8")
     theorem = section_four.split(r"\begin{theorem}", 1)[1].split(r"\end{proof}", 1)[0]
     assert theorem.count(r"W_L^\dagger") == 3
-    assert r"W_L^\top" not in theorem
+    assert r"C_\ell W_L^\top" not in theorem
     assert r"\For{each time step $k\ge1$}" in section_four
 
     citation_order = list(dict.fromkeys(
@@ -71,7 +71,7 @@ def main() -> None:
     assert labels["eq:estimator"] == "4"
     for number, key in enumerate((
         "link_architecture", "two_layer_geometry", "network_topology",
-        "early_det", "mean_fusion", "worst_trial",
+        "bounded_geometry", "early_det", "mean_fusion", "worst_trial",
     ), 1):
         assert labels["fig:" + key] == str(number), key
     assert "10.1109/TCNS.2016.2573039" in (ROOT / "refs.bib").read_text("utf-8")
@@ -144,7 +144,7 @@ def main() -> None:
         "pages": pages,
         "sections": 6,
         "subsections": 10,
-        "figures": 6,
+        "figures": 7,
         "tables": 2,
         "references": 34,
         "first_use_citation_numbers": [numbering[key] for key in citation_order],
@@ -153,19 +153,25 @@ def main() -> None:
         "overfull_boxes": log.count("Overfull"),
         "underfull_boxes": log.count("Underfull"),
         "unresolved_cross_references": 0,
-        "baseline_pdf_sha256": digest(ROOT / "main_2_3_7.pdf"),
+        "baseline_pdf_sha256": digest(ROOT / ("main_2_3_8.pdf" if job == "main_2_3_9" else "main_2_3_7.pdf")),
         "revision_pdf_sha256": digest(pdf),
         "artifact_sha256": {str(p.relative_to(ROOT)): digest(p) for p in artifacts},
         "open_evidence_gaps": [
-            "Current full-text verification of Zhou 2023, Ding 2024 and Ji 2026.",
+            "Original AE letter and complete reviewer package are unavailable in the current workspace.",
             "Complete direct-competitor algorithm benchmark beyond receiver-interface adaptations.",
         ],
     }
-    (AUDIT / "manuscript_check.json").write_text(
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "manuscript_check.json").write_text(
         json.dumps(report, indent=2) + "\n", "utf-8"
     )
     print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--job", default=JOB)
+    parser.add_argument("--output", type=Path, default=AUDIT)
+    arguments = parser.parse_args()
+    main(arguments.job, arguments.output)

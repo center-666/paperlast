@@ -1,0 +1,214 @@
+{
+  "purpose": "Zhou-style encoder adaptation under the common causal GLRT; not a reproduction of Zhou et al.'s KL detector or estimate-sharing interface.",
+  "source_mechanism": "M_k = lambda I + beta_k beta_k^T, lambda=2, beta_k ~ N(0,100 I_2), independently sampled by link and time.",
+  "energy_normalization": "Scale the code-domain attack by the analytic isotropic RMS factor sqrt(lambda^2 + 2 lambda sigma + 4 sigma^2); attack parameters remain independent of keys.",
+  "nominal_interface": "Encode M_k^{-1} y and decode with M_k, so healthy decoded measurements and the estimator are unchanged.",
+  "receiver": "The same eight-packet key-matched GLRT and the same five-receiver gated estimator for both encoders.",
+  "target_trajectory_far": 0.05,
+  "calibration_trials": 2048,
+  "validation_trials": 2048,
+  "attack_trials": 1536,
+  "trials_per_direction_onset": 256,
+  "bootstrap": "5000 resamples stratified over the six direction-onset scenes.",
+  "thresholds": {
+    "zhou": 21.663344453680544,
+    "weighted": 21.9723910391594
+  },
+  "validation": {
+    "zhou": {
+      "trials": 2048,
+      "false_alarms": 91,
+      "false_alarm_rate": 0.04443359375,
+      "false_alarm_rate_95_exact_interval": [
+        0.0359234179134772,
+        0.05427644621553052
+      ]
+    },
+    "weighted": {
+      "trials": 2048,
+      "false_alarms": 112,
+      "false_alarm_rate": 0.0546875,
+      "false_alarm_rate_95_exact_interval": [
+        0.04523960111101944,
+        0.0654339426547972
+      ]
+    }
+  },
+  "paired_summary": {
+    "first_packet": {
+      "zhou_minus_weighted_mean": 0.18294270833333334,
+      "paired_95_interval": [
+        0.1614420572916667,
+        0.20442708333333334
+      ]
+    },
+    "second_packet": {
+      "zhou_minus_weighted_mean": -0.16666666666666666,
+      "paired_95_interval": [
+        -0.1881673177083333,
+        -0.14453125
+      ]
+    },
+    "third_packet": {
+      "zhou_minus_weighted_mean": -0.099609375,
+      "paired_95_interval": [
+        -0.11458333333333333,
+        -0.08528645833333333
+      ]
+    },
+    "onset_plus_2_mse": {
+      "zhou_minus_weighted_mean": 0.008556722536374269,
+      "paired_95_interval": [
+        0.006417736133363249,
+        0.010827337363216432
+      ]
+    },
+    "attack_mean_mse": {
+      "zhou_minus_weighted_mean": 0.0009511903776655419,
+      "paired_95_interval": [
+        0.0008538698956701949,
+        0.0010525410831798494
+      ]
+    },
+    "attack_peak_mse": {
+      "zhou_minus_weighted_mean": 0.010873224137992804,
+      "paired_95_interval": [
+        0.008659371696122723,
+        0.013218672027198002
+      ]
+    },
+    "decoded_energy_ratio": {
+      "zhou_minus_weighted_mean": -0.0062127067438122,
+      "paired_95_interval": [
+        -0.0237562261086639,
+        0.011628791906120909
+      ]
+    }
+  },
+  "scene_results": [
+    {
+      "scene": 0,
+      "direction_deg": 0.0,
+      "onset": 50,
+      "trials": 256,
+      "zhou_threshold": 21.663344453680544,
+      "zhou_packet_1_rate": 0.453125,
+      "zhou_packet_2_rate": 0.70703125,
+      "zhou_packet_3_rate": 0.890625,
+      "zhou_onset_plus_2_mse": 0.07634339383039027,
+      "zhou_attack_mean_mse": 0.058436154863083636,
+      "zhou_attack_peak_mse": 0.17952696896024317,
+      "weighted_threshold": 21.9723910391594,
+      "weighted_packet_1_rate": 0.07421875,
+      "weighted_packet_2_rate": 0.98046875,
+      "weighted_packet_3_rate": 1.0,
+      "weighted_onset_plus_2_mse": 0.0656680355180824,
+      "weighted_attack_mean_mse": 0.05772932349262219,
+      "weighted_attack_peak_mse": 0.16889823789934988
+    },
+    {
+      "scene": 1,
+      "direction_deg": 0.0,
+      "onset": 65,
+      "trials": 256,
+      "zhou_threshold": 21.663344453680544,
+      "zhou_packet_1_rate": 0.35546875,
+      "zhou_packet_2_rate": 0.671875,
+      "zhou_packet_3_rate": 0.84375,
+      "zhou_onset_plus_2_mse": 0.07806339190320126,
+      "zhou_attack_mean_mse": 0.05759954684090395,
+      "zhou_attack_peak_mse": 0.18100266641896098,
+      "weighted_threshold": 21.9723910391594,
+      "weighted_packet_1_rate": 0.08203125,
+      "weighted_packet_2_rate": 0.96875,
+      "weighted_packet_3_rate": 1.0,
+      "weighted_onset_plus_2_mse": 0.0648501760792899,
+      "weighted_attack_mean_mse": 0.05672086377268051,
+      "weighted_attack_peak_mse": 0.1738796796988331
+    },
+    {
+      "scene": 2,
+      "direction_deg": -45.0,
+      "onset": 50,
+      "trials": 256,
+      "zhou_threshold": 21.663344453680544,
+      "zhou_packet_1_rate": 0.96484375,
+      "zhou_packet_2_rate": 1.0,
+      "zhou_packet_3_rate": 1.0,
+      "zhou_onset_plus_2_mse": 0.06268209534954036,
+      "zhou_attack_mean_mse": 0.05637591471365901,
+      "zhou_attack_peak_mse": 0.17083660587093913,
+      "weighted_threshold": 21.9723910391594,
+      "weighted_packet_1_rate": 1.0,
+      "weighted_packet_2_rate": 1.0,
+      "weighted_packet_3_rate": 1.0,
+      "weighted_onset_plus_2_mse": 0.05607318955953925,
+      "weighted_attack_mean_mse": 0.05528042146106772,
+      "weighted_attack_peak_mse": 0.15926531303772554
+    },
+    {
+      "scene": 3,
+      "direction_deg": -45.0,
+      "onset": 65,
+      "trials": 256,
+      "zhou_threshold": 21.663344453680544,
+      "zhou_packet_1_rate": 0.984375,
+      "zhou_packet_2_rate": 1.0,
+      "zhou_packet_3_rate": 1.0,
+      "zhou_onset_plus_2_mse": 0.06511006830332236,
+      "zhou_attack_mean_mse": 0.05694011985407055,
+      "zhou_attack_peak_mse": 0.17407870236526743,
+      "weighted_threshold": 21.9723910391594,
+      "weighted_packet_1_rate": 1.0,
+      "weighted_packet_2_rate": 1.0,
+      "weighted_packet_3_rate": 1.0,
+      "weighted_onset_plus_2_mse": 0.05652388061583377,
+      "weighted_attack_mean_mse": 0.05579946365273042,
+      "weighted_attack_peak_mse": 0.15979026372876234
+    },
+    {
+      "scene": 4,
+      "direction_deg": 45.0,
+      "onset": 50,
+      "trials": 256,
+      "zhou_threshold": 21.663344453680544,
+      "zhou_packet_1_rate": 0.3359375,
+      "zhou_packet_2_rate": 0.62109375,
+      "zhou_packet_3_rate": 0.8359375,
+      "zhou_onset_plus_2_mse": 0.07623660705864194,
+      "zhou_attack_mean_mse": 0.05816211904952842,
+      "zhou_attack_peak_mse": 0.18378010608596432,
+      "weighted_threshold": 21.9723910391594,
+      "weighted_packet_1_rate": 0.078125,
+      "weighted_packet_2_rate": 0.87109375,
+      "weighted_packet_3_rate": 1.0,
+      "weighted_onset_plus_2_mse": 0.06998219266106648,
+      "weighted_attack_mean_mse": 0.057266649413154284,
+      "weighted_attack_peak_mse": 0.17395120857548746
+    },
+    {
+      "scene": 5,
+      "direction_deg": 45.0,
+      "onset": 65,
+      "trials": 256,
+      "zhou_threshold": 21.663344453680544,
+      "zhou_packet_1_rate": 0.2890625,
+      "zhou_packet_2_rate": 0.66796875,
+      "zhou_packet_3_rate": 0.83203125,
+      "zhou_onset_plus_2_mse": 0.07328309878532699,
+      "zhou_attack_mean_mse": 0.05785428393410956,
+      "zhou_attack_peak_mse": 0.1800514231576979,
+      "weighted_threshold": 21.9723910391594,
+      "weighted_packet_1_rate": 0.05078125,
+      "weighted_packet_2_rate": 0.84765625,
+      "weighted_packet_3_rate": 1.0,
+      "weighted_onset_plus_2_mse": 0.06728084557836575,
+      "weighted_attack_mean_mse": 0.05686427519710675,
+      "weighted_attack_peak_mse": 0.16825242509095778
+    }
+  ],
+  "limitations": [
+    "This is a controlled encoder-mechanism ablation, not a full reproduction of Zhou et al.'s KL-divergence detector.",
+    "The source method's original distributed estimate interface and attack design are not interchangeable with this measurement-sharing receiver."
+  ]
+}
