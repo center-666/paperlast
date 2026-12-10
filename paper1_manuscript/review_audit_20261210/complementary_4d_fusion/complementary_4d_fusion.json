@@ -1,0 +1,33 @@
+{
+  "model": "Archived U_unstable_R35x0.5 four-state model",
+  "state_dimension": 4,
+  "local_node": 0,
+  "neighbor_node": 1,
+  "local_measurement_rank": 2,
+  "neighbor_measurement_rank": 2,
+  "stacked_measurement_rank": 4,
+  "local_only_posterior_trace": 2.448632201538753,
+  "normal_distributed_posterior_trace": 0.8884564167252799,
+  "trace_reduction": 1.5601757848134734,
+  "local_unobserved_dimension": 2,
+  "stacked_unobserved_dimension": 0,
+  "dynamics_eigenvalues": [
+    {
+      "real": 1.0919258240356726,
+      "imag": 0.0
+    },
+    {
+      "real": 1.0380741759643275,
+      "imag": 0.0
+    },
+    {
+      "real": 1.0919258240356726,
+      "imag": 0.0
+    },
+    {
+      "real": 1.0380741759643275,
+      "imag": 0.0
+    }
+  ],
+  "scope": "One-step information certificate with prior covariance I4. It is not a closed-loop Monte Carlo performance claim."
+}

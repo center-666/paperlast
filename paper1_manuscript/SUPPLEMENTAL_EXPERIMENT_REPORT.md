@@ -42,3 +42,9 @@ Run from the manuscript scripts directory.
 - Manuscript audit: uv run --python 3.13 --with numpy --with scipy --with mpmath python audit_review_manuscript.py --job main_2_3_10 --output ../review_audit_20261210/final_main_2_3_10
 
 Prior amplitude and packet-loss runs are immutable outputs in review_audit_20261210/amplitude_trial_rates.csv and review_audit_20261210/missing_window_rates.json, with their generating scripts and protocol in scripts/review_amplitude_trials.py, scripts/review_missing_windows.py, and review_audit_20261210/EXPERIMENT_PROTOCOLS.json.
+
+## H. Two-state and complementary-measurement checks
+
+The two-state ablation uses the same paired protocol. Deterministic alternation has zero conditional entropy, a two-step margin of $2\alpha$, and nearly identical three-packet detection to weighted four-state switching. Its early fusion MSE is lower in this fixed attack family. The result is a state-count and design-constraint check, not a universal performance ranking.
+
+The archived four-dimensional certificate shows local rank 2, complementary stacked rank 4, and a one-step posterior trace reduction from 2.449 to 0.888. It establishes the information role of a neighbor measurement without asserting a new closed-loop stability theorem.

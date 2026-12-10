@@ -39,3 +39,7 @@ Baldoni's method selects signed-permutation matrices according to its Fibonacci 
 ## Fairness and scope
 
 The common detector controls isolate how an encoding affects the same receiver, attack energy, physical trajectory, and scoring horizon. Separately calibrated trajectory-level thresholds target the same FAR. This is useful for mechanism comparison but does not replace reproductions of Zhou's KL detector or Ding's preparation-period scheme. The corresponding input/output interfaces differ, so their reported rates should not be interpreted as head-to-head evaluations of the complete source algorithms.
+
+## Huang et al. (Automatica, 2026)
+
+Huang et al. study partial-channel false-data injection against a distributed consensus estimator. Their defense combines a Euclidean-distance detector with invertible channel coding. Theorem 4 requires a channel matrix satisfying $\operatorname{rank}(I-M_{ij})=n$ to make the additional residual diverge for the source attack. Theorem 5 states that an attacker using an incorrect time-varying coding matrix cannot guarantee strict stealthiness. These are rank and matrix-mismatch conditions for a consensus residual. They do not give a uniform lower bound for $R_bD-DR_a$ over a dynamics class, a four-rotation minimax result, or a whitened finite-window information extraction. The full comparison is in HUANG2026_COMPARISON_REPORT.md.

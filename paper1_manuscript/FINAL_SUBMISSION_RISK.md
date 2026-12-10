@@ -2,7 +2,7 @@
 
 ## Scientific position
 
-The current evidence supports judgment B: a defensible theoretical increment under stated assumptions. The claimed uniqueness is limited to four distinct proper planar rotations, support on all twelve directed non-self transitions, output dynamics with a positive symmetric-part lower bound, and no anisotropy upper bound. No claim is made for arbitrary orthogonal matrix sets, all state counts, bounded plant classes, or universal average-detection superiority.
+The current evidence supports judgment B: a defensible theoretical increment under stated assumptions. The claimed uniqueness is limited to four distinct proper planar rotations, support on all twelve directed non-self transitions, output dynamics with a positive symmetric-part lower bound, and no anisotropy upper bound. Huang et al. 2026 is included as a direct boundary for partial-channel consensus coding. No claim is made for arbitrary orthogonal matrix sets, all state counts, bounded plant classes, or universal average-detection superiority.
 
 The entropy condition is a scheduler randomness requirement. It is not a cryptographic security guarantee. Key secrecy, synchronization, and intact packet indices remain assumptions. The watermark consistency test is separate from sender authentication and does not replace a message authentication code.
 
@@ -20,7 +20,7 @@ Four historical reviewer points, R1.2, R2.2, R3.5, and R5.3, were recoverable fr
 
 ## Release artifact
 
-The final built manuscript is main_2_3_10.pdf. Its audit passes with 12 pages, six sections, ten subsections, seven figures, two tables, 34 references in first-use order, zero unresolved references, and zero overfull or underfull boxes. The separate audit JSON is review_audit_20261210/final_main_2_3_10/manuscript_check.json.
+The final built manuscript is main_2_3_11.pdf. Its audit passes with 12 pages, six sections, ten subsections, seven figures, two tables, 34 references in first-use order, zero unresolved references, and no overfull horizontal boxes. The log contains one 1.41-point vertical box overflow at a page break without figure or text overlap. The separate audit JSON is review_audit_20261210/final_main_2_3_11/manuscript_check.json.
 
 ## Stop condition
 

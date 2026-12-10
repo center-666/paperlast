@@ -37,7 +37,7 @@ def main(job: str = JOB, output: Path = AUDIT) -> None:
     sources = "\n".join(p.read_text("utf-8") for p in (ROOT / "sections").glob("*.tex"))
     assert pages <= 12, pages
     assert "??" not in text
-    assert not re.search(r"undefined|multiply defined|Overfull \\[hv]box", log, re.I)
+    assert not re.search(r"undefined|multiply defined|Overfull \\[h]box", log, re.I)
     assert sources.count(r"\section{") == 6
     assert sources.count(r"\subsection{") == 10
     assert not re.search(

@@ -1,0 +1,1257 @@
+                                               Secure Distributed Consensus Estimation under False Data
+                                                 Injection Attacks: A Defense Strategy Based on Partial
+                                                                    Channel Coding
+
+
+                                               Jiahao Huang a , Marios M. Polycarpou c , Wen Yang b , Fangfei Li d,b , Yang Tang b
+                                          a
+                                              School of Automation and Electrical Engineering, Zhejiang University of Science and Technology, Hangzhou 310023, China
+                                               b
+                                                   Key Laboratory of Smart Manufacturing in Energy Chemical Process, Ministry of Education, East China University of
+arXiv:2511.00963v1 [eess.SY] 2 Nov 2025
+
+
+
+
+                                                                                  Science and Technology, Shanghai 200237, China
+                                          c
+                                              KIOS Research and Innovation Center of Excellence, and Department of Electrical and Computer Engineering, University of
+                                                                                         Cyprus, Nicosia, 1678, Cyprus
+                                                           d
+                                                               School of mathematics, East China University of Science and Technology, Shanghai 200237, China
+
+
+
+
+                                          Abstract
+
+                                          This article investigates the security issue caused by false data injection attacks in distributed estimation, wherein each sensor
+                                          can construct two types of residues based on local estimates and neighbor information, respectively. The resource-constrained
+                                          attacker can select partial channels from the sensor network and arbitrarily manipulate the transmitted data. We derive
+                                          necessary and sufficient conditions to reveal system vulnerabilities, under which the attacker is able to diverge the estimation
+                                          error while preserving the stealthiness of all residues. We propose two defense strategies with mechanisms of exploiting the
+                                          Euclidean distance between local estimates to detect attacks, and adopting the coding scheme to protect the transmitted data,
+                                          respectively. It is proven that the former has the capability to address the majority of security loopholes, while the latter
+                                          can serve as an additional enhancement to the former. By employing the time-varying coding matrix to mitigate the risk of
+                                          being cracked, we demonstrate that the latter can safeguard against adversaries injecting stealthy sequences into the encoded
+                                          channels. Hence, drawing upon the security analysis, we further provide a procedure to select security-critical channels that
+                                          need to be encoded, thereby achieving a trade-off between security and coding costs. Finally, some numerical simulations are
+                                          conducted to demonstrate the theoretical results.
+
+
+                                          Key words: Security; false data injection attack; distributed estimation; coding-based detection; partial channel coding.
+
+
+
+                                          1        Introduction                                                   widespread attention from both academia and industry
+                                                                                                                  in recent years [37]. Generally, cyber attacks in CPSs can
+                                          In Cyber-Physical Systems (CPSs), malicious third parties               be categorized into Denial-of-Service (DoS) attack, false
+                                          may compromise the cyber layer to damage the physical                   data injection attack, and replay attack [41]. Based on
+                                          infrastructure, resulting in catastrophic consequences such             various attack models, the existing literature is dedicated
+                                          as economic losses and casualties. Hence, the security issue            to studying attack strategies and defense countermeasures
+                                          is of the utmost importance to CPSs, and has attracted                  in terms of estimation and control. The study of attack
+                                                                                                                  strategies helps to explore vulnerabilities in CPSs, which
+                                          ⋆ This work was supported by the National Natural Sci-                  is also a prerequisite for designing protective measures.
+                                          ence Foundation of China (Grant Nos. 62503431, 62293502,                For energy-constrained DoS attacks, the optimal schedul-
+                                          62233005, 62336005, 62573198), the National Key R&D Pro-                ing strategy to maximize the degradation of system per-
+                                          gram of China under grant 2023YFF1204805, the Cyprus                    formance was studied in [35,46]. In [4,15,18,19,32,36], the
+                                          Academy of Sciences, Letters and Arts, the Fundamental Re-              authors explored stealthy strategies for false data injection
+                                          search Funds of Zhejiang University of Science and Tech-                attacks to evade detection, and researched the trade-off
+                                          nology under grant 2025QN016, and the Shanghai Institute                between performance degradation and attack stealthiness.
+                                          for Mathematics and Interdisciplinary Sciences (SIMIS) under            The feasibility conditions of deceiving the replay attack
+                                          grant SIMIS-ID-2025-SP (Corresponding authors: Wen Yang,                detection was studied in [31]. Recent advances in defense
+                                          Fangfei Li, and Yang Tang).
+                                          ⋆⋆During the preparation of this manuscript, Jiahao Huang               methods encompass enhancing system resilience against
+                                          was affiliated with East China University of Science and Tech-
+                                                                                                                  attacks [12, 13, 24, 49], deploying novel detection mecha-
+                                          nology.                                                                 nisms to detect attacks [1, 17, 20, 26, 30], and so on. For
+                                            Email addresses: Hjhao@mail.ecust.edu.cn (Jiahao                      instance, a watermarking strategy was proposed in [20] to
+                                          Huang), mpolycar@ucy.ac.cy (Marios M. Polycarpou),                      protect the remote state estimation from linear attacks.
+                                          weny@ecust.edu.cn (Wen Yang), li fangfei@163.com                        In [30], the authors put forward a coding scheme to assist
+                                          (Fangfei Li), yangtang@ecust.edu.cn (Yang Tang).                        the χ2 detector against stealthy attacks in networked con-
+
+
+
+                                          Preprint submitted to Automatica                                                                                    4 November 2025
+trol systems. In [17], a moving target defense method was                                                𝑧𝑧𝑖𝑖 (𝑘𝑘)                𝑧𝑧𝑖𝑖𝑖𝑖 (𝑘𝑘)
+proposed to break the attack stealthiness by introducing                                                              Detector                  Attack
+stochastic and time-varying parameters.                                         1       3            5   𝑥𝑥�𝑖𝑖 (𝑘𝑘)                                 0 or 1
+                                                                                            Attack                    Estimator                 Network
+                                                                                                         𝑦𝑦𝑖𝑖 (𝑘𝑘)                                  𝑥𝑥�𝑗𝑗 (𝑘𝑘)
+The above works revolve around the security of single-                          2       4            6                 Sensor                   Node j
+sensor systems or centralized sensor networks. With the
+advantage of openness and scalability, the distributed sen-                                              Node i
+sor network is also an indispensable part of CPSs. Accord-                             (a)                                   (b)
+ingly, various types of distributed estimation algorithms
+have been well developed and widely used in many applica-                  Fig. 1. System diagram: (a) the attacker tampers with partial
+tion areas of CPSs such as autonomous drone swarms and                     channels of a distributed sensor network, (b) the internal ar-
+smart grids. For instance, an information-weighted con-                    chitecture of each sensor node, which can construct two types
+sensus filter was proposed in [22], which can achieve con-                 of residues for attack detection.
+sensus of local estimates through multiple communication
+iterations per time instant. By taking the information pairs               exposed to their neighbors via the channels without be-
+(matrix-vector) as the transmission data, the fusion algo-                 ing attacked (See Fig. 1). In this case, the attack can still
+rithms in [7] and [42] were proposed to stabilize estimation               remain stealthy only if those compromised data can also
+errors under the global detectability condition. For undi-                 bypass detection. However, to the best of our knowledge,
+rected sensor networks, a distributed Kalman filter based                  few studies have investigated the security of distributed
+on consensus and innovation was proposed in [11], and its                  estimation under attacks that can keep stealthy by intrud-
+optimal gains were also derived to minimize estimation                     ing partial channels. Motivated by these, we are interested
+errors. In [34, 43, 44], a distributed consensus filter for di-            in analyzing the security of distributed estimation in a
+rected sensor networks was proposed, requiring transmis-                   more general attack scenario, where stealthy attacks can
+sion of information vectors only once per time instant. No-                intrude partial channels to avoid detection of both types of
+tice that among a variety of estimation algorithms, choos-                 residues. Moreover, we are committed to developing corre-
+ing which one is a trade-off between detectability condi-                  sponding defense methods to ensure the system security.
+tion, topology assumption, communication cost, and so                      In contrast to existing literature such as [47,48], the inher-
+on. For examples, the one in [34,43,44] requires a stronger                ent vulnerability of distributed filtering considered in this
+detectability condition than those in [7, 11, 22, 42], but it              work becomes more complex due to multiple constraints on
+is superior in saving communication costs.                                 attack stealthiness. Consequently, establishing the corre-
+                                                                           sponding sufficient and necessary conditions poses greater
+However, due to the high connectivity of sensor net-                       mathematical challenges. The main contributions of this
+works, any undetected attack may spread its negative im-                   work are as follows:
+pact to the entire network. Thus, the distributed archi-
+tecture is also vulnerable to cyber attacks, and its secu-                 1) Compared with [10, 21, 28, 40, 45, 47, 48], we study the
+rity issue has become a focal topic in the past few years                     vulnerability of distributed consensus filtering under a
+[2, 3, 5, 6, 9, 10, 14, 21, 28, 29, 33, 38, 40, 45, 47, 48]. For in-          more stealthy and resource-saving attack, which can in-
+stance, a neural-network-based unified framework was in-                      trude partial channels to avoid the detection of both
+troduced in [5] to address the distributed state and param-                   types of residues. Since the adversary needs to ensure
+eter estimation problem subject to deception attacks and                      that compromised local estimates can also bypass de-
+unknown nonlinearities. Besides, in [6], an event-triggered                   tection after being sent to their neighbors through nor-
+distributed estimator was designed for nonlinear systems                      mal channels, our results show that the security in this
+under non-periodic DoS attacks and unknown inputs. In                         scenario further depends on the coupling of distributed
+[40], the authors studied the vulnerability of distributed                    estimation and the characteristics of system dynamics.
+estimator under stealthy attacks that can partially or fully               2) In terms of security analysis, we first consider the worst-
+manipulate sensor nodes. For the distributed consensus                        case that the attacker can intrude all channels to diverge
+filter in [34, 43, 44], the authors in [28] analyzed its worst-               the estimation error without being detected. The neces-
+case performance degradation under stealthy attacks that                      sary and sufficient condition to achieve the above attack
+can falsify all measurements. In [45], a stochastic protec-                   object is derived (Theorem 1), which is more stringent
+tor was proposed for the distributed consensus filter to de-                  than the one in [47, 48]. It is because that more residual
+fend against stealthy attacks, which can randomly inject                      information is utilized for attack detection. Then, we
+Gaussian noises to the transmitted data. When each sen-                       further analyze the insecurity of distributed estimation
+sor adopts neighbor information to construct residues, the                    when only partial channels are attacked (Theorem 2).
+authors in [47,48] investigated blind spots of attack detec-               3) In terms of protection strategies, we first adopt the
+tion in the distributed consensus filter, from which stealthy                 Euclidean distance between local estimates for detec-
+attacks tampering with all channels can even destabilize                      tion. It is proved that this method can resist attacks
+the distributed estimation.                                                   in most cases, but still leaves a few security loopholes
+                                                                              (Theorem 3). Thus, we further propose a coding-based
+It should be emphasized that for distributed estimation,                      defense method to enhance the detection capability
+each node can adopt its local estimate and neighbor infor-                    (Theorem 4). To balance the trade-off between secu-
+mation to generate two types of residues for attack detec-                    rity and coding costs, a procedure is also provided to se-
+tion. However, most previous works have not fully studied                     lect security-critical channels for encoding (Algorithm
+the security of distributed estimation under joint detection                  1).
+based on two types of residues. Besides, when the attacker
+only intrudes partial channels due to limited resources, the               The remainder of the paper is organized as follows. Section
+compromised local information of some nodes are directly                   2 introduces the system framework. Section 3 analyzes the
+
+
+
+                                                                       2
+insecurity of distributed estimator. Section 4 provides two          2.2   Distributed Estimator
+protection strategies and a procedure for selecting encoded
+channels. Finally, numerical simulation and some conclud-            To estimate the process state x(k), the distributed sensor
+ing remarks are given in Sections 5 and 6, respectively.             network adopts the distributed consensus estimator in [43,
+                                                                     44]. Define the local state estimate of the ith sensor as
+Notations: R is the set of real numbers, and Rn denotes              x̂i (k), which is also the communication data broadcasted
+the n-dimensional Euclidean space. For a matrix X, we                to its out-neighbors. Hence, after receiving x̂j (k), ∀j ∈ Ni
+define rank(X), tr(X), ∥X∥2 , λmin (X), XT , and X−1 as its          from wireless channels, the ith sensor utilizes the following
+rank, trace, Euclidian norm, minimum eigenvalue, trans-              estimation algorithm to update its state estimate:
+pose, and inverse, respectively. null(X) represents the null
+space of X. X ⩾ 0 (or X > 0) means that X is positive                       x̂i (k + 1) =Ax̂i (k) + Ki (k)[yi (k) − Ci x̂i (k)]
+semi-definite (or positive definite). The Kronecker prod-                                        X
+                                                                                         − εA       [x̂i (k) − x̂j (k)],          (3)
+uct of matrixes X and Y is represented by X ⊗ Y. diag(Xi )
+                                                                                                j∈Ni
+denotes the block-diagonal matrix with main diagonal el-
+ements Xi . IN is the N -dimensional identity matrix. θi
+denotes a vector of suitable dimension, whose ith element            where Ki (k) ∈ Rn×mi represents the estimator gain and
+equals to 1 and all the others are 0. For a set S, its cardi-        the scalar ε belongs to the range (0, 1/ maxi (di )) due to the
+nality is defined as card(S). E[·] stands for the expectation        requirement of consensus. Notice that the consensus term ε
+of a random variable. N (µ, Σ) refers to a Gaussian distri-          can be further determined from the above feasible domain
+bution with mean µ and covariance Σ.                                 through the joint optimization approach in [23]. We define
+                                                                     the estimation error of the ith sensor as ei (k) = x(k) −
+                                                                     x̂i (k) with covariance Pi (k) = E[ei (k)ei (k)T ]. Besides, the
+                                                                     cross covariance between the ith and jth sensors is denoted
+2     System Description
+                                                                     as Pij (k) = E[ei (k)ej (k)T ]. Then, based on [43, 44], the
+                                                                     optimal estimator gain to minimize the estimation         error
+                                                                     covariance Pi (k) is Ki∗ (k) = A{Pi (k) + ε j∈Ni [Pij (k) −
+                                                                                                                    P
+In this section, we will sequentially introduce the process,
+distributed estimator, detector, and attack model. The               Pi (k)]}CiT (Ci Pi (k)CiT + Ri )−1 . Define the global esti-
+overall system architecture is shown in Fig. 1.                      mation error of the entire sensor network as e(k) =
+                                                                     [eT1 , ..., eTN ]T , whose covariance P (k) = E[e(k)e(k)T ] is a
+                                                                     block matrix composed of Pi (k) and Pij (k). It is proven
+2.1    Process Model                                                 that P (k) can converge to the steady state under the fol-
+                                                                     lowing assumptions in [43, 44]:
+We consider a discrete-time linear time-invariant (LTI)
+process whose mathematical model is described by                     Assumption 1 The graph G is strongly connected.
+
+                 x(k + 1) = Ax(k) + w(k),                 (1)        Assumption 2 (A, Q1/2 ) is stabilizable.
+
+                                                                     Assumption 3 ((IN − εL) ⊗ A, diag(Ci )) is detectable,
+where A ∈ Rn×n is the state matrix, x(k) ∈ Rn denotes
+                                                                     i.e., there exists a matrix K in the form of K = diag(K̄i )
+the process state, both the process noise w(k) ∈ Rn and
+                                                                     such that (IN − ε) ⊗ A − diag(K̄i )diag(Ci ) is stable.
+the initial state x(0) follow the zero-mean i.i.d. Gaussian
+distribution with covariances Q ≥ 0 and Π0 ≥ 0, respec-
+                                                                     Lemma 1 Under Assumptions 1-3, for any initial non-
+tively. Besides, it is assumed that w(k) is independent of
+                                                                     negative symmetric matrix P (0), the estimation error co-
+x(0). We employ a distributed sensor network consisting
+                                                                     variance P (k) of the distributed consensus filtering (3) is
+of N sensors to jointly monitor x(k). For the ith sensor
+                                                                     bounded for all k, and converges to a unique limit P̄ > 0.
+node, its measurement equation is described as:
+                                                                     Hence, without loss of generality, we assume that (3) has
+                  yi (k) = Ci x(k) + vi (k),              (2)        entered into the steady state at the initial time k = 0.
+                                                                     That is, P (0) = P̄ > 0, whose ith diagonal block matrix
+where yi (k) ∈ Rmi and vi (k) ∈ Rmi represent the sensor             is P̄i . Then, the steady-state estimator gain in (3) can be
+measurement and its noise, respectively. Assume that vi (k)          rewritten as a fixed matrix as well, i.e., Ki (k) = K̄i .
+is also zero-mean i.i.d. Gaussian with covariance Ri > 0,
+and is independent of x(0), w(k), and vj (k), ∀i ̸= j for all        Remark 1 According to [43,44], Assumptions 1, 2, and 3
+k. We adopt a directed graph G = (V, E) to describe the              are the standard requirements to ensure the convergence
+data transmission among the sensor network. Specifically,            and stability of distributed consensus filtering (3). Notice
+the set of nodes V = {1, 2, ..., N } and the set of edges            that the detectability condition in Assumption 3 is weaker
+E ⊂ V × V denote the sensors and their communication                 than the condition in [34], which require (A, Ci ) to be lo-
+channels, respectively. If the edge (i, j) ∈ E, it indicates         cally detectable. However, it is stronger than the global
+that there exists a communication channel connected from             detectability condition in existing works such as [7,22,42],
+the jth sensor to the ith sensor. For the ith sensor, the set                                                                 T T
+                                                                     i.e., (A, C) is detectable, where C = [C1T , C2T , ..., CN ] .
+of its in-neighbors is defined as Ni = {j : (i, j) ∈ E}, whose       Notice that different from (3), those in [7, 22, 42] need
+cardinality is denoted by di = card(Ni ). Similarly, N i =           to broadcast information pairs (matrix-vector), both of
+{j : (j, i) ∈ E} represents the set of its out-neighbors. The        which may be tampered with by attackers during trans-
+Laplacian matrix describing the topology with respect to             mission. Considering that the joint detection of informa-
+the graph G is defined as L ∈ RN ×N .                                tion pairs is not yet mature, it implies that those estima-
+
+
+
+                                                                 3
+tion algorithms may be more vulnerable under cyber at-                                          a
+                                                                       yi (k)−Ci x̂ai (k), and zij (k) = yi (k)−Ci x̃aij (k), ∀j ∈ Ni , i ∈
+tacks. Besides, (3) is one of the representative and basic                               2
+                                                                       V. Since the χ detector basically relies on the probabil-
+distributed estimation algorithms, the methodology pre-                ity distributions of residues, the attack is strictly stealthy
+sented in subsequent sections for deriving necessary and               if and only if zia (k) and zij  a
+                                                                                                         (k) preserve the same statis-
+sufficient conditions for its security vulnerabilities is highly       tical properties as zi (k) and zij (k), respectively. Besides,
+instructive for other ones. It is one of our future works to           similar to [30, 32], we consider the worst case that the ad-
+study the commonalities of vulnerabilities among different             versary aims to corrupt the estimator (3) by diverging its
+distributed estimators.                                                estimation error to infinity. In the following, we define the
+                                                                       security of the distributed estimator (3) and summarize
+2.3   False Data Detector                                              the objects of the attacker (5).
+
+The χ2 detector is widely employed to diagnose data                    Definition 1 If there exists at least one matrix Aγ and a
+anomalies by examining the statistical properties of                   corresponding sequence aij (k), ∀j ∈ Ni , i ∈ V such that
+residues. In the distributed estimation, each sensor can
+utilize its local estimate x̂i (k) and the received data               1) All residues of sensor networks keep strictly stealthy, i.e.,
+x̂j (k), ∀j ∈ Ni to construct two types of residues, i.e.,                                       a
+                                                                          zia (k) ∼ N (0, Σi ), zij (k) ∼ N (0, Σij ), ∀j ∈ Ni , i ∈ V.
+zi (k) = yi (k) − Ci x̂i (k) and zij (k) = yi (k) − Ci x̂j (k).        2) The estimation error under attack diverges to infinity
+According to [47], zi (k) and zij (k) are zero-mean Gaus-                 over time, i.e., limk→∞ ∥ea (k)∥2 → ∞,
+sian vectors, whose steady-state covariances are Σi =
+Ci P̄i CiT + Ri and Σij = Ci P̄j CiT + Ri , respectively. We
+                                                                       then the distributed consensus filter (3) is called insecure
+configure the χ2 detectors with the number of 1+di for the             [47] (or perfectly attackable [32]).
+ith sensor, since the number of its in-neighbors is di . For
+the residue zi (k), the following hypothesis test is utilized
+                                                                       Remark 2 In [47], the authors proposed a similar attack
+as the detection criterion of the χ2 detector [16]:
+                                                                       model x̃aij (k) = x̂aj (k) + aij (k), which requires all chan-
+                  k                                                    nels to be attacked. On the one hand, due to the limita-
+                                               H0
+                  X
+                          [zi (s)]T Σ−1                                tion of attack resource, the adversary cannot tamper with
+                                     i zi (s) ≶ ζi ,        (4)
+                                                                       all channels especially in large-scale sensor networks. On
+                                               H1
+              s=k−Ji +1
+                                                                       the other hand, when γij = 1, (5) can be simplified into
+where H0 is the null hypotheses indicating that zi (k) is              x̃aij (k) = x̂aj (k) + aij (k). Hence, (5) is an extended version
+normal, while H1 is the opposite, Ji and ζi are the window             of the one in [47], and can describe which channels are at-
+size and threshold, respectively. Similar to (4), zij (k) can          tacked in a more intuitive and clear way. Moreover, it is
+also be verified through the hypothesis test based on Σij .            worth noting that when γij = 0, the true value of x̂aj (k)
+                                                                       are directly exposed to the ith sensor. It indicates that
+2.4   Attack Model                                                     different from [47], the adversary with the attack model
+                                                                       (5) needs to further design its strategy from a global per-
+                                                                       spective of the sensor network to avoid x̂aj (k), γij = 0 be-
+Due to the vulnerability of wireless channels, malicious
+third parties may intercept and modify the transmitted                 ing detected. Besides, since zia (k) is also the information
+data. It is assumed that the adversary acquires all sys-               available to each sensor for attack detection, we consider
+tem parameters including A, Q, ε, L, Ci , Ri , K̄i , Ji , and          a more general scenario that the attack is designed to by-
+                                                                                                          a
+ζi , ∀i ∈ V, and is able to eavesdrop the transmitted data             pass the detection of both zij       (k) and zia (k).
+of each channel. Besides, we consider that the adversary
+can arbitrarily select several channels to launch attacks.             2.5    Problems of Interest
+Hence, we introduce a binary variable γij , where γij = 1
+means that the channel (i, j) is under attack, while γij = 0           In terms of security analysis and defense strategies, we are
+is the contrary. Define the local estimate of the ith sensor           mainly interested in the following three problems:
+under attack as x̂ai (k), ∀i ∈ V. In what follows, the super-
+script “a” is utilized to denote the quantities under attack.          1) For the attack (5) that tampers with partial channels,
+Then, the model of the false data injection attack on the                 what is the necessary and sufficient condition to achieve
+channel (i, j) can be expressed as:                                       its attack objects shown in Definition 1?
+                                                                       2) When the coding scheme is taken as a defense strategy,
+                 x̃aij (k) = x̂aj (k) + γij aij (k),        (5)           how to design coding matrixes for different channels?
+                                                                       3) Can we deploy the coding scheme on partial channels to
+where x̂aj (k) is the data transmitted by the jth sensor,                 balance the trade-off between security and cost? If so,
+aij (k) ∈ Rn is an arbitrary attack vector injected into the              which channels should be prioritized for encoding?
+channel (i, j), and x̃aij (k) is the data received by the ith
+sensor. In light of this, (5) is a generalized attack frame-           We will present the main results for the above problems
+work that can encompass the mathematical representation                in the following two sections.
+of most integrity attacks in existing literature. On the ba-
+sis of the Laplacian matrix L, we define an adjacency ma-
+trix Aγ = [γij ] ∈ RN ×N to describe the attacked channels             3     Security Analysis
+in the entire sensor network.
+                                                                       This section investigates the circumstances under which
+Recall that each sensor deploys several χ2 detectors for at-           the distributed estimator (3) is insecure in the presence of
+tack detection, and the residues under attack are zia (k) =            the attack (5). Specifically, we first consider the same case
+
+
+
+                                                                   4
+of [47], i.e., all channels are attacked. By comparison, we               row. It yields that ∆x̂ai (k) = (C̃i )−1 D̃i ∆zia (k) ≜ ρi2 (k).
+reveal the additional constraints imposed by the residual                 In the case of rank(Ci ) = mi < n, the nontrivial so-
+zia (k) on the attack. Then, we extend this case to a more                lutions of Ci ∆x̂ai (k) = 0 are denoted by null(Ci ) =
+general scenario where partial channels are under attack.                 span{σ1i , ..., σlii }. Hence, ∆x̂ai (k) can be rewritten as
+                                                                                           Pli
+                                                                          ∆x̂ai (k) =                 i     i      i                i
+                                                                                               s=1 αs (k)σs + ρ3 (k), where ρ3 (k) is the
+3.1   Scenario I: all channels are under attack                                                                        a
+                                                                          minimum norm solution of Ci ∆x̂i (k) = ∆zia (k). Note
+                                                                          that Ci is row full rank in this case, and thus Ci CiT is
+For the ith sensor, the iterative equation (3) of its local               positive defined and invertible. According to the least
+state estimate under the attack (5) can be rewritten as:                  squares, we have ρi3 (k) = CiT (Ci CiT )−1 ∆zia (k). Finally,
+                                                                          for rank(Ci ) < n and rank(Ci ) < mi , we can also de-
+                                                                                                     Pli
+         x̂ai (k + 1) =Ax̂ai (k) + K̄i [yi (k) − Ci x̂ai (k)]             rive that ∆x̂ai (k) = s=1         αsi (k)σsi + ρi4 (k), where ρi4 (k) =
+                                                                          C̃iT (C̃i C̃iT )−1 D̃i ∆zia (k), and rank(C̃i ) = rank(Ci ).
+                               X
+                       − εA        [x̂ai (k) − x̃aij (k)],      (6)
+                               j∈Ni
+                                                                          The attack needs to maintain zia (k) ∼ N (0, Σi ) to keep
+where x̃aij (k) = x̂aj (k) + γij aij (k) is the data received from        strictly stealthy. Hence, in the condition that rank(Ci ) =
+the channel (i, j). Define the difference between the normal              n = mi , we can apply the triangle inequality to obtain that
+system and the compromised one as ∆x̂ai (k) = x̂ai (k) −
+x̂i (k). By subtracting (3) from (6), we have                                  E[∥ρi1 (k)∥2 ] ≤ E[∥(Ci )−1 ∥2 (∥zi (k)∥2 + ∥zia (k)∥2 )]
+                                                                                                            p
+                                                                                              = 2∥(Ci )−1 ∥2 tr(Σi ) ≜ β1i .             (8)
+       ∆x̂ai (k + 1) =[(1 − εdi )A − K̄i Ci ]∆x̂ai (k)
+                             X
+                       + εA       [∆x̂aj (k) + γij aij (k)],    (7)       Similarly, for the remaining three
+                               j∈Ni
+                                                                                                            p cases, we can deduce that
+                                                                                              C̃i )−1 D̃i ∥2 tr(Σi ) ≜ β2i , E[∥ρi3 (k)∥2 ] ≤
+                                                                          E[∥ρi2 (k)∥2 ] ≤ 2∥(p
+where ∆x̂ai (0) = 0. Similarly, the differences on residues               2∥CiT (Ci CiT )−1 ∥2 tr(Σ             i               i
+                                                                                                  p i ) ≜ βi3 , and E[∥ρ4 (k)∥2 ] ≤
+                                                                              T        T −1
+are defined as ∆zia (k) = zi (k) − zia (k) and ∆zij    a
+                                                          (k) =           2∥C̃i (C̃i C̃i ) D̃i ∥2 tr(Σi ) ≜ β4 . Clearly, if rank(Ci ) =
+zij (k) − zij (k), which equal to Ci ∆x̂i (k) and Ci [∆x̂aj (k) +
+            a                            a                                n, the expectation of ∥∆x̂ai (k)∥2 is bounded by β1i or β12 ,
+γij aij (k)], respectively. As mentioned in Remark 2, when                which contradicts limk→∞ ∥∆x̂ai (k)∥2 → ∞. On the con-
+all channels are attacked, i.e., γij = 1, ∀j ∈ Ni , i ∈                   trary, when rank(Ci ) = mi < n, one has
+V, each node cannot receive the true value of x̂aj (k)
+due to the isolation of attack signals. In other words,                                                 li
+                                                                                                        X
+each node in the sensor network can be regarded as                            E[∥∆x̂ai (k)∥2 ] ≥ ∥            αsi (k)σsi ∥2 − E[∥ρi3 (k)∥2 ]
+an independent information silo, because its state es-                                                  s=1
+timation and attack detection are independent of each                                          ≥ ∥Ξi αi (k)∥2 − β3i
+other. Besides, the second condition of Definition 1 in-                                         q
+dicates that there exists at least one sensor with infi-                                       ≥ λmin ([Ξi ]T Ξi )∥αi (k)∥2 − β3i ,               (9)
+nite estimation error, i.e., ∃i ∈ V, limk→∞ ∥eai (k)∥2 →
+                                           a
+∞. It is equivalent to limp    k→∞ ∥∆x̂i (k)∥2 → ∞, since
+         a         a                                                      where αi (k) = [α1i (k), ..., αlii (k)]T , and λmin ([Ξi ]T Ξi ) > 0
+E[∥∆x̂i (k) − ei (k)∥2 ] =      tr(P̄i ). In summary, the at-
+tack objects in this case can be transformed into: 1)                     since Ξi is full column rank such that [Ξi ]T Ξi is positive
+∃i ∈ V, ∀j ∈ Ni , zia (k) ∼ N (0, Σi ), zij  a
+                                               (k) ∼ N (0, Σij ),         define. Thus, the attack can diverge ∆x̂ai (k) by choosing
+                       a
+and 2) limk→∞ ∥∆x̂i (k)∥2 → ∞. In the following, we de-                   ∥αi (k)∥2 → ∞. Note that the case of rank(Ci ) < n and
+rive the necessary and sufficient condition for the attack                rank(Ci ) < mi is also the same. In a word, the attack
+(5) to achieve the above objects.                                         can diverge ∆x̂ai (k) only if rank(Ci ) < n. Then, we have
+                                                                          ∆x̂ai (k) = Ξi αi (k) + ρi (k), where E[∥ρi (k)∥2 ] ≤ β i , and
+                                                                          {ρi (k), β i } = {ρi3 (k), β3i } or {ρi4 (k), β4i }. Similarly, when
+Theorem 1 Under Assumptions 1-3, for the ith sensor,
+                                                                          γij = 1, one has ∆x̂aj (k)+aij (k) = Ξi αij (k)+ρij (k), where
+the attack (5) can diverge the estimation error of the dis-
+tributed estimator (3) without triggering the alarm of the                αij (k) and ρij (k) have the same meaning as αi (k) and
+detector (4), if and only if 1) rank(Ci ) < n, and 2)                     ρi (k), respectively. Moreover, E[∥ρij (k)∥2 ] is also bounded.
+there exists at least one nonzero vector x ∈ Rli such that
+rank(AΞi ) = rank([AΞi , Ξi x]), where Ξi = [σ1i , ..., σlii ],           Besides, ∆x̂ai (k + 1) should also follow ∆x̂ai (k + 1) =
+li = n − rank(Ci ), and σsi ∈ null(Ci ), s = 1, ..., li are lin-          Ξi αi (k + 1) + ρi (k + 1). Hence, based on (7), one has
+early independent of each other.
+                                                                           Ξi αi (k+1) = [(1 − εdi )A − K̄i Ci ][Ξi αi (k) + ρi (k)]
+Proof. We first prove the necessity. There are four cases                                  X
+for the non-homogeneous linear equation Ci ∆x̂ai (k) =                              + εA      [Ξi αij (k) + ρij (k)] − ρi (k + 1)
+∆zia (k) with respect to ∆x̂ai (k). Specifically, if rank(Ci ) =                             j∈Ni
+n = mi , Ci is an invertible matrix such that ∆x̂ai (k) =
+                                                                                                                       X
+                                                                                         i
+                                                                                   =AΞ [(1 − εdi )αi (k) + ε                 αij (k)] + [(1 − εdi )
+(Ci )−1 ∆zia (k) ≜ ρi1 (k). When rank(Ci ) = n < mi , we                                                              j∈Ni
+can utilize an elementary transformation matrix Di ∈                                                i
+                                                                                                                     X
+Rmi ×mi such that Di Ci = [C̃iT , 0T ]T , where rank(C̃i ) = n.                      A − K̄i Ci ]ρ (k) + εA                ρij (k) − ρi (k + 1)
+                                                                                                                    j∈Ni
+Then, we can obtain that C̃i ∆x̂ai (k) = D̃i ∆zia (k), where
+                                                                                         i i             i
+D̃i is a sub-matrix of Di from the 1st row to the nth                              ≜AΞ α̃ (k) + ρ̃ (k),                                        (10)
+
+
+
+                                                                      5
+where the second equality is based on Ci Ξi = 0. Note that                 That is, there exists Ξi y, y ̸= 0 that can be converted to
+                                                                           Ξi x, x ̸= 0 through the linear mapping of A. Specifically,
+E[∥ρ̃i (k)∥2 ] ≤∥(1 − εdi )A − K̄i Ci ∥2 E[∥ρi (k)∥2 ] + ε∥A∥2             when rank(Ci ) = n−1, the above condition is equivalent to
+                 X                                                         ∃x ∈ R ̸= 0, AΞi = xΞi , where Ξi ∈ Rn . It indicates that
+                     E[∥ρij (k)∥2 ] + E[∥ρi (k + 1)∥2 ]                    the estimator is insecure only if Ξi is also an eigenvector
+                  j∈Ni                                                     of A in this case. Besides, when A = In , the above condi-
+              ≤[1 + ∥(1 − εdi )A − K̄i Ci ∥2 ]β i + ε∥A∥2 β ij .           tion always holds, and thus does not restrict the attacker.
+                                                                           Furthermore, in proving the sufficiency of Theorem 1, we
+Besides, the attack object limk→∞ ∥∆x̂ai (k)∥2 → ∞ is                      provide a feasible attack strategy for generating the false
+equivalent to limk→∞ ∥αi (k + 1)∥2 → ∞. Thus, one                          data aij (k) injected into each channel (i, j). It illustrates
+                               i
+can deduce that limk→∞ [Ξi ∥ααi (k+1)∥
+                                 (k+1)               i
+                                         − AΞi ∥αiα̃(k+1)∥
+                                                       (k)
+                                                             ]=            that the attack objects in Definition 1 are achievable by
+              i
+                                       2                   2               the adversary.
+                (k)
+limk→∞ [ ∥αiρ̃(k+1)∥ 2
+                       ] → 0. In other words, A and Ξi should
+satisfy: ∃x, y ∈ Rn ̸= 0, Ξi x − AΞi y = 0. It also means                  Note that the second condition of Theorem 1 is equivalent
+that ∃x ∈ Rn ̸= 0, rank(AΞi ) = rank([AΞi , Ξi x]).                        to ∃x ̸= 0, Ξi x − AΞi y = 0 in terms of y is solvable.
+                                                                           Hence, its sufficient condition is that the matrix [Ξi , AΞi ]
+Next, we prove the sufficiency. The condition rank(Ci ) < n                with 2li columns is not full column rank. On the contrary,
+indicates that Ξi ̸= 0, while the second one means that                    if the column rank of [Ξi , AΞi ] equals to 2li , the second
+there exists {x∗ , y ∗ } such that Ξi x∗ = AΞi y ∗ . By induc-             condition of Theorem 1 must not be satisfied. Moreover,
+tion, we design the attack at time k = 0 as aij (0) =                      if any one of the necessary and sufficient conditions in
+−∆x̂aj (0) + η(0)Ξi y ∗ , ∀j ∈ Ni , where η(0) ∈ R is arbi-                Theorem 1 is not satisfied, the strictly stealthy attack (5)
+                                                 a                         can only yield bounded estimation error. In the following
+trarily chosen. From the definition of ∆zij        (k), one has
+                              i ∗
+                                                                           lemma, an upper bound of ∆x̂ai (k) is derived to quantify
+ a
+zij (0) = zij (0) − η(0)Ci Ξ y = zij (0). Since ∆x̂ai (0) = 0,             the estimation performance degradation in this case.
+we have zia (0) = zi (0) − Ci ∆x̂ai (0) = zi (0). Thus, the at-
+tack is strictly stealthy at time k = 0. Based on (7), ∆x̂ai (1)           Lemma 2 Under Assumptions 1-3, when any condition
+can be expressed as                                                        in Theorem 1 is not satisfied, the estimation error of the
+                                                   X                       ith sensor under the strictly stealthy attackp(5) is bounded
+∆x̂ai (1) =[(1 − εdi )A − K̄i Ci ]∆x̂ai (0) + εA          η(0)Ξi y ∗       by E[∥∆x̂ai (k)∥2 ] ≤ 2∥C̃iT (C̃i C̃iT )−1 D̃i ∥2 tr(Σi ), where
+                                                   j∈Ni                    C̃i = Ci and D̃i = Imi if rank(Ci ) = mi . Otherwise, if
+         =εdi η(0)AΞi y ∗ = εdi η(0)Ξi x∗ .                    (11)        rank(Ci ) < mi , C̃i ∈ Rrank(Ci )×n and D̃i ∈ Rrank(Ci )×mi
+                                                                           are two constant matrixes such that rank(C̃i ) = rank(Ci )
+At time k = 1, the attack is designed as aij (1) =                         and D̃i Ci = C̃i .
+−∆x̂aj (1) + Ξi [η(1)y ∗ − (1 − εdi )η(0)x∗ ], ∀j ∈ Ni . Then,
+we have zija
+             (1) = zij (1) − Ci Ξi [η(1)y ∗ − (1 − εdi )η(0)x∗ ] =         Proof. The proof is shown in Appendix A.
+zij (1) and zia (1) = zi (1) − εdi η(0)Ci Ξi x∗ = zi (1). Hence,
+the attack also keeps strictly stealthy. Accordingly, ∆x̂ai (2)            According to Lemma 2, a countermeasure is to configure
+can be written as                                                          sensors such that ∀i ∈ V, Ci does not satisfy the second
+                                                          X                condition in Theorem 1. Then, the attacker can only cause
+ ∆x̂ai (2) =[(1 − εdi )A − K̄i Ci ][εdi η(0)Ξi x∗ ] + εA       Ξi          limited estimation performance degradation.
+                                                           j∈Ni
+            [η(1)y ∗ − (1 − εdi )η(0)x∗ ]                                  3.2   Scenario II: partial channels are under attack
+          =(1 − εdi )εdi η(0)AΞi x∗ + εdi η(1)AΞi y ∗ −
+            (1 − εdi )εdi η(0)AΞi x∗ = εdi η(1)Ξi x∗ .         (12)        When some channels (s, i), s ∈ N i are not attacked, i.e.,
+                                                                           γsi = 0, the corresponding out-neighbors of the ith sen-
+At time k = 2, 3, ..., the attack can also construct the                   sor can receive the true value of ∆x̂ai (k). Hence, the at-
+similar strategy. By choosing η(k) → ∞, ∆x̂ai (k) can be                   tack needs to guarantee that ∆x̂ai (k) can bypass the de-
+diverged at any time k. The proof is thus completed.                       tection of those out-neighbors as well. To be specific, when
+                                                                                                                                        a
+                                                                           γsi = 0, the sth sensor can generate the residue zsi           (k) =
+                                                                                         a                        a                       a
+The condition of rank(Ci ) < n is required for the attacker,               ys (k) − Cs x̂i (k). That is, Cs ∆x̂i (k) = zsi (k) − zsi         (k),
+                                                                                    a
+since the component of ∆x̂ai (k) that tends to infinity de-                where zsi  (k) ∼ N (0, Σsi ) to keep stealthy. The channels
+pends on the null space of Ci , i.e., null(Ci ). Notice that               without being attacked can be described as AL −Aγ , where
+for the measurement matrix Ci , the number of its rows is                  AL is the adjacency matrix of L. Then, based on the ith
+generally less than the number of its columns, i.e., mi < n.               column of AL − Aγ , we can stack Cs , γsi = 0, ∀s ∈ N i and
+Hence, the attack is hardly restricted by this condition.                  Ci into a column, i.e., C̃ia ≜ [..., (Cs )T ..., (Ci )T ]T . It im-
+Besides, when only zij a
+                         (k) is adopted to detect attacks,                 plies that the infinite component of ∆x̂ai (k) is determined
+it shows in [47] that the attacker only requires to satisfy                by the null space of C̃ia , i.e., null(C̃ia ) = span{σ̃1i , ..., σ̃l̃i },
+                                                                                                                                                 i
+                            a
+rank(Ci ) < n. Once both zij  (k) and zia (k) are exploited by             where ˜li = n − rank(C̃ a ), and σ̃ i ∈ null(C̃ a ), t = 1, ..., ˜li .
+                                                                                                       i           t            i
+the detector, the adversary needs to further ensure that A
+and Ci satisfy an extra condition in Theorem 1. It is be-
+cause that the attack can bypass the detection of zia (k),                 Clearly, null(C̃ia ) is the intersection of null(Cs ), γsi =
+only if the infinite component of ∆x̂ai (k) still belongs to               0, ∀s ∈ N i and null(Ci ), and thus null(C̃ia ) ⊂ null(Ci ). Be-
+null(Ci ) before and after the iterative recursion in (7).                 sides, rank(C̃ia ) increases monotonically as the number of
+
+
+
+                                                                       6
+Cs increases. When rank(C̃ia ) = n, the attacker cannot di-                where if ∃γij = 1, α̃i (k) ∈ Rli can be freely and arbitrar-
+verge the estimation error. We stack ∆x̂ai (k), ∀i ∈ V into a              ily determined by the attacker via αij (k), and thus is the
+column, i.e., ∆x̂a (k) = [(∆x̂a1 (k))T , ..., (∆x̂aN (k))T ]T . Sim-       same as the one in (10). When partial channels are at-
+ilarly, ∥ea (k)∥2 → ∞ is equivalent to ∥∆x̂a (k)∥2 → ∞.                    tacked, ∆x̂ai (k) can be received by some out-neighbors of
+For the adversary that attacks partial channels, the follow-               the ith sensor, i.e., ∀s ∈ N i , γsi = 0. However, if ∃t ∈ Ns ,
+ing theorem derives the necessary and sufficient condition                 γst = 1, it means that (14) also holds for the sth sensor,
+to realize its attack objects in Definition 1.                             such that the evolution of αs (k) is governed by αst (k),
+                                                                           rather than αi (k). In other words, (B.2) can be decou-
+Theorem 2 Under Assumptions 1-3, when partial chan-                        pled into (14) for the ith sensor. Then, similar to Theorem
+nels are subject to the attack (5), the adversary can keep                 2, rank(C̃ia ) < n is required to ensure ∥∆x̂ai (k)∥2 → ∞.
+strictly stealthy and destabilize ∆x̂a (k), if and only if 1)              Besides, similar to (10), A, Ξi , and Ξ̃i should satisfy
+∃i ∈ V, rank(C̃ia ) < n, and 2) there exists at least one                  rank(AΞi ) = rank([AΞi , Ξ̃i x]).
+sequence {α̌(k)} such that the following equation has the
+nontrivial solution α(k + 1):
+                                                                           The sufficiency is proved by induction. The conditions
+                                                                           of Lemma 3 mean that ∃x∗ , y ∗ ̸= 0, Ξ̃i x∗ = AΞi y ∗ .
+           diag(Ξ̃i )α(k + 1) = Φγ1 α(k) + Φγ2 α̌(k),          (13)        At time k = 0, the attacker tampers with the channel
+                                                                           (i, j) based on aij (0) = η(0)Ξi y ∗ . Clearly, ∆zij
+                                                                                                                              a
+                                                                                                                                (0) = 0
+where Ξ̃i = [σ̃1i , ..., σ̃l̃i ], Φγ1 ≜ [IN −ε(L+Aγ )]⊗Adiag(Ξ̃i ),                  a
+                                                                           and ∆zi (0) = 0 are stealthy. Similar to (11), one has
+                        i
+                  [i]                 [i]
+Φγ2 ≜ εdiag(Aγ ⊗ (AΞi )), and Aγ is the ith row of Aγ .                    ∆x̂ai (1) = εη(0)Ξ̃i x∗ and ∆x̂ah (1) = 0, ∀h ̸= i. We clas-
+                                                                           sify the out-neighbors of the ith sensor into u and s,
+Proof. The proof is shown in Appendix B.                                   where γui = 1, γsi = 0, ∀u, s ∈ N i . At time k = 1,
+                                                                           the channels (i, j), (u, i), (s, t) are attacked with the
+The ith column (row) of Aγ indicates the attacked chan-                    strategies aij (1) = η(1)Ξi y ∗ − (1 − εdi )η(0)Ξ̃i x∗ , and
+nels between the ith sensor and its out-neighbors (in-                     aui (1) = ast (1) = −εη(0)Ξ̃i x∗ , respectively. Note that
+neighbors). As mentioned before, the infinite component                    when γsi = 0, null(C̃ia ) ⊂ null(Cs ) such that Cs Ξ̃i = 0.
+of ∆x̂ai (k) depends on the ith column of Aγ . From (13), the              Hence, according to ∆x̂ah (1) = 0, ∀h ̸= i, Ci Ξi = 0,
+ith row of Aγ determines whether this infinite component                   Ci Ξ̃i = 0, and Cs Ξ̃i = 0, one can verify that all residues
+does not trigger the alarm at time k + 1 after the iteration               are strictly stealthy. Similar to (12), we can derive that
+of (7). Moreover, if any condition in Theorem 2 is not satis-              ∆x̂ai (2) = εη(1)Ξ̃i x∗ . In addition, for the sth sensor,
+fied, the global estimation error ∆x̂a (k) under the strictly              ∆x̂as (2) = 0 since ast (1) is the opposite of ∆x̂ai (1). The
+stealthy attack (5) must be bounded. Similar to Lemma                      other sensors ∀h ̸= i, s do not receive ∆x̂ai (1), and thus
+2, one can derive an upper bound of E[∥∆x̂a (k)∥2 ] as well.               ∆x̂ah (2) = 0. By adopting the similar strategy at time
+                                                                           k = 1, the attacker can keep stealthy and diverge ∆x̂ai (k)
+For a given α(k), if there does not exist α̌(k) to imple-                  with η(k) → ∞. The proof is thus completed.
+ment the iteration in (13), the attacker will either trig-
+ger the alarm at time k + 1 or be unable to maintain                       In Lemma 3, its second condition is similar to the one in
+∥∆x̂a (k + 1)∥2 → ∞. In other words, we need to search                     Theorem 1. Since null(C̃ia ) ⊂ null(Ci ), the former can be
+the sequence {α̌(k)} over the entire time domain to deter-                 regarded as a sufficient condition of the latter. In other
+mine the security of distributed estimator (3), which may                  words, compared with Scenario I, the adversary needs to
+consume a lot of time and computing resources. In view of                  satisfy a stricter constraint in this case. In addition, as
+this, we further derive a simple form of (13) for the special              shown in the proof of Lemma 3, if ∃t ∈ Ns , γst = 1 for
+case in the following lemma.                                               ∀s ∈ N i , γsi = 0, the attacker can directly manipulate
+                                                                           the infinite component of ∆x̂as (k), such that its evolution
+Lemma 3 Under Assumptions 1-3, for ∀s ∈ N i , γsi = 0,                     is not governed by ∆x̂ai (k). Then, for the ith sensor, (13)
+when at least one channel (s, t) is attacked, i.e., ∃t ∈ Ns ,              can be decoupled into the simple form in Lemma 3.
+γst = 1, the attack (5) can diverge ∆x̂ai (k) of distributed
+estimator (3) and bypass all detectors (4), if and only if, 1)
+                                                                           In proving the sufficiency of Lemma 3, a feasible strat-
+rank(C̃ia ) < n, and 2) ∃x ∈ Rl̃i ̸= 0 such that rank(AΞi ) =              egy is provided for the attacker to tamper with partial
+rank([AΞi , Ξ̃i x]).                                                       channels. In this attack case, the adversary only requires
+                                                                           to tamper with 1 + d¯i channels, where d¯i is the number
+Proof. We begin with the necessity. When γij = 0, the                      of out-neighbors of the ith sensor. Hence, the minimum
+ith sensor can obtain ∆x̂aj (k), which satisfies Ci ∆x̂aj (k) =            number of attacked channels must not exceed 1 + d¯i . Be-
+          a
+zij (k)−zij (k). Hence, we have C̃ja ≜ [..., (Ci )T ..., (Cj )T ]T ,       sides, it is worth emphasizing that for distributed sensor
+                                                                           networks, the heterogeneity of measurement matrixes Ci
+which means that null(C̃ja ) ⊂ null(Ci ) if γij = 0. Thus,                 helps to improve the security. Specifically, for the ith sen-
+                                              ˇ j (k) = Ξ̃j αj (k)
+                  ˇ j (k) ∈ Rli such that Ξi α̃
+there must exist α̃                                                        sor, if rank([(Ci )T , (Cs )T ]T ) = n, ∀s ∈ N i , then the at-
+in (B.1). Similarly, since null(C̃i ) ⊂ null(Ci ), Ξ̃i αi (k) can
+                                   a                                       tacker can diverge ∆x̂ai (k) only if it attacks all the chan-
+                    ˇ i (k). Then, we can simplify (B.1) into
+be rewritten as Ξi α̃                                                      nels (s, i), which limits the attacker and increases its at-
+                                                                           tack cost. Finally, it should be pointed out that attacks
+                                ˇ i (k) + ε
+                                              X
+                                                             ˇ j (k)       satisfying Definition 1 can maintain strict stealthiness un-
+Ξ̃i αi (k + 1) = AΞi {(1 − εdi )α̃                [(1 − γij )α̃            der any residual statistics-based detector including the χ2
+                                              j∈Ni
+                                                                           detector (4). In this sense, the system vulnerabilities de-
+             ij             i         i i         i
+      + γij α (k)]} + ρ̃ (k) ≜ AΞ α̃ (k) + ρ̃ (k),             (14)        rived in this section exhibit generality.
+
+
+
+                                                                       7
+4     Protection Strategy                                                   where ιA and 0 ≤ κA < 1 are constants such that ∥As ∥2 ≤
+                                                                            ιA (κA )s if A is stable [8]. When ηk is fixed, the above
+Based on the Euclidean distance between local estimates                     inequality holds, only if ηk+l decreases monotonically with
+and channel coding, this section proposes two defense                       the increase of l. Thus, it contradicts the attack object
+methods to address the vulnerabilities of distributed filter-               ηk+l → ∞. By contradiction, it implies that A is unstable.
+ing in Section 3. Moreover, to save coding costs, an algo-
+rithm is provided to select critical channels for encoding.                 Finally, we prove the sufficiency. At time k = 0, the attack
+                                                                            is designed as aij (0) = −∆x̂aj (0) + ∆x̂ai (0) + η(0)Ξi x0 ,
+                                                                                                                                 a
+4.1     Protection strategy based on Euclidean distance be-                 where η(0) ∈ R is a small scalar. Then, ∆zij           (0) =
+        tween local estimates                                                  a                  a               i
+                                                                            ∆zi (0) = 0, and ∆µij (0) = η(0)Ξ x0 are almost strictly
+                                                                            stealthy. In addition, through the iteration of (7), one
+We can first check whether there exists a sensor i ∈ V,                     has ∆x̂ai (1) = εdi η(0)Ξi x1 when ∀γij = 1. At time
+whose parameters satisfy the conditions in Theorem 1. If                    k = 1, aij (1) = −∆x̂aj (1) + ∆x̂ai (1). Then, ∆zij  a
+                                                                                                                                    (1) =
+not, the distributed estimator (3) itself is secure, when                      a           a
+                                                                            ∆zi (1) = ∆µij (1) = 0 are strictly stealthy. Besides, one
+the bounded estimation error in Lemma 2 is tolerable.                       has ∆x̂ai (2) = εdi η(0)Ξi x2 . At time k = 2, ..., aij (k) is
+Otherwise, similar to [48], we can adopt the χ2 detector to                 designed to be the same as the one at time k = 1. Conse-
+measure the Euclidean distance between x̂i (k) and x̂j (k):                                      a
+                                                                            quently, ∆zia (k), ∆zij (k), and ∆µaij (k) can bypass the de-
+                k                                                           tection, and ∆x̂i (k) = εdi η(0)Ξi xk . Since A is unstable,
+                                                                                              a
+                                                   H0
+                                                                            and Ak Ξi x0 ̸= 0, ∀k, it implies that ∥xk ∥2 → ∞ as time
+                X
+                       [µij (s)]T (Σxij )−1 µij (s) ≶ ζij ,     (15)
+            s=k−Jij +1
+                                                   H1                       goes to infinity. The proof is thus completed.
+
+where µij (s) ≜ x̂i (s)− x̂j (s) and Σxij = P̄i + P̄j − P̄ij − P̄ji .       In Theorem 3, its first condition guarantees that Ci pos-
+                                                                            sesses a non-empty null space, such that there exist infi-
+It is because that according to µij (k) = (θi − θj ) ⊗ In e(k)              nite components in eai (k) which remain stealthy under the
+and e(k) ∼ N (0, P̄ ), µij (k) follows the zero-mean Gaus-                  detector (4); its second condition enables stealthy attacks
+sian distribution with covariance Σxij . Note that the de-                  to diverge eai (k) under the constraint of the detector (15);
+fense method in [48] fundamentally relies on the stochas-                   its third condition ensures that with the evolution of it-
+tic χ2 detection [25], which is an alternative to (15). De-                 erative formula (6), the infinite component in eai (k) lies
+fine µaij (k) = x̂ai (k) − x̂aj (k) − γij aij (k) and ∆µaij (k) =           within the null space of Ci for all times k, thereby anoma-
+µij (k) − µaij (k). When (15) or the one in [48] is em-                     lies in eai (k) remain persistently undetectable. Theorem
+ployed, the attack is still strictly stealthy only if µaij (k) ∼            3 illustrates that the detection (15) based on µij (k) can-
+N (0, Σxij ). Thus, compared with the detection based on                    not fully guarantee the security of the distributed estima-
+zij (k), (15) is not subject to the measurement matrix Ci .                 tor (3). Nevertheless, since Theorem 3 requires more and
+Similar to Theorem 1, we first consider the special case                    stricter conditions than Theorem 1, this method can still
+of γij = 1, ∀j ∈ Ni , i ∈ V, and reveal the necessary and                   limit attackers and mitigate security risks to a certain ex-
+sufficient condition required by the attacker.                              tent. For instance, compared with Theorem 1, Theorem 3
+                                                                            further requires that A is unstable and Ξi ∈ Rn is also an
+Theorem 3 Under Assumptions 1-3, for the ith sensor,                        unstable eigenvector of A when rank(Ci ) = n − 1. In ad-
+the attack (5) can diverge ∆x̂ai (k) and keep strictly stealthy             dition, as shown in the proof of Theorem 1, the attacker
+under detectors (4) and (15), if and only if 1) rank(Ci ) <                 can even diverge ∆x̂ai (k) at the initial time k in the origi-
+n, 2) the matrix A is unstable, and 3) ∃x0 ∈ Rli ̸= 0,                      nal system. However, from the attack case corresponding
+Ξi xk = Ak Ξi x0 has a nontrivial solution xk for ∀k.                       to Theorem 3, we can see that the divergence of ∆x̂ai (k)
+                                                                            relies on the instability of A, such that the attacker needs
+Proof. The necessity is proved at first. By substituting                    to accumulate its attack effect over time.
+∆x̂aj (k) + γij aij (k) − ∆x̂ai (k) = ∆µaij (k) and ∆x̂ai (k) =
+Ξi αi (k) + ρi (k) into (7), we have                                        Remark 3 If Ξi is also an eigenvector of A, it implies that
+                                                                            the observability matrix Ωi ≜ [CiT , (Ci A)T , ..., (Ci An )T ]T
+    Ξi αi (k+1) = AΞi αi (k) + (A − K̄i Ci )ρi (k) − ρi (k + 1)             is not full column rank, since the equation Ωi x = 0 has the
+                   X                                                        nontrivial solution x = Ξi . In other words, (A, Ci ) must
+             + εA      [∆µaij (k)] ≜ AΞi αi (k) + µ̃i (k),                  not be locally observable in this case. Note that the sensor
+                    j∈Ni                                                    network is only required to satisfy the detectability condi-
+                                                                            tion in Assumption 3. Therefore, the above vulnerability
+where µ̃i (k) is also a zero-mean variable with bounded                     may indeed exist in some nodes of sensor networks.
+E[∥µ̃i (k)∥2 ]. Define ηk ≜ ∥αi (k)∥2 . When ηk → ∞ as time
+goes by, one has limk→∞ {ηk+1  −1
+                                   [Ξi αi (k +1)−AΞi αi (k)]} =             Next, we explore the general case that the attacker in-
+                                              −1                            vades a part of channels. When there is no attack on the
+0. Then, we can deduce that limk→∞ {ηk+l         [Ξi αi (k + l) −
+                                                                            channel (i, j), j ∈ Ni , the transmitted data ∆x̂aj (k) can
+Al Ξi αi (k)]} = 0, which means ∃x0 ∈ Rli ̸= 0, Ξi xk =                     deceive the detector (15), only if ∆x̂aj (k) and ∆x̂ai (k) have
+Ak Ξi x0 has a nontrivial solution xk for ∀k. Define ϖmin     i
+
+and ϖmaxi
+              as the minimum and maximum eigenvalues of                     the same infinite components, which depend on Ξj and
+[Ξi ]T Ξi , respectively. If A is stable, one can obtain that               Ξi , respectively. That is, Ξj αj (k) = Ξi αi (k). Similarly, if
+                                                                            the channels (s, i), s ∈ N i and (s, t), t ̸= i, s ∈ N̄t , are not
+       i
+      ϖmin   −1
+           ≤ηk+l                     −1
+                 ∥Ξi αi (k + l)∥2 = ηk+l ∥Al Ξi αi (k)∥2                    attacked, it means that Ξi αi (k) = Ξs αs (k) = Ξt αt (k).
+              −1                    −1
+                                                                            In a word, ∥∆x̂ai (k)∥2 → ∞ is determined by all the sen-
+            ≤ηk+l         i
+                  ∥Al ∥2 ϖmax ηk ≤ ηk+l              i
+                                        [ιA (κA )l ]ϖmax ηk ,               sors including i, γij = 0, ∀j ∈ Ni , γsi = 0, ∀s ∈ N i ,
+
+
+
+                                                                        8
+                            Attacker                                   Node j       the entire sensor network increases monotonically with the
+                                              Encoder
+  1        3       5                                  −1
+                                       𝜗𝜗𝑖𝑖𝑖𝑖 𝑘𝑘 = 𝑀𝑀𝑖𝑖𝑖𝑖 𝑥𝑥�𝑗𝑗 (𝑘𝑘)
+                                                                                    increase in the number of coding channels. Hence, encode
+                                                                                    all channels is a high requirement especially in large-scale
+                            Channel
+                              𝑖𝑖, 𝑗𝑗
+                                                                                    sensor networks. As seen in Fig. 2, we consider a general
+  2        4       6                          Decoder                               framework of partial channel encoding. If the channel (i, j)
+                                       𝜗𝜗̃𝑖𝑖𝑖𝑖 𝑘𝑘 = 𝑀𝑀𝑖𝑖𝑖𝑖 𝜗𝜗𝑖𝑖𝑖𝑖 𝑘𝑘                is selected for encoding, the jth sensor will encode x̂aj (k)
+                                                                       Node i                                            −1
+                                                                                    based on an invertible matrix Mij        ∈ Rn×n (the time-
+         (a)                                 (b)
+                                                                                    varying version will be introduced later). Hence, instead of
+                                                                                    x̂aj (k), the information transmitted to the neighbor sensor
+Fig. 2. System diagram: (a) red lines denote the encoded chan-
+nels, (b) the channel (i, j) is protected by the coding scheme.                     i is the encoded data ϑaij (k), which is
+
+γst = 0, t ̸= i, ∀s ∈ N t , and so on. Note that the con-                                                           −1 a
+                                                                                                         ϑij (k) = Mij x̂j (k).                    (16)
+straint of Ξt on ∥∆x̂ai (k)∥2 → ∞ is not related to the di-
+rectionality of the channel (s, t). In view of this, we first                       For the data received from the channel (i, j), the ith sensor
+transform AL − Aγ from the directed graph into the undi-                            can utilize Mij to decode it as:
+rected graph, which is defined as Ã(L,γ) . Then, we can
+calculate the reachability matrix R̃(L,γ) corresponding to                                                x̂eij (k) = Mij ϑ̃ij (k),                (17)
+Ã(L,γ) . Based on the ith row (or column) of R̃(L,γ) , we
+can select the relevant measurement matrixes, and stack
+                                                                                    where ϑ̃ij (k) = ϑij (k) + γij aij (k). If the channel (i, j) is
+them into a column Čia . In summary, the infinite compo-
+                                                                                    not attacked, i.e., γij = 0, the decoded data x̂eij (k) can be
+nent of ∥∆x̂ai (k)∥2 is governed by null(Čia ). Clearly, R̃(L,γ)
+                                                                                    reverted to x̂aj (k). Otherwise, x̂eij (k) = x̂aj (k) + Mij aij (k),
+covers the nonzero elements of AL − Aγ , which indicates
+                                                                                    whose induced residues are affected by Mij , thereby trig-
+that null(Čia ) ⊂ null(C̃ia ). Thus, compared with the orig-                       gering the alarm. If the attacker is not aware of the coding
+inal detection system, the attack space is further limited                          scheme, it still adopts the original attack sequence {aij (k)}
+by the detector (15). The insecurity of distributed estima-                         in Section 3. In this case, the following lemma provides a
+tion in this case is analyzed below.                                                sufficient condition to design Mij , which guarantees that
+                                                                                    any {aij (k)} loses its stealthiness under the detector (4).
+Lemma 4 Under Assumptions 1-3, when partial channels
+are attacked, the attack (5) can diverge ∆x̂ai (k) and bypass                       Lemma 5 For the original attack {aij (k)} that can de-
+the detection of ∆zia (k), ∆zij a
+                                  (k), and ∆µaij (k), only if 1)                    ceive the detector (4) and diverge ∆x̂a (k), if the channel
+rank(Čia ) < n, 2) the matrix A is unstable, and 3) ∃x0 ∈                          (i, j) is attacked, and there exists a coding matrix Mij such
+Rľi ̸= 0, Ξ̌i xk = Ak Ξ̌i x0 has a nontrivial solution xk for                      that ∀x1 ∈ Rn ̸= 0, rank(Θ) < rank([Θ, x2 ]), where
+∀k, where Ξ̌i and ˇli correspond to Čia , and are similar to
+the case of C̃ia .
+                                                                                                                                          !
+                                                                                                           Ξi          −Ξj            0
+                                                                                                Θ=                                            ,    (18)
+Proof. The proof is similar to Theorem 3, and thus is                                                    Mij Ξi (In − Mij )Ξj −Ξi
+omitted here.
+                                                                                    and x2 = [(x1 )T , 0T ] ∈ R2n , then the residue
+                                                                                       a
+4.2   Protection strategy based on coding scheme                                    ∥∆zij (k)∥2 → ∞ when ∥aij (k)∥2 → ∞.
+
+                                                                                    Proof. The proof is shown in Appendix C.
+Guided by the security analysis in Section 3, this section
+aims to develop targeted defense mechanisms to compre-
+hensively address the security vulnerabilities in Definition                        For the system configured with both the detectors (4) and
+1, thereby effectively safeguarding the distributed estima-                         (15), a sufficient condition to design Mij is as follows.
+tion (3) against stealthy attacks (5). When at least one
+condition in Theorem 3 is not satisfied for each sensor, the                        Theorem 4 For the attack sequence {aij (k)} that can by-
+detector (15) is sufficient to protect the security of dis-                         pass both (4) and (15) and diverge the estimation error
+tributed filtering (3). Otherwise, we can adopt the coding                          ∆x̂a (k), if the channel (i, j) is attacked and there exists a
+scheme [30, 47] to compensate for the vulnerabilities left                          coding matrix Mij such that rank(In − Mij ) = n, then the
+by (15). Different from (15), the coding scheme involves                            residue ∥∆µaij (k)∥2 → ∞ when ∥aij (k)∥2 → ∞.
+encryption and decryption of communication data, and its
+effectiveness depends entirely on its confidentiality. That                         Proof. The proof is similar to Lemma 5, and thus is omit-
+is, it may be at risk of being cracked by the attackers.                            ted here.
+Thus, if the conditions in Theorem 3 are not satisfied, the
+selection priority of (15) should be higher than the coding                         Compared with Lemma 5, Theorem 4 requires a weaker
+scheme. In a word, the coding scheme serves as a comple-                            constraint on the feasible matrix Mij , since there must ex-
+ment to (15).                                                                       ist Mij such that In − Mij is full rank. Hence, the joint
+                                                                                    protection based on the detector (15) and coding scheme
+Note that the sensor network is constrained by the limited                          can relax the design requirements of Mij . Besides, it can
+energy of onboard batteries, while the coding scheme needs                          reduce the computation cost to obtain Mij , which only
+to consume a certain amount of coding costs to generate                             involves solving the matrix rank with the computational
+feasible coding matrixes. Besides, the overall coding cost of                       complexity O(n3 ). Note that as stated in [30], compared
+
+
+
+                                                                                9
+with the encryption that requires highly complex nonlin-                   nel (i, j), its sending and receiving sides hold an identical
+ear operations, the coding scheme is a low-cost alternative                generator seed, such that Mij (k) is synchronized on both
+at the expense of a certain degree of data confidentiality,                sides. Besides, the seed is analogous to a secret key, and
+and is more suitable for wireless sensor networks.                         should be hidden from the adversary. In a word, Mij (k) is
+                                                                           deterministic to the defender, while is unknown and ran-
+When the attacker is aware of the encoding scheme, it may                  dom to the attacker. Since the seed of each channel can
+learn the knowledge of Mij by eavesdropping the trans-                     be different from each other, some existing techniques of
+mitted data. If the exact value of Mij is known, the at-                   secret key distribution can be applied to configure seeds
+tacker can redesign the attack sequence to circumvent the                  for sensor networks. With a high switching frequency of
+coding scheme. Based on the communication protocol of                      Mij (k), the adversary cannot ensure that the attack se-
+distributed filtering (3), the information broadcasted from                quence still remains stealthy before Mij (k) is cracked. Sim-
+the ith sensor to its out-neighbors is the same, i.e., x̂ai (k).           ilar to [30], we consider that the attacker calculates an es-
+Hence, as depicted in Fig. 2, when only partial channels                   timated coding matrix M̃ij (k) and redesigns the injected
+are encoded, the attacker can intercept both the output                    data as a∗ij (k) = M̃ij−1
+                                                                                                     (k)aij (k), where aij (k) is the orig-
+and input of (16) from the channel (i, j) and the unpro-                   inal one. In the following, we show that the time-varying
+tected channel (t, j), t ∈ N̄j , t ̸= i, respectively.                     coding scheme can effectively protect the channel (i, j) by
+                                                                           assisting the detector (4) against a∗ij (k).
+We consider the worst case that the attacker can dis-
+tinguish the encoded channels. Then, without any prior
+                                                                           Theorem 5 For the case that the encoded channel (i, j) is
+knowledge of Mij , the attacker can acquire n equations
+with respect to n2 variables to estimate Mij . By observing                injected by the redesigned sequence {a∗ij (k)}, if M̃ij (k) ̸=
+several time steps, the attacker can obtain a series of in-                Mij (k), then the attacker (5) cannot guarantee that the
+                                                                                      a
+formation sets {x̂aj (s), ϑij (s)}, where s = k, ..., k + lo , and         residue ∆zij (k) is strictly stealthy under the detector (4).
+lo denotes the duration. Define Υ ≜ [x̂aj (k), ..., x̂aj (k + lo )]        Proof. The proof is shown in Appendix D.
+and Γ ≜ [ϑij (k), ..., ϑij (k + lo )]. Then, for the sth row of
+   −1
+Mij   , the attacker can construct a non-homogeneous lin-                  Similarly, we can further extend the above result to the
+                       −1 [s] T                                            case that both the detectors (4) and (15) are employed.
+ear equation ΥT ([Mij     ] ) = (Γ[s] )T , which has a unique
+solution only if rank(Υ) = n. In other words, the attacker                 Hence, it demonstrates that the coding scheme described
+                                                            −1             by (16) and (17) serves as a low-cost yet sufficiently ef-
+needs at least lo ≥ n observations to calculate Mij            . It
+                                                                           fective countermeasure to address the insecurity of dis-
+suggests that the coding matrix should be time-varying                     tributed filtering (3) in Definition 1.
+with the maximum dwell time less than n.
+
+As pointed out in [30], for the coding scheme in networked                 4.3   Allocation strategy of encoded channels
+control systems, the learning of Mij involves solving bi-
+linear equation with noise. Hence, compared with [30], it                  The coding scheme can prevent the encoded channels
+is more challenging to protect the privacy of Mij in dis-                  from being attacked. However, the adversary may iden-
+tributed sensor networks. Moreover, if all channels are en-                tify the encoded channels and only attack the unprotected
+coded, the exact value of the input of (16) is unavailable                 channels based on the strategy in Section 3.2. In view of
+to the attacker. It indicates that encoding partial chan-                  this, we can restrict the attack by properly allocating en-
+nels can reduce the costs at the expense of sacrificing some               coded channels. Define a binary variable λsi = 0 or 1
+confidentiality of Mij .                                                   to represent whether the channel (s, i) is encoded, and
+                                                                           stack Cs , λsi = 1, ∀s ∈ N i and Ci into a column, i.e.,
+Remark 4 In [47], the coding matrix was designed as                        C̄i ≜ [..., (Cs )T ..., (Ci )T ]T . Then, if ∀i ∈ V, rank(C̄i ) = n
+Mij (k) = λIn + β(k)β(k)T , where λ > 0 is a scalar,                       or the second one in Lemma 3 does not hold, the stealthy
+and β(k) is a zero-mean Gaussian variable with covari-                     attack that intrudes unprotected channels can only yield
+                                      a
+ance Σβ . Besides, in [47], ∥∆zij       (k)∥2 → ∞ can be en-               bounded estimation error. To reduce the resource con-
+sured by choosing ϱij (k) → ∞, where ϱij (k) is the 2-                     sumption of the coding scheme, we needs to minimize the
+norm of Mij (k). However, when partial channels are en-                    number of encoded channels under the premise of satisfy-
+coded, the attacker can obtain some prior information of                   ing the above conditions. Thus, the allocation of encoded
+ϱij (k) even based on the one-step observation. Specifi-                   channels can be formulated as an optimization problem,
+cally, by utilizing the rayleigh quotient, the attacker has                subject to the constraint of satisfying the first condition.
+  ij                                                           ij
+δmin   ≤ [(ϑij (k))T ϑij (k)]/[(x̂aj (k))T (x̂aj (k))], where δmin                                       XN
+                                                 −1
+is the minimum singular value of Mij                (k). Note that                               min              λsi
+                                                                                                            s=1
+  ij                   −1                 −1
+δmin = (∥Mij (k)∥2 )        = (ϱij (k)) , such that a lower                                                                              (19)
+                                                                                                 s.t.   rank(C̄i ) = n.
+bound ϱ̃ij (k) of ϱij (k) is exposed to the attacker. In this
+           a
+case, ∥∆zij  (k)∥2 may not tend to infinity if the attacker
+adjusts aij (k) based on ϱ̃ij (k). Hence, different from [47],             For the ith sensor, the optimization space of (19) is
+we do not require Mij (k) to satisfy ϱij (k) → ∞.                          the combination of Cs , ∀s ∈ N i , whose cardinality is
+                                                                             ¯
+                                                                           2di . Besides, (19) suggests to encode the channel (s, i),
+Similar to the coding scheme in [30, 47] and the moving                    where Cs and Ci are highly heterogeneous. If ∃s ∈
+target defense in [17], we adopt the cryptographically se-                 N i , rank([(Ci )T , (Cs )T ]T ) = n, it is sufficient to only en-
+cure pseudo random number generator (PRNG) to up-                          code one channel (s, i) to ensure the security of the ith
+date the time-varying coding matrix Mij (k). For the chan-                 sensor. Corresponding to C̄i , we rewrite Ξ̃i in Lemma 3
+
+
+
+                                                                      10
+as Ξ̄i . Then, we can further construct the following opti-           5   Simulation Examples
+mization problem for the second condition.
+                                                                      In this section, a sensor network composed of N = 30 sen-
+             XN                                                       sors is considered to monitor the state of the double in-
+     min              λsi                                             verted pendulum model in [27] with following parameters:
+                s=1
+
+     s.t.   rank(C̄i ) < n,
+                                                         (20)               
+                                                                                1 −0.0004      0      0.0093      0         0
+                                                                                                                                 
+                              i             i   i
+            ∀x ̸= 0, rank(AΞ ) < rank([AΞ , Ξ̄ x]),                                                             
+                                                                         0 1.0034 −0.0010 0.0016 0.0090 0.0003 
+                                                                                                                
+                                                                         0 −0.0038 1.0032 −0.0004 0.0008 0.0094 
+                                                                                                                
+where the first constraint is a prerequisite for the second           A=
+                                                                                                                ,
+one, i.e., Ξ̄i ̸= 0 when rank(C̄i ) < n. Note that (19) and              0 −0.0786 0.0063 0.8730 0.0083 −0.0048 
+                                                                                                                 
+(20) have different feasible optimization regions. Hence,               
+                                                                         0 0.6544 −0.2380 0.3101 0.9034 0.0664 
+                                                                                                                 
+the allocation strategy corresponds to the minimum be-                                                          
+tween the optimal solutions of (19) and (20). It should be                0 −0.7149 0.6137 −0.0751 0.1579 0.8770
+emphasized that (19) and (20) minimize the number of
+encoded channels from the local perspective of each sen-
+sor. However, if ∃i ∈ V, neither (19) nor (20) has a fea-             and Q = 0.01I6 . Besides, the measurement matrix Ci ∈
+sible solution satisfying the constraints, Lemma 3 cannot             R5×6 is randomly generated, and the covariance of its mea-
+ensure the security of this sensor even if all channels (s, i)        surement noise is set to Ri = νi I2 , where νi ∈ (0, 1]. For
+are encoded. In this case, we need to utilize Theorem 2 to            the distributed estimator (3), its consensus gain is selected
+allocate encoded channels from the global perspective of              as ε = 0.05. Moreover, with the window size Ji = 1 and
+sensor networks, which may consume more computing re-                 the confidence coefficient 95%, the thresholds of the de-
+sources. In summary, we provide a procedure for selecting             tectors (4) and (15) are determined to be 11.07 and 12.59,
+encoded channels to save coding costs while ensuring the              respectively.
+detection capability of the detector (4).
+                                                                      For the 2nd sensor, the null space of C2 consists of Ξ =
+                                                                      [−0.0062, 0.1376, −0.1984, −0.0211, 0.5748, −0.7816]T ,
+Algorithm 1 Strategy for configuring encoded channels                 which is also an unstable eigenvector of A with the eigen-
+Require: Measurement matrixes Ci , ∀i ∈ V, Laplacian                  value λa = 1.0405. That is, the 2nd sensor satisfies all the
+    matrix L, and system matrix A.                                    conditions in Theorem 1. Notice that the 2nd sensor has a
+ 1: for i = 1 to N do                                                 unique out-neighbor, i.e., the 14th sensor. Hence, based on
+ 2:   if rank(Ci ) < n then                                           Lemma 3, the adversary aiming to destabilize ea2 (k) only
+ 3:      Calculate Ξi and li based on null(Ci ).                      needs to intrude two channels (14, 2) and (2, 10). Specif-
+ 4:      if ∃x ̸= 0, rank(AΞi ) = rank([AΞi , Ξi x]) then             ically, at time k = 0, the channel (2, 10) is injected with
+ 5:         Calculate (19) and (20), and return the solu-             the false data ηΞ, where η = 1010 is arbitrarily large. Af-
+            tion with the minimum cardinality. If both (19)           ter this, the attack sequences on the channels (14, 2) and
+            and (20) are unsolvable, then interrupt the al-           (2, 10) are −ελa ηΞ and ηΞ − (1 − εd2 )λa ηΞ, respectively.
+            gorithm.                                                  In contrast, the 5th sensor fully meets the requirements in
+ 6:      end if                                                       [47], but does not satisfy the second condition in Theorem
+ 7:   end if                                                          1. For comparison, we consider that the adversary adopts
+ 8: end for                                                           Algorithm 1 in [47] to generate false data to corrupt ea5 (k).
+                                                                      Via 1000 Monte Carlo simulations, Fig. 3 demonstrates
+                                                                      the estimation performance and the alarm rate of the de-
+                                                                      tector (4) under the above two different attacks. As can
+                                                                      be seen, the proposed attack strategy can not only diverge
+Recall that the ith sensor itself is secure when the con-
+                                                                                                    a
+                                                                      ea2 (k), but also avoid both zij (k) and zia (k) being detected.
+ditions in Theorem 1 do not hold. Hence, Steps 2 and                  In contrast, the attack in [47] cannot prevent the alarm
+4 can avoid configuring unnecessary encoded channels                  rate of zia (k) from rising to 100%.
+for these sensors. Besides, many existing methods such
+as greedy algorithm can be applied to solve the com-                  Fig. 4 first evaluates the stealthiness of the attack in Fig. 3,
+binatorial optimization problems (19) and (20) in Step                when the detector (15) is further employed. It shows that
+5. It is well known that the singular value decomposi-                µij (k) under such an attack can trigger the alarm with
+tion (SVD) can be utilized to calculate the rank and null             the probability 100%, which means that the detector (15)
+space of a matrix X ∈ Rm×n , with a computational com-                can improve the detection capability. However, since all
+plexity of O(min(mn2 , m2 n)) [39]. Hence, one can de-                the conditions of Theorem 3 still hold for the 2nd sensor,
+duce that the computational complexity of Algorithm 1                 the detector (15) cannot fully overcome the vulnerability.
+       maxi (di )
+is
+P O(2             N nϕ2 ), where ϕ = max(n, maxi∈V (mi +              Following the strategy in Theorem 3, the adversary attacks
+   s∈N i ms )). Finally, for the system protected by both the         the channels (2, 10), (2, 14), (2, 18), (2, 24), (2, 25), and
+detectors (4) and (15), we can further reduce the number              (14, 2). At time k = 0, the first five channels are injected
+of channels that need to be encoded. It is because that               with η̃Ξ, where η̃ = 0.01 is chosen to be small. For the other
+compared with Lemma 3, the attacker is limited by stricter            time k, the attack sequences on the first five channels are
+constraints in Lemma 4. Similar to Algorithm 1, one can               εd2 η̃(λa )k−1 Ξ, while the ones on the last channel are the
+also develop a corresponding procedure to minimize the                opposite. Fig. 4 shows that the redesigned attack strategy
+number of encoded channels in this case.                              can deceive both the detectors (4) and (15).
+
+
+
+                                                                 11
+                                  108                                                                                                     108
+                          8                                                                                                       6
+
+
+
+
+                                                                                                       Estimation error
+     Estimation error
+
+
+                          6
+                                                                                                                                  4
+                          4
+                                                                                                                                  2
+                          2
+
+                          0                                                                                                       0
+                         1                                                                                                        1
+      Alarm rate
+
+
+
+
+                                                                                                      Alarm rate
+                        0.5                                                                                                   0.5
+
+
+                         0                                                                                                     0
+                              0          20         40          60         80     100                                                 0          100        200    300         400     500       600
+                                                         Time                                                                                                           Time
+
+ Fig. 3. Comparison between the attack strategy satisfying                                   Fig. 4. Comparison between the attack strategy satisfying
+ Lemma 3 and the one in [47] in terms of the estimation error                                Lemma 3 and the one satisfying Theorem 3 in terms of the es-
+ of the distributed estimator (3) and the alarm rate of the de-                              timation error of the distributed estimator (3) and the alarm
+ tector (4).                                                                                 rate of the detectors (4) and (15).
+                         1                                                                                                    1
+
+                                                                                                     Alarm rate
+    Alarm rate
+
+
+
+
+                        0.5                                                                                               0.5
+
+
+
+                         0                                                                                                    0
+                              0         100   200        300         400    500   600                                             0             100     200       300      400       500     600       700
+                                                         Time                                                                                                       Time
+
+ Fig. 5. Under the protection of the coding scheme, the alarm                                Fig. 6. Under the protection of the coding scheme, the alarm
+ rate of the detectors (4) and (15), when the attacker exploits                              rate of the detectors (4) and (15), when the attack sequence is
+ the original attack strategies.                                                             constructed based on the estimated coding matrix M̃ij (k).
+
+Based on Algorithm 1, the other insecure sensors include                                                                  1
+the 20th and 27th sensors. Then, only three channels
+                                                                                              Alarm rate
+
+
+
+
+(14, 2), (19, 20), and (17, 27) need to be encoded. Accord-
+ing to whether the system is configured with the detec-                                                      0.5
+tor (15), Mij (k) should be generated based on Lemma 5
+and Theorem 4, respectively. Fig. 5 shows that with the
+help of the coding scheme, the detectors (4) and (15) can                                                                 0
+effectively detect the originally undetectable attacks. No-                                                                   0                        50                100               150               200
+tice that the alarm rate for the attack in Lemma 3 rises                                                                                                                Time
+to 100% at the beginning of the attack. This is due to the
+fact that with η = 1010 , such an attack has an extremely                                     Fig. 7. Comparison between the detector (15), the stochastic
+                                                                                              protector in [45], and the relative entropy based detector in
+large amplitude at initial time. On the contrary, by choos-
+                                                                                              [33] with respect to detecting the attack in Fig. 3.
+ing η̃ = 0.01, the amplitude of the attack in Theorem 3
+increases exponentially over time, and its alarm rate be-
+comes 100% after 200 time steps. Besides, we consider that
+the attacker estimates the coding matrix and redesigns the
+                           −1
+false data as a∗ij (k) = M̃ij (k)aij (k). By comparing Figs.
+5 and 6, we can see that without fully cracking Mij , the                                     during the remaining time period. As can be seen, the pro-
+attacker can only postpone the time of being detected.                                        posed detector (15) can detect the attack in Fig. 3 with the
+                                                                                              probability of 100%, and maintain a low false alarm rate
+It should be noted that for the distributed estimator (3),                                    in the absence of the attack. On the contrary, both the de-
+recent advances have proposed some attack detection tech-                                     tectors in [45] and [33] are unable to significantly identify
+nologies such as the stochastic protector in [45] and the                                     the attack, since their detection rates almost close to their
+relative entropy based detector in [33]. To be specific, the                                  false alarm rates. The primine reason is that those detec-
+former employs a time-varying threshold as the bench-                                         tors rely on the statistical properties of zi (k) and zij (k),
+mark for detecting zij (k), while the latter adopts the K-L                                   which remain the same before and after the attack in Fig.
+divergency between zij (k) and zi (k) to determine whether                                    3. It implies that the insecurity condition in Theorem 1 is
+zij (k) is attacked. In view of this, we further compare the                                  not limited to the χ2 detector (4), but can be further ex-
+proposed detector (15) with the above two in terms of de-                                     tended to the other detectors based on zi (k) and zij (k).
+tecting the attack in Fig. 3. In Fig. 7, we assume that the                                   In a word, the proposed detector is superior in detecting
+system is normal during [0, 100], while the attack occurs                                     the attack in Fig. 3 compared with those in [45] and [33].
+
+
+
+                                                                                        12
+6   Conclusion                                                         B      Proof of Theorem 2
+
+In this work, we study the insecurity of distributed con-              We prove the necessity at first. Similarly, ∆x̂ai (k) can be
+sensus filtering under resource-constrained attackers, who             rewritten as ∆x̂ai (k) = Ξ̃i αi (k)+ρi (k). Note that ∆x̂aj (k)+
+can intrude a subset of channels to maintain strict stealth-           aij (k) = Ξi αij (k) + ρij (k). Then, based on (7), we have
+iness of two types of residues in each node, and diverge the
+estimation error of distributed sensor networks to infinity.                                                   X
+From the perspective of the attacker, we derive the nec-                Ξ̃i αi (k + 1) = AΞ̃i αi (k) − εA             [Ξ̃i αi (k) − (1 − γij )Ξ̃j
+essary and sufficient condition to determine whether the                                                       j∈Ni
+distributed consensus filtering has the aforementioned se-                               j
+                                                                                                       X
+                                                                                        α (k)] + εA          [γij Ξi αij (k)] + ρ̃i (k), (B.1)
+curity vulnerabilities. Accordingly, from the perspective of
+                                                                                                      j∈Ni
+the defender, we propose two protection strategies against
+attacks, which are based on the Euclidean distance among
+local estimates and the coding scheme, respectively. It is             where ρ̃i (k) is similar to the one in (10). Define α(k) =
+proven that the former can reduce security risks of dis-               [(α1 (k))T , ..., (αN (k))T ]T , and α̌(k) = [..., (α̌i (k))T , ...]T ,
+tributed estimation to a certain extent, while the latter can          where α̌i (k) = [..., (αij (k))T , ...]T . Based on (B.1), one has
+fully compensate for the security loophole when the cod-
+ing matrix is not cracked by the adversary. Moreover, we                 diag(Ξ̃i )α(k + 1) = [IN − ε(L + Aγ )] ⊗ Adiag(Ξ̃i )α(k)+
+prove that the combined usage of the above two protection
+strategies helps to relax the feasibility condition required                                  εdiag(A[i]    i
+                                                                                                     γ ⊗ (AΞ ))α̌(k) + ρ̃(k), (B.2)
+for the coding matrix. Finally, to balance the trade-off be-
+tween security and coding costs, we provide a procedure                where ρ̃(k) is a vector whose ith element is ρ̃i (k). Hence,
+for selecting security-critical channels for encoding. No-             E[∥ρ̃(k)∥2 ] are also bounded, and do not affect the infinite
+tice that in the field of distributed consensus estimation,            component of ∆x̂ai (k + 1). According to (B.2), the attack
+there are various types of filtering algorithms apart from             can diverge ∆x̂a (k) only if diag(Ξ̃i ) ̸= 0, which means that
+the one (3). Besides, the strict stealthiness of the attack            ∃i ∈ V, rank(C̃ia ) < n. Besides, from the expectation of
+in this paper is a special case of the ϵ-stealthiness in exist-        (B.2), the attack should satisfy (13) to keep stealthy. The
+ing literature. Furthermore, adversaries can launch attacks            proof of sufficiency is similar to Theorem 1, and thus is
+not only on the channels, but also on the sensors. Given               omitted here.
+these, our future research directions include analyzing the
+security vulnerabilities of different distributed estimation
+algorithm with time-varying consensus gain under the ϵ-
+                                                                       C      Proof of Lemma 5
+stealthy attack, and extending existing security counter-
+measures such as the moving target defense to protect the
+security of distributed estimation under sensor attacks.               Recall that when the channel (i, j) is attacked, i.e., γij =
+                                                                       1, the original attack signal aij (k) satisfies ∆x̂aj (k) +
+                                                                       aij (k) = Ξi αij (k)+ρij (k), where ∆x̂aj (k) is constrained by
+Acknowledgements
+                                                                       ∆x̂aj (k) = Ξj αj (k) + ρj (k). Hence, the difference between
+                                                                       zij (k) and the residue induced by x̂eij (k) is rewritten as
+We thank Shanghai Institute for Mathematics and Inter-
+disciplinary Sciences (SIMIS) for their financial support.                   a
+The authors are grateful for the resources and facilities                  ∆zij (k) = Ci [x̂eij (k) − x̂j (k)] = Ci [∆x̂aj (k) + Mij aij (k)]
+provided by SIMIS, which were essential for the comple-                       = Ci [Mij − In ](Ξi αij (k) − Ξj αj (k)) + ρ̃ij (k), (C.1)
+tion of this work.
+                                                                       where ρ̃ij (k) ≜ Ci [Mij − In ](ρij (k) − ρj (k)) + Ci ρij (k)
+Appendix                                                               and E[∥ρ̃ij (k)∥2 ] is bounded as well. If the coding matrix
+                                                                       satisfies (18), it means that when Ξi αij (k) − Ξj αj (k) ̸= 0,
+                                                                       the first term of (C.1) must be a nonzero vector, i.e.,
+A    Proof of Lemma 2                                                  [Mij − In ](Ξi αij (k) − Ξj αj (k)) ̸= Ξi y1 , where ∀yi ∈ Rli .
+                                                                       Notice that ∥aij (k)∥2 ≤ ∥Ξi αij (k)−Ξj αj (k)∥2 +∥ρij (k)−
+We first consider that the first condition is not satisfied.           ρj (k)∥2 , which indicates that when ∥aij (k)∥2 → ∞,
+Based on the definition of ρi1 (k), (8)p can be rewritten as           ∥Ξi αij (k) − Ξj αj (k)∥2 → ∞. It yields that ∥∆zij  a
+                                                                                                                              (k)∥2 →
+E[∥∆x̂ai (k)∥2 ] ≤ 2∥CiT (Ci CiT )−1 ∥2 tr(Σi ) if rank(Ci ) =         ∞, which completes the proof.
+n. Then, we consider that the second condition is not
+satisfied. Since E[∆zia (k)] = E[∆zij   a
+                                          (k)] = 0, we have
+    i
+E[ρ̃ (k)] = 0. Thus, by taking the expectation on the left             D      Proof of Theorem 5
+and right sides of (10), we have Ξi αi (k + 1) = AΞi α̃i (k).
+Since Ξi x = AΞi y does not have any nontrivial solu-                  By intercepting the data ϑij (k) and x̂aj (k), the estimated
+tion of x, it implies that αi (k + 1) = 0. Hence, for
+rank(Ci ) = mi < n, we can derive thatp    E[∥∆x̂ai (k+1)∥2 ] =        coding matrix is constructed to satisfy the constraint (16)
+                                                                                                    −1
+      i                   T        T −1                                as well, i.e., ϑij (k) = M̃ij   (k)x̂aj (k). Then, one has (In −
+E[∥ρ3 (k + 1)∥2 ] ≤ 2∥Ci (Ci Ci ) ∥2 tr(Σi ). Similarly,
+                                                                                  −1
+when rank(Ci ) < mi and rank(Ci ) < n, its upper bound                 Mij (k)M̃ij   (k))x̂aj (k) = 0, where x̂aj (k) = x̂j (k)+∆x̂aj (k).
+has the same form as the one of rank(Ci ) = n < mi . The               For the attacker, the unknown matrix Mij (k) satisfying
+proof is thus completed.                                               the above equation has infinite solutions besides Mij (k) =
+
+
+
+                                                                  13
+M̃ij (k). Similar to (C.1), when the encoded channel (i, j)                [12] Kwassi Holali Degue, Jerome Le Ny, and Denis Efimov. Stealthy
+is attacked, the residue generated by the ith sensor is                         attacks and attack-resilient interval observers. Automatica,
+                                                                                146:110558, 2022.
+      a                                −1                                  [13] Hamza Fawzi, Paulo Tabuada, and Suhas Diggavi. Secure
+    ∆zij (k) =Ci [∆x̂aj (k) + Mij (k)M̃ij (k)aij (k)]
+                                                                                estimation and control for cyber-physical systems under
+                            −1
+              =Ci (Mij (k)M̃ij (k) − In )x̂j (k)                                adversarial attacks. IEEE Transactions on Automatic control,
+                                                                                59(6):1454–1467, 2014.
+                              −1
+                + Ci Mij (k)M̃ij (k)(Ξi αij (k) + ρij (k)).                [14] Nicola Forti, Giorgio Battistelli, Luigi Chisci, Suqi Li, Bailu
+                                                                                Wang, and Bruno Sinopoli. Distributed joint attack detection
+                                             a                                  and secure state estimation. IEEE Transactions on Signal and
+Hence, for the attacker, the mean of ∆zij      (k) depends on
+              −1       i ij                                                     Information Processing over Networks, 4(1):96–110, 2017.
+Ci Mij (k)M̃ij (k)Ξ α (k) and its covariance is related to                 [15] Kian Gheitasi and Walter Lucia. Undetectable finite-time
+x̂j (k). Recall that to remain strictly stealthy, the attacker                  covert attack on constrained cyber-physical systems. IEEE
+                         a
+should satisfy E[∆zij      (k)] = 0 and E[∥ρij (k)∥2 ] ≤ β ij .                 Transactions on Control of Network Systems, 9(2):1040–1048,
+                                                                                2022.
+Thus, if M̃ij (k) ̸= Mij (k), the attacker cannot ensure that
+                                                                           [16] Priscilla E Greenwood and Michael S Nikulin. A guide to chi-
+Ξi αij (k) preserve the zero-mean property of ∆zij   a
+                                                       (k). Be-                 squared testing, volume 280. John Wiley & Sons, 1996.
+                                                          a
+sides, x̂j (k) can even diverge the covariance of ∆zij      (k)            [17] Paul Griffioen, Sean Weerakkody, and Bruno Sinopoli. A
+when A is unstable. In a word, the attack can ensure its                        moving target defense for securing cyber-physical systems.
+stealthiness only if Mij (k) is cracked. However, the proba-                    IEEE Transactions on Automatic Control, 66(5):2016–2031,
+bility to select M̃ij (k) = Mij (k) from the infinite solutions                 2020.
+is almost equal to zero. The proof is thus completed.                      [18] Ziyang Guo, Dawei Shi, Karl Henrik Johansson, and Ling Shi.
+                                                                                Worst-case stealthy innovation-based linear attack on remote
+                                                                                state estimation. Automatica, 89:117–124, 2018.
+References                                                                 [19] Liang Hu, Zidong Wang, Qing-Long Han, and Xiaohui Liu.
+                                                                                State estimation under false data injection attacks: Security
+                                                                                analysis and system protection. Automatica, 87:176–183, 2018.
+[1] Amirhossein Ahmadi, Mojtaba Nabipour, Saman Taheri,
+    Behnam Mohammadi-Ivatloo, and Vahid Vahidinasab. A new                 [20] Jiahao Huang, Daniel WC Ho, Fangfei Li, Wen Yang, and Yang
+    false data injection attack detection model for cyberattack                 Tang. Secure remote state estimation against linear man-in-the-
+    resilient energy forecasting. IEEE Transactions on Industrial               middle attacks using watermarking. Automatica, 121:109182,
+    Informatics, 19(1):371–381, 2022.                                           2020.
+[2] Liwei An and Guang-Hong Yang. Distributed secure state                 [21] Zhiyang Ju, Hui Zhang, and Ying Tan. Distributed deception
+    estimation for cyber–physical systems under sensor attacks.                 attack detection in platoon-based connected vehicle systems.
+    Automatica, 107:526–538, 2019.                                              IEEE transactions on vehicular technology, 69(5):4609–4620,
+                                                                                2020.
+[3] Wei Ao, Yongduan Song, and Changyun Wen. Distributed
+                                                                           [22] Ahmed T Kamal, Jay A Farrell, and Amit K Roy-Chowdhury.
+    secure state estimation and control for cpss under sensor
+                                                                                Information weighted consensus filters and their application in
+    attacks. IEEE transactions on cybernetics, 50(1):259–269, 2018.
+                                                                                distributed camera networks. IEEE Transactions on Automatic
+[4] Cheng-Zong Bai, Vijay Gupta, and Fabio Pasqualetti. On                      Control, 58(12):3112–3125, 2013.
+    kalman filtering with compromised sensors: Attack stealthiness         [23] Shiraz Khan, Raj Deshmukh, and Inseok Hwang. Optimal
+    and performance bounds. IEEE Transactions on Automatic                      kalman filter with information-weighted consensus. IEEE
+    Control, 62(12):6641–6648, 2017.                                            Transactions on Automatic Control, 68(9):5624–5629, 2022.
+[5] Abdul Basit, Muhammad Tufail, Muhammad Rehan, and                      [24] Amir Khazraei and Miroslav Pajic. Attack-resilient state
+    Choon Ki Ahn.        Dynamic event-triggered approach for                   estimation with intermittent data authentication. Automatica,
+    distributed state and parameter estimation over networks                    138:110035, 2022.
+    subjected to deception attacks. IEEE Transactions on Signal
+                                                                           [25] Yuzhe Li and Tongwen Chen. Stochastic detector against linear
+    and Information Processing over Networks, 9:373–385, 2023.
+                                                                                deception attacks on remote state estimation. In 2016 IEEE
+[6] Abdul Basit, Muhammad Tufail, Muhammad Rehan,                               55th Conference on Decision and Control (CDC), pages 6291–
+    Muhammad Riaz, and Ijaz Ahmed. Distributed state and                        6296. IEEE, 2016.
+    unknown input estimation under denial-of-service attacks: A
+                                                                           [26] Yuzhe Li, Ling Shi, and Tongwen Chen. Detection against linear
+    dynamic event-triggered approach. IEEE Transactions on
+                                                                                deception attacks on multi-sensor remote state estimation.
+    Circuits and Systems II: Express Briefs, 70(6):2266–2270, 2022.
+                                                                                IEEE Transactions on Control of Network Systems, 5(3):846–
+[7] Giorgio Battistelli, Luigi Chisci, Giovanni Mugnai, Alfonso                 856, 2017.
+    Farina, and Antonio Graziano. Consensus-based linear and               [27] Hong Lin, Hongye Su, Peng Shi, Zhan Shu, Renquan Lu,
+    nonlinear filtering. IEEE Transactions on Automatic Control,                and Zheng-Guang Wu. Optimal estimation and control for
+    60(5):1410–1415, 2014.                                                      lossy network: stability, convergence, and performance. IEEE
+[8] Francesca Boem, Alexander J Gallo, Giancarlo Ferrari-Trecate,               Transactions on Automatic Control, 62(9):4564–4579, 2017.
+    and Thomas Parisini. A distributed attack detection method             [28] Hao Liu, Ben Niu, and Yuzhe Li. False-data-injection attacks on
+    for multi-agent systems governed by consensus-based control.                remote distributed consensus estimation. IEEE Transactions
+    In 2017 IEEE 56th Annual Conference on Decision and Control                 on Cybernetics, 52(1):433–443, 2020.
+    (CDC), pages 5961–5966. IEEE, 2017.
+                                                                           [29] An-Yang Lu and Guang-Hong Yang. Malicious attacks on
+[9] Yuan Chen, Soummya Kar, and José MF Moura. Resilient                       state estimation against distributed control systems. IEEE
+    distributed estimation: Sensor attacks. IEEE Transactions on                Transactions on Automatic Control, 65(9):3911–3918, 2019.
+    Automatic Control, 64(9):3772–3779, 2018.
+                                                                           [30] Fei Miao, Quanyan Zhu, Miroslav Pajic, and George J Pappas.
+[10] Moulik Choraria, Arpan Chattopadhyay, Urbashi Mitra, and                   Coding schemes for securing cyber-physical systems against
+     Erik G Ström.     Design of false data injection attack                   stealthy data injection attacks. IEEE Transactions on Control
+     on distributed process estimation. IEEE Transactions on                    of Network Systems, 4(1):106–117, 2016.
+     Information Forensics and Security, 17:670–683, 2022.                 [31] Yilin Mo and Bruno Sinopoli.        Secure control against
+[11] Subhro Das and José MF Moura. Consensus+ innovations                      replay attacks. In 2009 47th annual Allerton conference on
+     distributed kalman filter with optimized gains.         IEEE               communication, control, and computing (Allerton), pages 911–
+     Transactions on Signal Processing, 65(2):467–481, 2016.                    918. IEEE, 2009.
+
+
+
+
+                                                                      14
+[32] Yilin Mo and Bruno Sinopoli. False data injection attacks in
+     control systems. In Preprints of the 1st workshop on Secure
+     Control Systems, volume 1, 2010.
+[33] Aquib Mustafa, Majid Mazouchi, and Hamidreza Modares.
+     Secure event-triggered distributed kalman filters for state
+     estimation over wireless sensor networks. IEEE Transactions
+     on Systems, Man, and Cybernetics: Systems, 53(2):1268–1283,
+     2022.
+[34] Reza Olfati-Saber.     Kalman-consensus filter: Optimality,
+     stability, and performance. In Proceedings of the 48h IEEE
+     Conference on Decision and Control (CDC) held jointly with
+     2009 28th Chinese Control Conference, pages 7036–7042. Ieee,
+     2009.
+[35] Jiahu Qin, Menglin Li, Jie Wang, Ling Shi, Yu Kang, and
+     Wei Xing Zheng. Optimal denial-of-service attack energy
+     management against state estimation over an sinr-based
+     network. Automatica, 119:109090, 2020.
+[36] Xiu-Xiu Ren and Guang-Hong Yang.            Kullback–leibler
+     divergence-based optimal stealthy sensor attack against
+     networked linear quadratic gaussian systems.           IEEE
+     Transactions on Cybernetics, 52(11):11539–11548, 2021.
+[37] Henrik Sandberg, Saurabh Amin, and Karl Henrik Johansson.
+     Cyberphysical security in networked control systems: An
+     introduction to the issue. IEEE Control Systems Magazine,
+     35(1):20–23, 2015.
+[38] Alireza Shefaei, Mostafa Mohammadpourfard, Behnam
+     Mohammadi-Ivatloo, and Yang Weng.            Revealing a new
+     vulnerability of distributed state estimation: A data integrity
+     attack and an unsupervised detection algorithm.          IEEE
+     Transactions on Control of Network Systems, 9(2):706–718,
+     2021.
+[39] Gilbert Strang. Introduction to linear algebra. SIAM, 2022.
+[40] Tianju Sui and Xi-Ming Sun. The vulnerability of distributed
+     state estimator under stealthy attacks. Automatica, 133:109869,
+     2021.
+[41] André Teixeira, Daniel Pérez, Henrik Sandberg, and
+     Karl Henrik Johansson.       Attack models and scenarios
+     for networked control systems.      In Proceedings of the
+     1st international conference on High Confidence Networked
+     Systems, pages 55–64, 2012.
+[42] Shaocheng Wang and Wei Ren. On the convergence conditions
+     of distributed dynamic state estimation using sensor networks:
+     A unified framework. IEEE Transactions on Control Systems
+     Technology, 26(4):1300–1316, 2017.
+[43] Wen Yang, Guanrong Chen, Xiaofan Wang, and Ling Shi.
+     Stochastic sensor activation for distributed state estimation
+     over a sensor network. Automatica, 50(8):2070–2076, 2014.
+[44] Wen Yang, Chao Yang, Hongbo Shi, Ling Shi, and Guanrong
+     Chen. Stochastic link activation for distributed filtering under
+     sensor power constraint. Automatica, 75:109–118, 2017.
+[45] Wen Yang, Yu Zhang, Guanrong Chen, Chao Yang, and Ling
+     Shi. Distributed filtering under false data injection attacks.
+     Automatica, 102:34–44, 2019.
+[46] Heng Zhang, Peng Cheng, Ling Shi, and Jiming Chen. Optimal
+     denial-of-service attack scheduling with energy constraint.
+     IEEE Transactions on Automatic Control, 60(11):3023–3028,
+     2015.
+[47] Jiayu Zhou, Wen Yang, Wenjie Ding, Wei Xing Zheng, and
+     Yong Xu. Watermarking-based protection strategy against
+     stealthy integrity attack on distributed state estimation. IEEE
+     Transactions on Automatic Control, 68(1):628–635, 2022.
+[48] Jiayu Zhou, Wen Yang, Heng Zhang, Wei Xing Zheng, Yong
+     Xu, and Yang Tang. Security analysis and defense strategy
+     of distributed filtering under false data injection attacks.
+     Automatica, 138:110151, 2022.
+[49] Minghui Zhu and Sonia Martinez. On the performance analysis
+     of resilient networked control systems under replay attacks.
+     IEEE Transactions on Automatic Control, 59(3):804–808, 2013.
+
+
+
+
+                                                                        15
+

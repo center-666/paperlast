@@ -1,0 +1,134 @@
+{
+  "status": "paired validation complete",
+  "protocol": {
+    "attack_trials": 6144,
+    "trials_per_direction_onset": 1024,
+    "health_calibration_trials": 8192,
+    "independent_health_validation_trials": 8192,
+    "target_far": 0.05,
+    "receiver": "same eight-packet causal key-matched GLRT and gated estimator",
+    "attack": "same six-scene half-amplitude model-consistent waveform",
+    "paired_physical_paths": true,
+    "two_state_keys": "uniform initial phase, then deterministic I,-I alternation per sender",
+    "four_state_keys": "frozen weighted no-repeat Markov policy",
+    "conditional_entropy_bits_per_step": {
+      "two_state_alternating": 0.0,
+      "weighted_four_state": 1.5349625007213317
+    },
+    "geometry_min_two_step_sigma_alpha1": {
+      "two_state_alternating": 2.0,
+      "weighted_four_state": 1.4142135623730951
+    },
+    "paired_bootstrap_replicates": 10000
+  },
+  "health_validation": [
+    {
+      "method": "two_state_alternating",
+      "threshold": 22.23032213598895,
+      "trials": 8192,
+      "false_alarms": 398,
+      "far": 0.048583984375
+    },
+    {
+      "method": "weighted_four_state",
+      "threshold": 22.10703946773063,
+      "trials": 8192,
+      "false_alarms": 431,
+      "far": 0.0526123046875
+    }
+  ],
+  "pooled_detection": {
+    "two_state_packet1": 0.3398708767361111,
+    "four_state_packet1": 0.3412272135416666,
+    "two_state_cumulative3": 1.0,
+    "four_state_cumulative3": 0.9998372395833334,
+    "paired_two_minus_four_cumulative3_percentage_points": 0.016276041666666664,
+    "paired_cumulative3_95_interval_percentage_points": [
+      0.0,
+      0.048828125
+    ]
+  },
+  "early_fusion": {
+    "two_state_mean_mse": 0.0749715822811933,
+    "four_state_mean_mse": 0.07953459456966057,
+    "paired_two_minus_four_mean_difference": -0.004563012288467261,
+    "paired_95_interval": [
+      -0.0051579288383956845,
+      -0.00400206731075286
+    ]
+  },
+  "scene_results": [
+    {
+      "scene": 0,
+      "direction_deg": 0.0,
+      "onset": 50,
+      "trials": 1024,
+      "two_state_packet1": 0.014811197916666666,
+      "four_state_packet1": 0.013346354166666666,
+      "two_state_cumulative3": 1.0,
+      "four_state_cumulative3": 1.0,
+      "two_state_early3_mean_mse": 0.08480449876548386,
+      "four_state_early3_mean_mse": 0.09265354673138786
+    },
+    {
+      "scene": 1,
+      "direction_deg": 0.0,
+      "onset": 65,
+      "trials": 1024,
+      "two_state_packet1": 0.012044270833333334,
+      "four_state_packet1": 0.013834635416666666,
+      "two_state_cumulative3": 1.0,
+      "four_state_cumulative3": 1.0,
+      "two_state_early3_mean_mse": 0.08608160109427354,
+      "four_state_early3_mean_mse": 0.09251409099708156
+    },
+    {
+      "scene": 2,
+      "direction_deg": -45.0,
+      "onset": 50,
+      "trials": 1024,
+      "two_state_packet1": 1.0,
+      "four_state_packet1": 1.0,
+      "two_state_cumulative3": 1.0,
+      "four_state_cumulative3": 1.0,
+      "two_state_early3_mean_mse": 0.054997373827964435,
+      "four_state_early3_mean_mse": 0.05499716780181462
+    },
+    {
+      "scene": 3,
+      "direction_deg": -45.0,
+      "onset": 65,
+      "trials": 1024,
+      "two_state_packet1": 1.0,
+      "four_state_packet1": 1.0,
+      "two_state_cumulative3": 1.0,
+      "four_state_cumulative3": 1.0,
+      "two_state_early3_mean_mse": 0.055837584184207756,
+      "four_state_early3_mean_mse": 0.05583758659259186
+    },
+    {
+      "scene": 4,
+      "direction_deg": 45.0,
+      "onset": 50,
+      "trials": 1024,
+      "two_state_packet1": 0.007486979166666667,
+      "four_state_packet1": 0.012858072916666666,
+      "two_state_cumulative3": 1.0,
+      "four_state_cumulative3": 1.0,
+      "two_state_early3_mean_mse": 0.08331733264447659,
+      "four_state_early3_mean_mse": 0.09047863939429317
+    },
+    {
+      "scene": 5,
+      "direction_deg": 45.0,
+      "onset": 65,
+      "trials": 1024,
+      "two_state_packet1": 0.0048828125,
+      "four_state_packet1": 0.00732421875,
+      "two_state_cumulative3": 1.0,
+      "four_state_cumulative3": 0.9990234375,
+      "two_state_early3_mean_mse": 0.08479110317075363,
+      "four_state_early3_mean_mse": 0.09072653590079431
+    }
+  ]
+}
