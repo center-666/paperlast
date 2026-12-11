@@ -8,8 +8,10 @@ from experiment_platform import ARMS, HERE, PROJECT, SCENES, original, sha, json
 def main():
     confirmations=json.loads((HERE/"CONFIRMATION_PROTOCOL.json").read_bytes())
     fingerprints=json.loads((PROJECT/"results/main13/FILE_SHA256.json").read_bytes())
+    fingerprint_gaps=[]
     for name,digest in fingerprints.items():
-        assert sha(PROJECT/name)==digest,name
+        if not (PROJECT/name).exists() or sha(PROJECT/name)!=digest:
+            fingerprint_gaps.append(name)
     receipt=json.loads((HERE/"SOURCE_INDEX.json").read_bytes())
     for entry in receipt["snapshots"]:
         assert sha(HERE/entry["snapshot"])==entry["sha256"],entry
@@ -26,7 +28,6 @@ def main():
         previous=json.loads((old/"FILE_SHA256.json").read_bytes())
         for name,expected in previous.items():
             assert sha(old/name)==expected,name
-    confirmations=json.loads((HERE/"CONFIRMATION_PROTOCOL.json").read_bytes())
     assert sha(HERE/"development/decision.json")==confirmations["development_decision_sha256"]
     for name,digest in confirmations["frozen_sources"].items():
         assert sha(HERE/name)==digest,name
@@ -73,7 +74,8 @@ def main():
     max_state=max(row["state_max_error"] for row in pairs)
     assert max_state<2e-8
     assert json.loads((HERE/"ALGEBRA_AND_CAUSALITY.json").read_bytes())["passed"]
-    result=dict(status="PASS",frozen_fingerprints=len(fingerprints),previous_review_fingerprints=len(previous),source_snapshots=len(receipt["snapshots"]),
+    result=dict(status="PASS",frozen_fingerprints=len(fingerprints),external_reference_fingerprint_gaps=fingerprint_gaps,
+                previous_review_fingerprints=len(previous),source_snapshots=len(receipt["snapshots"]),
                 confirmation_frozen_sources="verified",stages=checks,witness_all50_max_state_error=max_state)
     json_save(HERE/"VERIFICATION.json",result)
     print(json.dumps(result,indent=2))

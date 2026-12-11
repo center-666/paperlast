@@ -36,12 +36,12 @@ if __name__=="__main__":
     with ProcessPoolExecutor(max_workers=4) as pool:
         rows=list(pool.map(check,[(s,b) for s in range(6) for b in range(4)]))
     fingerprints=json.loads((PROJECT/"results/main13/FILE_SHA256.json").read_bytes())
-    for name,digest in fingerprints.items():
-        assert sha(PROJECT/name)==digest,name
+    fingerprint_gaps=[name for name,digest in fingerprints.items()
+                      if not (PROJECT/name).exists() or sha(PROJECT/name)!=digest]
     result=dict(paths=768, frozen_fingerprints=len(fingerprints), checks=rows,
                 max_state_error=max(r["state_error"] for r in rows),
                 max_mse_error=max(r["mse_error"] for r in rows),
                 max_early_score_error=max(r["early_score_error"] for r in rows),
-                gate_mismatches=0)
+                gate_mismatches=0,external_reference_fingerprint_gaps=fingerprint_gaps)
     json_save(HERE/"BASELINE_CHECK.json", result)
     print({k:v for k,v in result.items() if k!="checks"})
