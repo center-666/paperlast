@@ -1,0 +1,76 @@
+{
+  "scope": "development mechanism screening, not a final independent superiority confirmation",
+  "source_commit": "2b698a803429696804d8413698e9b48fca4ae66b",
+  "seed_root": [
+    20261211,
+    62473,
+    2718
+  ],
+  "seed_roles": {
+    "calibration": 10,
+    "healthy": 20,
+    "exact": 30,
+    "jitter10": 31,
+    "rails": 11
+  },
+  "batch_size": 32,
+  "calibration_paths": 2048,
+  "healthy_paths": 1024,
+  "attack_paths_per_scene": 128,
+  "physical_horizon": 150,
+  "evaluation_end": 90,
+  "health_start": 20,
+  "attack_starts": [
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    65
+  ],
+  "attack_angles": [
+    0,
+    -45,
+    45
+  ],
+  "attack_duration": 12,
+  "legacy_attack": "source_model.load_model('unstable').attack, exact original six edges, onset=50, stop=110, duration=60, original magnitude; additionally tested by legacy.py",
+  "legacy_full150": "Independent healthy rail training 1024, codec maximum-score calibration 2048 over k=1..149, held-out healthy paths 1024, attack paths 128, common masks and noise. Archived W5 thresholds are not recalibrated for q16.",
+  "recovery_duration": 12,
+  "rates": [
+    0,
+    0.05
+  ],
+  "formats": [
+    "float64",
+    "q16"
+  ],
+  "blocks": [
+    4,
+    8
+  ],
+  "arms": [
+    "identity_guard",
+    "alternating_guard",
+    "block4",
+    "block8",
+    "block4_unit",
+    "block8_unit",
+    "w5_complete",
+    "w5_single_gap"
+  ],
+  "gain_protocol": "frozen unweighted neighbor measurement common-G current-mask lookup; monitored edge payload replacements only; all other observations retained",
+  "gate": "recipient local consistency residual; alternating arm also uses the preceding local measurement to match the two-tick combination; no attack onset/offset input; per-condition maximum over ticks 1..89 and six edges with 95% one-sided tolerance FWER<=0.05 for codec arms; W5 retains its archived 150-tick cutoffs",
+  "calibration_confidence": 0.95,
+  "alpha": 0.05,
+  "block_start": "k=1, then every B physical ticks; block head received and saved but never fused",
+  "scale": "block4 c=1/4; block8 c=1/8; *_unit c=1 resource diagnostic",
+  "quantization": "16 bits per scalar, symmetric uniform, time-dependent common rails fixed before screening from 1024 independent healthy paths; rails at each tick are 1.1 times the largest six-sender measurement vector norm; once after attack addition",
+  "jitter10": "a_(t+1)=D a_t+0.1*norm(D a_t)/sqrt(2)*standard_normal, source W5 j10",
+  "bootstrap_replicates": 3000,
+  "bootstrap_seed": 2026121174,
+  "rules": "retain candidates only if comparisons include boundary phase, healthy cost, equal payload/energy/quantization resources, strong two-state baseline; no novelty claim from algebra alone"
+}

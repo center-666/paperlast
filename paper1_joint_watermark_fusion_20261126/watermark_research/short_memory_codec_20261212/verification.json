@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "checks": {
+    "block4_persistent_max": 9.094947017729282e-13,
+    "block8_persistent_max": 1.8189894035458565e-12,
+    "block4_unit_persistent_max": 9.094947017729282e-13,
+    "block8_unit_persistent_max": 1.8189894035458565e-12,
+    "five_slice_vs_all50_max_loss_error": 3.470224108070852e-12,
+    "original60_recurrence_max": 3.410605131648481e-13
+  },
+  "properties": [
+    "exact healthy reconstruction",
+    "persistent cancellation",
+    "causal onset/stop pulses",
+    "packet-loss recovery",
+    "past-output causality",
+    "no missing payload use",
+    "all50 entry parity",
+    "original60 fixture recurrence"
+  ]
+}

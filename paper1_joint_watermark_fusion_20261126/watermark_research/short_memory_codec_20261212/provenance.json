@@ -1,0 +1,269 @@
+{
+  "source_commit": "2b698a803429696804d8413698e9b48fca4ae66b",
+  "source_paths": {
+    "paper1_joint_watermark_fusion_20261126/watermark_research/single_gap_receiver_20261207/experiment.py": "2d85fec5d536628e0668e34f686c62b2679bea1e06bfa46462950baea66fcf21",
+    "paper1_joint_watermark_fusion_20261126/watermark_research/single_gap_receiver_20261207/inputs/frozen_arrays.npz": "f8063875129755302b275a70312357dc45aa47f71e6d2da4bf357152daee0b1e"
+  },
+  "local_source_hashes": {
+    "frozen_arrays.npz": "f8063875129755302b275a70312357dc45aa47f71e6d2da4bf357152daee0b1e",
+    "projection.c": "7e4dda8c4f218873dfb6cc843d16af828d0d6946de119f8aaa57031ca9826f2b",
+    "original60.npy": "aa18d804d0b7506b68093eddb1f5371844edacffa9475ef6faaec4b819a921b4",
+    "w5_thresholds.csv": "d58cbfbab2421002cf032092274e624ffcd97aa8ec2163a8734d6354eee7de5f"
+  },
+  "original_attack": {
+    "loader_path": "paper1_50node_tv_gate_theory_20261121/source_model.py",
+    "source_path": "paper1_original50_source_20261121/source/simulation_revised_detection_metrics_complete_v2.py",
+    "source_sha256": "2f4694e6180680ccd83ecc4ae60cb587b76276625c9d34c5946cfeca2d3e8a4a",
+    "fixture": "load_model('unstable').attack; ticks 50:110; magnitude 6; original six edges"
+  },
+  "original_W5_source_commit": "b5d2bb9db633dc30a607a493ff4964fc30b9f5c3",
+  "review_scope": "All estimator/decoder arrays are derived from the single-gap W5 validation's frozen arrays. The ACK and shared mypaper workspace was preserved.",
+  "arrays": {
+    "A": {
+      "shape": [
+        2,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "5a726da42296fcb2473d618b1ade348230f4ea431af56a8925788dc353639926"
+    },
+    "D": {
+      "shape": [
+        6,
+        2,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "a034b5df3bac5c32888991c3617426f233f7b4936be1ac60ac7d8f328689ede2"
+    },
+    "F_lookup": {
+      "shape": [
+        64,
+        50,
+        2,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "443efb740de29b75bd8d595c2809bd97becc97337119f8411ca4daf5e9b3a35f"
+    },
+    "G_lookup": {
+      "shape": [
+        64,
+        50,
+        2,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "9f6fdac7e811933e6e9c356a0a03ed62eec969b012f8ffbb386ef32c9d9e869e"
+    },
+    "H": {
+      "shape": [
+        50,
+        2,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "374e3a9c06e3ae671145483f3c19dcbcdfe619eb4a248acc4984d5fd266ca0a1"
+    },
+    "K_lookup": {
+      "shape": [
+        64,
+        50,
+        2,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "50ea6163250072e6e8ca36fccc3c1c5a800c3ed3b35838642e3b626fb4c4e765"
+    },
+    "POW": {
+      "shape": [
+        6,
+        9,
+        2,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "a3c14355c799364dc0626ab178e383cef19e54c9c19fc41f5a77d0db7f6bb8a1"
+    },
+    "Q": {
+      "shape": [
+        2,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "7b38b86d9a7e623764dc234b5d8aa67afbf388f139b4dc5a266ed0b4b7a258ea"
+    },
+    "R": {
+      "shape": [
+        6,
+        2,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "8488558501db34995674fe5a44ee97fd4d54ec6b542ac4c57f6abc9f7c5abe77"
+    },
+    "W": {
+      "shape": [
+        6,
+        14,
+        8,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "c33243ad78c970563f06820f0861cc93836dc5c050e3d0acfb3905f29e7d0d85"
+    },
+    "adjacency": {
+      "shape": [
+        50,
+        50
+      ],
+      "dtype": "float64",
+      "sha256": "3619878c321dd608e540effc7ee4a523ff016cd03675ec6910f91c8425f30975"
+    },
+    "blocks_6_1": {
+      "shape": [
+        6,
+        6,
+        10,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "1d9e8bdb73628884044952a0fca06e6dba96687aa02af93066642bc2a0b3d0b9"
+    },
+    "blocks_7_1": {
+      "shape": [
+        6,
+        7,
+        12,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "b51be4dbf5935d71392bf658f969e65835cf0fe0c3a14fc710afbd81d5aee649"
+    },
+    "blocks_8_0": {
+      "shape": [
+        6,
+        8,
+        14,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "6cf3866b37957789eaf4c7177008af42ff3eda2811a3c2ffc4776ee944939cd6"
+    },
+    "blocks_8_1": {
+      "shape": [
+        6,
+        8,
+        14,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "334d00afcfc0d01a3d3bd0a4915306056554ec5ba8cb84c942d19a3a6f1bd68f"
+    },
+    "book": {
+      "shape": [
+        4,
+        2,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "1ec2df3ecd664724d1cfb2ea021282eb5bf4d5217fb7f085748d74fafcdb1cac"
+    },
+    "drop_cov": {
+      "shape": [
+        64,
+        50,
+        2,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "ad99a74873f27404e297b7c07e1bf9a2844d8ff596d8b734e1b9793e99f1b2c1"
+    },
+    "ha_6_1": {
+      "shape": [
+        6,
+        6,
+        2,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "24f216749b071f6528266b3b410d6e72f9bfd295f6d25601a3179788e0d31a36"
+    },
+    "ha_7_1": {
+      "shape": [
+        6,
+        7,
+        2,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "f5464866db9c785410427bd2338dc044a515c4fbc29fc1ffc06e03063c3d468c"
+    },
+    "ha_8_0": {
+      "shape": [
+        6,
+        8,
+        2,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "a94f6d28ac7360c84bea40a53f7b65af96e3144259d4ed0f3927595c384b10f4"
+    },
+    "ha_8_1": {
+      "shape": [
+        6,
+        8,
+        2,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "a94f6d28ac7360c84bea40a53f7b65af96e3144259d4ed0f3927595c384b10f4"
+    },
+    "initial": {
+      "shape": [
+        3,
+        6,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "a0cc578ebbb5e6dafa5d12fb89e7d2be7c18dab29eaf8e4148e7f880c07ddede"
+    },
+    "node_index": {
+      "shape": [
+        6
+      ],
+      "dtype": "int64",
+      "sha256": "b62252e980a07e2899067c2a68ea3f9c96ebc160e274b3389b4ffbd9f02cd6e6"
+    },
+    "nodes": {
+      "shape": [
+        5
+      ],
+      "dtype": "int64",
+      "sha256": "7686d2982d956917e0502b97b1583e5006ab081ea2d490d7c5a781fc19182cbe"
+    },
+    "policy": {
+      "shape": [
+        6,
+        4,
+        4
+      ],
+      "dtype": "float64",
+      "sha256": "d72d4b2a2297a97ae053afb58d85274b38295c5abf28da95f46fc4e26c87e41f"
+    },
+    "receivers": {
+      "shape": [
+        6
+      ],
+      "dtype": "int64",
+      "sha256": "df32b99f98e9a8cf4e36687ec1948b05763538e87114a0034d039d6d865b3107"
+    },
+    "senders": {
+      "shape": [
+        6
+      ],
+      "dtype": "int64",
+      "sha256": "d1168738188bc87ddf44857efaf14a59727734799c1a2e6633a583d1f3d87875"
+    }
+  }
+}
