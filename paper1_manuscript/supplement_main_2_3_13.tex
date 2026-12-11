@@ -1,0 +1,97 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage{newtxtext,newtxmath}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\title{Supplement to Orthogonal Switching Watermarks with Guaranteed Residual Margins for Distributed State Estimation}
+\author{Xin Zhong}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Detection Events, Protocols, and Source Interfaces}
+For link $e$ and trial $b$, define
+\[
+I_{e,b}^{(r)}=\mathbf1\!\left\{\max_{0\le q<r}S_{e,t_a+q}^{(b)}>\tau\right\}.
+\]
+The reported attack-detection rate is $B^{-1}\sum_b6^{-1}\sum_e I_{e,b}^{(r)}$. A false alarm before onset neither censors the trajectory nor latches the gate. The gate is recomputed at each step. The healthy FAR event is $\max_{e,\,5\le k\le149}S_{e,k}>\tau$, which is a different event. Link indicators are retained together when complete physical trials are resampled within direction-onset conditions.
+
+The nine main encoders use the same physical trial identifiers, 60-packet half-amplitude waveform, 8,192 calibration records, 8,192 independent validation records, and six groups of 1,024 attack records. The weighted arm uses $p=0.45$ and side probabilities 0.275. Only this arm was recomputed when the direct transition bound was introduced. Uniform, IID, periodic, Haar, diagonal-sign, Fibonacci, passive, and Zhou mechanisms retain their own calibrated thresholds.
+
+The deterministic four-state cycle draws a uniform initial phase once per physical trial and shares that phase across its six senders. It then advances one quarter-turn at every physical step. This is the protocol used by both main tables and all corresponding figures.
+
+Zhou's matrix family is adapted to measurement sharing and the common parity GLRT. For independent $\beta_{j,k}\sim\mathcal N(0,100I_2)$, the decoder uses $M_{j,k}=(2I+\beta_{j,k}\beta_{j,k}^{\top})/\sqrt{40404}$ at each packet and the encoder uses its inverse. The source estimate-sharing receiver and KL detector are outside this adaptation. The common attack budget is fixed in the coded channel. Since $\mathbb E[M^\top M]=I$, cumulative decoded energy matches the orthogonal case in expectation. The observed ratio over the 6,144 trials is 0.9996 with paired interval $[0.9909,1.0083]$. Across all generated attack-trial keys, decoder singular values range from 0.00995 to 16.957. The upper endpoint is a sample maximum. The corresponding encoder singular values are the reciprocals.
+
+The Fibonacci row in the main table uses the signed-permutation scheduler with the common GLRT. Its separate source-style innovation detector gives 56.53\% detection at 4.92\% FAR. Innovation saturation uses radius 5 on each remote innovation before summation and the original all-neighbor gains. Its consensus stage and bounded-noise analysis from the source work are outside this measurement-sharing implementation.
+
+\section{State Count, Attack Amplitude, and Energy Normalization}
+Two-state alternation has a single successor at each key and margin $2\alpha$. The main four-state scheme has three successors and margin $\sqrt2\alpha$. Under the link-specific event above, two-state minus four-state three-packet detection is 9.07 percentage points, with paired interval $[8.68,9.46]$. Mean early MSE is 0.07497 versus 0.07962. Both MSEs average five receivers and all three physical steps $t_a,t_a+1,t_a+2$ across all 6,144 attacks. The main $k=52$ column instead uses one step in the 3,072 onset-50 records. All MSEs sum the squared errors of the two state components and average over receivers, with no attack-energy normalization.
+
+The following sensitivity results retain the earlier fixed transition setting $p=0.4605400093$ and threshold 22.107. They use 1,536 paired trials, 256 in each direction-onset condition. They describe the effect of waveform normalization and are kept separate from the current $p=0.45$ main benchmark. Initial-energy matching rescales the onset displacement across directions. Cumulative-energy matching rescales the entire 60-packet waveform across directions.
+
+\begin{table}[ht]
+\centering
+\caption{Paired amplitude sensitivity at the earlier fixed transition setting. Intervals resample physical trials within the six conditions.}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Scale & Energy matched & $0^\circ$ & $-45^\circ$ & $+45^\circ$\\
+\midrule
+0.5 & cumulative & 8.04\% & 100.00\% & 4.33\%\\
+0.5 & initial & 8.04\% & 5.79\% & 7.00\%\\
+1.0 & cumulative & 82.85\% & 100.00\% & 73.76\%\\
+1.0 & initial & 82.85\% & 81.38\% & 84.80\%\\
+2.0 & cumulative & 100.00\% & 100.00\% & 100.00\%\\
+2.0 & initial & 100.00\% & 100.00\% & 100.00\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Missing Reports and the Verified Gain Family}
+The complete-window implementation skips a score whenever its eight-packet window contains a missing report. It keeps the physical packet index for key selection and early-detection timing. Using the same earlier fixed setting as Section S2, 5\% and 10\% independent loss leave valid-window fractions 66.44\% and 43.23\%. Three-packet detection decreases from 85.54\% to 60.19\% and 42.27\%. Calibration and independent healthy validation use 8,192 trajectories each. Each loss setting uses 1,536 paired attack trials, with 256 per direction-onset condition. The validation FARs are 5.13\% and 5.63\%, with exact intervals $[4.66,5.63]\%$ and $[5.14,6.15]\%$. The latter condition exceeds the 5\% target on this sample.
+
+In the main network, all 3,200 matrices obtained from the 50 receivers and 64 six-link masks satisfy the common contraction test with $P=I_2$ and $\rho=0.097$. The unmonitored links stay retained. Proposition 3 bounds the response to admitted disturbance sequences with uniformly bounded second moments. Its input condition is separate from the probability of detecting an attack. These checks certify the implemented gain family.
+
+\section{Fixed-System Information and Higher-Dimensional Examples}
+The complete-window numerical check enumerates 8,748 no-repeat eight-packet words and seven candidate onsets for each system. It evaluates the matrix inequality $X^\top X\succeq N^\top\Omega^{-1}N$ and the identities based on $C_\ell W_L^\dagger$. The smallest eigenvalue of each information-minus-bound matrix is at least $-10^{-9}$ up to floating-point roundoff. Relative covariance-identity discrepancies remain below $10^{-7}$, including the large-scaling diagonal example.
+
+\begin{table}[ht]
+\centering
+\caption{Minimum fixed-link bounds and enumerated window information.}
+\small
+\begin{tabular}{lrrr}
+\toprule
+System & Scalar bound & Matrix bound & Window information\\
+\midrule
+$1\to0$ & 0.719 & 0.724 & 0.999\\
+$3\to2$ & 0.691 & 0.695 & 1.032\\
+$16\to15$ & 0.666 & 0.669 & 1.004\\
+$31\to17$ & 0.684 & 0.689 & 0.993\\
+$49\to14$ & 0.979 & 0.980 & 1.327\\
+$34\to17$ & 0.654 & 0.658 & 0.991\\
+Four-dimensional state, two outputs & 0.855 & 0.861 & 1.293\\
+$D=\operatorname{diag}(1,1.5)$ & 0.762 & 0.853 & 1.233\\
+$D=\operatorname{diag}(1,3)$ & 0.333 & 0.485 & 0.914\\
+$D=\operatorname{diag}(1,3+2\sqrt2)$ & 0.108 & 0.192 & 0.678\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The four-dimensional information certificate in Table S2 uses
+\[
+A_U=\begin{bmatrix}1.08&0.05\\0.01&1.05\end{bmatrix},\qquad
+A=\operatorname{diag}(A_U,A_U),\qquad Q=I_4,
+\]
+\[
+H=\begin{bmatrix}0&0&1.38612238&0\\0&0&0&1.09935784\end{bmatrix},
+\qquad R^{\mathrm{noise}}=0.25I_2.
+\]
+The displayed sensor gains are rounded from the stored model.
+
+A separate complementary-measurement example uses the same state dynamics and two-dimensional local measurements. Node 0 measures the first block through diagonal gains $(1.18727006,1.47535715)$, and node 1 measures the second block through $(1.36599697,1.29932924)$. Thus each local measurement has rank two and their stack has rank four. For prior covariance $I_4$, process covariance $I_4$, and measurement covariance $0.5I_2$, the one-step posterior trace decreases from 2.449 with local data to 0.888 with both measurements. This calculation establishes a complementary-information structure. It is separate from the four-dimensional detection experiment and the closed-loop main fusion experiment.
+
+A nonclosed finite-window example uses $A=\operatorname{diag}(1.08,1.02,0.90)$, $H=[\,1\ 0\ 1;\ 0\ 1\ 1\,]$, $Q=I_3$, and $R^{\mathrm{noise}}=0.5I_2$. Its relative output-closure residual is 0.064. The fully affected eight-packet designs have rank three for every no-repeat word and minimum information eigenvalue 0.200. Proposition 2 supplies this finite-system rank certificate. The analytic output-closed bound applies under the additional output-closure assumption.
+
+\end{document}

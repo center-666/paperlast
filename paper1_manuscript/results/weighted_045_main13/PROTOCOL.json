@@ -1,0 +1,51 @@
+{
+  "opposite_probability": 0.45,
+  "side_probability": 0.275,
+  "probability_floor": 0.05,
+  "probability_upper_bound": 0.45,
+  "physical_namespace": [
+    20261207,
+    904631,
+    1
+  ],
+  "calibration": 8192,
+  "validation": 8192,
+  "attacks": 6144,
+  "scenes": [
+    [
+      0.0,
+      50
+    ],
+    [
+      0.0,
+      65
+    ],
+    [
+      -45.0,
+      50
+    ],
+    [
+      -45.0,
+      65
+    ],
+    [
+      45.0,
+      50
+    ],
+    [
+      45.0,
+      65
+    ]
+  ],
+  "attack_amplitude": 0.5,
+  "duration": 60,
+  "scoring_horizon": [
+    5,
+    149
+  ],
+  "window_length": 8,
+  "detection_event": "For each attacked link, at least one strict threshold exceedance during the first r attack packets. Average links within each physical trial, then trials and equally sized scenes. Pre-onset alarms do not remove trials or latch the gate.",
+  "mse": "Squared state-vector norm averaged across receivers 0,2,14,15,17. Attack mean is the 60-packet temporal mean per trial; observed maximum is the largest such trial mean. k52 uses onset-50 scenes only.",
+  "script_sha256": "9decda6d92e56e984358002c59206c9c57eea2e07fa748c8d36c8b5ff789cb04",
+  "threshold": 22.126180714571447
+}

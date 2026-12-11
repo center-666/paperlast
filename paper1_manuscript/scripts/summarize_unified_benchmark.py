@@ -81,14 +81,11 @@ def detection_figure(rates, powers):
     ranking.title.set_y(1.09)
     ranking.tick_params(axis="y", length=0, pad=3, labelsize=7.0)
     ranking.grid(False)
-    ranking.axvline(100/3, color="#858585", lw=.52, ls="--", zorder=1)
-    ranking.text(100/3, .985, "−45° floor (33.33%)", transform=ranking.get_xaxis_transform(),
-                 ha="center", va="bottom", fontsize=5.8, bbox=dict(facecolor="white", edgecolor="none",pad=.15))
     names = list(ORDER)
     legend_handles = [handles[n] for n in names]
     labels = [METHOD_LABELS[n] for n in names]
     legend_handles.append(Line2D([], [], ls="none", marker="D", ms=3.6, mfc="white", mec="#243746"))
-    labels.append("True-onset bound (Prop. 3)")
+    labels.append("True-onset bound (Cor. 1)")
     fig.legend(legend_handles, labels, loc="upper center", ncol=5, fontsize=6.6,
                bbox_to_anchor=(.5,.997), handlelength=1.7, columnspacing=.9, handletextpad=.38)
     fig.savefig(ROOT/"figures/unified_detection.pdf", metadata={"CreationDate":None,"ModDate":None})
@@ -99,7 +96,7 @@ def fusion_figure(curves, fusion_rows, trial_mse, saturation_mse, zhou_mse):
     fig = plt.figure(figsize=(7.2,3.15))
     onset = fig.add_axes([.082,.165,.369,.575])
     ranking = fig.add_axes([.682,.165,.285,.575])
-    names = (*ORDER, "Zhou", "Saturation", "Nominal")
+    names = tuple(dict.fromkeys((*ORDER, "Zhou", "Saturation", "Nominal")))
     ticks = np.arange(48,57)
     handles = {}
     for offset, name in enumerate(reversed(names)):

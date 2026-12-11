@@ -12,11 +12,11 @@ ORDER = ("Weighted", "Uniform", "Periodic", "Haar", "Fibonacci", "Diagonal", "II
 METHOD_LABELS = {
     "Weighted": "Weighted no-repeat (ours)", "Uniform": "Uniform no-repeat (ours)",
     "Periodic": "Deterministic four-state cycle", "Haar": "Haar rotation",
-    "Fibonacci": "Fibonacci permutation [27]", "Diagonal": "Diagonal signs",
+    "Fibonacci": "Fibonacci permutation [24]", "Diagonal": "Diagonal signs",
     "IID": "IID axial", "Passive": "Passive parity [11]–[13]",
     "Unprotected": "Unprotected", "Nominal": "Attack-free nominal",
     "Saturation": "Innovation saturation",
-    "Zhou": "Zhou multiplicative (adapt.)",
+    "Zhou": "Zhou multiplicative (adapt.) [18]",
 }
 LINE_MARKER = {
     "Weighted": ("-", "o"), "Uniform": ("--", "s"), "Periodic": ("-.", "^"),

@@ -1,17 +1,17 @@
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-Method & $k=52$ & Attack mean & Attack max & Recovery \\
+Method & $k=52$ & Attack mean & Observed max & Recovery \\
 \midrule
 Unprotected & 1.01 & 364.5 & 370.7 & 0.1909 \\
-Passive parity~\cite{chow1984parity}--\cite{ding2013diagnosis} & 0.1344 & 364.3 & 370.3 & 0.2545 \\
+Passive parity~\cite{chow1984parity,ding2013diagnosis} & 0.1344 & 364.3 & 370.3 & 0.2545 \\
 Haar rotation & 0.0759 & 0.0572 & 0.0753 & 0.0504 \\
 Diagonal signs & 0.0776 & 0.0698 & 15.86 & 0.0505 \\
 Deterministic four-state cycle & 0.0707 & 0.0573 & 0.0754 & 0.0504 \\
 Fibonacci permutation~\cite{baldoni2021fibonacci} & 0.0784 & 0.0577 & 0.5577 & 0.0504 \\
 IID axial & 0.0755 & 0.0622 & 4.31 & 0.0504 \\
 Uniform no-repeat & 0.0662 & 0.0567 & 0.0748 & 0.0504 \\
-Weighted no-repeat & \textbf{0.0639} & \textbf{0.0566} & \textbf{0.0730} & 0.0504 \\
+Weighted no-repeat & 0.0641 & 0.0566 & 0.0733 & 0.0504 \\
 Innovation saturation & 0.2273 & 0.3457 & 0.4661 & 0.0492 \\
-Zhou multiplicative (adapt.)~\cite{zhou2023watermarking} & 0.0730 & 0.0576 & 0.0872 & 0.0504 \\
+Zhou multiplicative~\cite{zhou2023watermarking} (adapt.) & 0.0730 & 0.0576 & 0.0872 & 0.0504 \\
 \bottomrule
 \end{tabular}

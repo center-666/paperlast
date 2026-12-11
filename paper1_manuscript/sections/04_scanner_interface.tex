@@ -36,27 +36,21 @@ c\in\mathcal C_k(\omega_k),\quad X_cv\ne0.
 \end{aligned}
 \label{eq:hypothesis_test}
 \end{equation}
-The unknown onset and displacement are fitted jointly~\cite{willsky1976glr,basseville1993detection,kay1998detection}. For a fixed $c$, the log-likelihood ratio is
-\[
-\log\frac{p(Z_k\mid c,v,\mathcal H_1)}{p(Z_k\mid\mathcal H_0)}
-=\tfrac12\bigl(\|Z_k\|^2-\|Z_k-X_cv\|^2\bigr).
-\]
-The maximum-likelihood fit is $\widehat v_c=X_c^\dagger Z_k$, up to a null-space component. Define
+The unknown onset and displacement are fitted jointly by least squares~\cite{willsky1976glr,basseville1993detection,kay1998detection}. For $X_c=W_LF_c$, set
 \begin{equation}
-P_c=X_cX_c^\dagger,\qquad
-r_c=\operatorname{rank}(X_c).
+P_c=X_cX_c^\dagger,\qquad r_c=\operatorname{rank}(X_c).
 \label{eq:candidate_projection}
 \end{equation}
-Since $P_c$ is an orthogonal projector,
-\[
-2\log\Lambda_c(Z_k)
-=\|Z_k\|^2-\|(I-P_c)Z_k\|^2=\|P_cZ_k\|^2.
-\]
-Maximization over the candidate onsets gives the causal GLRT statistic
+The causal GLRT measures the largest reduction in residual energy obtainable with one onset template,
 \begin{equation}
-S_k=\max_{c\in\mathcal C_k(\omega_k)}\|P_cZ_k\|^2 .
+\begin{aligned}
+S_k&=\max_{c\in\mathcal C_k}
+\left\{\|Z_k\|^2-\min_v\|Z_k-X_cv\|^2\right\}\\
+&=\max_{c\in\mathcal C_k}\|P_cZ_k\|^2.
+\end{aligned}
 \label{eq:scanner_score}
 \end{equation}
+The fit is $\widehat v_c=X_c^\dagger Z_k$. Whitening accounts for the variances and correlations of the finite-window residual before this least-squares comparison.
 For a candidate with $r_c>0$, its nominal statistic has distribution $\chi^2_{r_c}$. The scan scores share candidate subspaces, overlapping packets, and physical process noise across links. We therefore calibrate a constant threshold from complete attack-free trajectories. For calibration trajectory $b$, form
 \[
 U_b=\max_{e\in\mathcal E_{\mathrm{mon}},\ k\in\mathcal K}S_{e,k}^{(b)},
@@ -71,7 +65,6 @@ At a valid scoring step, the link alarm is $S_{e,k}>\tau$, and the gate is $\var
 \caption{Orthogonal encoding, causal GLRT, and gated estimation}
 \label{alg:online}
 \small
-\algrenewtext{For}[1]{\algorithmicfor\ #1}
 \begin{algorithmic}[1]
 \Require Plant and noise model, shared seed, $P$, $L$, $k_{\min}$, $\tau$, gain tables, and initial estimates
 \Ensure Link alarms and state estimates $\hat x_{i,k}$
@@ -102,7 +95,7 @@ An innovation test compares the present measurement with a state predictor. A Ku
 \subsection{Finite-Window Information and Detection Bounds}
 \begin{theorem}[Whitened information for a fixed onset]
 \label{thm:whitened_information}
-Fix a complete $L$-packet window, $L\ge2$, at a link satisfying $H_jA=D_jH_j$ and $D_j\in\mathcal D_\alpha$. Let $W_L$ be its full parity whitener. For onset $0\le\ell\le L-2$, let $F_{\ell,\omega}$ have zero blocks before $\ell$ and blocks $M_{j,t_0+r}D_j^{\,r-\ell}$ for $r\ge\ell$. Set $X_{\ell,\omega}=W_LF_{\ell,\omega}$. Let $C_\ell$ select blocks $\ell,\ell+1$ with coefficients $[-D_j,I]$. Under the fixed noise covariances in Assumption~\ref{ass:system}, define
+Fix a complete $L$-packet window, $L\ge2$, at a link satisfying $H_jA=D_jH_j$ and $D_j\in\mathcal D_\alpha$. Let $W_L$ be its full parity whitener. For onset $0\le\ell\le L-2$, let $F_{\ell,\omega}$ have zero blocks before $\ell$ and blocks $M_{j,t_0+r}D_j^{\,r-\ell}$ for $r\ge\ell$. Set $X_{\ell,\omega}=W_LF_{\ell,\omega}$. Under the fixed noise covariances in Assumption~\ref{ass:system}, define
 \begin{equation}
 \Omega_j=H_jQH_j^\top+R_j^{\mathrm{noise}}+D_jR_j^{\mathrm{noise}}D_j^\top\succ0.
 \label{eq:two_step_noise_covariance}
@@ -111,16 +104,15 @@ For the realized transition $a\to b$ at the onset, set $N_{ab}(D_j)=R_bD_j-D_jR_
 \begin{equation}
 \begin{aligned}
 X_{\ell,\omega}^\top X_{\ell,\omega}
-&\succeq N_{ab}(D_j)^\top\Omega_j^{-1}N_{ab}(D_j),\\
-\lambda_{\min}(X_{\ell,\omega}^\top X_{\ell,\omega})
-&\ge\frac{2\alpha^2}{\lambda_{\max}(\Omega_j)}>0.
+&\succeq N_{ab}(D_j)^\top\Omega_j^{-1}N_{ab}(D_j)\\
+&\succeq\frac{2\alpha^2}{\lambda_{\max}(\Omega_j)}I_{m_j}\succ0.
 \end{aligned}
 \label{eq:whitened_information_bound}
 \end{equation}
 The matrix bound is specific to the fixed link dynamics and noise covariance. The scalar bound follows from the class-wide residual margin in Theorem~\ref{thm:minimax_margin}.
 \end{theorem}
 \begin{proof}
-Output closure gives $C_\ell O_L=0$. Since $\ker W_L=\operatorname{im}O_L$, the rows of $C_\ell$ lie in the row space of $W_L$, so $C_\ell=C_\ell W_L^\dagger W_L$. Because $W_L\Sigma_LW_L^\top=I$,
+Let $C_\ell$ select adjacent blocks $\ell,\ell+1$ with coefficients $[-D_j,I]$. Output closure gives $C_\ell O_L=0$. Since $\ker W_L=\operatorname{im}O_L$, the rows of $C_\ell$ lie in the row space of $W_L$, so $C_\ell=C_\ell W_L^\dagger W_L$. Because $W_L\Sigma_LW_L^\top=I$,
 \[
 C_\ell W_L^\dagger(C_\ell W_L^\dagger)^\top=C_\ell\Sigma_LC_\ell^\top=\Omega_j.
 \]
@@ -131,7 +123,7 @@ N_{ab}(D_j)=C_\ell F_{\ell,\omega}
 \]
 Since $C_\ell W_L^\dagger(C_\ell W_L^\dagger)^\top=\Omega_j\succ0$, the matrix $(C_\ell W_L^\dagger)^\top\Omega_j^{-1}(C_\ell W_L^\dagger)$ is an orthogonal projector and is bounded above by the identity. From $N_{ab}(D_j)=(C_\ell W_L^\dagger)X_{\ell,\omega}$ this gives the matrix inequality in~\eqref{eq:whitened_information_bound}. Theorem~\ref{thm:minimax_margin} then yields $\lambda_{\min}(N_{ab}^\top\Omega_j^{-1}N_{ab})\ge2\alpha^2/\lambda_{\max}(\Omega_j)$, proving the scalar bound.
 \end{proof}
-\begin{proposition}[Detection Probability Lower Bounds]
+\begin{corollary}[Detection probability]
 \label{prop:detection_probability}
 Condition on the realized keys, a fixed perturbation parameter $\theta$ chosen independently of the keys and noise, and the calibrated threshold. Under the nominal Gaussian model with exact whitening, write $Z_k=\mu_k+\xi_k$, where $\mu_k=W_LF_{\mathrm{true}}\theta$, $F_{\mathrm{true}}$ is the actual decoded perturbation map, and $\xi_k\sim\mathcal N(0,I)$. For $r_c>0$, set $\lambda_c=\|P_c\mu_k\|^2$. Then
 \begin{equation}
@@ -147,21 +139,19 @@ For complete windows ending at $k_1,\ldots,k_s$ with common threshold $\tau$ and
 \label{eq:multi_step_bound}
 \end{equation}
 Here $c$ ranges over the candidates at each window, and a maximum over an empty set on the right is assigned zero.
-\end{proposition}
+For the true onset in Theorem~\ref{thm:whitened_information}, with output displacement $v$, the template has rank $m_j$ and
+\[
+\lambda_\ell=\|X_{\ell,\omega}v\|^2
+\ge\frac{2\alpha^2}{\lambda_{\max}(\Omega_j)}\|v\|^2.
+\]
+Substituting this bound into the true-template tail probability gives a sufficient detection probability for the scan. An attack already active at window start uses its current output displacement as $v$.
+\end{corollary}
 
 \begin{proof}
 In an orthonormal basis for $\operatorname{im}(X_c)$, the projected residual has $r_c$ independent unit-variance Gaussian coordinates with squared mean norm $\lambda_c$. Its squared norm has the stated noncentral chi-square law~\cite{kay1998detection}. A candidate exceedance implies a scan exceedance in its window, which in turn implies an exceedance over the collection of windows. Taking the largest candidate probability gives both bounds without an independence assumption across windows.
 \end{proof}
 
-\begin{remark}[Linking two-step margin to detection probability]
-\label{rem:power_bridge}
-For the true onset $\ell$ in Theorem~\ref{thm:whitened_information}, the noise-free mean belongs to $\operatorname{im}X_{\ell,\omega}$. Its projection is therefore unchanged. Theorem~\ref{thm:minimax_margin} and the whitening bound give
-\[
-\lambda_\ell=\|X_{\ell,\omega}v\|^2
-\ \ge\ \frac{2\alpha^2}{\lambda_{\max}(\Omega_j)}\|v\|^2 .
-\]
-The true template has rank $m_j$. At fixed threshold its noncentral chi-square crossing probability increases with $\lambda_\ell$. Substitution of the right-hand side in Proposition~\ref{prop:detection_probability} gives a lower bound on the scan power in this window and on cumulative detection over any collection containing it. For a target probability $\pi$, let $\lambda_\pi$ be the smallest noncentrality with $\Pr(\chi'^2_{m_j}(\lambda_\pi)>\tau)\ge\pi$. Then $\|v\|\ge\sqrt{\lambda_\pi\lambda_{\max}(\Omega_j)/(2\alpha^2)}$ suffices for the matched template with at least two affected suffix packets. An attack already active at window start uses its current output displacement as $v$.
-\end{remark}
+
 
 \begin{proposition}[Error under data-dependent link gating]
 \label{prop:gate_uniform}

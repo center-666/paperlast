@@ -1,4 +1,4 @@
-\section{Two-Layer Orthogonal Switching Design}
+\section{Orthogonal Switching Watermark Design}
 \label{sec:scheduling}
 
 \subsection{Worst-Case Optimal Orthogonal Switching Set}
@@ -12,7 +12,7 @@ On each monitored link, $H_j$ has full row rank, its output dimension is even, a
 \end{equation}
 where $m$ is the output dimension of the link under consideration.
 \end{assumption}
-Fix such a link and suppress its index. A no-repeat $M$-state Markov chain has at most $M-1$ successors per row, giving $h=\sum_a\mu_a H(P_{a,\cdot})\leq\log_2(M-1)$ for stationary distribution $\mu$. Thus a prescribed $h_{\min}\in(1,\log_2 3]$ requires at least four states, with uniform four-state switching feasible. Let $J$ be skew-symmetric and orthogonal, so $J^2=-I_m$, and set $\mathcal R=\{I_m,J,-I_m,-J\}$. Each switching matrix preserves measurement energy.
+Fix a monitored link and suppress its index. We require three available successor keys at every state and exclude consecutive repetitions. Four states are therefore the minimum for this branching rule. This choice permits randomized switching while excluding deterministic two-state alternation. Let $J$ be skew-symmetric and orthogonal, so $J^2=-I_m$, and set $\mathcal R=\{I_m,J,-I_m,-J\}$. For planar outputs these transformations require only coordinate exchange and sign changes. The same set is used on every monitored link, with all twelve directed non-self transitions available.
 
 Output closure gives $y_{t+1}=Dy_t+\zeta_{t+1}$, where $\zeta_{t+1}=Hw_t+\epsilon_{t+1}-D\epsilon_t$. During two consecutive affected steps, Definition~\ref{def:model_consistent} gives $a_{t+1}=Da_t$. Substituting $\widetilde y_t=y_t+M_ta_t$ into the one-step parity residual yields
 \begin{equation}
@@ -77,22 +77,20 @@ For part~(b), consider $D_t=\alpha\operatorname{diag}(1,t)$ for $t\ge1$. With $\
 \frac{\det N_{ab}(D_t)}{\alpha^2}
 =4t\sin^2\Delta-(t-1)^2\sin\theta_a\sin\theta_b .
 \]
-For two distinct angles whose sines have the same nonzero sign the determinant is positive at $t=1$ and eventually negative. Hence one allowed transition is singular for some $t>1$. Positive margin on all twelve transitions therefore requires both $I_2$ and $-I_2$, with one angle in each open semicircle. At $D=\alpha I_2$ the margin of a pair equals $2\alpha|\sin\Delta|$. The shortest of four circular gaps is at most $\pi/2$, giving the upper bound $\sqrt2\alpha$. Equality forces all four gaps to be $\pi/2$. This exclusion uses the absence of an upper bound on anisotropy. With $I_2$ present the equally spaced set is precisely the axial set, which attains the bound by part~(a).
+For two distinct angles whose sines have the same nonzero sign the determinant is positive at $t=1$ and eventually negative. Hence one allowed transition is singular for some $t>1$. Positive margin on all twelve transitions therefore requires both $I_2$ and $-I_2$, with one angle in each open semicircle. At $D=\alpha I_2$ the margin of a pair equals $2\alpha|\sin\Delta|$. The shortest of four circular gaps is at most $\pi/2$, giving the upper bound $\sqrt2\alpha$. Equality forces all four gaps to be $\pi/2$. This exclusion uses the absence of an upper bound on spectral spread. With $I_2$ present the equally spaced set is precisely the axial set, which attains the bound by part~(a).
 \end{proof}
 
 \begin{remark}
-Independent switching has zero class-wide worst-case margin. Alternating between $I_m$ and $-I_m$ gives margin $2\alpha$ and conditional entropy zero. Theorem~\ref{thm:minimax_margin}(b) restricts the comparison to four proper planar rotations with all twelve edges over the unbounded class~\eqref{eq:D_alpha}. For $D=\operatorname{diag}(1,t)$, an overall rotation by $\phi$ gives
+Independent switching has zero class-wide worst-case margin. Alternating between $I_m$ and $-I_m$ gives margin $2\alpha$ and a deterministic successor at each state. Theorem~\ref{thm:minimax_margin}(b) restricts the comparison to four proper planar rotations with all twelve edges over the unbounded class~\eqref{eq:D_alpha}. For $D=\operatorname{diag}(1,t)$, an overall rotation by $\phi$ gives
 \[
 \det\!\left(R_{\phi+\pi/2}D-DR_\phi\right)=2t-\frac{1}{2}\sin(2\phi)(t-1)^2.
 \]
 \end{remark}
 
 \begin{remark}[Geometry versus whitened information]
-Theorem~\ref{thm:minimax_margin} removes a structural two-packet blind spot in the unwhitened residual map. It does not impose a uniform positive lower bound on whitened information over an anisotropy-unbounded class. For $D=\operatorname{diag}(1,t)$, $H=I_2$, $Q=I_2$, and $R^{\mathrm{noise}}=0.5I_2$, the axial two-packet residual margin remains $\sqrt2$, while its worst two-packet whitened information tends to zero as $t\to\infty$. Thus the geometric guarantee, the fixed-system information bound in Theorem~\ref{thm:whitened_information}, and finite-window statistical power are distinct statements.
+Theorem~\ref{thm:minimax_margin} removes a structural two-packet blind spot in the unwhitened residual map. Over the class with unbounded channel scaling imbalance, its worst whitened information can approach zero. For $D=\operatorname{diag}(1,t)$, $H=I_2$, $Q=I_2$, and $R^{\mathrm{noise}}=0.5I_2$, the axial two-packet residual margin remains $\sqrt2$, while its worst two-packet whitened information tends to zero as $t\to\infty$. Theorem~\ref{thm:whitened_information} quantifies the information guarantee for fixed dynamics and noise covariances.
 \end{remark}
 
-
-The state count, encoding orientation and transition probabilities enter in that order. A requirement $h_{\min}>1$ establishes the count. For uniform stationary key marginals without self-transitions, deleting any directed transition leaves at most two successors at one state and at most three at each other state. Hence the one-step conditional entropy is at most $(\log_2 2+3\log_2 3)/4\approx1.439$ bits per step. The design in Section~\ref{sec:experiments} requires $1.535$ bits per step and hence all twelve transitions under these marginals.
 
 \begin{figure*}[!t]
 \centering
@@ -102,22 +100,13 @@ The state count, encoding orientation and transition probabilities enter in that
 \end{figure*}
 
 \subsection{Markov Transition Weighting}
-Assign probability $p$ to the opposite successor and $p_s=(1-p)/2$ to each side successor. The symmetric no-repeat chain has one-step conditional entropy
+Assign probability $p$ to the opposite successor and $p_s=(1-p)/2$ to each side successor. We impose the direct constraints
 \begin{equation}
-h(p)=-p\log_2p-(1-p)\log_2\!\left(\frac{1-p}{2}\right).
-\label{eq:conditional_entropy}
-\end{equation}
-The designer specifies a randomness-loss budget $\Delta h_{\max}$ relative to uniform three-successor switching. The constraints are
-\begin{equation}
-\begin{aligned}
-h(p)&\geq\log_2 3-\Delta h_{\max},\\
-p&\geq\epsilon,\qquad p_s=\frac{1-p}{2}\geq\epsilon.
-\end{aligned}
+\epsilon\le p\le p_{\max},\qquad
+\epsilon\le p_s=\frac{1-p}{2}\le p_{\max},
 \label{eq:probability_bounds}
 \end{equation}
-The positive floor $\epsilon$ retains all twelve non-self transitions. On the branch $p\geq1/3$, $h(p)$ strictly decreases, so the budget equation defines a unique upper endpoint $p_{\max}$. The budget controls conditional randomness, while the probability floor preserves the transition support. Section~\ref{sec:experiments} gives the selected budget and probabilities.
-
-The conditional entropy in~\eqref{eq:conditional_entropy} is a property of the scheduler's transition law. Posterior key uncertainty given observed packets requires a separate information model. The detection probability analysis instead assumes that attack timing and parameters are fixed independently of the realized keys and physical noise, as stated in Assumption~\ref{ass:adversary}.
+where $\epsilon>0$ preserves all twelve transitions and $p_{\max}<1$ bounds each one-step selection probability given the current key. We search the branch $p\ge1/3$, which assigns at least as much probability to the opposite successor as to either side successor. Both side probabilities then remain at most $1/3$. These are scheduling restrictions. Assumption~\ref{ass:adversary} separately specifies the attacker's access to the keys and physical data.
 
 For offline design, enumerate the 36 admissible three-state sequences. For sender $j$, let $U_j=\operatorname{col}(I,D_j,D_j^2)$ and $E_j=U_j^\top U_j$. The candidate covers the final three packets of the window, with the offset at onset as its parameter. For keys $(a,b,c)$ on that suffix, let $X_{j,abc}$ be the whitened design from Section~\ref{sec:scanner}. Its information in unit-energy coordinates is
 \[
@@ -132,4 +121,4 @@ P_{ab}(p)P_{bc}(p)K_{j,abc},\\
 \end{aligned}
 \label{eq:receiver_aware_objective}
 \end{equation}
-We select $p$ offline by maximizing $\Phi(p)$ subject to \eqref{eq:probability_bounds}. The objective is the smallest eigenvalue of the expected whitened information for the weakest sender. Each $\mathcal M_j(p)$ is a quadratic matrix function. When its derivative is positive semidefinite throughout the feasible interval at every sender, the criterion selects the feasible upper endpoint. All three information models tested below satisfy this condition. For these models, the design reduces to endpoint weighting. Its role is to enhance early detection while retaining Theorem~\ref{thm:minimax_margin}'s margin. Independent simulations evaluate the selected policy with the full causal scanner and separately calibrated thresholds.
+We select $p$ offline by maximizing $\Phi(p)$ subject to \eqref{eq:probability_bounds}. The objective is the smallest eigenvalue of the expected whitened information for the weakest sender. Each $\mathcal M_j(p)$ is a quadratic matrix function. When its derivative is positive semidefinite throughout the feasible interval at every sender, the criterion selects the feasible upper endpoint. The information model in Section~\ref{sec:experiments} satisfies this condition. For these models, the design reduces to endpoint weighting. Its role is to enhance early detection while retaining Theorem~\ref{thm:minimax_margin}'s margin. Independent simulations evaluate the selected policy with the full causal scanner and separately calibrated thresholds.

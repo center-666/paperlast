@@ -81,7 +81,7 @@ def main() -> None:
     axes[1].set_title("(b) Equal-energy, eight-packet information")
     axes[1].set_ylabel(r"$\min\,\lambda_{\min}(E_8^{-1/2}X^\top XE_8^{-1/2})$")
     for axis in axes:
-        axis.set_xlabel(r"Anisotropy $t$ in $D=\mathrm{diag}(1,t)$")
+        axis.set_xlabel(r"Channel scaling ratio $t$ in $D=\mathrm{diag}(1,t)$")
         axis.set_xticks([1.0, 1.5, 3.0, 5.0, 3 + 2 * np.sqrt(2)])
         axis.set_xticklabels(["1", "1.5", "3", "5", "5.83"])
         axis.grid(axis="y", color="#E5E7EB", linewidth=0.6)
@@ -95,9 +95,9 @@ def main() -> None:
         loc="upper center",
         ncol=2,
         frameon=False,
-        bbox_to_anchor=(0.5, 1.02),
+        bbox_to_anchor=(0.5, 0.995),
     )
-    figure.tight_layout(rect=(0, 0, 1, 0.90), w_pad=1.2)
+    figure.tight_layout(rect=(0, 0, 1, 0.86), w_pad=1.2)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(OUTPUT, bbox_inches="tight")
     figure.savefig(OUTPUT.with_suffix(".png"), dpi=300, bbox_inches="tight")

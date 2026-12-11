@@ -1,0 +1,40 @@
+{
+  "trials": 6144,
+  "calibration": 8192,
+  "validation": 8192,
+  "threshold": 22.23032213598895,
+  "far": 0.048583984375,
+  "far_interval": [
+    0.04402854913987973,
+    0.053463849478521
+  ],
+  "event": "Link-specific cumulative alarm; links averaged within physical trial; pre-onset alarms do not censor trials.",
+  "two_state_rate": [
+    0.3398708767361111,
+    0.6959092881944442,
+    0.9504665798611125
+  ],
+  "weighted_rate": [
+    0.34033203125,
+    0.5701768663194442,
+    0.8597547743055566
+  ],
+  "two_minus_weighted": 0.09071180555555557,
+  "paired_interval": [
+    0.08675130208333333,
+    0.09464518229166666
+  ],
+  "two_state_early_mse": 0.07497158228119331,
+  "weighted_early_mse": 0.07962157876949871,
+  "mse_difference": -0.0046499964883054004,
+  "mse_interval": [
+    -0.005221059217397904,
+    -0.004088231441815537
+  ],
+  "mse_definition": "Mean of squared vector errors across five receivers and three physical steps onset,onset+1,onset+2, all 6144 attack trials. No per-state or attack-energy normalization.",
+  "transition_successors": {
+    "two_state": 1,
+    "four_state": 3
+  },
+  "probability_weighted": 0.45
+}
