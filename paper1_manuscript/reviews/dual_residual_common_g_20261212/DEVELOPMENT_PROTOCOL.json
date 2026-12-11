@@ -1,0 +1,23 @@
+{
+  "parent": "46b15c6",
+  "model": "main_2_3_13 original unstable common-G, six monitored edges, five affected receivers",
+  "arms": ["weighted_time","weighted_dual","passive_history","two_state_dual"],
+  "keys": "Original p=0.45 weighted four-state and original sender-specific two-state start phases. Identity for passive.",
+  "fixture": "Original main13 half-amplitude waveform, three directions times two onsets, 60 ticks, 128 original path IDs per scene",
+  "namespace": [20261207,904631,1],
+  "calibration": 8192,
+  "health": 2048,
+  "attack_per_scene": 128,
+  "threshold": "strict exceedance. One-based ceil((n+1)*0.95) over path maxima over all six edges and k=5..149. Original time arm uses frozen 22.126180714571447 and must reproduce it.",
+  "normalization": "space chi2.ppf(.99, actual common dimension), time chi2.ppf(.99,2). Max joint score with one path threshold.",
+  "space": "trusted same-tick observation, independent sensor noises. Rectangular zero dimension disables spatial channel.",
+  "passive": "local and remote actual eight-slot history, full shared-process covariance, unknown suffix parameter, shared nuisance initial state, earliest candidate transmitted tick 1. Local sensor tick 0 available in the synthetic measurement record and included only for startup. Frozen temporal startup skips untransmitted remote tick 0.",
+  "hard_gate": "instantaneous rejection at k before the original aggregate update at k. No history pruning, latching, repair or scalar recovery.",
+  "primary": "mean squared vector norm over five receiver nodes at onset..onset+2",
+  "key_secondary": ["attack mean onset..onset+59","recovery mean onset+60..149"],
+  "secondary": ["paired trial means, p95, p99 and maximum","first and first-three per-link cumulative detection","whole-path FAR and healthy MSE k20:149","stop leading consecutive rejections, total first eight and entire recovery","added/removed masks and changed updates"],
+  "bootstrap_seed": 202612126294,
+  "bootstrap_replicates": 10000,
+  "intervals": "unadjusted percentile 95%, 10000 bootstrap draws resampling entire physical paths within each scene; health FAR exact binomial intervals",
+  "decision": "Develop if early MSE difference is discernibly negative and later mean costs do not show clear harm. Stop on clear attack/recovery mean harm. Report tails even if inconclusive. Otherwise auxiliary detection only. Confirmation requires new protocol before generating data."
+}

@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "frozen_fingerprints": 80,
+  "previous_review_fingerprints": 197,
+  "source_snapshots": 25,
+  "confirmation_frozen_sources": "verified",
+  "stages": {
+    "development": {
+      "attack_paths": 768,
+      "healthy_paths": 2048,
+      "maxima_thresholds": "verified",
+      "paired_mean": "verified"
+    },
+    "confirmation": {
+      "attack_paths": 6144,
+      "healthy_paths": 8192,
+      "maxima_thresholds": "verified",
+      "paired_mean": "verified"
+    }
+  },
+  "witness_all50_max_state_error": 2.3283064365386963e-10
+}

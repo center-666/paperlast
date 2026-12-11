@@ -1,0 +1,40 @@
+{
+  "stage": "development",
+  "decision": "ADVANCE_TO_CONFIRMATION",
+  "primary": {
+    "arm": "weighted_dual",
+    "reference": "weighted_time",
+    "metric": "early_mse",
+    "paths": 768,
+    "difference": -0.004016061734959452,
+    "low95": -0.004790432805043742,
+    "high95": -0.0032646497746534747,
+    "worsened": 138,
+    "improved": 290,
+    "bootstrap": 10000
+  },
+  "attack": {
+    "arm": "weighted_dual",
+    "reference": "weighted_time",
+    "metric": "attack_mse",
+    "paths": 768,
+    "difference": -0.00020196333460963936,
+    "low95": -0.00024098940755062117,
+    "high95": -0.00016365703036057665,
+    "worsened": 141,
+    "improved": 290,
+    "bootstrap": 10000
+  },
+  "recovery": {
+    "arm": "weighted_dual",
+    "reference": "weighted_time",
+    "metric": "recovery_mse",
+    "paths": 768,
+    "difference": 5.6139030837836956e-08,
+    "low95": -9.407410590979673e-07,
+    "high95": 1.109149175536838e-06,
+    "worsened": 2,
+    "improved": 1,
+    "bootstrap": 10000
+  }
+}

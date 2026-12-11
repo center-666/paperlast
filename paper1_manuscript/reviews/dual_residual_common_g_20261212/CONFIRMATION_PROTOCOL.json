@@ -1,0 +1,51 @@
+{
+  "parent": "46b15c6",
+  "model": "main_2_3_13 original unstable common-G, six monitored edges, five affected receivers",
+  "arms": [
+    "weighted_time",
+    "weighted_dual",
+    "passive_history",
+    "two_state_dual"
+  ],
+  "keys": "Original p=0.45 weighted four-state and original sender-specific two-state start phases. Identity for passive.",
+  "fixture": "Original main13 half-amplitude waveform, three directions times two onsets, 60 ticks, 128 original path IDs per scene",
+  "namespace": [
+    20261212,
+    769341,
+    2
+  ],
+  "calibration": 8192,
+  "health": 8192,
+  "attack_per_scene": 1024,
+  "threshold": "Same fixed strict quantile rule, recalibrated for each arm over six monitored links and k=5..149 on new healthy paths. No previous thresholds reused.",
+  "normalization": "space chi2.ppf(.99, actual common dimension), time chi2.ppf(.99,2). Max joint score with one path threshold.",
+  "space": "trusted same-tick observation, independent sensor noises. Rectangular zero dimension disables spatial channel.",
+  "passive": "local and remote actual eight-slot history, full shared-process covariance, unknown suffix parameter, shared nuisance initial state, earliest candidate transmitted tick 1. Local sensor tick 0 available in the synthetic measurement record and included only for startup. Frozen temporal startup skips untransmitted remote tick 0.",
+  "hard_gate": "instantaneous rejection at k before the original aggregate update at k. No history pruning, latching, repair or scalar recovery.",
+  "primary": "mean squared vector norm over five receiver nodes at onset..onset+2",
+  "key_secondary": [
+    "attack mean onset..onset+59",
+    "recovery mean onset+60..149"
+  ],
+  "secondary": [
+    "paired trial means, p95, p99 and maximum",
+    "first and first-three per-link cumulative detection",
+    "whole-path FAR and healthy MSE k20:149",
+    "stop leading consecutive rejections, total first eight and entire recovery",
+    "added/removed masks and changed updates"
+  ],
+  "bootstrap_seed": 202612126295,
+  "bootstrap_replicates": 10000,
+  "intervals": "unadjusted percentile 95%, 10000 bootstrap draws resampling entire physical paths within each scene; health FAR exact binomial intervals",
+  "decision": "Develop if early MSE difference is discernibly negative and later mean costs do not show clear harm. Stop on clear attack/recovery mean harm. Report tails even if inconclusive. Otherwise auxiliary detection only. Confirmation requires new protocol before generating data.",
+  "stage": "independent confirmation after successful development",
+  "development_decision_sha256": "5c459eeda13ffef15f300b2d6e5997fdcdb06acb31a7e39be03991ab5931913b",
+  "seed_formula": "namespace + [scene, role, batch, stream]; roles calibration=0,health=1,attack=2; stream 0 physical process and sensors, stream 1 key uniforms. Batch size 32.",
+  "frozen_sources": {
+    "detectors.py": "de54beaf2b8a5dfaebaf36bb1f48e1ea144025b363976115eae99bc8953b4484",
+    "experiment_platform.py": "abcaca15ea67e8ea765b38446bdf10c66e40db424ce2a27893c00fe329bcb7f0",
+    "run.py": "54706b12c32f82b4ec793d29eb839e66f03d1d174316b3c47129ad70c5f2c8a2"
+  },
+  "witness_selection": "For early, attack and recovery means choose the largest positive and largest negative candidate-minus-baseline trial differences, preserving scene/path IDs. Descriptive display only.",
+  "confirmation_rule": "Report all four arms and all six scenes. Retain receiver extension if early MSE improvement is discernible with no clearly adverse attack/recovery mean; separately report competitive passive and two-state results, high-quantile and worst cases. Do not tune after confirmation."
+}

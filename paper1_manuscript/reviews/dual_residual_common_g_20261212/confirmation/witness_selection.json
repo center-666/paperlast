@@ -1,0 +1,44 @@
+[
+  {
+    "metric": "early_mse",
+    "selection": "largest_harm",
+    "scene": 5,
+    "path": 409,
+    "difference": 0.04496942996892457
+  },
+  {
+    "metric": "early_mse",
+    "selection": "largest_benefit",
+    "scene": 1,
+    "path": 777,
+    "difference": -0.08030233164189372
+  },
+  {
+    "metric": "attack_mse",
+    "selection": "largest_harm",
+    "scene": 5,
+    "path": 409,
+    "difference": 0.0022483633317925064
+  },
+  {
+    "metric": "attack_mse",
+    "selection": "largest_benefit",
+    "scene": 1,
+    "path": 777,
+    "difference": -0.003990079710783093
+  },
+  {
+    "metric": "recovery_mse",
+    "selection": "largest_harm",
+    "scene": 4,
+    "path": 615,
+    "difference": 0.00045988683834642663
+  },
+  {
+    "metric": "recovery_mse",
+    "selection": "largest_benefit",
+    "scene": 2,
+    "path": 883,
+    "difference": -0.0003700287631576149
+  }
+]
