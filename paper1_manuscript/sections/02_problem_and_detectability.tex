@@ -127,11 +127,11 @@ satisfies $W_L\Sigma_LW_L^\top=I_{n_r}$ and $\ker(W_L)=\operatorname{im}(O_L)$. 
 
 (b) Consider receiver $i$ while all its neighbors are retained. Let $K_i,G_i$ be its gains for that set and suppose its aggregate measurement displacement is $\lambda_u^s d_i$ at $t=t_a+s$ for a real unstable mode $|\lambda_u|>1$. Suppose $G_i d_i\ne0$ and
 \[
-\Phi_i=\left(I-K_iH_i-G_i\sum_{j\in\mathcal N_i}H_j\right)A
+F_{\mathcal N_i}=\left(I-K_iH_i-G_i\sum_{j\in\mathcal N_i}H_j\right)A
 \]
 is Schur stable. For identical physical records and priors at onset, the difference $b_{i,s}$ of the perturbed and nominal state estimates satisfies
 \begin{equation}
-b_{i,s}=\lambda_u^s\sum_{h=0}^s(\Phi_i/\lambda_u)^h G_i d_i .
+b_{i,s}=\lambda_u^s\sum_{h=0}^s(F_{\mathcal N_i}/\lambda_u)^h G_i d_i .
 \label{eq:passive_bias}
 \end{equation}
 If the forcing and retained set persist, $\|b_{i,s}\|/|\lambda_u|^s$ converges to a strictly positive constant.
@@ -141,11 +141,11 @@ For (a), stack the affected measurements from the start of the window. Output pr
 \[
  W_L T_{e,I}\theta = W_L O_L A^{t_0-t_a}B_e\theta=0 .
 \]
-For (b), subtract the two updates in \eqref{eq:estimator}. The common process realization and measurement noises cancel, giving $b_{i,s}=\Phi_i b_{i,s-1}+\lambda_u^s G_i d_i$, with $b_{i,-1}=0$. Iteration gives \eqref{eq:passive_bias}. Since $\rho(\Phi_i/\lambda_u)<1$, the Neumann series converges to $(I-\Phi_i/\lambda_u)^{-1}G_i d_i$, which is nonzero by hypothesis.
+For (b), subtract the two updates in \eqref{eq:estimator}. The common process realization and measurement noises cancel, giving $b_{i,s}=F_{\mathcal N_i} b_{i,s-1}+\lambda_u^s G_i d_i$, with $b_{i,-1}=0$. Iteration gives \eqref{eq:passive_bias}. Since $\rho(F_{\mathcal N_i}/\lambda_u)<1$, the Neumann series converges to $(I-F_{\mathcal N_i}/\lambda_u)^{-1}G_i d_i$, which is nonzero by hypothesis.
 \end{proof}
 \begin{remark}[Onset, cessation, and fusion]
 \label{rem:passive_scope}
-Part (a) applies to a fully affected window. The transition at onset can still be detected when the window contains earlier unaffected measurements. Part (b) describes the forced response while the mode is present. After cessation, the bias of the unprotected estimator decays according to $\Phi_i$. A receiver that switches gains at an alarm has a different error recursion.
+Part (a) applies to a fully affected window. The transition at onset can still be detected when the window contains earlier unaffected measurements. Part (b) describes the forced response while the mode is present. After cessation, the bias of the unprotected estimator decays according to $F_{\mathcal N_i}$. A receiver that switches gains at an alarm has a different error recursion.
 \end{remark}
 
 Fix a link, a window, and key sequence $\omega$. Write $F=F_{\omega,e,I}$ and $W=W_L$. For $\operatorname{rank}(F)>0$, define the whitened residual energy per unit decoded perturbation energy by
@@ -173,7 +173,7 @@ The minimum of $\|Wv\|^2$ on the unit sphere in $\operatorname{im}(F)$ is attain
 \end{proof}
 
 \begin{remark}[Finite-window certification without output closure]
-The output-closure assumption gives the analytic bound in Section~\ref{sec:scanner}, but it is not required to apply Proposition~\ref{prop:finite_window} to a specified model. For $A=\operatorname{diag}(1.08,1.02,0.90)$, $H=\left[\begin{smallmatrix}1&0&1\\0&1&1\end{smallmatrix}\right]$, $Q=I_3$, and $R=0.5I_2$, the relative least-squares output-closure residual is $0.064$. For a fully affected eight-packet window and a free initial state offset $\theta\in\mathbb R^3$, exhaustive enumeration of the $4\cdot3^7=8{,}748$ axial no-repeat key words gives full rank for every whitened attack design and minimum information eigenvalue $0.200$. This numerical certificate concerns the stated system and finite key set.
+The output-closure assumption gives the analytic bound in Section~\ref{sec:scanner}, but it is not required to apply Proposition~\ref{prop:finite_window} to a specified model. For $A=\operatorname{diag}(1.08,1.02,0.90)$, $H=\left[\begin{smallmatrix}1&0&1\\0&1&1\end{smallmatrix}\right]$, $Q=I_3$, and $R^{\mathrm{noise}}=0.5I_2$, the relative least-squares output-closure residual is $0.064$. For a fully affected eight-packet window and a free initial state offset $\theta\in\mathbb R^3$, exhaustive enumeration of the $4\cdot3^7=8{,}748$ axial no-repeat key words gives full rank for every whitened attack design and minimum information eigenvalue $0.200$. This numerical certificate concerns the stated system and finite key set.
 \end{remark}
 
 After cessation, the same argument applies to the last $h$ block rows, $O_hA^{L-h}$, if their rank equals that of $O_L$. A singular $A$ can reduce this rank. Fully affected windows have no unaffected segment and are governed directly by Proposition~\ref{prop:finite_window}. For full-row-rank $H_j$, a closed output matrix $D_j$ satisfying $H_jA=D_jH_j$ exists exactly when $\ker(H_j)$ is $A$-invariant. In that case $D_j=H_jAH_j^\dagger$ is unique. Physically, two states with the same measured output then have the same next noise-free output. Unmeasured modes may evolve independently of this output.

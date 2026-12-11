@@ -107,12 +107,9 @@ Fix a complete $L$-packet window, $L\ge2$, at a link satisfying $H_jA=D_jH_j$ an
 \Omega_j=H_jQH_j^\top+R_j^{\mathrm{noise}}+D_jR_j^{\mathrm{noise}}D_j^\top\succ0.
 \label{eq:two_step_noise_covariance}
 \end{equation}
-For the realized transition $a\to b$ at the onset, set $B_\ell=C_\ell W_L^\dagger$ and $N_{ab}(D_j)=R_bD_j-D_jR_a$. For every no-repeat word on $\mathcal R$,
+For the realized transition $a\to b$ at the onset, set $N_{ab}(D_j)=R_bD_j-D_jR_a$. For every no-repeat word on $\mathcal R$,
 \begin{equation}
 \begin{aligned}
-B_\ell B_\ell^\top&=\Omega_j,\\
-\kappa_L^2\triangleq\max_{0\le\ell\le L-2}\|B_\ell\|_2^2
-&=\lambda_{\max}(\Omega_j),\\
 X_{\ell,\omega}^\top X_{\ell,\omega}
 &\succeq N_{ab}(D_j)^\top\Omega_j^{-1}N_{ab}(D_j),\\
 \lambda_{\min}(X_{\ell,\omega}^\top X_{\ell,\omega})
@@ -125,14 +122,14 @@ The matrix bound is specific to the fixed link dynamics and noise covariance. Th
 \begin{proof}
 Output closure gives $C_\ell O_L=0$. Since $\ker W_L=\operatorname{im}O_L$, the rows of $C_\ell$ lie in the row space of $W_L$, so $C_\ell=C_\ell W_L^\dagger W_L$. Because $W_L\Sigma_LW_L^\top=I$,
 \[
-B_\ell B_\ell^\top=C_\ell\Sigma_LC_\ell^\top=\Omega_j.
+C_\ell W_L^\dagger(C_\ell W_L^\dagger)^\top=C_\ell\Sigma_LC_\ell^\top=\Omega_j.
 \]
-Indeed, $C_\ell Y$ is the one-step output residual $H_jw_t+\epsilon_{j,t+1}-D_j\epsilon_{j,t}$. Hence $\|B_\ell\|_2^2=\lambda_{\max}(\Omega_j)$ for every $\ell$. For the transition $R_a\to R_b$ at the onset, the two affected blocks give
+Indeed, $C_\ell Y$ is the one-step output residual $H_jw_t+\epsilon_{j,t+1}-D_j\epsilon_{j,t}$. Hence $\|C_\ell W_L^\dagger\|_2^2=\lambda_{\max}(\Omega_j)$ for every $\ell$. For the transition $R_a\to R_b$ at the onset, the two affected blocks give
 \[
 N_{ab}(D_j)=C_\ell F_{\ell,\omega}
            =(C_\ell W_L^\dagger)X_{\ell,\omega}.
 \]
-Since $B_\ell B_\ell^\top=\Omega_j\succ0$, the matrix $B_\ell^\top(B_\ell B_\ell^\top)^{-1}B_\ell$ is an orthogonal projector and is bounded above by the identity. From $N_{ab}(D_j)=B_\ell X_{\ell,\omega}$ this gives the matrix inequality in~\eqref{eq:whitened_information_bound}. Theorem~\ref{thm:minimax_margin} then yields $\lambda_{\min}(N_{ab}^\top\Omega_j^{-1}N_{ab})\ge2\alpha^2/\lambda_{\max}(\Omega_j)$, proving the scalar bound.
+Since $C_\ell W_L^\dagger(C_\ell W_L^\dagger)^\top=\Omega_j\succ0$, the matrix $(C_\ell W_L^\dagger)^\top\Omega_j^{-1}(C_\ell W_L^\dagger)$ is an orthogonal projector and is bounded above by the identity. From $N_{ab}(D_j)=(C_\ell W_L^\dagger)X_{\ell,\omega}$ this gives the matrix inequality in~\eqref{eq:whitened_information_bound}. Theorem~\ref{thm:minimax_margin} then yields $\lambda_{\min}(N_{ab}^\top\Omega_j^{-1}N_{ab})\ge2\alpha^2/\lambda_{\max}(\Omega_j)$, proving the scalar bound.
 \end{proof}
 \begin{proposition}[Detection Probability Lower Bounds]
 \label{prop:detection_probability}
@@ -161,27 +158,27 @@ In an orthonormal basis for $\operatorname{im}(X_c)$, the projected residual has
 For the true onset $\ell$ in Theorem~\ref{thm:whitened_information}, the noise-free mean belongs to $\operatorname{im}X_{\ell,\omega}$. Its projection is therefore unchanged. Theorem~\ref{thm:minimax_margin} and the whitening bound give
 \[
 \lambda_\ell=\|X_{\ell,\omega}v\|^2
-\ \ge\ (2\alpha^2/\kappa_L^2)\|v\|^2 .
+\ \ge\ \frac{2\alpha^2}{\lambda_{\max}(\Omega_j)}\|v\|^2 .
 \]
-The true template has rank $m_j$. At fixed threshold its noncentral chi-square crossing probability increases with $\lambda_\ell$. Substitution of the right-hand side in Proposition~\ref{prop:detection_probability} gives a lower bound on the scan power in this window and on cumulative detection over any collection containing it. For a target probability $\pi$, let $\lambda_\pi$ be the smallest noncentrality with $\Pr(\chi'^2_{m_j}(\lambda_\pi)>\tau)\ge\pi$. Then $\|v\|\ge\kappa_L\sqrt{\lambda_\pi}/(\sqrt{2}\alpha)$ suffices. This is a sufficient amplitude for the matched template with at least two affected suffix packets. An attack already active at window start uses its current output displacement as $v$.
+The true template has rank $m_j$. At fixed threshold its noncentral chi-square crossing probability increases with $\lambda_\ell$. Substitution of the right-hand side in Proposition~\ref{prop:detection_probability} gives a lower bound on the scan power in this window and on cumulative detection over any collection containing it. For a target probability $\pi$, let $\lambda_\pi$ be the smallest noncentrality with $\Pr(\chi'^2_{m_j}(\lambda_\pi)>\tau)\ge\pi$. Then $\|v\|\ge\sqrt{\lambda_\pi\lambda_{\max}(\Omega_j)/(2\alpha^2)}$ suffices for the matched template with at least two affected suffix packets. An attack already active at window start uses its current output displacement as $v$.
 \end{remark}
 
 \begin{proposition}[Error under data-dependent link gating]
 \label{prop:gate_uniform}
-For receiver $i$ and retained set $\mathcal R$, write $K=K_i(\mathcal R)$, $G=G_i(\mathcal R)$, $L_{\mathcal R}=I-KH_i-G\sum_{j\in\mathcal R}H_j$, and $F_{\mathcal R}=L_{\mathcal R}A$. With $e_t=\hat x_{i,t}-x_t$ and decoded displacement $\delta_{ji,t}$, Eq.~\eqref{eq:estimator} gives
+For receiver $i$ and retained set $\mathcal R$, write $K=K_i(\mathcal R)$, $G=G_i(\mathcal R)$, $\Psi_{\mathcal R}=I-KH_i-G\sum_{j\in\mathcal R}H_j$, and $F_{\mathcal R}=\Psi_{\mathcal R}A$. With $e_t=\hat x_{i,t}-x_t$ and decoded displacement $\delta_{ji,t}$, Eq.~\eqref{eq:estimator} gives
 \[
 \begin{aligned}
 e_t&=F_{\mathcal R}e_{t-1}+d_t,\\
-d_t&=-L_{\mathcal R}w_{t-1}+K\epsilon_{i,t}
+d_t&=-\Psi_{\mathcal R}w_{t-1}+K\epsilon_{i,t}
         +G\sum_{j\in\mathcal R}(\epsilon_{j,t}+\delta_{ji,t}).
 \end{aligned}
 \]
-Suppose $F_{\mathcal R}^{\top}PF_{\mathcal R}\preceq\rho^2P$ for every admissible mode, with common $P\succ0$ and $\rho<1$, $\rho\ge0$. For $b(z)=(\mathbb E[z^\top Pz])^{1/2}$,
+Suppose $F_{\mathcal R}^{\top}PF_{\mathcal R}\preceq\rho^2P$ for every admissible mode, with common $P\succ0$ and $\rho<1$, $\rho\ge0$. Define $\|z\|_{P,2}=(\mathbb E[z^\top Pz])^{1/2}$,
 \[
-b(e_t)\le\rho^t b(e_0)+\sum_{s=1}^t \rho^{t-s} b(d_s).
+\|e_t\|_{P,2}\le\rho^t\|e_0\|_{P,2}+\sum_{s=1}^t \rho^{t-s}\|d_s\|_{P,2}.
 \]
-Finite initial and uniformly bounded input second moments thus give a uniform mean-square error bound. After the last affected step $t_c$, if $b(d_t)\le\sigma$, the bound is $\rho^r b(e_{t_c})+\sigma(1-\rho^r)/(1-\rho)$ at $t=t_c+r$.
+Finite initial and uniformly bounded input second moments thus give a uniform mean-square error bound. After the last affected step $t_c$, if $\|d_t\|_{P,2}\le\sigma$, the bound is $\rho^r\|e_{t_c}\|_{P,2}+\sigma(1-\rho^r)/(1-\rho)$ at $t=t_c+r$.
 \end{proposition}
 \begin{proof}
-Subtraction of the plant state from Eq.~\eqref{eq:estimator} gives the displayed recursion. The common matrix inequality bounds the homogeneous term for each realized gate. Minkowski's inequality gives $b(e_t)\le\rho b(e_{t-1})+b(d_t)$ without conditioning on the current noise. Iteration yields both claims.
+Subtraction of the plant state from Eq.~\eqref{eq:estimator} gives the displayed recursion. The common matrix inequality bounds the homogeneous term for each realized gate. Minkowski's inequality gives $\|e_t\|_{P,2}\le\rho\|e_{t-1}\|_{P,2}+\|d_t\|_{P,2}$ without conditioning on the current noise. Iteration yields both claims.
 \end{proof}

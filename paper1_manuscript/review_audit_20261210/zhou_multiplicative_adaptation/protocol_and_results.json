@@ -5,84 +5,134 @@
   "nominal_interface": "Encode M_k^{-1} y and decode with M_k, so healthy decoded measurements and the estimator are unchanged.",
   "receiver": "The same eight-packet key-matched GLRT and the same five-receiver gated estimator for both encoders.",
   "target_trajectory_far": 0.05,
-  "calibration_trials": 2048,
-  "validation_trials": 2048,
-  "attack_trials": 1536,
-  "trials_per_direction_onset": 256,
+  "calibration_trials": 8192,
+  "validation_trials": 8192,
+  "attack_trials": 6144,
+  "trials_per_direction_onset": 1024,
   "bootstrap": "5000 resamples stratified over the six direction-onset scenes.",
   "thresholds": {
-    "zhou": 21.663344453680544,
-    "weighted": 21.9723910391594
+    "zhou": 21.632192263687042,
+    "weighted": 22.10703946773063
   },
   "validation": {
     "zhou": {
-      "trials": 2048,
-      "false_alarms": 91,
-      "false_alarm_rate": 0.04443359375,
+      "trials": 8192,
+      "false_alarms": 415,
+      "false_alarm_rate": 0.0506591796875,
       "false_alarm_rate_95_exact_interval": [
-        0.0359234179134772,
-        0.05427644621553052
-      ]
+        0.04600980209855304,
+        0.05563138897939874
+      ],
+      "nominal_mse": 0.049025967713976125
     },
     "weighted": {
-      "trials": 2048,
-      "false_alarms": 112,
-      "false_alarm_rate": 0.0546875,
+      "trials": 8192,
+      "false_alarms": 431,
+      "false_alarm_rate": 0.0526123046875,
       "false_alarm_rate_95_exact_interval": [
-        0.04523960111101944,
-        0.0654339426547972
-      ]
+        0.04787653405179818,
+        0.05766940966333283
+      ],
+      "nominal_mse": 0.04902602972880853
     }
+  },
+  "main_protocol_match": {
+    "physical_path_generator": "run_unified_benchmark.base.input_batch with the main namespace and population/scene/batch identifiers",
+    "half_amplitude_scale": 0.5,
+    "scoring_horizon": [
+      5,
+      149
+    ],
+    "attack_duration": 60,
+    "weighted_threshold_matches_main": true,
+    "threshold_rule": "ascending order statistic ceil((n+1)*0.95)"
   },
   "paired_summary": {
     "first_packet": {
-      "zhou_minus_weighted_mean": 0.18294270833333334,
+      "zhou_minus_weighted_mean": -0.144287109375,
       "paired_95_interval": [
-        0.1614420572916667,
-        0.20442708333333334
+        -0.14803127712673614,
+        -0.1405158148871528
       ]
     },
     "second_packet": {
-      "zhou_minus_weighted_mean": -0.16666666666666666,
+      "zhou_minus_weighted_mean": -0.21473524305555555,
       "paired_95_interval": [
-        -0.1881673177083333,
-        -0.14453125
+        -0.2202426486545139,
+        -0.20903862847222224
       ]
     },
     "third_packet": {
-      "zhou_minus_weighted_mean": -0.099609375,
+      "zhou_minus_weighted_mean": -0.37226019965277785,
       "paired_95_interval": [
-        -0.11458333333333333,
-        -0.08528645833333333
+        -0.3773328993055556,
+        -0.36675347222222215
       ]
     },
     "onset_plus_2_mse": {
-      "zhou_minus_weighted_mean": 0.008556722536374269,
+      "zhou_minus_weighted_mean": 0.009567037184147463,
       "paired_95_interval": [
-        0.006417736133363249,
-        0.010827337363216432
+        0.008485450637967613,
+        0.010612149826685237
       ]
     },
     "attack_mean_mse": {
-      "zhou_minus_weighted_mean": 0.0009511903776655419,
+      "zhou_minus_weighted_mean": 0.0009577660431699442,
       "paired_95_interval": [
-        0.0008538698956701949,
-        0.0010525410831798494
+        0.0009082526273212063,
+        0.00100481607746175
       ]
     },
-    "attack_peak_mse": {
-      "zhou_minus_weighted_mean": 0.010873224137992804,
+    "attack_recovery_mse": {
+      "zhou_minus_weighted_mean": -3.695444877099122e-05,
       "paired_95_interval": [
-        0.008659371696122723,
-        0.013218672027198002
+        -4.159900527671998e-05,
+        -3.2131865261260225e-05
+      ]
+    },
+    "attack_path_mean_mse": {
+      "zhou_minus_weighted_mean": 0.0009577660431699442,
+      "paired_95_interval": [
+        0.0009082526273212063,
+        0.00100481607746175
       ]
     },
     "decoded_energy_ratio": {
-      "zhou_minus_weighted_mean": -0.0062127067438122,
+      "zhou_minus_weighted_mean": -0.00040417616184445365,
       "paired_95_interval": [
-        -0.0237562261086639,
-        0.011628791906120909
+        -0.00909373617113416,
+        0.008250931635424435
       ]
+    }
+  },
+  "pooled_comparison": {
+    "zhou": {
+      "first_packet_detection": 0.19694010416666663,
+      "second_packet_detection": 0.3592122395833333,
+      "third_packet_detection": 0.4866536458333333,
+      "detection_0deg": 0.30908203125,
+      "detection_minus45deg": 0.8894042968750001,
+      "detection_plus45deg": 0.261474609375,
+      "nominal_mse": 0.049025967713976125,
+      "attack_window_mean_mse": 0.057594494329054204,
+      "attack_window_max_observed_path_mean": 0.08717948926987863,
+      "onset_plus_2_mse": 0.0738720409435366,
+      "k52_mse": 0.07296870884130363,
+      "recovery_mse": 0.05040364042768416
+    },
+    "weighted": {
+      "first_packet_detection": 0.3412272135416666,
+      "second_packet_detection": 0.5739474826388888,
+      "third_packet_detection": 0.8589138454861112,
+      "detection_0deg": 0.834716796875,
+      "detection_minus45deg": 1.0,
+      "detection_plus45deg": 0.7420247395833334,
+      "nominal_mse": 0.04902602972880853,
+      "attack_window_mean_mse": 0.05663672828588425,
+      "attack_window_max_observed_path_mean": 0.07298853792657596,
+      "onset_plus_2_mse": 0.06430500375938915,
+      "k52_mse": 0.06392002349597507,
+      "recovery_mse": 0.05044059487645516
     }
   },
   "scene_results": [
@@ -90,121 +140,133 @@
       "scene": 0,
       "direction_deg": 0.0,
       "onset": 50,
-      "trials": 256,
-      "zhou_threshold": 21.663344453680544,
-      "zhou_packet_1_rate": 0.453125,
-      "zhou_packet_2_rate": 0.70703125,
-      "zhou_packet_3_rate": 0.890625,
-      "zhou_onset_plus_2_mse": 0.07634339383039027,
-      "zhou_attack_mean_mse": 0.058436154863083636,
-      "zhou_attack_peak_mse": 0.17952696896024317,
-      "weighted_threshold": 21.9723910391594,
-      "weighted_packet_1_rate": 0.07421875,
-      "weighted_packet_2_rate": 0.98046875,
-      "weighted_packet_3_rate": 1.0,
-      "weighted_onset_plus_2_mse": 0.0656680355180824,
-      "weighted_attack_mean_mse": 0.05772932349262219,
-      "weighted_attack_peak_mse": 0.16889823789934988
+      "trials": 1024,
+      "zhou_threshold": 21.632192263687042,
+      "zhou_packet_1_rate": 0.07291666666666666,
+      "zhou_packet_2_rate": 0.18359374999999997,
+      "zhou_packet_3_rate": 0.31575520833333337,
+      "zhou_onset_plus_2_mse": 0.07895107004423857,
+      "zhou_attack_mean_mse": 0.05810200667650133,
+      "zhou_attack_recovery_mse": 0.05011579655057832,
+      "zhou_attack_observed_max": 0.07307415652318063,
+      "weighted_threshold": 22.10703946773063,
+      "weighted_packet_1_rate": 0.013346354166666666,
+      "weighted_packet_2_rate": 0.40934244791666663,
+      "weighted_packet_3_rate": 0.833984375,
+      "weighted_onset_plus_2_mse": 0.06478921801798379,
+      "weighted_attack_mean_mse": 0.05735481049723243,
+      "weighted_attack_recovery_mse": 0.05014230028152719,
+      "weighted_attack_observed_max": 0.07298853792657596
     },
     {
       "scene": 1,
       "direction_deg": 0.0,
       "onset": 65,
-      "trials": 256,
-      "zhou_threshold": 21.663344453680544,
-      "zhou_packet_1_rate": 0.35546875,
-      "zhou_packet_2_rate": 0.671875,
-      "zhou_packet_3_rate": 0.84375,
-      "zhou_onset_plus_2_mse": 0.07806339190320126,
-      "zhou_attack_mean_mse": 0.05759954684090395,
-      "zhou_attack_peak_mse": 0.18100266641896098,
-      "weighted_threshold": 21.9723910391594,
-      "weighted_packet_1_rate": 0.08203125,
-      "weighted_packet_2_rate": 0.96875,
-      "weighted_packet_3_rate": 1.0,
-      "weighted_onset_plus_2_mse": 0.0648501760792899,
-      "weighted_attack_mean_mse": 0.05672086377268051,
-      "weighted_attack_peak_mse": 0.1738796796988331
+      "trials": 1024,
+      "zhou_threshold": 21.632192263687042,
+      "zhou_packet_1_rate": 0.07096354166666666,
+      "zhou_packet_2_rate": 0.17301432291666663,
+      "zhou_packet_3_rate": 0.30240885416666663,
+      "zhou_onset_plus_2_mse": 0.07953710794595473,
+      "zhou_attack_mean_mse": 0.0581659204447608,
+      "zhou_attack_recovery_mse": 0.050487833894596594,
+      "zhou_attack_observed_max": 0.07411026680656138,
+      "weighted_threshold": 22.10703946773063,
+      "weighted_packet_1_rate": 0.013834635416666664,
+      "weighted_packet_2_rate": 0.42008463541666663,
+      "weighted_packet_3_rate": 0.83544921875,
+      "weighted_onset_plus_2_mse": 0.06497921313499261,
+      "weighted_attack_mean_mse": 0.0573279062995823,
+      "weighted_attack_recovery_mse": 0.05052245633848205,
+      "weighted_attack_observed_max": 0.0707635363887879
     },
     {
       "scene": 2,
       "direction_deg": -45.0,
       "onset": 50,
-      "trials": 256,
-      "zhou_threshold": 21.663344453680544,
-      "zhou_packet_1_rate": 0.96484375,
-      "zhou_packet_2_rate": 1.0,
-      "zhou_packet_3_rate": 1.0,
-      "zhou_onset_plus_2_mse": 0.06268209534954036,
-      "zhou_attack_mean_mse": 0.05637591471365901,
-      "zhou_attack_peak_mse": 0.17083660587093913,
-      "weighted_threshold": 21.9723910391594,
+      "trials": 1024,
+      "zhou_threshold": 21.632192263687042,
+      "zhou_packet_1_rate": 0.45914713541666663,
+      "zhou_packet_2_rate": 0.7395833333333334,
+      "zhou_packet_3_rate": 0.8904622395833335,
+      "zhou_onset_plus_2_mse": 0.06233590918721085,
+      "zhou_attack_mean_mse": 0.05636040643695951,
+      "zhou_attack_recovery_mse": 0.05014588377903427,
+      "zhou_attack_observed_max": 0.08717948926987863,
+      "weighted_threshold": 22.10703946773063,
       "weighted_packet_1_rate": 1.0,
       "weighted_packet_2_rate": 1.0,
       "weighted_packet_3_rate": 1.0,
-      "weighted_onset_plus_2_mse": 0.05607318955953925,
-      "weighted_attack_mean_mse": 0.05528042146106772,
-      "weighted_attack_peak_mse": 0.15926531303772554
+      "weighted_onset_plus_2_mse": 0.05486912380870962,
+      "weighted_attack_mean_mse": 0.05527861600074348,
+      "weighted_attack_recovery_mse": 0.05017568709789941,
+      "weighted_attack_observed_max": 0.07014234333376308
     },
     {
       "scene": 3,
       "direction_deg": -45.0,
       "onset": 65,
-      "trials": 256,
-      "zhou_threshold": 21.663344453680544,
-      "zhou_packet_1_rate": 0.984375,
-      "zhou_packet_2_rate": 1.0,
-      "zhou_packet_3_rate": 1.0,
-      "zhou_onset_plus_2_mse": 0.06511006830332236,
-      "zhou_attack_mean_mse": 0.05694011985407055,
-      "zhou_attack_peak_mse": 0.17407870236526743,
-      "weighted_threshold": 21.9723910391594,
+      "trials": 1024,
+      "zhou_threshold": 21.632192263687042,
+      "zhou_packet_1_rate": 0.4583333333333333,
+      "zhou_packet_2_rate": 0.751953125,
+      "zhou_packet_3_rate": 0.8883463541666667,
+      "zhou_onset_plus_2_mse": 0.06429222973221271,
+      "zhou_attack_mean_mse": 0.05660008178943557,
+      "zhou_attack_recovery_mse": 0.05094634272279223,
+      "zhou_attack_observed_max": 0.07100915164500554,
+      "weighted_threshold": 22.10703946773063,
       "weighted_packet_1_rate": 1.0,
       "weighted_packet_2_rate": 1.0,
       "weighted_packet_3_rate": 1.0,
-      "weighted_onset_plus_2_mse": 0.05652388061583377,
-      "weighted_attack_mean_mse": 0.05579946365273042,
-      "weighted_attack_peak_mse": 0.15979026372876234
+      "weighted_onset_plus_2_mse": 0.055648297474712935,
+      "weighted_attack_mean_mse": 0.055467027485662804,
+      "weighted_attack_recovery_mse": 0.050995378860801674,
+      "weighted_attack_observed_max": 0.07045799345504004
     },
     {
       "scene": 4,
       "direction_deg": 45.0,
       "onset": 50,
-      "trials": 256,
-      "zhou_threshold": 21.663344453680544,
-      "zhou_packet_1_rate": 0.3359375,
-      "zhou_packet_2_rate": 0.62109375,
-      "zhou_packet_3_rate": 0.8359375,
-      "zhou_onset_plus_2_mse": 0.07623660705864194,
-      "zhou_attack_mean_mse": 0.05816211904952842,
-      "zhou_attack_peak_mse": 0.18378010608596432,
-      "weighted_threshold": 21.9723910391594,
-      "weighted_packet_1_rate": 0.078125,
-      "weighted_packet_2_rate": 0.87109375,
-      "weighted_packet_3_rate": 1.0,
-      "weighted_onset_plus_2_mse": 0.06998219266106648,
-      "weighted_attack_mean_mse": 0.057266649413154284,
-      "weighted_attack_peak_mse": 0.17395120857548746
+      "trials": 1024,
+      "zhou_threshold": 21.632192263687042,
+      "zhou_packet_1_rate": 0.06233723958333333,
+      "zhou_packet_2_rate": 0.154296875,
+      "zhou_packet_3_rate": 0.26285807291666663,
+      "zhou_onset_plus_2_mse": 0.07761914729246146,
+      "zhou_attack_mean_mse": 0.058109077918592544,
+      "zhou_attack_recovery_mse": 0.05006153640146748,
+      "zhou_attack_observed_max": 0.07903560194755922,
+      "weighted_threshold": 22.10703946773063,
+      "weighted_packet_1_rate": 0.012858072916666664,
+      "weighted_packet_2_rate": 0.3063151041666667,
+      "weighted_packet_3_rate": 0.74169921875,
+      "weighted_onset_plus_2_mse": 0.0721017286612318,
+      "weighted_attack_mean_mse": 0.057192803312794964,
+      "weighted_attack_recovery_mse": 0.050084898939826546,
+      "weighted_attack_observed_max": 0.07195809531806018
     },
     {
       "scene": 5,
       "direction_deg": 45.0,
       "onset": 65,
-      "trials": 256,
-      "zhou_threshold": 21.663344453680544,
-      "zhou_packet_1_rate": 0.2890625,
-      "zhou_packet_2_rate": 0.66796875,
-      "zhou_packet_3_rate": 0.83203125,
-      "zhou_onset_plus_2_mse": 0.07328309878532699,
-      "zhou_attack_mean_mse": 0.05785428393410956,
-      "zhou_attack_peak_mse": 0.1800514231576979,
-      "weighted_threshold": 21.9723910391594,
-      "weighted_packet_1_rate": 0.05078125,
-      "weighted_packet_2_rate": 0.84765625,
-      "weighted_packet_3_rate": 1.0,
-      "weighted_onset_plus_2_mse": 0.06728084557836575,
-      "weighted_attack_mean_mse": 0.05686427519710675,
-      "weighted_attack_peak_mse": 0.16825242509095778
+      "trials": 1024,
+      "zhou_threshold": 21.632192263687042,
+      "zhou_packet_1_rate": 0.05794270833333333,
+      "zhou_packet_2_rate": 0.15283203125,
+      "zhou_packet_3_rate": 0.2600911458333333,
+      "zhou_onset_plus_2_mse": 0.08049678145914131,
+      "zhou_attack_mean_mse": 0.05822947270807544,
+      "zhou_attack_recovery_mse": 0.05066444921763608,
+      "zhou_attack_observed_max": 0.07419770436547621,
+      "weighted_threshold": 22.10703946773063,
+      "weighted_packet_1_rate": 0.007324218749999999,
+      "weighted_packet_2_rate": 0.3079427083333333,
+      "weighted_packet_3_rate": 0.7423502604166667,
+      "weighted_onset_plus_2_mse": 0.07344244145870414,
+      "weighted_attack_mean_mse": 0.05719920611928955,
+      "weighted_attack_recovery_mse": 0.050722847740194074,
+      "weighted_attack_observed_max": 0.07187771857114374
     }
   ],
   "limitations": [

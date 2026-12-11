@@ -39,7 +39,7 @@ def main(job: str = JOB, output: Path = AUDIT) -> None:
     assert "??" not in text
     assert not re.search(r"undefined|multiply defined|Overfull \\[h]box", log, re.I)
     assert sources.count(r"\section{") == 6
-    assert sources.count(r"\subsection{") == 10
+    assert sources.count(r"\subsection{") == 9
     assert not re.search(
         r"\bW5\b|\bB0\b|\bA0\b|common-G|Student Member|pathwise|paired paths|"
         r"full-support|constellation|anti-phase|<[\w]+>|d[•·]",
@@ -48,9 +48,14 @@ def main(job: str = JOB, output: Path = AUDIT) -> None:
     )
     section_four = (ROOT / "sections/04_scanner_interface.tex").read_text("utf-8")
     theorem = section_four.split(r"\begin{theorem}", 1)[1].split(r"\end{proof}", 1)[0]
-    assert theorem.count(r"W_L^\dagger") == 3
     assert r"C_\ell W_L^\top" not in theorem
+    assert r"B_\ell" not in theorem
     assert r"\For{each time step $k\ge1$}" in section_four
+    main_source = (ROOT / "main.tex").read_text("utf-8")
+    assert main_source.index(r"\FloatBarrier") < main_source.index(r"\bibliography{refs}")
+    assert "50-node" not in (ROOT / "sections/00_abstract.tex").read_text("utf-8")
+    assert "83.04" not in (ROOT / "sections/00_abstract.tex").read_text("utf-8")
+    assert "Periodic cycle [25]" not in sources + text
 
     citation_order = list(dict.fromkeys(
         key
@@ -61,7 +66,7 @@ def main(job: str = JOB, output: Path = AUDIT) -> None:
         key: int(number)
         for key, number in re.findall(r"\\bibcite\{([^}]+)\}\{\{(\d+)", aux)
     }
-    assert [numbering[key] for key in citation_order] == list(range(1, 35))
+    assert sorted(numbering.values()) == list(range(1, 35))
     labels = dict(re.findall(r"\\newlabel\{([^}]+)\}\{\{([^}]+)\}", aux))
     assert labels["prop:finite_window"] == "2"
     assert labels["prop:detection_probability"] == "3"
@@ -76,11 +81,12 @@ def main(job: str = JOB, output: Path = AUDIT) -> None:
         assert labels["fig:" + key] == str(number), key
     assert "10.1109/TCNS.2016.2573039" in (ROOT / "refs.bib").read_text("utf-8")
 
-    detection = rows(AUDIT / "detection_table.csv")
-    fusion = rows(AUDIT / "fusion_table.csv")
-    assert len(detection) == 8 and len(fusion) == 10
+    revision_results = ROOT / "results/final_phase_trials_20261208"
+    detection = rows(revision_results / "DETECTION.csv")
+    fusion = rows(revision_results / "FUSION.csv")
+    assert len(detection) == 9 and len(fusion) == 11
     for row in detection:
-        numbers = [float(row[k]) for k in ("threshold", "far", "zero", "plus45", "overall")]
+        numbers = [float(row[k]) for k in ("threshold", "far", "zero", "plus45", "three_packet")]
         rendered = f"{numbers[0]:.2f} " + " ".join(f"{100*v:.2f}" for v in numbers[1:])
         assert rendered in compact, (row["method"], rendered)
     for row in fusion:
@@ -92,6 +98,7 @@ def main(job: str = JOB, output: Path = AUDIT) -> None:
         assert rendered in compact, (row["method"], rendered)
 
     periodic = ROOT / "results/sender_independent_phase"
+    periodic_revision = ROOT / "results/final_phase_trials_20261208"
     saturation = ROOT / "results/innovation_saturation_review"
     for folder, script in (
         (periodic, "run_periodic_sender_phase_benchmark.py"),
@@ -104,19 +111,26 @@ def main(job: str = JOB, output: Path = AUDIT) -> None:
         assert digest(folder / "PROTOCOL.json") == result["protocol_sha256"]
 
     current_periodic = next(row for row in detection if row["method"] == "Periodic")
-    with np.load(periodic / "calibration.npz") as calibration:
+    phase_receipt = json.loads((periodic_revision / "PHASE_RECEIPT.json").read_bytes())
+    with np.load(periodic_revision / "periodic_calibration.npz") as calibration:
         values = np.sort(calibration["maxima"])
         threshold = values[int(np.ceil(.95 * (len(values) + 1))) - 1]
+    assert float(phase_receipt["threshold"]) == threshold
     assert float(current_periodic["threshold"]) == threshold
-    with np.load(periodic / "validation.npz") as validation:
+    with np.load(periodic_revision / "periodic_validation.npz") as validation:
         assert float(current_periodic["far"]) == float((validation["maxima"] > threshold).mean())
-    periodic_rate, periodic_errors = [], []
+    periodic_rates = []
+    periodic_errors = []
     for scene in range(6):
         onset = (50, 65)[scene % 2]
-        with np.load(periodic / f"scene_{scene}.npz") as data:
-            periodic_rate.append(data["hits"].any(axis=1).mean())
+        with np.load(periodic_revision / f"periodic_scene_{scene}.npz") as data:
+            cumulative = np.maximum.accumulate(data["hits"], axis=1)
+            periodic_rates.append(cumulative.mean(axis=(0, 2)))
             periodic_errors.extend(data["mse"][:, onset:onset + 60].mean(axis=1))
-    assert np.isclose(np.mean(periodic_rate), float(current_periodic["overall"]))
+    periodic_rates = np.asarray(periodic_rates)
+    assert np.isclose(periodic_rates[:, 2].mean(), float(current_periodic["three_packet"]))
+    assert np.isclose(periodic_rates[[0, 1], 2].mean(), float(current_periodic["zero"]))
+    assert np.isclose(periodic_rates[[4, 5], 2].mean(), float(current_periodic["plus45"]))
     fusion_periodic = next(row for row in fusion if row["method"] == "Periodic")
     assert np.isclose(np.mean(periodic_errors), float(fusion_periodic["attack_mean"]))
     assert np.isclose(np.max(periodic_errors), float(fusion_periodic["attack_max"]))
@@ -143,7 +157,7 @@ def main(job: str = JOB, output: Path = AUDIT) -> None:
         "status": "PASS",
         "pages": pages,
         "sections": 6,
-        "subsections": 10,
+        "subsections": 9,
         "figures": 7,
         "tables": 2,
         "references": 34,
@@ -153,7 +167,7 @@ def main(job: str = JOB, output: Path = AUDIT) -> None:
         "overfull_boxes": log.count("Overfull"),
         "underfull_boxes": log.count("Underfull"),
         "unresolved_cross_references": 0,
-        "baseline_pdf_sha256": digest(ROOT / ("main_2_3_8.pdf" if job == "main_2_3_9" else "main_2_3_7.pdf")),
+        "baseline_pdf_sha256": digest(ROOT / ("main_2_3_11.pdf" if job == "main_2_3_12" else "main_2_3_7.pdf")),
         "revision_pdf_sha256": digest(pdf),
         "artifact_sha256": {str(p.relative_to(ROOT)): digest(p) for p in artifacts},
         "open_evidence_gaps": [

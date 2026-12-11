@@ -1,0 +1,16 @@
+{
+  "lambda": 2.0,
+  "beta_covariance_scalar": 100.0,
+  "normalizer": 201.00746254803576,
+  "theoretical_minimum_singular_value": 0.009949879346007117,
+  "realized_sample_minimum_singular_value": 0.009949879346007117,
+  "realized_sample_maximum_singular_value": 16.95723588654896,
+  "matrix_count": 5529600,
+  "protocol_matches_main_half_amplitude": true,
+  "attack_energy_ratio_definition": "For each physical trial and scene, sum squared decoded M_k a_k across six links and sixty attack packets, then divide by the same waveform's cumulative energy under the orthogonal weighted encoder.",
+  "decoded_energy_ratio_mean_relative_to_weighted": 0.9995958238381556,
+  "decoded_energy_ratio_difference_95_interval": [
+    -0.00909373617113416,
+    0.008250931635424435
+  ]
+}

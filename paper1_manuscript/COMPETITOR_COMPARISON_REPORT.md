@@ -8,23 +8,25 @@ $$\Gamma_{j,k}=M_k^{-1}\hat x_{j,k},\qquad M_k=\lambda I+\beta_k\beta_k^\top,$$
 
 and the receiver reconstructs the estimate after decoding. The paper's detector is a Kullback--Leibler divergence comparison for the received estimate residual. The analysis distinguishes an attacker that has not learned watermark parameters from one that has. Its objective and detector differ from the present packet-measurement parity GLRT.
 
-The new experiment is explicitly a **Zhou-style multiplicative-encoder adaptation under a common detector**, not a reproduction of the original full algorithm. It uses the positive-definite matrix family with $\lambda=2$ and $\beta_{j,k}\sim\mathcal N(0,100I_2)$ independently over links and time. The authorized receiver inverts the same matrix used by the sender, so attack-free decoded measurements are unchanged. A code-domain injected waveform is scaled by $\sqrt{\lambda^2+2\lambda\sigma+4\sigma^2}$, the square root of the expected per-coordinate squared action of the random matrix for $\sigma=100$. The decoded attack energy is then matched in expectation to the weighted orthogonal control. Each method uses the same eight-packet GLRT, health population, trajectory-level maximum, and gated estimator. Key and physical noise remain independent of the prescribed attack parameters.
+The new experiment is explicitly a **Zhou-style multiplicative-encoder adaptation under a common detector**, not a reproduction of the original full algorithm. It uses $M_{j,k}=(2I+\beta_{j,k}\beta_{j,k}^{\top})/201.007$, with $\beta_{j,k}\sim\mathcal N(0,100I_2)$ independently over links and time. The authorized receiver decodes with the same matrix, preserving intact measurements. The attack waveform and scaling match the main half-amplitude protocol. Across 5,529,600 realized matrices, singular values range from 0.00995 to 16.957. Decoded attack energy is 0.9996 times the orthogonal control on average, with paired 95% interval [0.9909, 1.0083]. Both methods use identical physical trajectories, an eight-packet GLRT, the main scoring horizon, and the gated estimator.
 
-Calibration and independent health validation each use 2,048 trajectories. Each of six direction-onset scenes uses 256 paired attack trials. The calibrated thresholds are 21.663 for the multiplicative adaptation and 21.972 for weighted orthogonal switching. Independent validation gives 4.44% FAR (91/2,048, exact 95% interval [3.59%, 5.43%]) and 5.47% (112/2,048, [4.52%, 6.54%]), respectively. Both intervals include the 5% target.
+Calibration and independent health validation each use 8,192 trajectories. Each of six direction-onset scenes uses 1,024 paired attack trials, matching the main benchmark. The calibrated thresholds are 21.63 for the multiplicative adaptation and 22.11 for weighted orthogonal switching. Independent validation gives 5.07% FAR (415/8,192, exact 95% interval [4.60%, 5.56%]) and 5.26% (431/8,192, [4.79%, 5.77%]), respectively.
 
 | Quantity | Zhou-style adaptation | Weighted orthogonal |
 |---|---:|---:|
-| Mean first-packet detection | 56.38% | 38.09% |
-| Mean second-packet cumulative detection | 77.80% | 94.47% |
-| Mean third-packet cumulative detection | 90.04% | 100.00% |
-| Attack-window mean five-receiver MSE | 0.05756 | 0.05661 |
-| Mean of trial peak five-receiver MSE | 0.1782 | 0.1673 |
+| Mean first-packet detection | 19.69% | 34.12% |
+| Mean second-packet cumulative detection | 35.92% | 57.39% |
+| Mean third-packet cumulative detection | 48.67% | 85.89% |
+| Attack-window mean five-receiver MSE | 0.05759 | 0.05664 |
+| Observed maximum trial attack-window mean MSE | 0.08718 | 0.07299 |
 
-The paired weighted-minus-Zhou third-packet difference is 9.96 percentage points, with stratified paired 95% interval [8.53, 11.46]. The paired attack-window MSE difference (Zhou minus weighted) is 0.00095, interval [0.00085, 0.00105]. The paired trial-peak MSE difference is 0.01087, interval [0.00866, 0.01322]. Zhou-style multiplication improves first-packet detection in this setup, while its later cumulative detection and fusion results are lower. This is a receiver-interface adaptation under the present attack family. It does not establish superiority over the original KL-divergence method.
+The paired weighted-minus-Zhou third-packet difference is 37.23 percentage points, with stratified paired 95% interval [36.68, 37.73]. The paired attack-window MSE difference (Zhou minus weighted) is 0.00096, interval [0.00091, 0.00100]. Under this common half-amplitude protocol, the multiplicative adaptation does not outperform weighted switching on first-packet detection, three-packet detection, or the reported fusion means. This is still an encoder adaptation under the present receiver and attack family. It is not a reproduction of Zhou's original KL detector and does not establish a ranking against the full source algorithm.
 
 Reproduction command from the manuscript scripts directory:
 
 uv run --python 3.13 --with numpy --with scipy --with mpmath python validate_zhou_multiplicative_adaptation.py
+
+The sampled singular-value audit is regenerated with `uv run --python 3.13 --with numpy python summarize_zhou_matrix_scale.py`.
 
 Raw protocol and scene-level results are in review_audit_20261210/zhou_multiplicative_adaptation/.
 

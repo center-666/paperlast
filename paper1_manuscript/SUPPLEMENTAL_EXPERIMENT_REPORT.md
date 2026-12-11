@@ -10,7 +10,7 @@ See THEOREM_FINAL_AUDIT.md. The independent script checks the fixed covariance i
 
 ## C. Direct multiplicative-watermark adaptation
 
-The Zhou-style positive-definite encoder was tested using the common GLRT and gated estimator. It is an encoder-mechanism adaptation. The original KL detector and estimate-sharing interface were not reproduced. See COMPETITOR_COMPARISON_REPORT.md and the raw protocol, JSON, and scene CSV under review_audit_20261210/zhou_multiplicative_adaptation/.
+The Zhou-style positive-definite encoder was tested under the unified 8,192 calibration, 8,192 validation, and 6,144 half-amplitude attack protocol with the common GLRT and gated estimator. It is an encoder-mechanism adaptation. The original KL detector and estimate-sharing interface were not reproduced. See COMPETITOR_COMPARISON_REPORT.md and the raw protocol, JSON, scene CSV, and path-level MSE archive under review_audit_20261210/zhou_multiplicative_adaptation/.
 
 The same main benchmark already includes a periodic-cycle encoder adaptation and a Fibonacci signed-permutation adaptation. The periodic source is method Periodic in review_audit_20261210/detection_table.csv and the independent-phase protocol in results/periodic_sender_phase_20261210/. The Fibonacci method uses its source-specific Kalman innovation detector in the unified controls output. Neither should be represented as a full reproduction of Ding et al.'s preparation-stage method. The Fibonacci adaptation is closer to the source detector, but its current communication and estimator interface still must be checked against the source paper before claiming exact reproduction.
 
@@ -39,7 +39,7 @@ Run from the manuscript scripts directory.
 - Geometry matrix scan: uv run --python 3.13 --with numpy --with scipy python validate_explicit_whitened_bound.py
 - Geometry figure: uv run --python 3.13 --with numpy --with matplotlib python plot_bounded_geometry_scan.py
 - Zhou encoder adaptation: uv run --python 3.13 --with numpy --with scipy --with mpmath python validate_zhou_multiplicative_adaptation.py
-- Manuscript audit: uv run --python 3.13 --with numpy --with scipy --with mpmath python audit_review_manuscript.py --job main_2_3_10 --output ../review_audit_20261210/final_main_2_3_10
+- Manuscript audit: uv run --python 3.13 --with numpy --with scipy --with mpmath python audit_review_manuscript.py --job main_2_3_12 --output ../review_audit_20261210/final_main_2_3_12
 
 Prior amplitude and packet-loss runs are immutable outputs in review_audit_20261210/amplitude_trial_rates.csv and review_audit_20261210/missing_window_rates.json, with their generating scripts and protocol in scripts/review_amplitude_trials.py, scripts/review_missing_windows.py, and review_audit_20261210/EXPERIMENT_PROTOCOLS.json.
 

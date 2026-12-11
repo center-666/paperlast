@@ -2,7 +2,7 @@
 
 ## 使用范围
 
-本稿针对原审稿意见 R1.2、R2.2、R3.5、R5.3。原文来自 `jfi_reviewer_driven_research_20261115/review_items.json`，原附件 SHA-256 为 `7d102ac814cf740fa6049a506cb89fb12b54e36959467704d45c7828e3d3ad2a`，四条定位行号分别为 51、69、86、113。下列英文内容对应当前修订稿，供作者审阅。本轮已完成指定八篇直接竞争文献的全文核读，页码和具体差异见专项审查报告。[文献审查](watermark_novelty_audit.md)
+本稿针对原审稿意见 R1.2、R2.2、R3.5、R5.3。原文来自 `jfi_reviewer_driven_research_20261115/review_items.json`，原附件 SHA-256 为 `7d102ac814cf740fa6049a506cb89fb12b54e36959467704d45c7828e3d3ad2a`，四条定位行号分别为 51、69、86、113。下列英文内容对应当前修订稿，供作者审阅。本轮已核读九篇直接相关全文，新增 Huang 2026 定理级比较见 HUANG2026_COMPARISON_REPORT.md。[文献审查](watermark_novelty_audit.md)
 
 ## R1.2
 
@@ -22,7 +22,7 @@ Theorem 1(a) gives a uniform lower bound for axial no-repeat transitions when th
 
 The numerical comparison uses a common detector to examine encoding effects. The manuscript now states each comparator's signal interface and the extent of its encoder adaptation. The periodic control uses a four-step cycle with sender-specific random initial phases. A separate Fibonacci control retains the source method's innovation detector. The diagonal-sign and Haar controls are defined directly. Ding's complete two-stage method is not claimed as reproduced, and the description of Wang's Markov reverse multi-encoding is limited to its eavesdropping-confidentiality setting.
 
-We also evaluated the positive-definite multiplicative matrix family used by Zhou et al. under the common causal GLRT and gated estimator. This is an encoder adaptation, not a reproduction of their KL detector or estimate-sharing algorithm. On paired attack trials it produced higher first-packet detection but lower three-packet cumulative detection than weighted orthogonal switching. The paired three-packet difference was 9.96 percentage points in favor of weighted switching, with a 95% interval of [8.53, 11.46]. The attack-window mean-MSE difference was 0.00095, with interval [0.00085, 0.00105]. These results are limited to the present receiver interface and attack family.
+We evaluated the positive-definite multiplicative matrix family used by Zhou et al. under the unified half-amplitude protocol, with 8,192 calibration paths, 8,192 independent validation paths, and 6,144 paired attack paths. The sampled matrix singular values ranged from 0.00995 to 16.96, and the decoded attack energy was 0.9996 times the orthogonal control on average. This is an encoder adaptation under the common causal GLRT and gated estimator, not a reproduction of Zhou's KL detector or estimate-sharing algorithm. Three-packet cumulative detection was 48.67% for the adaptation and 85.89% for weighted orthogonal switching. The paired difference in favor of weighted switching was 37.23 percentage points, with a 95% interval of [36.68, 37.73]. The attack-window mean-MSE difference was 0.00096, with interval [0.00091, 0.00100].
 
 We also audited Huang et al. (Automatica, 2026). Their Theorem 4 is a rank condition on an invertible matrix used on a selected consensus channel, and Theorem 5 concerns the inability of an attacker using an incorrect time-varying matrix to guarantee strict stealthiness. The communication object, two residual families, partial-channel attack model, and theorem objectives differ from the ordered-pair residual map and fixed-link parity information bound in this manuscript. We now cite this work as a direct boundary for broad coding claims and do not claim that invertible channel coding or synchronized time variation is new.
 

@@ -20,7 +20,7 @@ Four historical reviewer points, R1.2, R2.2, R3.5, and R5.3, were recoverable fr
 
 ## Release artifact
 
-The final built manuscript is main_2_3_11.pdf. Its audit passes with 12 pages, six sections, ten subsections, seven figures, two tables, 34 references in first-use order, zero unresolved references, and no overfull horizontal boxes. The log contains one 1.41-point vertical box overflow at a page break without figure or text overlap. The separate audit JSON is review_audit_20261210/final_main_2_3_11/manuscript_check.json.
+The current built manuscript is main_2_3_12.pdf. It adds the full half-amplitude Zhou encoder adaptation, geometry and fusion figures, and corresponding Table 1/2 entries. The audit is saved in review_audit_20261210/final_main_2_3_12/manuscript_check.json.
 
 ## Stop condition
 

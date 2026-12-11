@@ -21,12 +21,14 @@ from check_periodic_phase import REVISION
 from run_unified_benchmark import ROOT, OUTPUT, METHODS, FUSION, SCENES, base, setup
 
 LABEL = dict(zip(FUSION, ("Unprotected", "Passive parity", "Haar rotation", "Diagonal signs",
-                          "Periodic cycle", "Fibonacci permutation", "IID axial",
+                          "Deterministic four-state cycle", "Fibonacci permutation", "IID axial",
                           "Uniform no-repeat", "Weighted no-repeat")))
+LABEL["Saturation"] = "Innovation saturation"
+LABEL["Zhou"] = "Zhou multiplicative (adapt.)"
 CITES = {
     "Passive": r"~\cite{chow1984parity}--\cite{ding2013diagnosis}",
-    "Periodic": r"~\cite{ding2024periodic}",
     "Fibonacci": r"~\cite{baldoni2021fibonacci}",
+    "Zhou": r"~\cite{zhou2023watermarking}",
 }
 NBOOT = 20000
 
@@ -93,17 +95,17 @@ def detection_figure(rates, powers):
     plt.close(fig)
 
 
-def fusion_figure(curves, fusion_rows, trial_mse):
+def fusion_figure(curves, fusion_rows, trial_mse, saturation_mse, zhou_mse):
     fig = plt.figure(figsize=(7.2,3.15))
     onset = fig.add_axes([.082,.165,.369,.575])
     ranking = fig.add_axes([.682,.165,.285,.575])
-    names = (*ORDER[:-1], "Nominal")
+    names = (*ORDER, "Zhou", "Saturation", "Nominal")
     ticks = np.arange(48,57)
     handles = {}
     for offset, name in enumerate(reversed(names)):
         handles[name] = draw_method(onset, ticks, curves[name][ticks], name, markevery=(offset%3,3))
     onset.set(xlim=(48,56), xticks=[48,50,52,54,56], xlabel="Time step $k$",
-              ylabel="Five-receiver MSE", ylim=(.043,.119), yticks=[.05,.07,.09,.11],
+              ylabel="Five-receiver MSE", ylim=(.04,.42), yticks=[.05,.15,.25,.35],
               title="(a) Transient fusion error")
     onset.axvline(50,color="#91979A",ls=":",lw=.7)
     inset = onset.inset_axes([.56,.59,.42,.38], facecolor="white", zorder=8)
@@ -124,7 +126,12 @@ def fusion_figure(curves, fusion_rows, trial_mse):
     for y, row in enumerate(sorted_rows):
         name = row["method"]
         mean, maximum = row["attack_mean"], row["attack_max"]
-        points = trial_mse[:, :, FUSION.index(name)].ravel()
+        if name == "Saturation":
+            points = saturation_mse.ravel()
+        elif name == "Zhou":
+            points = zhou_mse
+        else:
+            points = trial_mse[:, :, FUSION.index(name)].ravel()
         points = points[points > .1]
         ranking.scatter(points, y+jitter.uniform(-.17,.17,len(points)), s=2,
                         alpha=.22, color=COLORS[name], lw=0, zorder=1, rasterized=True)
@@ -140,7 +147,17 @@ def fusion_figure(curves, fusion_rows, trial_mse):
     ranking.tick_params(axis="y",length=0,pad=3,labelsize=7.0)
     ranking.xaxis.set_minor_locator(NullLocator())
     ranking.grid(False)
-    top_legend(fig, handles, names)
+    fig.legend(
+        [handles[name] for name in names],
+        [METHOD_LABELS[name] for name in names],
+        loc="upper center",
+        ncol=5,
+        fontsize=6.3,
+        bbox_to_anchor=(.5,.997),
+        handlelength=1.7,
+        columnspacing=.8,
+        handletextpad=.3,
+    )
     symbols = [Line2D([],[],ls="none",marker=m,ms=sz,mfc=fill,mec="#56616A",mew=.6)
                for m,sz,fill in [("o",3.6,"white"),("D",3.1,"#56616A"),(".",2.5,"#56616A")]]
     ranking.legend(symbols, ["Mean","Max","Trials > 0.1"], loc="lower left", bbox_to_anchor=(.15,.07),
@@ -217,6 +234,25 @@ def main():
         for d,angle in enumerate((0,-45,45)):
             for k in range(3):
                 packet_rows.append(dict(method=name,direction=angle,packet=k+1,trials=2048,rate=rates[d,arm,k]))
+    zhou = json.loads((ROOT / "review_audit_20261210/zhou_multiplicative_adaptation/protocol_and_results.json").read_bytes())
+    zhou_method = zhou["pooled_comparison"]["zhou"]
+    zhou_far = zhou["validation"]["zhou"]
+    zhou_threshold = zhou["thresholds"]["zhou"]
+    zhou_values = [zhou_method["detection_0deg"], zhou_method["detection_plus45deg"], zhou_method["third_packet_detection"]]
+    det_rows.append(dict(method="Zhou multiplicative adaptation",threshold=zhou_threshold,
+                         validation_trials=zhou_far["trials"],false_alarms=zhou_far["false_alarms"],
+                         far=zhou_far["false_alarm_rate"],
+                         far_lo95=zhou_far["false_alarm_rate_95_exact_interval"][0],
+                         far_hi95=zhou_far["false_alarm_rate_95_exact_interval"][1],
+                         attack_trials=6144,zero=zhou_method["detection_0deg"],
+                         plus45=zhou_method["detection_plus45deg"],
+                         minus45=zhou_method["detection_minus45deg"],
+                         three_packet=zhou_method["third_packet_detection"],
+                         third_packet_true_onset_power=float("nan")))
+    det_table.append(["Zhou multiplicative (adapt.)"+CITES["Zhou"], f"{zhou_threshold:.2f}",
+                      f"{100*zhou_far['false_alarm_rate']:.2f}",
+                      f"{100*zhou_values[0]:.2f}", f"{100*zhou_values[1]:.2f}",
+                      f"{100*zhou_values[2]:.2f}"])
     csv_rows("DETECTION.csv",det_rows)
     csv_rows("PACKETS.csv",packet_rows)
     with np.load(REVISION/"periodic_validation.npz") as phase_val_file:
@@ -251,6 +287,24 @@ def main():
         row=dict(method=name,nominal_trials=len(nominal),attack_trials=6144,nominal=nominal[:,a].mean(),
                  k52=curves[name][52],attack_mean=attack[:,:,a].mean(),attack_max=attack[:,:,a].max(),recovery=recovery[:,:,a].mean())
         fusion_rows.append(row)
+    saturation_summary = json.loads((ROOT / "review_audit_20261210/innovation_saturation_paired_comparison.json").read_bytes())
+    fusion_rows.append(dict(method="Saturation", nominal_trials=saturation_summary["calibration_trials"],
+                            attack_trials=saturation_summary["attack_trials"],
+                            nominal=saturation_summary["healthy_mse"]["saturation_mean"],
+                            k52=saturation_summary["attack_window"]["saturation_onset_k52_mean"],
+                            attack_mean=saturation_summary["attack_window"]["saturation_mean"],
+                            attack_max=saturation_summary["attack_window"]["saturation_max_observed"],
+                            recovery=0.04916882300349575))
+    zhou_method = zhou["pooled_comparison"]["zhou"]
+    zhou_trials = np.load(ROOT / "review_audit_20261210/zhou_multiplicative_adaptation/trial_fusion_metrics.npz")
+    zhou_attack_values = zhou_trials["zhou_attack_mean"]
+    fusion_rows.append(dict(method="Zhou", nominal_trials=zhou["validation"]["zhou"]["trials"],
+                            attack_trials=zhou["attack_trials"],
+                            nominal=zhou_method["nominal_mse"],
+                            k52=zhou_method["k52_mse"],
+                            attack_mean=zhou_method["attack_window_mean_mse"],
+                            attack_max=float(zhou_attack_values.max()),
+                            recovery=zhou_method["recovery_mse"]))
     for row in fusion_rows:
         name = row["method"]
         cells = []
@@ -293,7 +347,23 @@ def main():
                                      for i in range(len(SCENES)) for j in range(base.SCENE_PATHS)])
     configure_plotting()
     detection_figure(rates,powers)
-    fusion_figure(curves, fusion_rows, attack)
+    saturation_mse = np.load(ROOT / "results/innovation_saturation_review/attack.npz")["mse"]
+    saturation_mse_by_scene = saturation_mse.reshape(6, -1, saturation_mse.shape[-1])
+    saturation_onset50_mse = saturation_mse_by_scene[[0, 2, 4]].mean(axis=(0, 1))
+    saturation_trial_means = np.concatenate(
+        [
+            saturation_mse_by_scene[scene, :, onset:onset + 60].mean(axis=1)
+            for scene, (_, onset) in enumerate(SCENES)
+        ]
+    )
+    zhou_mse = zhou_attack_values
+    curves["Saturation"] = saturation_onset50_mse
+    zhou_trial_metrics = np.load(
+        ROOT / "review_audit_20261210/zhou_multiplicative_adaptation/trial_fusion_metrics.npz"
+    )
+    curves["Zhou"] = zhou_trial_metrics["zhou_mse_time_by_scene"][[0, 2, 4]].mean(axis=(0, 1))
+    zhou_mse = zhou_trial_metrics["zhou_attack_mean"]
+    fusion_figure(curves, fusion_rows, attack, saturation_trial_means, zhou_mse)
     print("Generated tables, figure data, interval estimates and bias certificate.")
 
 

@@ -2,7 +2,7 @@
 
 ## Source
 
-Huang et al., *Secure Distributed Consensus Estimation under False Data Injection Attacks: A Defense Strategy Based on Partial Channel Coding*, Automatica, Article 112701, DOI `10.1016/j.automatica.2025.112701`. The downloaded arXiv v1 is 15 pages, SHA-256 `EEDAB27D8DF9952C7F6FCE84C1EE959756597FB0BE834B4CDA320EA3E2CA9F01`.
+Huang et al., *Secure Distributed Consensus Estimation under False Data Injection Attacks: A Defense Strategy Based on Partial Channel Coding*, Automatica 184 (2026), Article 112701, DOI `10.1016/j.automatica.2025.112701`. The downloaded arXiv v1 is 15 pages, SHA-256 `EEDAB27D8DF9952C7F6FCE84C1EE959756597FB0BE834B4CDA320EA3E2CA9F01`.
 
 ## Mechanism and detector
 

@@ -5,23 +5,26 @@ COLORS = {
     "Weighted": "#0B3C5D", "Uniform": "#328CC1", "Periodic": "#D9822B",
     "Haar": "#2E8B57", "Fibonacci": "#7B5EA7", "Diagonal": "#C85A53",
     "IID": "#7F8C8D", "Passive": "#8C564B", "Unprotected": "#A93226",
-    "Nominal": "#30353A",
+    "Nominal": "#30353A", "Saturation": "#6C5B7B", "Zhou": "#476C8A",
 }
 GRID = "#E5E7EB"
 ORDER = ("Weighted", "Uniform", "Periodic", "Haar", "Fibonacci", "Diagonal", "IID", "Passive")
 METHOD_LABELS = {
     "Weighted": "Weighted no-repeat (ours)", "Uniform": "Uniform no-repeat (ours)",
-    "Periodic": "Periodic cycle [25]", "Haar": "Haar rotation",
+    "Periodic": "Deterministic four-state cycle", "Haar": "Haar rotation",
     "Fibonacci": "Fibonacci permutation [27]", "Diagonal": "Diagonal signs",
     "IID": "IID axial", "Passive": "Passive parity [11]–[13]",
     "Unprotected": "Unprotected", "Nominal": "Attack-free nominal",
+    "Saturation": "Innovation saturation",
+    "Zhou": "Zhou multiplicative (adapt.)",
 }
 LINE_MARKER = {
     "Weighted": ("-", "o"), "Uniform": ("--", "s"), "Periodic": ("-.", "^"),
     "Haar": ((0, (3, 1)), "D"), "Fibonacci": ((0, (4, 1, 1, 1)), "v"),
     "Diagonal": ((0, (1.2, 1.1)), "P"), "IID": ((0, (5, 2)), "X"),
     "Passive": ((0, (2.5, 1, 1, 1)), "<"), "Nominal": (":", "+"),
-    "Unprotected": ("-", ">"),
+    "Unprotected": ("-", ">"), "Saturation": ((0, (1, 1)), "h"),
+    "Zhou": ((0, (2, 1)), "8"),
 }
 
 
