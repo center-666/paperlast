@@ -1,0 +1,22 @@
+{
+  "parent_commit": "49d5028b9ed71deb49f36e5d797207b4aa1ce9ee",
+  "model": "3-node directed complete graph; A=diag(.99,1.02,.995,.98), Q=.02 I4, H1=(e1,e2), H2=(e2,e3), H3=(e2,e4), Ri=.05 I2",
+  "trusted_information": "Each node's local observation is trusted; each sender transmits its own raw 2D measurement; no forwarding or estimate exchange. Receiver 1 has direct records from nodes 2 and 3. Detector scores the raw decoded record before gating.",
+  "target_edge": "2->1",
+  "attack": "alpha_21,k=theta H2 A^(k-onset) u for onset<=k<onset+duration, zero otherwise; theta=.5, onset=16, duration=12; u in {e3,e2,(e2+e3)/sqrt(2)}. Attack independent of key, alarm, state realization and noise.",
+  "watermark": "Four-state rotations I,J,-I,-J with relative-turn probabilities 0,.275,.45,.275; two-state alternating +/-I with random initial phase. Decoder-domain injection equals M_k alpha_k.",
+  "receiver": "Node 1 common-G update from trusted local measurement and the sum of all currently retained direct neighbor measurements. Time-varying Kalman/common-G gains are recomputed from P0=I4 for the actual retained set each step. Only target link 2->1 is gated.",
+  "detectors": "8 physical-time samples, each tick; unknown initial state projected out; full process/sensor noise covariance retained; scan all 8 candidate attack starts in the window with a 4D unknown state-space amplitude. Passive uses all direct H1,H2,H3 histories. Dual score is max of matched temporal score and one-dimensional whitened common-row residual.",
+  "sample_sizes": {
+    "healthy_calibration_per_arm": 1024,
+    "healthy_validation_per_arm": 1024,
+    "attacks_per_direction": 256
+  },
+  "far_target": 0.05,
+  "attack_start": 16,
+  "attack_stop_exclusive": 28,
+  "full_attack_window_detection": "Report scoring instants whose complete eight-sample detector window lies inside the active attack interval, distinct from onset and stop mixed windows.",
+  "seed_root": 2026121201,
+  "limitations": "Development screen only. The 12 stationary retained-set modes were independently checked and all unobservable modes are stable. Finite-horizon closed-loop trajectories use time-varying gains updated from the actual retained set. No confirmation data or parameter search.",
+  "whole_path_far_scope": "Maximum statistic over all scored instants on the single monitored target link 2->1; this is not a network-wide FWER over the other five directed edges."
+}
