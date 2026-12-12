@@ -1,0 +1,64 @@
+{
+  "p_values": {
+    "0.0": {
+      "Phi_plus": 0.5347527612165192,
+      "Phi_minus": 0.5347527612165192,
+      "Psi_minus": 0.1770317248772825
+    },
+    "0.3333333333333333": {
+      "Phi_plus": 0.6596460702298035,
+      "Phi_minus": 0.40080899124269326,
+      "Psi_minus": 0.11022111393642568
+    },
+    "0.45": {
+      "Phi_plus": 0.7012205486284224,
+      "Phi_minus": 0.35179050735951634,
+      "Psi_minus": 0.08913244114244168
+    },
+    "0.5": {
+      "Phi_plus": 0.7186987876229328,
+      "Phi_minus": 0.3304431951225538,
+      "Psi_minus": 0.08045872968240907
+    }
+  },
+  "closed_box_reference_maxima": {
+    "Phi_plus": 0.7186987876229328,
+    "Phi_minus": 0.5347527612165192,
+    "Psi_minus": 0.1770317248772825
+  },
+  "relative_designs": {
+    "Phi_minus": {
+      "p": 0.20149909414674463,
+      "retained_fraction": 0.8506099271693766,
+      "values": {
+        "Phi_plus": 0.6113323233966624,
+        "Phi_minus": 0.4548660072720064,
+        "Psi_minus": 0.13548362341166167
+      },
+      "closed_box_maxima": {
+        "Phi_plus": 0.7186987876229328,
+        "Phi_minus": 0.5347527612165192,
+        "Psi_minus": 0.1770317248772825
+      },
+      "crossing_residual": 4.440892098500626e-16,
+      "attained_in_open_interval": true
+    },
+    "Psi_minus": {
+      "p": 0.1497399842566661,
+      "retained_fraction": 0.8236788194550235,
+      "values": {
+        "Phi_plus": 0.5919769689330145,
+        "Phi_minus": 0.4757021836005271,
+        "Psi_minus": 0.14581728215300657
+      },
+      "closed_box_maxima": {
+        "Phi_plus": 0.7186987876229328,
+        "Phi_minus": 0.5347527612165192,
+        "Psi_minus": 0.1770317248772825
+      },
+      "crossing_residual": 7.771561172376096e-16,
+      "attained_in_open_interval": true
+    }
+  },
+  "note": "Grid brackets the global search. The objective is a minimum of finite continuous eigenvalue functions; report any boundary or near-tie rather than rounding to a spurious interior optimum."
+}

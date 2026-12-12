@@ -1,0 +1,67 @@
+{
+  "configuration": {
+    "stage": "smoke",
+    "phase": 3,
+    "arms": [
+      "N",
+      "B",
+      "I2",
+      "C4",
+      "T",
+      "Q0",
+      "A10",
+      "U",
+      "F",
+      "R",
+      "D",
+      "I4",
+      "I3",
+      "S6",
+      "S8",
+      "P_history",
+      "B_energy",
+      "B_both",
+      "T_energy",
+      "T_both",
+      "U_energy",
+      "U_both",
+      "F_energy",
+      "F_both",
+      "D_energy",
+      "D_both"
+    ],
+    "p": {
+      "Q0": 0.0,
+      "A10": 0.1,
+      "U": 0.3333333333333333,
+      "F": 0.45,
+      "R": 0.20149909414674463,
+      "D": 0.1497399842566661
+    },
+    "width": 8,
+    "health": 64,
+    "attacked_per_scene": 32,
+    "sources": {
+      "control_model.py": "314581d8d556fa805e0e3fe586668e5e557078fcfe8b57f82cf5825a0397abf1",
+      "experiment.py": "b8db95226e8437dbf247e2aa47f4428b660a378710020e37e410dd9aaa694a3e",
+      "geometry.py": "d117fea9969db191f2d77083a54ad7c8862ed5fb2238b3aa14a36af9cbcb4aed",
+      "platform_audit.py": "82495bf975b7a8cb725a4fd9abbcb689ee23d511b7dcea1b1e52f25ac06f0526",
+      "scanner.py": "7546c2046c8314f00b7771803f6f1c5a5763bac9a88a045f834109c00f957d3c"
+    },
+    "protocol_sha256": "6f021b5c461b3504b36a883ebbb626716386da6695a5ba3983003e5acbe6e6bc",
+    "platform_sha256": "68c5884de284c81e83bd3d987483da39f049f19e84b1527f44d3ea29c6258647",
+    "design_sha256": "a1053e3b5f35af8087fd9e5ba9a0b72c2d87e9d58fbe1e4f7f220c417875f5ff",
+    "python_rng": "NumPy PCG64 and SeedSequence",
+    "numpy": "2.5.5"
+  },
+  "npz": {
+    "calibration.npz": "fff17bcaa1f5e4c0b31956b2d43f04dd346bd2c72024a4d44784152249a5315e",
+    "scene_0.npz": "a84640dbf9f28f386581771ab23d06dbceab2891392276ba7e0b17a25fe6c3fd",
+    "scene_1.npz": "c691ef5430f73061214d156434a6d65ddf1879bb291da1ac0524d2e1a10fd23d",
+    "scene_2.npz": "6119394b3a8382ccaaa3646ec794aa97fb1b504407c7a064818d84d489a13602",
+    "scene_3.npz": "3235882231a178e61f8d1271e6bca4b07acc9d852191771516f3a2c7e3f2e2d1",
+    "scene_4.npz": "27fce35344ec48b1ba7b2d2f8729daf98f36a0b4755124b6f64b0c14d8529806",
+    "scene_5.npz": "27ecdc4db7aefc1e1e71fc59cca6cf26627200f116f5a7535b55e8c0b4f452fa",
+    "validation.npz": "44d88c57cafb96c86d68162d8d0c201e639b1b31331b5474f8f3382c46e89a7e"
+  }
+}

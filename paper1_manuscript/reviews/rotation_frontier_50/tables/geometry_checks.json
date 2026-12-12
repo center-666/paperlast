@@ -1,0 +1,98 @@
+{
+  "high_precision": {
+    "seed": 202612136104,
+    "same_sign_angles": [
+      54.9795491060945,
+      75.42718033288847
+    ],
+    "D": [
+      1.4860791486127054,
+      1.0
+    ],
+    "real_matrix_singular_value": 4.924356623984053e-17,
+    "exact_det": "0",
+    "closed_quarter_boundary": {
+      "-1": false,
+      "0": true,
+      "1": true
+    },
+    "quantile_sides": {
+      "0.333333333333333333333333333332333333333333333333333333333333333333333333333": {
+        "triangle_C0": 0.5,
+        "triangle_beta": 0.0,
+        "F_C0": 0.45,
+        "F_beta": 0.0
+      },
+      "0.333333333333333333333333333334333333333333333333333333333333333333333333333": {
+        "triangle_C0": 0.5,
+        "triangle_beta": 0.0,
+        "F_C0": 0.45,
+        "F_beta": 0.0
+      },
+      "0.449999999999999999999999999999": {
+        "triangle_C0": 0.5,
+        "triangle_beta": 0.0,
+        "F_C0": 0.45,
+        "F_beta": 0.0
+      },
+      "0.45": {
+        "triangle_C0": 0.5,
+        "triangle_beta": 0.0,
+        "F_C0": 0.45,
+        "F_beta": 0.0
+      },
+      "0.450000000000000000000000000001": {
+        "triangle_C0": 0.5,
+        "triangle_beta": 0.0,
+        "F_C0": 0.45,
+        "F_beta": 0.7071067811865476
+      },
+      "0.499999999999999999999999999999": {
+        "triangle_C0": 0.5,
+        "triangle_beta": 0.0,
+        "F_C0": 0.45,
+        "F_beta": 0.7071067811865476
+      },
+      "0.5": {
+        "triangle_C0": 0.5,
+        "triangle_beta": 0.0,
+        "F_C0": 0.45,
+        "F_beta": 0.7071067811865476
+      },
+      "0.500000000000000000000000000001": {
+        "triangle_C0": 0.5,
+        "triangle_beta": 0.8660254037844386,
+        "F_C0": 0.45,
+        "F_beta": 0.7071067811865476
+      }
+    }
+  },
+  "conditional": {
+    "random_scenarios": 768,
+    "mean_miss_projection_bound": {
+      "normal": [
+        0.83232421875,
+        0.8351562499999999,
+        0.9548828124999995
+      ],
+      "binary": [
+        0.8522460937499998,
+        0.8522460937499998,
+        0.9677734374999997
+      ],
+      "history_correlated": [
+        0.7912109375000002,
+        0.7912109375000002,
+        0.9452148437499992
+      ]
+    },
+    "max_violation": 0.0,
+    "equal_threshold_is_miss": true,
+    "zero_amplitude_bound": 1.0,
+    "restricted_or_deleted_template_counterexample": {
+      "full_projection": 1.0,
+      "restricted_projection": 0.0,
+      "threshold": 0.5
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "configuration": {
+    "stage": "development",
+    "phase": 1,
+    "arms": [
+      "N",
+      "B",
+      "I2",
+      "C4",
+      "T",
+      "Q0",
+      "A10",
+      "U",
+      "F",
+      "R",
+      "D",
+      "I4",
+      "I3",
+      "S6",
+      "S8",
+      "P_history",
+      "B_energy",
+      "B_both",
+      "T_energy",
+      "T_both",
+      "U_energy",
+      "U_both",
+      "F_energy",
+      "F_both",
+      "D_energy",
+      "D_both"
+    ],
+    "p": {
+      "Q0": 0.0,
+      "A10": 0.1,
+      "U": 0.3333333333333333,
+      "F": 0.45,
+      "R": 0.20149909414674463,
+      "D": 0.1497399842566661
+    },
+    "width": 8,
+    "health": 4096,
+    "attacked_per_scene": 512,
+    "sources": {
+      "control_model.py": "314581d8d556fa805e0e3fe586668e5e557078fcfe8b57f82cf5825a0397abf1",
+      "experiment.py": "b8db95226e8437dbf247e2aa47f4428b660a378710020e37e410dd9aaa694a3e",
+      "geometry.py": "d117fea9969db191f2d77083a54ad7c8862ed5fb2238b3aa14a36af9cbcb4aed",
+      "platform_audit.py": "82495bf975b7a8cb725a4fd9abbcb689ee23d511b7dcea1b1e52f25ac06f0526",
+      "scanner.py": "7546c2046c8314f00b7771803f6f1c5a5763bac9a88a045f834109c00f957d3c"
+    },
+    "protocol_sha256": "6f021b5c461b3504b36a883ebbb626716386da6695a5ba3983003e5acbe6e6bc",
+    "platform_sha256": "68c5884de284c81e83bd3d987483da39f049f19e84b1527f44d3ea29c6258647",
+    "design_sha256": "a1053e3b5f35af8087fd9e5ba9a0b72c2d87e9d58fbe1e4f7f220c417875f5ff",
+    "python_rng": "NumPy PCG64 and SeedSequence",
+    "numpy": "2.5.5"
+  },
+  "metrics": [
+    "early3",
+    "attack60",
+    "recovery",
+    "recovery_first20",
+    "onset_k52"
+  ],
+  "npz": {
+    "calibration.npz": "15bacddde4e90b5f628e89bc1bd4e6e3503b859e6c6c258641ed9ade3de926f3",
+    "scene_0.npz": "3573954a38721108af08405fc53dde1a27a7d8b36024ade74973b19b6ebdae73",
+    "scene_1.npz": "08b422d0f20b66ef5151bc0faaeb07231c0e8d30afdd8ca2e5fda9f257ddafe8",
+    "scene_2.npz": "888254df9a09a554911ed683251a459280dfea6db7002e49e039ae4b3c719c30",
+    "scene_3.npz": "608c08e48110cf6b599a8833153328d3b04a4124ef1e45840fd86f4cfc7a4212",
+    "scene_4.npz": "b0c05cb706c69a4a202bc4f18f08ca039dd3b5885bf163ea9d537a3ae5b3eada",
+    "scene_5.npz": "581bd79e7831d6cf0fdc43cf973bc6ba838c1faed85b2a5412ad477b6a8b13be",
+    "validation.npz": "1583e336820831b1e89d76f5b2b9f719afed6b91f661ae9206c83c3d8a3b068c"
+  }
+}

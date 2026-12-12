@@ -1,0 +1,323 @@
+{
+  "frozen_replay": {
+    "physical_paths_replayed": 768,
+    "maximum_mse_error": 1.775427305172883e-10,
+    "maximum_normalized_score_error": 1.5473320890401374e-15,
+    "all_ticks_mismatches": 0,
+    "waveform_rebuild_error": 9.094947017729282e-13,
+    "reference_fields": [
+      "gates",
+      "mse",
+      "early_scores",
+      "hits"
+    ],
+    "threshold": 22.126180714571447,
+    "white_checks": [
+      {
+        "width": 6,
+        "startup": 1,
+        "edge": 0,
+        "condition": 2.5437506694825847,
+        "annihilation": 4.312077992787523e-16,
+        "whitening": 1.5543122344752192e-15,
+        "gram_reference": 1.27675647831893e-15,
+        "gram_differences": 1.3877787807814457e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 6,
+        "startup": 1,
+        "edge": 1,
+        "condition": 4.028399239748163,
+        "annihilation": 3.9782176582516453e-16,
+        "whitening": 2.6645352591003757e-15,
+        "gram_reference": 2.55351295663786e-15,
+        "gram_differences": 2.220446049250313e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 6,
+        "startup": 1,
+        "edge": 2,
+        "condition": 4.19822408232456,
+        "annihilation": 6.060522236660515e-16,
+        "whitening": 1.5543122344752192e-15,
+        "gram_reference": 1.6653345369377348e-15,
+        "gram_differences": 1.5543122344752192e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 6,
+        "startup": 1,
+        "edge": 3,
+        "condition": 3.2020146678247174,
+        "annihilation": 5.563209997713241e-16,
+        "whitening": 2.220446049250313e-15,
+        "gram_reference": 1.1102230246251565e-15,
+        "gram_differences": 1.3322676295501878e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 6,
+        "startup": 1,
+        "edge": 4,
+        "condition": 2.726388251226459,
+        "annihilation": 6.125165640591128e-16,
+        "whitening": 1.577741757131159e-15,
+        "gram_reference": 9.992007221626409e-16,
+        "gram_differences": 1.3322676295501878e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 6,
+        "startup": 1,
+        "edge": 5,
+        "condition": 4.255028102810736,
+        "annihilation": 2.8244975100743068e-16,
+        "whitening": 2.9976021664879227e-15,
+        "gram_reference": 1.7763568394002505e-15,
+        "gram_differences": 1.9984014443252818e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 7,
+        "startup": 1,
+        "edge": 0,
+        "condition": 2.6160987382924503,
+        "annihilation": 5.753082199490701e-16,
+        "whitening": 2.6645352591003757e-15,
+        "gram_reference": 1.4432899320127035e-15,
+        "gram_differences": 1.4432899320127035e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 7,
+        "startup": 1,
+        "edge": 1,
+        "condition": 4.194168889396873,
+        "annihilation": 2.755307753022591e-16,
+        "whitening": 3.1086244689504383e-15,
+        "gram_reference": 2.9976021664879227e-15,
+        "gram_differences": 1.9984014443252818e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 7,
+        "startup": 1,
+        "edge": 2,
+        "condition": 4.370210731261131,
+        "annihilation": 6.566018959169536e-16,
+        "whitening": 2.220446049250313e-15,
+        "gram_reference": 1.5543122344752192e-15,
+        "gram_differences": 1.1102230246251565e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 7,
+        "startup": 1,
+        "edge": 3,
+        "condition": 3.3078625991364614,
+        "annihilation": 5.466844343153075e-16,
+        "whitening": 3.9968028886505635e-15,
+        "gram_reference": 3.552713678800501e-15,
+        "gram_differences": 2.1094237467877974e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 7,
+        "startup": 1,
+        "edge": 4,
+        "condition": 2.8456533185519626,
+        "annihilation": 4.909697793367896e-16,
+        "whitening": 2.3314683517128287e-15,
+        "gram_reference": 1.4432899320127035e-15,
+        "gram_differences": 2.1094237467877974e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 7,
+        "startup": 1,
+        "edge": 5,
+        "condition": 4.42827629466178,
+        "annihilation": 3.9296427723089785e-16,
+        "whitening": 1.9984014443252818e-15,
+        "gram_reference": 1.9984014443252818e-15,
+        "gram_differences": 1.3704315460216776e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 8,
+        "startup": 1,
+        "edge": 0,
+        "condition": 2.6634671743690532,
+        "annihilation": 5.517597803869277e-16,
+        "whitening": 3.774758283725532e-15,
+        "gram_reference": 1.609823385706477e-15,
+        "gram_differences": 2.3314683517128287e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 8,
+        "startup": 1,
+        "edge": 1,
+        "condition": 4.306380351932825,
+        "annihilation": 6.377764777717082e-16,
+        "whitening": 3.252345699483522e-15,
+        "gram_reference": 1.7694179454963432e-15,
+        "gram_differences": 1.7763568394002505e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 8,
+        "startup": 1,
+        "edge": 2,
+        "condition": 4.486569248505208,
+        "annihilation": 5.245266054144506e-16,
+        "whitening": 7.66053886991358e-15,
+        "gram_reference": 3.4833247397614286e-15,
+        "gram_differences": 3.039235529911366e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 8,
+        "startup": 1,
+        "edge": 3,
+        "condition": 3.3780090657492226,
+        "annihilation": 7.304444362263315e-16,
+        "whitening": 3.774758283725532e-15,
+        "gram_reference": 3.0531133177191805e-15,
+        "gram_differences": 2.6645352591003757e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 8,
+        "startup": 1,
+        "edge": 4,
+        "condition": 2.9260925088995213,
+        "annihilation": 5.621004190804126e-16,
+        "whitening": 5.329070518200751e-15,
+        "gram_reference": 3.552713678800501e-15,
+        "gram_differences": 2.4424906541753444e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 8,
+        "startup": 1,
+        "edge": 5,
+        "condition": 4.545402637038735,
+        "annihilation": 2.891888797169527e-16,
+        "whitening": 4.884981308350689e-15,
+        "gram_reference": 3.164135620181696e-15,
+        "gram_differences": 3.0531133177191805e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 8,
+        "startup": 0,
+        "edge": 0,
+        "condition": 2.240062042843913,
+        "annihilation": 5.923168855660049e-16,
+        "whitening": 2.886579864025407e-15,
+        "gram_reference": 1.5543122344752192e-15,
+        "gram_differences": 1.7763568394002505e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 8,
+        "startup": 0,
+        "edge": 1,
+        "condition": 3.5615004313032492,
+        "annihilation": 4.3512142962925006e-16,
+        "whitening": 3.1086244689504383e-15,
+        "gram_reference": 2.1094237467877974e-15,
+        "gram_differences": 2.1788126858268697e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 8,
+        "startup": 0,
+        "edge": 2,
+        "condition": 3.6434670272088936,
+        "annihilation": 5.819072796471089e-16,
+        "whitening": 3.993149581971269e-15,
+        "gram_reference": 3.4416913763379853e-15,
+        "gram_differences": 3.3306690738754696e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 8,
+        "startup": 0,
+        "edge": 3,
+        "condition": 2.782952812178916,
+        "annihilation": 5.545199320902447e-16,
+        "whitening": 2.6645352591003757e-15,
+        "gram_reference": 2.9976021664879227e-15,
+        "gram_differences": 2.7755575615628914e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 8,
+        "startup": 0,
+        "edge": 4,
+        "condition": 2.859372425721251,
+        "annihilation": 5.578432998782686e-16,
+        "whitening": 2.7755575615628914e-15,
+        "gram_reference": 3.4416913763379853e-15,
+        "gram_differences": 2.3314683517128287e-15,
+        "maps": 0.0
+      },
+      {
+        "width": 8,
+        "startup": 0,
+        "edge": 5,
+        "condition": 3.6611075452864155,
+        "annihilation": 5.658776969224056e-16,
+        "whitening": 2.9976021664879227e-15,
+        "gram_reference": 2.9976021664879227e-15,
+        "gram_differences": 2.55351295663786e-15,
+        "maps": 0.0
+      }
+    ]
+  },
+  "bound": {
+    "direction_improvements": 5,
+    "combinations": 1080,
+    "threshold": 22.126180714571447,
+    "initial_amplitude": [
+      [
+        4.087474391096743,
+        3.164218976663268,
+        3.183032339086209,
+        4.208031755539137,
+        3.0449156398440227,
+        3.200426017851206
+      ],
+      [
+        18.09462414873787,
+        15.4907242287658,
+        15.711290390353577,
+        18.171070070576906,
+        13.747604349372898,
+        15.840366857675214
+      ],
+      [
+        3.2922105668612156,
+        3.333497989386223,
+        3.415986810748121,
+        3.1163843646214526,
+        2.604875200362436,
+        3.455595913671885
+      ]
+    ],
+    "energy_3": [
+      267.69207978704634,
+      5195.798352328902,
+      219.43832357882837
+    ],
+    "energy_60": [
+      14751710.198250221,
+      14751710.198250212,
+      14751710.198250217
+    ]
+  }
+}

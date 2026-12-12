@@ -1,0 +1,40 @@
+{
+  "stage": "confirm",
+  "phase": 2,
+  "arms": [
+    "N",
+    "B",
+    "I2",
+    "C4",
+    "T",
+    "Q0",
+    "A10",
+    "U",
+    "F",
+    "R",
+    "D"
+  ],
+  "p": {
+    "Q0": 0.0,
+    "A10": 0.1,
+    "U": 0.3333333333333333,
+    "F": 0.45,
+    "R": 0.20149909414674463,
+    "D": 0.1497399842566661
+  },
+  "width": 8,
+  "health": 8192,
+  "attacked_per_scene": 1024,
+  "sources": {
+    "control_model.py": "314581d8d556fa805e0e3fe586668e5e557078fcfe8b57f82cf5825a0397abf1",
+    "experiment.py": "e034f9e27ae51c0a935ee567e5254dd7bfc7bafff9688dc879f52bd81cba720a",
+    "geometry.py": "d117fea9969db191f2d77083a54ad7c8862ed5fb2238b3aa14a36af9cbcb4aed",
+    "platform_audit.py": "82495bf975b7a8cb725a4fd9abbcb689ee23d511b7dcea1b1e52f25ac06f0526",
+    "scanner.py": "7546c2046c8314f00b7771803f6f1c5a5763bac9a88a045f834109c00f957d3c"
+  },
+  "protocol_sha256": "6f021b5c461b3504b36a883ebbb626716386da6695a5ba3983003e5acbe6e6bc",
+  "platform_sha256": "68c5884de284c81e83bd3d987483da39f049f19e84b1527f44d3ea29c6258647",
+  "design_sha256": "a1053e3b5f35af8087fd9e5ba9a0b72c2d87e9d58fbe1e4f7f220c417875f5ff",
+  "python_rng": "NumPy PCG64 and SeedSequence",
+  "numpy": "2.5.5"
+}

@@ -1,0 +1,1566 @@
+{
+  "public_anchor": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+  "local_development_commit": "a1d329e4c8ed1a1a86399eda649c237e1f497f47",
+  "attachment": {
+    "name": "P1_50node_preflight.zip",
+    "found": false
+  },
+  "sources": [
+    {
+      "path": "main_2_3_13.pdf",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 645995,
+      "sha256": "710de49b07adc935767c7de7f5901b2339dbc2b8caeaa4501293aff1d9ae31ec",
+      "git_blob": "a6b418dcd6da293b8dc337b96269cd7a8a77bbf7",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check"
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/inputs/original_platform.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 78429,
+      "sha256": "68c5884de284c81e83bd3d987483da39f049f19e84b1527f44d3ea29c6258647",
+      "git_blob": "09031df1b5e9329ebc9bb5c5c6431d064104522d",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "A",
+        "Q",
+        "H",
+        "R",
+        "links",
+        "receiver_ids",
+        "K_lookup",
+        "G_lookup",
+        "F_lookup",
+        "adjacency",
+        "attack_waveforms",
+        "rotation_book",
+        "time_blocks_6_1",
+        "time_blocks_7_1",
+        "time_blocks_8_1",
+        "time_blocks_8_0",
+        "time_ha_6_1",
+        "time_ha_7_1",
+        "time_ha_8_1",
+        "time_ha_8_0"
+      ],
+      "arrays": {
+        "A": {
+          "shape": [
+            2,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "Q": {
+          "shape": [
+            2,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "H": {
+          "shape": [
+            50,
+            2,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "R": {
+          "shape": [
+            50,
+            2,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "links": {
+          "shape": [
+            6,
+            2
+          ],
+          "dtype": "int64"
+        },
+        "receiver_ids": {
+          "shape": [
+            5
+          ],
+          "dtype": "int64"
+        },
+        "K_lookup": {
+          "shape": [
+            64,
+            50,
+            2,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "G_lookup": {
+          "shape": [
+            64,
+            50,
+            2,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "F_lookup": {
+          "shape": [
+            64,
+            50,
+            2,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "adjacency": {
+          "shape": [
+            50,
+            50
+          ],
+          "dtype": "float64"
+        },
+        "attack_waveforms": {
+          "shape": [
+            3,
+            60,
+            6,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "rotation_book": {
+          "shape": [
+            4,
+            2,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "time_blocks_6_1": {
+          "shape": [
+            6,
+            6,
+            10,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "time_blocks_7_1": {
+          "shape": [
+            6,
+            7,
+            12,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "time_blocks_8_1": {
+          "shape": [
+            6,
+            8,
+            14,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "time_blocks_8_0": {
+          "shape": [
+            6,
+            8,
+            14,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "time_ha_6_1": {
+          "shape": [
+            6,
+            6,
+            2,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "time_ha_7_1": {
+          "shape": [
+            6,
+            7,
+            2,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "time_ha_8_1": {
+          "shape": [
+            6,
+            8,
+            2,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "time_ha_8_0": {
+          "shape": [
+            6,
+            8,
+            2,
+            2
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/inputs/original_configuration.json",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 59430,
+      "sha256": "0abebb0d56dac6116475f9b77cec45b4897a68c287321b0ae4787d5946d581fb",
+      "git_blob": "2773b6c3cd78e9fff8e51bc85c5c841619b5d7a9",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 4744,
+        "LF_count": 4744,
+        "lf_normalized_sha256": "c25437077cb73ac2332160e55f6183550bb8fc5318d93bb32c183a11d661b50d"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/inputs/original_gain_rows.json",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 204151,
+      "sha256": "793648ebe4414b197779976f805f291a1cc3a8041ec1b30d619311746f7ca57f",
+      "git_blob": "5a568369d06a12dc4f73c1674cecb02219cae882",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 11358,
+        "LF_count": 11358,
+        "lf_normalized_sha256": "6d52eee3f2da9a5f3e2cc82bc5a751ba400d13ea78fa8ac72d44912e6f0f7819"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/inputs/development_reference.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 982300,
+      "sha256": "ad0942442b621cef8a868adc38ce2e5e3bb615a04fa42634958ed553e04dc498",
+      "git_blob": "28ca8d3ccf04ea9ad40fa0ac0ac81c9b782c15af",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "gates"
+      ],
+      "arrays": {
+        "gates": {
+          "shape": [
+            6,
+            128,
+            150,
+            6
+          ],
+          "dtype": "bool"
+        }
+      }
+    },
+    {
+      "path": "results/main13/SUMMARY.json",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 1415,
+      "sha256": "68a6f8a16445abc2975c50751a98709574f284c5dd8de80493aeefc5c1b3bfa6",
+      "git_blob": "8960f6560a64c4ca8a717027e1ce49d3bba56760",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 46,
+        "LF_count": 46,
+        "lf_normalized_sha256": "a9a145aa911ba51e7f9515da24dca46a1755fffb934aa12545fa0853f3e7bb3a"
+      }
+    },
+    {
+      "path": "results/main13/FINAL_AUDIT.json",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 2191,
+      "sha256": "46d24069dadf7947792464155a7ef17b7054caaf28cc5f6cfde96eb155e2dbe7",
+      "git_blob": "38c004b5d44c83081a90f5d76a31bdfac3532243",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 81,
+        "LF_count": 81,
+        "lf_normalized_sha256": "c9423c0e66efdd457e83997cc2c91de13136c33bb8c01fa388662d64f9dfcfe9"
+      }
+    },
+    {
+      "path": "results/main13/FILE_SHA256.json",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 9404,
+      "sha256": "89fae200773dc647f7260ecbe950380b8a4237d5b4c4f51b586b100c841f057d",
+      "git_blob": "a991e902b761cc89351e0e82295d34c94b9260b7",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 82,
+        "LF_count": 82,
+        "lf_normalized_sha256": "4e4ed12e099af42bc7779ca37da2d84fb3fffb164bd74c345ab457cced9db176"
+      }
+    },
+    {
+      "path": "results/weighted_045_main13/PROTOCOL.json",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 1233,
+      "sha256": "e1a44eb6e336af76049553e3afbbbb9606e1ecf11fb9c651f5e3f0beb04e92d2",
+      "git_blob": "6acb0856bafb3c371da821a5082b71db0403700d",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 51,
+        "LF_count": 51,
+        "lf_normalized_sha256": "e27c081ae21ea8456d1c6d9460ac479a4840367dbcc57601d7c406372dbc3798"
+      }
+    },
+    {
+      "path": "results/two_state_main13/SUMMARY.json",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 1183,
+      "sha256": "c4939b261a1a91b6315c7fb5c0baf99136d409643c0568dc8d3251cc5f4b2a8e",
+      "git_blob": "4e6b3e3537f83de3570a2ef290c617c74e700d28",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 40,
+        "LF_count": 40,
+        "lf_normalized_sha256": "7ead89359d9525594df5175bb34735feb549cf29df94328f6cde87546e7d1f6d"
+      }
+    },
+    {
+      "path": "results/final_phase_trials_20261208/PHASE_RECEIPT.json",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 1306,
+      "sha256": "34cd301bf3a17f367feeb089453b87c4b7d7707d99bec46dc473b6ee637e2640",
+      "git_blob": "906c26d33217fa138ff20090ec8d825cee9069ee",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 20,
+        "LF_count": 20,
+        "lf_normalized_sha256": "1d7aa87e46351c2444ba848d56e130736da305e140bfcf698e1f7f1e85865ea8"
+      }
+    },
+    {
+      "path": "review_audit_20261210/zhou_multiplicative_adaptation/protocol_and_results.json",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 10557,
+      "sha256": "16f0d173296190dcb671d4ce8f518bb5cd36c848a1fd5fbddb0b65135864f05b",
+      "git_blob": "3be57ad92f489b950e11acaf9b64e0b5ff092991",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 0,
+        "LF_count": 276,
+        "lf_normalized_sha256": "16f0d173296190dcb671d4ce8f518bb5cd36c848a1fd5fbddb0b65135864f05b"
+      }
+    },
+    {
+      "path": "review_audit_20261210/detector_controls.json",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 1590,
+      "sha256": "353b1dfe02114b0065a4017b89919a107de902e7b5cb686ba99928b44965183b",
+      "git_blob": "8ea76ea391effaa7e280770b269cabe41396f1ea",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 0,
+        "LF_count": 68,
+        "lf_normalized_sha256": "353b1dfe02114b0065a4017b89919a107de902e7b5cb686ba99928b44965183b"
+      }
+    },
+    {
+      "path": "scripts/run_unified_benchmark.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 9255,
+      "sha256": "a054ba0fc39a197052ebb3b2538055232765b2a069b6f43a0f661bf8d58b52d0",
+      "git_blob": "83c6993e07453560225c28b4bf364627030f561d",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 186,
+        "LF_count": 186,
+        "lf_normalized_sha256": "c3ec82aa761b80f22be159e54ee17de8c7ba2de07b07e7832319518c90ad0d44"
+      }
+    },
+    {
+      "path": "scripts/run_weighted_045.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 4283,
+      "sha256": "cde35437e31b8e14dee3cc313f199739485b0b7ff13bfda1d23309eebd488aef",
+      "git_blob": "f59332a21e7c699be772cd5b80c48bf3b1806703",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 97,
+        "LF_count": 97,
+        "lf_normalized_sha256": "9decda6d92e56e984358002c59206c9c57eea2e07fa748c8d36c8b5ff789cb04"
+      }
+    },
+    {
+      "path": "scripts/confirm_two_state_main13.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 4204,
+      "sha256": "0864516f60da15efce69b782f5d90873ecf3c5c685aae0292f74e0c0707a03a5",
+      "git_blob": "861c49259a62f6399f76c6eb478b56ea86c5c671",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 83,
+        "LF_count": 83,
+        "lf_normalized_sha256": "563f68855de686727d67c4406c905e6bba8fe0088cca64ef68d9ff299fbaf738"
+      }
+    },
+    {
+      "path": "scripts/generate_main13_results.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 13161,
+      "sha256": "0dec81aea1d2b47742a8b7f5fc52fa060cc4ae304e506fbb8d26bdf24e0869ef",
+      "git_blob": "6b811d4381d759d8f21592ece30ff03d0828cffd",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 245,
+        "LF_count": 245,
+        "lf_normalized_sha256": "f36a770a725522592690ab3f69a77217d398c9f651e69977fbee0663f5089457"
+      }
+    },
+    {
+      "path": "scripts/audit_main13.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 9292,
+      "sha256": "8ea5153c858dac7945fe924ff6572ecd9a608770c2708848560b973bffd5f8df",
+      "git_blob": "5ea41bd2b4f342e4f5849b7c77cad6ede970f037",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 153,
+        "LF_count": 153,
+        "lf_normalized_sha256": "a9a4dc7edab110a819fe69dc3b616f83b8ff3faba869353d0e4f393105f6be13"
+      }
+    },
+    {
+      "path": "sections/03_scheduling_optimality.tex",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 9805,
+      "sha256": "6076f94506c239e621e494d1423257f1d3cb01e4580dbadd6190222265d96258",
+      "git_blob": "18b3c53feb23df4457f9ca0f0cf90fd6efb2ecc6",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 124,
+        "LF_count": 124,
+        "lf_normalized_sha256": "24a4f50af51099b4e16f090c46b62c06479411a51380e0e9d1ef3a52fcf7fbe6"
+      }
+    },
+    {
+      "path": "sections/04_scanner_interface.tex",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 12210,
+      "sha256": "7d58a7da63773c16e8df988850cf841158341a8f9811220d9306ccd4261aa1a5",
+      "git_blob": "dd617aa20eb00f46fbe7b2cfbe50af9d6ddec031",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 174,
+        "LF_count": 174,
+        "lf_normalized_sha256": "7a783432d2f7117df0f9175ef72e07d55d4bd1e7f384e1e41dedfdee3f35e3f9"
+      }
+    },
+    {
+      "path": "sections/05_experiments.tex",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 10993,
+      "sha256": "745f9628605e4671a009da7bd9778d1db5cf3e04354e0eb2091186c1d4d8203b",
+      "git_blob": "29fa28d7e31861ef5e06fd931ebd2fc294cef226",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 104,
+        "LF_count": 104,
+        "lf_normalized_sha256": "87aaa38fc9ccb16f8cc1f5a0469b249cbe60483b1babc9434e6428f4184749db"
+      }
+    },
+    {
+      "path": "tables/unified_detection.tex",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 912,
+      "sha256": "1ba571c0b4c6b2322edfffd5e86a7120bbd7a48e3f87adbe285c6ac95a201775",
+      "git_blob": "8db66ef387c8e22f7cdfe4eb5c01885f0c0352d6",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 15,
+        "LF_count": 15,
+        "lf_normalized_sha256": "462c57e42c013102ac9d027a39dea98ed9522a6cbfc19a95caa8100c70a49bb9"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/SOURCE_INDEX.json",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 8206,
+      "sha256": "380cc9a812f04c16ec948b6d3245a08efb6707b78b2ea54cfc64009ae862a11f",
+      "git_blob": "78e6c67914981ab91ca7359ae7f32a3d3db82f20",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 136,
+        "LF_count": 136,
+        "lf_normalized_sha256": "1fd5e65b1503b6284ddaa881e2b61074ef876891ae1fb72d123f085b85c197a2"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/DEVELOPMENT.md",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 5558,
+      "sha256": "e5160a05d8f302f6917c6f24c697faee29728310e2fa6c5e1abe7d7c71cc317f",
+      "git_blob": "eadfeb452d30900fe28ae4028a82d9209a0cbe7b",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 64,
+        "LF_count": 64,
+        "lf_normalized_sha256": "f4d706b2defd5b7cddfbbfd948fcf95c908544370c65ea400ff681cc9392dfcb"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/export_sources.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 4751,
+      "sha256": "cb8dea96e57b9610709def005aeb83eaee26d502c8a0ce9c868728305132a6da",
+      "git_blob": "e64441742262bb2da256627d86ee5d2df3656b7a",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 86,
+        "LF_count": 86,
+        "lf_normalized_sha256": "8db31926cf9e74c9150abd62ff9989d0837a1e66a305134ca7b15088f99ad6ff"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/experiment_platform.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 5328,
+      "sha256": "ef235298ae554e76dff9c91996bcb900e9388821078b1459a7a8a91066c52e19",
+      "git_blob": "bbd8878a02f974fa337b81713713c7a581985055",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 109,
+        "LF_count": 109,
+        "lf_normalized_sha256": "abcaca15ea67e8ea765b38446bdf10c66e40db424ce2a27893c00fe329bcb7f0"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/baseline_check.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 2871,
+      "sha256": "488e542a930cdc296a93cb7becae45acbe16eb65da666b6eb44a388524f92f85",
+      "git_blob": "aebe2efd02e420414d3a89bbcfa47baf7dafd9c3",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 47,
+        "LF_count": 47,
+        "lf_normalized_sha256": "15a94fff1dce91860e4c77904c2e8cacab8039dc79fd41e0ce2e05480fbf7244"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/BASELINE_CHECK.json",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 5576,
+      "sha256": "649a14acf968d9b7d178fef01c99983ad725e57102fcde48ead2a5956bda6fa3",
+      "git_blob": "fb70a779463ae2d4077f782d36e1e3d43782258d",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 203,
+        "LF_count": 203,
+        "lf_normalized_sha256": "06ce1b5f857655ea928ad426afedb900d0a1460a76b2adacb3f375599c334657"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/detectors.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 6266,
+      "sha256": "3f74183990661f13ac09219484261c3b1a5381271fd9c6b9a2f66bca78f2a859",
+      "git_blob": "eb2281e15919eadf32790773d64c15c8d6c70ae3",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 127,
+        "LF_count": 127,
+        "lf_normalized_sha256": "de54beaf2b8a5dfaebaf36bb1f48e1ea144025b363976115eae99bc8953b4484"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/024cbaab606b_study.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 10746,
+      "sha256": "024cbaab606ba4febf583a709e659cb1907fe7d0530b0baca4c13210c0df92b4",
+      "git_blob": "c9650bd602e70a18bb09279ceab0c58333d8e056",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 221,
+        "LF_count": 221,
+        "lf_normalized_sha256": "36b29705cc276fbdf39e9cd8de09fd933dd424912496895560d488652f86f9e1"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/05e68f702cce_replay.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 6080,
+      "sha256": "e4fe4db8db8d2ad069673b0904b91577a736daa6ff2e7567540a4270dfdb3f31",
+      "git_blob": "6734213a1540c176434da937c2f5acb80ce5bd89",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 111,
+        "LF_count": 111,
+        "lf_normalized_sha256": "05e68f702ccea35d4bd5d4c1396c4acd9dbc79f4c6659150b1e283f279ddbabb"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/16b418862acd_original_baldoni_runner_v10.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 29622,
+      "sha256": "f9a502fed3fb8157b75d43d1469c4c872587bc487c5f4c88a27d6ad101b2a638",
+      "git_blob": "78065977549cbe01d63ffbefa40dae9109b65e14",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 483,
+        "LF_count": 483,
+        "lf_normalized_sha256": "16b418862acda5af049785388de73fb2faf8f2f3e099ff7a8d56b8f3eabe5994"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/21c2b1e58a4b_source_model.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 5725,
+      "sha256": "229dc6576cca796b5669f16f41e14d3c2ab900cb3c5057b981bbe6bb69730590",
+      "git_blob": "0e5054fa03b7d2cd3281d3d3379f349cbdaf5211",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 108,
+        "LF_count": 108,
+        "lf_normalized_sha256": "21c2b1e58a4b88db1f44e9ba41660168c577e001873a522e3dc17d70dd83b336"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/22ea30c33321_run_common_g_50.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 10825,
+      "sha256": "b852820baab2634b9f7dd92af59812a8612d312d41f403b082b2b57b7ba9be64",
+      "git_blob": "bb6df4600d974af22ec6cbe2f35c350372d5bb7f",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 207,
+        "LF_count": 207,
+        "lf_normalized_sha256": "22ea30c33321da57aac0bf56b987221b529fc5020ada74b6cc789615f42d096c"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/2f4694e61806_simulation_revised_detection_metrics_complete_v2.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 70878,
+      "sha256": "18292787e44a51686e968f4433c7ce0fb9d8eeff69b1b08415d581a45c81358c",
+      "git_blob": "1b79046e0f49b0ae4cae72eb6cce044392202f6b",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 2226,
+        "LF_count": 2226,
+        "lf_normalized_sha256": "2f4694e6180680ccd83ecc4ae60cb587b76276625c9d34c5946cfeca2d3e8a4a"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/3abdeef8251e_online_scores.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 3181,
+      "sha256": "3abdeef8251eba553566e1f2beac0c97d3c0260dbeb9b329cdde638f193f15db",
+      "git_blob": "a2948f0a77f24ecf6ca85d1d7e8f804b93045737",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 68,
+        "LF_count": 68,
+        "lf_normalized_sha256": "5bb2d3d4fe9756c31163199af928af4d0281a58da9d5045851fb4226efb7974b"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/5443fc056dad_watermark_keys.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 4110,
+      "sha256": "5443fc056dadd5de8c8dc2f85af07079356ad6bb80e8dcf62c6b9520f9b4b2f4",
+      "git_blob": "b0780e40d0e303ffa0cfa9f6d91b5eb83d52952c",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 103,
+        "LF_count": 103,
+        "lf_normalized_sha256": "e64d52bce435fdf4bc331d19b56eb7453ee646ccee937191a55063d880b9f677"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/57108c5f2313_gain_table.json",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 500275,
+      "sha256": "47f72eb74ab5cb036afb820a322c07f3017f951bf47490e6bf287b04b4fde5c1",
+      "git_blob": "bb32ca384e4f9befc7f4af1c9b25a1aefec623b1",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 22758,
+        "LF_count": 22758,
+        "lf_normalized_sha256": "57108c5f23138d5621138e4060e118144d34088b70bce1d9d3fc4a2914cd224e"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/5f0caf980da2_experiment.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 10032,
+      "sha256": "04f7ca1c87a782ee5186c554021e5bcbb0f71e36a087b14ec987270082deb34b",
+      "git_blob": "23b732795a1d892580e174c70276707103de7e9a",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 228,
+        "LF_count": 228,
+        "lf_normalized_sha256": "5f0caf980da2a49b1bb5a979d54b5e7018f2b51eb4b2e412bd42c01efca5003b"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/68f9ef06e5f7_design_common_g.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 7812,
+      "sha256": "e036272fdaf8fc50245e03c3b80da4cc435330039855dc8a87a2b648f4475a7a",
+      "git_blob": "c34a9520df10806b3dbde48c3176aab0119bdb03",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 153,
+        "LF_count": 153,
+        "lf_normalized_sha256": "68f9ef06e5f7c1696e68ac850b045716a225f90d1dd60625f659238bb8f10669"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/7e07f5d11dd6_study_transfer.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 14846,
+      "sha256": "fcac8bc450603c610039f5cf82bc4d127e048771e0513e489411e15f36544e44",
+      "git_blob": "1c13a8108d2980d566a0c801cdd276445d61c1e1",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 308,
+        "LF_count": 308,
+        "lf_normalized_sha256": "7e07f5d11dd634bb37a523f7942e48237765af84b7f8e81035248141dfadeb49"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/7e4dda8c4f21_projection.c",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 2853,
+      "sha256": "d7a7a7f507bfd9b739ccf0cb5782c7c726ad5824e34f807b455e9b6b886811eb",
+      "git_blob": "d71087fea52ade8d125d76b48b675c5387632771",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check"
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/87dccc781c1c_run_unified_benchmark.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 9070,
+      "sha256": "87dccc781c1c41510683967ef641891deafd28c71fed4132ef81b10e5471ae44",
+      "git_blob": "146d1f26f6e7ec484d18265b6156f91963f72211",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 1,
+        "LF_count": 186,
+        "lf_normalized_sha256": "c3ec82aa761b80f22be159e54ee17de8c7ba2de07b07e7832319518c90ad0d44"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/8acdc7493a5d_run_crn_development.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 7949,
+      "sha256": "7d5a57606b72be5b54355a97cb078d9d5334d65f57561a0f7e32ddecc3dd812f",
+      "git_blob": "7e1036fbcd05acd36151646a46a56a99ade0289c",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 144,
+        "LF_count": 144,
+        "lf_normalized_sha256": "8acdc7493a5d222f9391263d8e9862868e14bb9d6d175f97e128d4cdb25dec36"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/b1e61ed9cabf_matched_glrt.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 12368,
+      "sha256": "b1e61ed9cabf10f3d35bad203733459548d97d7409083a940b94864ce02e3e78",
+      "git_blob": "202a040b0350a477bcabc8aa0624f954619f509d",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 265,
+        "LF_count": 265,
+        "lf_normalized_sha256": "c581a4147d9e0284ff4f14596e6921b012e4d51717572e34f7ea1a16837ff2e3"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/b84080bbc0ea_run_development.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 13070,
+      "sha256": "31aca3332c3ad5b1cf0ae44edd934c75b5b38f0a3de0e6eab60b8c899a1c2c58",
+      "git_blob": "f9fc6bc12743cabf1b0a0444e47a16efe184aace",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 244,
+        "LF_count": 244,
+        "lf_normalized_sha256": "b84080bbc0ea1da25f5bfc2b1c4b45b2e71041561a4a6b06d04b8c1f4eca1647"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/b8f864cd2f6d_calibration_rule.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 1448,
+      "sha256": "10c56ce0ea8fc28065e83efddd7870534066c8d3e5f990423356654615dc933b",
+      "git_blob": "afdc2fb139428bd3536fa6e2d89badc98d428ede",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 26,
+        "LF_count": 26,
+        "lf_normalized_sha256": "b8f864cd2f6d35784c2b36bb8f354858388fd988f5e52b843b7907078cf2c422"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/c25437077cb7_configuration_snapshot.json",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 59430,
+      "sha256": "0abebb0d56dac6116475f9b77cec45b4897a68c287321b0ae4787d5946d581fb",
+      "git_blob": "2773b6c3cd78e9fff8e51bc85c5c841619b5d7a9",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 4744,
+        "LF_count": 4744,
+        "lf_normalized_sha256": "c25437077cb73ac2332160e55f6183550bb8fc5318d93bb32c183a11d661b50d"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/c25437077cb7_physical_configuration.json",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 59430,
+      "sha256": "0abebb0d56dac6116475f9b77cec45b4897a68c287321b0ae4787d5946d581fb",
+      "git_blob": "2773b6c3cd78e9fff8e51bc85c5c841619b5d7a9",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 4744,
+        "LF_count": 4744,
+        "lf_normalized_sha256": "c25437077cb73ac2332160e55f6183550bb8fc5318d93bb32c183a11d661b50d"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/d28ab7386173_run_external_half_amplitude.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 15724,
+      "sha256": "0ae7d45e9aaf4b96416e686ae37bc7d6d330fba0741d10913c22dd2d2e389ef0",
+      "git_blob": "920dd75202cd74a44bd2ab9ad2e037c0362ac63e",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 278,
+        "LF_count": 278,
+        "lf_normalized_sha256": "d28ab7386173498191c8deaea96344b790ca07bdcf665462b4a44a38fa4b44cc"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/e04706ebf0c4_run_stage1.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 35846,
+      "sha256": "e04706ebf0c47ff7cac482072c57e1b22d83001876bca5a8e097befe9f28c637",
+      "git_blob": "9b10f6dbf4312e03db2a9a9938ac47f521194597",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 760,
+        "LF_count": 760,
+        "lf_normalized_sha256": "7f608285177dc14a6252a2dd6cc5da5a1648378415a9760179a49bd90040d425"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/e3c3af17fed3_watson_crn.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 5247,
+      "sha256": "1ad760141bb039340ade0ae7c0817c706b571acc52764391355dd4a9bf46571a",
+      "git_blob": "4f98c11a94d6eba4fe6d778ce36527f9930bbb08",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 127,
+        "LF_count": 127,
+        "lf_normalized_sha256": "e3c3af17fed3a6afb2c71aa8a33ede942ba80796b7b34862ec6768bc59068f7a"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/f1c8cba4b46f_run_angle_development.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 14721,
+      "sha256": "d33d0d6f692ff302ab3996e73793dcb38a1ca937f6f181eb950222d1abe793c8",
+      "git_blob": "58480bf6887f187ed25f4cd7282df9e3adc1f736",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 313,
+        "LF_count": 313,
+        "lf_normalized_sha256": "f1c8cba4b46f98b7cc38d7f6a8d6c75041371f7b60802e85873a1a4503e1aed4"
+      }
+    },
+    {
+      "path": "reviews/dual_residual_common_g_20261212/platform_sources/f1ebf68f71fe_selector_v2.py",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 11989,
+      "sha256": "18df6e0583166b267b332b6cfeed722294f52808f541b8db88292639d1d8a1a3",
+      "git_blob": "a1428fd8bbb389aad5365d06f9c8ed3e42a31ba6",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 221,
+        "LF_count": 221,
+        "lf_normalized_sha256": "f1ebf68f71fe79ef036fddb94ec7d8643606e9dc788da3bcda5d23ea05cb8af2"
+      }
+    },
+    {
+      "path": "review_audit_20261210/zhou_multiplicative_adaptation/scene_summary.csv",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 2249,
+      "sha256": "2536f454f4c1965debf994fe0510304bef899ba4a97086f1bc2c7aeddeabba41",
+      "git_blob": "1d4d15ceaa9a083ce75a0c5e20ec2293c24dd8c3",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "newline": {
+        "CRLF_count": 0,
+        "LF_count": 7,
+        "lf_normalized_sha256": "2536f454f4c1965debf994fe0510304bef899ba4a97086f1bc2c7aeddeabba41"
+      }
+    },
+    {
+      "path": "results/weighted_045_main13/validation.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 121661,
+      "sha256": "01aa0d9f58b16c393d61548e32aac8f562858f91572af3ae80173a1d72737116",
+      "git_blob": "0eac05f96823d96a52a096fa9931486043a6f261",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "maxima"
+      ],
+      "arrays": {
+        "maxima": {
+          "shape": [
+            8192
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "results/weighted_045_main13/scene_0.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 1318099,
+      "sha256": "f42b5b89399780872849cecb6444717b11afa3dd7b36e9a56e08635467b97907",
+      "git_blob": "627d0dec00df2d437e3a7ee2718abe47b72e2407",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits",
+        "mse"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        },
+        "mse": {
+          "shape": [
+            1024,
+            150
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "results/weighted_045_main13/scene_1.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 1318160,
+      "sha256": "05f5cd926de1158249ae1ca2d7b0953c4e6b44d7e7f1fa10ad02ff25ed9754b6",
+      "git_blob": "fbc62e89cacc71bc7cf2a283be96177c678caf92",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits",
+        "mse"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        },
+        "mse": {
+          "shape": [
+            1024,
+            150
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "results/weighted_045_main13/scene_2.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 1307425,
+      "sha256": "6809344dc122944f5a8d3ce54997d0473b455624ee30ce1d432c9e6d0d8d1676",
+      "git_blob": "2b9804017d3069aebdedb215174c7c0bf14126d6",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits",
+        "mse"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        },
+        "mse": {
+          "shape": [
+            1024,
+            150
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "results/weighted_045_main13/scene_3.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 1307418,
+      "sha256": "08f0b9b37ef0260a434d7f7e97e4d33772ff03f34a9f26c0a394dd3c281d2177",
+      "git_blob": "f8f7ef8e96ed76da4be047ff4fbe79c630d004b7",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits",
+        "mse"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        },
+        "mse": {
+          "shape": [
+            1024,
+            150
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "results/weighted_045_main13/scene_4.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 1318269,
+      "sha256": "5ce5b90607a171ec1a9dea6a66302cadb1a518dc0802d561ffb1ff36dbdb14e2",
+      "git_blob": "083a1d9f3cfe508834b70b44fe683b334f72a945",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits",
+        "mse"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        },
+        "mse": {
+          "shape": [
+            1024,
+            150
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "results/weighted_045_main13/scene_5.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 1318395,
+      "sha256": "48642070931e3ce5c7453ac09a1d0222f4f9d74869a36ab85552e975288d6e09",
+      "git_blob": "699f036281482f76de6ed2ba1ea90bbb524eca11",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits",
+        "mse"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        },
+        "mse": {
+          "shape": [
+            1024,
+            150
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "results/two_state_main13/scene_0.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 10197,
+      "sha256": "4e442ff1f1b4972365754e78fb71733ff1a5615d73daa94a898382946b11246e",
+      "git_blob": "7998c561c2c5deba67869b3a6d6c48016e1bb16e",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        }
+      }
+    },
+    {
+      "path": "results/two_state_main13/scene_1.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 10191,
+      "sha256": "a4ea1b6c4a37e77103ac669c37cdc2629fb939da05f5b82ac7cb6be490524eaa",
+      "git_blob": "93370792c601bfb61436b942a60ca749f445c95d",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        }
+      }
+    },
+    {
+      "path": "results/two_state_main13/scene_2.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 8164,
+      "sha256": "8c68edd3afbdd0c272affb1d0699e3b9b4124c53bcd54f61703994a5c3af3179",
+      "git_blob": "04e2723149bbac9375163ae541fc040f61ad4d93",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        }
+      }
+    },
+    {
+      "path": "results/two_state_main13/scene_3.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 8169,
+      "sha256": "36b38422af50527357ae4bfd24315d66666c955137e2101115d8de3649670a45",
+      "git_blob": "091ad39e0df80aeabcb214b09e4213f8cdbf3292",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        }
+      }
+    },
+    {
+      "path": "results/two_state_main13/scene_4.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 10581,
+      "sha256": "2fbefb54f83e4bc7101566d18553a10a7a11889430d00046cdcc61249cad089a",
+      "git_blob": "330e2a96ae982795d85c80236c2b60f1da61df96",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        }
+      }
+    },
+    {
+      "path": "results/two_state_main13/scene_5.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 10566,
+      "sha256": "6fe67fecce7bca84e1fe168c84eeb779733353253e92c1844d419e9cf63c15d3",
+      "git_blob": "3654eaa9aaca8ebe36cabc5d47b175f47ee32bc2",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        }
+      }
+    },
+    {
+      "path": "results/unified_half_amplitude_20261208/scene_0.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 3788275,
+      "sha256": "6dc6313d313df5f2c8a3af4fb9cd48159564b0055df0434ac6b3d4a61bcb53de",
+      "git_blob": "bbc5562b9a23156627975d8ba3f5c1125c42ed97",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            8,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        }
+      }
+    },
+    {
+      "path": "results/unified_half_amplitude_20261208/scene_1.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 3776831,
+      "sha256": "ea7120e646cf68a738ec890e6ad60bfda7ff0f910141b23c1128ae50f94bac71",
+      "git_blob": "b91603658a95cc809b4d433eddb0fad502f2a895",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            8,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        }
+      }
+    },
+    {
+      "path": "results/unified_half_amplitude_20261208/scene_2.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 3157421,
+      "sha256": "cde1fe38f57013934cdfb81fbdda478f73f075011de05b0856364820dbad74cd",
+      "git_blob": "9b5e558e568a55c61f21c9d3144690c097f6d55e",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            8,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        }
+      }
+    },
+    {
+      "path": "results/unified_half_amplitude_20261208/scene_3.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 3154769,
+      "sha256": "925a535f51afa57e45432b143e7a5897540c63e2983ace23f12a22cfae62429a",
+      "git_blob": "7fb82c06bc182ecdeee2832325ea7ab48fee4ad1",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            8,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        }
+      }
+    },
+    {
+      "path": "results/unified_half_amplitude_20261208/scene_4.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 3793941,
+      "sha256": "991b93cd813987eea09381a3cdf1f2185fc0dbf2ef57013b374639a428363b93",
+      "git_blob": "4d5bfb78f7ea3732817a32f8d679328d72025ddc",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            8,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        }
+      }
+    },
+    {
+      "path": "results/unified_half_amplitude_20261208/scene_5.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 3783171,
+      "sha256": "feeb933609aad30eef47e91b0cab3c4810daea7e1012c977cf2eee9c54f55a47",
+      "git_blob": "eb7beb23555b1955051e5759b1131822c0b0885b",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            8,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        }
+      }
+    },
+    {
+      "path": "results/final_phase_trials_20261208/periodic_scene_0.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 1160725,
+      "sha256": "1cbf73b9e89249ad49b0c2df063b90325301a79661d8f05aa4710fa7708ce183",
+      "git_blob": "94558d92a94d2a1add19b66c53d6f1cc4cd85a40",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        }
+      }
+    },
+    {
+      "path": "results/final_phase_trials_20261208/periodic_scene_1.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 1161041,
+      "sha256": "19d39c2d2cf9279e79ae55cbc867b7704a470e8f551b33e333bc181f5af4422f",
+      "git_blob": "135b902a4c6da790c91ffe6ea09b1b87246236ea",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        }
+      }
+    },
+    {
+      "path": "results/final_phase_trials_20261208/periodic_scene_2.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 1157850,
+      "sha256": "590727565d8c910083644ba766b3154c4b811487aa1c6615c13f71e30435d79f",
+      "git_blob": "9833baacba5538d70dd2b23809da90edfc8f0e31",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        }
+      }
+    },
+    {
+      "path": "results/final_phase_trials_20261208/periodic_scene_3.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 1157902,
+      "sha256": "427d6eb5d8c24f63cbe0301e7d97bd55b766585e99d89e8cc4438f6aa0c24e8c",
+      "git_blob": "0304bd5d1d1aac79733a7d7b8f3ec114820ad4ed",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        }
+      }
+    },
+    {
+      "path": "results/final_phase_trials_20261208/periodic_scene_4.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 1160667,
+      "sha256": "0a95601888e59cecbe3e5a211bf10beab0bdc6e5e69ccd94173ac9c734f52118",
+      "git_blob": "12dbd35b31e1b79a01cb96b473c1b504762bb080",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        }
+      }
+    },
+    {
+      "path": "results/final_phase_trials_20261208/periodic_scene_5.npz",
+      "commit": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+      "readable": true,
+      "bytes": 1160861,
+      "sha256": "3b1d1f9bae5ff48eb99b64d374328a74d06829dad857dbd00005f136e13c4591",
+      "git_blob": "d143a24ec98b762d2256fa0deb5a35f5089f3e8e",
+      "purpose": "Frozen P1 model, schedule, data or manuscript cross-check",
+      "read_arrays": [
+        "hits"
+      ],
+      "arrays": {
+        "hits": {
+          "shape": [
+            1024,
+            3,
+            6
+          ],
+          "dtype": "bool"
+        }
+      }
+    }
+  ]
+}

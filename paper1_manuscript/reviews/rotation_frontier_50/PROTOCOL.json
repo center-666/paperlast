@@ -1,0 +1,56 @@
+{
+  "task": "P1 long-duration validation of planar rotation watermarking, 50-node GLRT and transition design",
+  "stage": "pre-registration before new random attack/calibration data generation",
+  "public_anchor": "8f13bdcbfc9a75078af5ac9dd1fc77084196c1f9",
+  "development_parent": "a1d329e4c8ed1a1a86399eda649c237e1f497f47",
+  "frozen_manuscript_sha256": "710de49b07adc935767c7de7f5901b2339dbc2b8caeaa4501293aff1d9ae31ec",
+  "platform_sha256": "68c5884de284c81e83bd3d987483da39f049f19e84b1527f44d3ea29c6258647",
+  "scope": "Offline synthetic defense evaluation only. No manuscript or frozen historical result mutation.",
+  "primary": "First three packet per attacked link cumulative detection at independently calibrated 5% monitored-link full-trajectory FAR; report both attack waveforms and per direction/onset.",
+  "waveforms": [
+    "main13 frozen 60-packet model-consistent waveform",
+    "same frozen waveform multiplied packetwise by (-1)^r, r from zero"
+  ],
+  "primary_arms": [
+    "N passive identity coding",
+    "B deterministic alternating ?I",
+    "I2 independent uniform two-state with repetition",
+    "C4 deterministic four-state cycle with shared trial phase",
+    "T equilateral three-state no-repeat",
+    "Q0 axial four-state left/right only p=0",
+    "A10 axial p=0.10",
+    "U axial p=1/3",
+    "F axial p=0.45",
+    "R normalized relative-information design for Phi-minus",
+    "D normalized relative-information design for actual-template Psi-minus"
+  ],
+  "detector": "Original causal sustained-onset eight-packet GLRT, exact per-arm independent full-trajectory calibration, strict score > threshold.",
+  "calibration": "8192 new healthy calibration paths per detector-arm and configuration; 8192 disjoint healthy validation paths; threshold rank ceil(.95*(n+1)) one-based; exact binomial FAR intervals.",
+  "development": "4096 healthy calibration and 4096 healthy validation; >=512 attacked trajectories per direction/onset cell; both waveforms paired by trajectory and key stream.",
+  "confirmation": "8192 calibration, 8192 validation, 1024 new physical paths in each of six direction/onset cells, each path run under both waveforms and all arms.",
+  "randomness": "Namespace distinct from [20261207,904631,1]. SeedSequence indices stage, scenario, path, stream.",
+  "metrics": [
+    "per-link cumulative hit by packets 1,2,3,4,8,12,60",
+    "first alarm packet, right-censored at 60",
+    "pathwise maximum over six attacked-link scores and all monitoring ticks",
+    "affected-receiver MSE first3, attack60, recovery, healthy",
+    "pathwise P95/P99/max",
+    "per-link geometry detection bound for both waveforms"
+  ],
+  "primary_paired_contrasts": [
+    "U-B and U-T by waveform and direction",
+    "F-A10",
+    "D-U",
+    "R-D",
+    "U-C4",
+    "U-I2"
+  ],
+  "bootstrap": {
+    "unit": "whole physical trajectory within direction/onset cell",
+    "replicates": 10000,
+    "seed": 202612136295,
+    "main": "95% paired percentile and Bonferroni 98.75% intervals for four primary contrasts"
+  },
+  "runtime": "float64; BLAS threads=1; atomic batches with hashes and path ranges; smoke >=32 per scenario before development.",
+  "stopping": "Retain negative results. No post-confirmation tuning. No manuscript edit or new fusion algorithm."
+}

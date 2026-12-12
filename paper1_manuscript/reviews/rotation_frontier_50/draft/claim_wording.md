@@ -1,0 +1,3 @@
+# Suggested manuscript wording
+
+We characterize the trade-off between the worst two-packet residual margin and the lower closed-disk quantile of the next rotation. For distinct proper planar rotations and an unbounded class of dynamics with a positive symmetric part, the axial codebook and its twelve nonself transitions attain the balanced optimum over the specified quantile interval. A full-rank last-packet template also yields a conditional detection bound under a specified transition law for the fresh key. The 50-node study compares this bound and several transition policies at separately calibrated trajectory false-alarm levels. Ranking by early detection and estimation error depends on the prescribed disturbance waveform and the detector's template family.
