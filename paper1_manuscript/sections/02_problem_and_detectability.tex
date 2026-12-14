@@ -4,30 +4,30 @@
 \subsection{System Model, Attacks, and Detectability}
 Consider a discrete-time linear stochastic system monitored over a directed communication link $e=(j\to i)$:
 \begin{equation}
-x_{t+1}=Ax_t+w_t,\qquad y_{j,t}=H_jx_t+\epsilon_{j,t},
+x_{k+1}=Ax_k+\omega_k,\qquad y_k^j=H_jx_k+v_k^j,
 \label{eq:sys_model}
 \end{equation}
-where $x_t\in\mathbb R^n$ is the system state and $y_{j,t}\in\mathbb R^{m_j}$ is the measurement at sender $j$. The matrices satisfy $A\in\mathbb R^{n\times n}$ and $H_j\in\mathbb R^{m_j\times n}$. The measurement matrix may be rectangular and locally unobservable. The network is a directed graph $\mathcal G=(\mathcal V,\mathcal E)$ without self-loops, with $\mathcal V=\{0,\ldots,N-1\}$ and in-neighbor sets $\mathcal N_i=\{j:(j\to i)\in\mathcal E\}$.
+where $x_k\in\mathbb R^n$ is the system state and $y_k^j\in\mathbb R^{m_j}$ is the measurement at sender $j$. The matrices satisfy $A\in\mathbb R^{n\times n}$ and $H_j\in\mathbb R^{m_j\times n}$. The measurement matrix may be rectangular and locally unobservable. The network is a directed graph $\mathcal G=(\mathcal V,\mathcal E)$ without self-loops, with $\mathcal V=\{0,\ldots,N-1\}$ and in-neighbor sets $\mathcal N_i=\{j:(j\to i)\in\mathcal E\}$.
 
 \begin{assumption}[System, noise, and network]
 \label{ass:system}
-The initial state has finite mean and covariance $\Pi_0\succeq0$ and is independent of all noise sequences. The process noise and sensor noises are mutually independent, temporally white, zero-mean Gaussian sequences with constant covariances $Q\succeq0$ and $R_j^{\mathrm{noise}}\succ0$. The topology and estimator gain tables are fixed and known to authorized nodes. The nominal distributed estimator is mean-square stable in attack-free operation.
+The initial state has finite mean and covariance $\Pi_0\succeq0$ and is independent of all noise sequences. The process noise and sensor noises are mutually independent, temporally white, zero-mean Gaussian sequences with constant covariances $Q\succeq0$ and $R_j\succ0$. The topology and estimator gain tables are fixed and known to authorized nodes. The nominal distributed estimator is mean-square stable in attack-free operation.
 \end{assumption}
 Distinct link measurements share the physical process noise. Each detector accounts for the resulting temporal covariance on its link.
 
-Sender $j$ applies a synchronized orthogonal matrix $M_{j,t}\in\mathcal O(m_j)$ and transmits
+Sender $j$ applies a synchronized orthogonal matrix $M_{j,k}\in\mathbb R^{m_j\times m_j}$ and transmits
 \begin{equation}
-q_{j,t}=M_{j,t}^{\top}y_{j,t},\qquad M_{j,t}^{-1}=M_{j,t}^{\top}.
+q_{j,k}=M_{j,k}^{\top}y_k^j,\qquad M_{j,k}^{-1}=M_{j,k}^{\top}.
 \label{eq:encoded_packet}
 \end{equation}
-If an adversary injects $a_{e,t}\in\mathbb R^{m_j}$ on link $e$, receiver $i$ decodes
+If an adversary injects $\delta_k^{ij}\in\mathbb R^{m_j}$ on link $e$, receiver $i$ decodes
 \begin{equation}
-\widetilde y_{e,t}=M_{j,t}(q_{j,t}+a_{e,t})=y_{j,t}+M_{j,t}a_{e,t}.
+\widetilde y_{e,k}=M_{j,k}(q_{j,k}+\delta_k^{ij})=y_k^j+M_{j,k}\delta_k^{ij}.
 \label{eq:decoded_meas}
 \end{equation}
 \begin{assumption}[Synchronized orthogonal encoding]
 \label{ass:synchronization}
-Each sender and its authorized receivers share a private initial seed, independent of the physical state and noise. They generate $M_{j,t}$ locally from the shared seed and explicit packet index $t$, without receiver feedback. Packets arrive without loss or reordering and have intact indices. The same key is used on all outgoing links of a sender.
+Each sender and its authorized receivers share a private initial seed, independent of the physical state and noise. They generate $M_{j,k}$ locally from the shared seed and explicit packet index $k$, without receiver feedback. Packets arrive without loss or reordering and have intact indices. The same key is used on all outgoing links of a sender.
 \end{assumption}
 Under attack-free operation, synchronized decoding recovers each measurement exactly and preserves its energy. Key generation and decoding require no online optimization.
 A message authentication code verifies the origin and integrity of a packet under a shared secret. The parity test assesses its consistency with physical measurements and dynamics.
@@ -35,15 +35,15 @@ A message authentication code verifies the origin and integrity of a packet unde
 We use a measurement-sharing receiver to evaluate how link decisions affect distributed estimation~\cite{cattivelli2010diffusion,battistelli2014kl,niu2023innovation,he2022secure}. When exchanged measurements have a common dimension, as in Section~\ref{sec:experiments}, receiver $i$ uses
 \begin{equation}
 \begin{aligned}
-\hat x_{i,t}^{-}&=A\hat x_{i,t-1},\\
-\hat x_{i,t}&=\hat x_{i,t}^{-}
-+K_i(\mathcal R_{i,t})(y_{i,t}-H_i\hat x_{i,t}^{-})\\
-&\quad+G_i(\mathcal R_{i,t})\sum_{j\in\mathcal N_i}
-\varphi_{ji,t}(\widetilde y_{ji,t}-H_j\hat x_{i,t}^{-}),
+\hat x_k^{i-}&=A\hat x_{k-1}^i,\\
+\hat x_k^i&=\hat x_k^{i-}
++K_i(\mathcal N_{i,k})(y_k^i-H_i\hat x_k^{i-})\\
+&\quad+G_i(\mathcal N_{i,k})\sum_{j\in\mathcal N_i}
+\varphi_{ij,k}(\widetilde y_{ji,k}-H_j\hat x_k^{i-}),
 \end{aligned}
 \label{eq:estimator}
 \end{equation}
-Here $\widetilde y_{ji,t}$ denotes the decoded measurement on link $e=(j\to i)$, and $\mathcal R_{i,t}=\{j\in\mathcal N_i:\varphi_{ji,t}=1\}$ is the retained-neighbor set. The matrices $K_i(\mathcal R_{i,t})$ and $G_i(\mathcal R_{i,t})$ are the local and neighbor innovation gains, selected from offline tables for the current set. With a valid score on a monitored link, $\varphi_{ji,t}=\mathbf1_{\{S_{e,t}\le\tau_{e,t}\}}$. Otherwise $\varphi_{ji,t}=1$. The local measurement is always retained. Scores use decoded packets before gating, as shown in Fig.~\ref{fig:link_architecture}.
+Here $\widetilde y_{ji,k}$ denotes the decoded measurement on link $e=(j\to i)$, and $\mathcal N_{i,k}=\{j\in\mathcal N_i:\varphi_{ij,k}=1\}$ is the retained-neighbor set. The matrices $K_i(\mathcal N_{i,k})$ and $G_i(\mathcal N_{i,k})$ are the local and neighbor innovation gains, selected from offline tables for the current set. With a valid score on a monitored link, $\varphi_{ij,k}=\mathbf1_{\{S_{e,k}\le\tau_{e,k}\}}$. Otherwise $\varphi_{ij,k}=1$. The local measurement is always retained. Scores use decoded packets before gating, as shown in Fig.~\ref{fig:link_architecture}.
 
 \begin{figure*}[!t]
 \centering
@@ -56,11 +56,11 @@ A perturbation following the plant dynamics can mimic a shifted initial state ov
 
 \begin{definition}[Model-consistent link perturbation]
 \label{def:model_consistent}
-Let $t_a$ be the onset, $d_a\ge1$ the duration, and $\mathcal S$ the set of affected links. An attack is model-consistent if its waveform on each affected link follows a noise-free nominal output trajectory initialized by $B_e\theta$, where $\theta\in\mathbb R^{n_\theta}$ and $B_e\in\mathbb R^{n\times n_\theta}$:
+Let $k_a$ be the onset, $d_a\ge1$ the duration, and $\mathcal S$ the set of affected links. An attack is model-consistent if its waveform on each affected link follows a noise-free nominal output trajectory initialized by $B_e\theta$, where $\theta\in\mathbb R^{n_\theta}$ and $B_e\in\mathbb R^{n\times n_\theta}$:
 \begin{equation}
-a_{e,t}(\theta)=
+\delta_k^{ij}(\theta)=
 \begin{cases}
-H_jA^{t-t_a}B_e\theta,& e\in\mathcal S,\quad t_a\le t<t_a+d_a,\\
+H_jA^{k-k_a}B_e\theta,& e\in\mathcal S,\quad k_a\le k<k_a+d_a,\\
 \mathbf 0,&\text{otherwise.}
 \end{cases}
 \label{eq:attack_model}
@@ -70,22 +70,22 @@ The maps $\{B_e\}$ allow link-specific attack inputs as well as perturbations dr
 
 \begin{assumption}[Attacker knowledge and capabilities]
 \label{ass:adversary}
-The adversary knows $(A,H_j)$, $(Q,R_j^{\mathrm{noise}})$, and the network topology~\cite{teixeira2015secure}. The initial seed and instantaneous keys are private to authorized nodes. The adversary may corrupt selected links with finite-duration waveforms of the form in Definition~\ref{def:model_consistent}. For the probability analysis in Section~\ref{sec:scanner}, attack parameters and timing are fixed before the event, independently of keys and physical noise.
+The adversary knows $(A,H_j)$, $(Q,R_j)$, and the network topology~\cite{teixeira2015secure}. The initial seed and instantaneous keys are private to authorized nodes. The adversary may corrupt selected links with finite-duration waveforms of the form in Definition~\ref{def:model_consistent}. For the probability analysis in Section~\ref{sec:scanner}, attack parameters and timing are fixed before the event, independently of keys and physical noise.
 \end{assumption}
 The probability bounds cover this fixed model-consistent attack class. They do not claim protection against attacks adapted after observing the instantaneous key, compromised seeds, packet-index manipulation, or model mismatch. Reliable key synchronization and intact packet indices are required. The orthogonal watermark changes physical consistency after a link modification; it does not authenticate a sender or replace a message authentication code.
 
-For a finite window $I=(t_0,t_0+1,\ldots,t_0+L-1)$, define $T_{e,I}\in\mathbb R^{Lm_j\times n_\theta}$ whose $r$th block, $r=0,\ldots,L-1$, is
+For a finite window $I=(k_0,k_0+1,\ldots,k_0+L-1)$, define $T_{e,I}\in\mathbb R^{Lm_j\times n_\theta}$ whose $r$th block, $r=0,\ldots,L-1$, is
 \begin{equation}
 [T_{e,I}]_r=
 \begin{cases}
-H_jA^{t_0+r-t_a}B_e,&e\in\mathcal S,\quad0\le t_0+r-t_a<d_a,\\
+H_jA^{k_0+r-k_a}B_e,&e\in\mathcal S,\quad0\le k_0+r-k_a<d_a,\\
 \mathbf 0_{m_j\times n_\theta},&\text{otherwise.}
 \end{cases}
 \label{eq:T_blocks}
 \end{equation}
-Let $M_\omega\triangleq\operatorname{blkdiag}(M_{j,t_0},\ldots,M_{j,t_0+L-1})$ be the key sequence over $I$. The stacked encoded injection and decoded displacement are
+Let $M_\omega\triangleq\operatorname{blkdiag}(M_{j,k_0},\ldots,M_{j,k_0+L-1})$ be the key sequence over $I$. The stacked encoded injection and decoded displacement are
 \begin{equation}
-a_{e,I}=T_{e,I}\theta,\qquad F_{\omega,e,I}\triangleq M_\omega T_{e,I},\qquad \delta Y_{e,I}=F_{\omega,e,I}\theta.
+\delta_I^{ij}=T_{e,I}\theta,\qquad F_{\omega,e,I}\triangleq M_\omega T_{e,I},\qquad \delta Y_{e,I}=F_{\omega,e,I}\theta.
 \label{eq:stacked_attack}
 \end{equation}
 Since $M_\omega$ is orthogonal, the attack energy over the window is preserved:
@@ -97,86 +97,102 @@ E_I(\theta)\triangleq\|T_{e,I}\theta\|^2=\|F_{\omega,e,I}\theta\|^2.
 
 \subsection{Parity-Space Residual and Problem Statement}
 \label{sec:parity_problem}
-Parity-space detection eliminates the unknown state by projecting stacked measurements onto the left null space of the observability matrix~\cite{chow1984parity,frank1990diagnosis,ding2013diagnosis}. It must also account for the temporal covariance introduced by process noise. Define
+Parity-space detection removes the unknown initial state from a measurement window~\cite{chow1984parity,frank1990diagnosis,ding2013diagnosis}. Write $s=L-1$ for the number of time intervals in a window of $s+1$ packets. For the fixed sender, define
 \[
 \begin{aligned}
-O_L&\triangleq\operatorname{col}_{r=0}^{L-1}(H_jA^r),\\
-n_y&\triangleq Lm_j,\qquad n_r\triangleq n_y-\operatorname{rank}(O_L).
+H_{0,s}&\triangleq\operatorname{col}(H_j,H_jA,\ldots,H_jA^s),\\
+n_y&\triangleq(s+1)m_j,\qquad n_r\triangleq n_y-\operatorname{rank}(H_{0,s}).
 \end{aligned}
 \]
 Under attack-free and attacked operation, respectively, the stacked windows are
 \begin{equation}
-Y_I=O_Lx_{t_0}+\eta_I,\qquad \widetilde Y_I=O_Lx_{t_0}+F_{\omega,e,I}\theta+\eta_I,
+Y_I=H_{0,s}x_{k_0}+\eta_I,\qquad \widetilde Y_I=H_{0,s}x_{k_0}+F_{\omega,e,I}\theta+\eta_I,
 \label{eq:stacked_windows}
 \end{equation}
-where $\eta_I\sim\mathcal N(\mathbf 0,\Sigma_L)$ has block covariance
+where $\eta_I\sim\mathcal N(\mathbf 0,\Sigma_s)$ has block covariance
 \begin{equation}
-[\Sigma_L]_{uv}=\sum_{\ell=0}^{\min(u,v)-1}H_jA^{u-1-\ell}Q(A^{v-1-\ell})^\top H_j^\top+\mathbf 1_{\{u=v\}}R_j^{\mathrm{noise}},
+[\Sigma_s]_{uv}=\sum_{\ell=0}^{\min(u,v)-1}H_jA^{u-1-\ell}Q(A^{v-1-\ell})^\top H_j^\top+\mathbf 1_{\{u=v\}}R_j,
 \label{eq:sigma_L}
 \end{equation}
-for $u,v\in\{0,\ldots,L-1\}$, with empty sums equal to zero. Any perturbation in $\operatorname{im}(O_L)$ has the same mean as a shifted initial state. Let $Z_L\in\mathbb R^{n_r\times n_y}$ be a row-orthonormal basis for the full left null space of $O_L$, so $Z_LO_L=0$ and $Z_LZ_L^\top=I_{n_r}$. If $n_r>0$ and $\Theta_L\triangleq Z_L\Sigma_LZ_L^\top\succ0$, the full parity-space whitening matrix
+for $u,v\in\{0,\ldots,s\}$, with empty sums equal to zero. A displacement in $\operatorname{im}(H_{0,s})$ can be produced by changing the initial state. Choose $Z_s$ as a row-orthonormal basis for the full left null space of $H_{0,s}$. The parity residual and its covariance are
 \begin{equation}
-W_L\triangleq\Theta_L^{-1/2}Z_L
+\begin{aligned}
+r_{s,k}^{ij}&=Z_s\widetilde Y_{I_k},\qquad Z_sH_{0,s}=0,\\
+\Theta_s&=Z_s\Sigma_sZ_s^\top,\qquad
+\bar r_{s,k}^{ij}=\Theta_s^{-1/2}r_{s,k}^{ij}.
+\end{aligned}
 \label{eq:W_L}
 \end{equation}
-satisfies $W_L\Sigma_LW_L^\top=I_{n_r}$ and $\ker(W_L)=\operatorname{im}(O_L)$. Positive-definite measurement noise is sufficient for $\Theta_L\succ0$.
+Positive-definite measurement noise gives $\Theta_s\succ0$ whenever $n_r>0$. Under nominal operation, $\bar r_{s,k}^{ij}$ has identity covariance. The full parity matrix satisfies $\ker Z_s=\operatorname{im}(H_{0,s})$. Thus whitening changes the residual scale while preserving its zero directions.
 
 \begin{proposition}[Passive stealthiness and unstable estimation bias]
 \label{prop:passive}
 (a) With identity coding, a complete window contained in an active model-consistent perturbation has the same parity residual as the corresponding attack-free window under the same noise realization.
 
-(b) Consider receiver $i$ while all its neighbors are retained. Let $K_i,G_i$ be its gains for that set and suppose its aggregate measurement displacement is $\lambda_u^s d_i$ at $t=t_a+s$ for a real unstable mode $|\lambda_u|>1$. Suppose $G_i d_i\ne0$ and
+(b) Consider receiver $i$ while all its neighbors are retained. Let $K_i,G_i$ be its gains for that set and suppose its aggregate measurement displacement is $\lambda_u^h d_i$ at $k=k_a+h$ for a real unstable mode $|\lambda_u|>1$. Suppose $G_i d_i\ne0$ and
 \[
-F_{\mathcal N_i}=\left(I-K_iH_i-G_i\sum_{j\in\mathcal N_i}H_j\right)A
+F_{i,\mathcal N_i}=\left(I-K_iH_i-G_i\sum_{j\in\mathcal N_i}H_j\right)A
 \]
-is Schur stable. For identical physical records and priors at onset, the difference $b_{i,s}$ of the perturbed and nominal state estimates satisfies
+is Schur stable. For identical physical records and priors at onset, the difference $b_{i,h}$ of the perturbed and nominal state estimates satisfies
 \begin{equation}
-b_{i,s}=\lambda_u^s\sum_{h=0}^s(F_{\mathcal N_i}/\lambda_u)^h G_i d_i .
+b_{i,h}=\lambda_u^h\sum_{q=0}^h(F_{i,\mathcal N_i}/\lambda_u)^q G_i d_i .
 \label{eq:passive_bias}
 \end{equation}
-If the forcing and retained set persist, $\|b_{i,s}\|/|\lambda_u|^s$ converges to a strictly positive constant.
+If the forcing and retained set persist, $\|b_{i,h}\|/|\lambda_u|^h$ converges to a strictly positive constant.
 \end{proposition}
 \begin{proof}
-For (a), stack the affected measurements from the start of the window. Output propagation and the parity identity give
+For part (a), stack the attack over the fully affected window. Its blocks are $H_jA^{k_0-k_a}B_e\theta,\ldots,H_jA^{k_0-k_a+s}B_e\theta$, so
 \[
- W_L T_{e,I}\theta = W_L O_L A^{t_0-t_a}B_e\theta=0 .
+T_{e,I}\theta=H_{0,s}A^{k_0-k_a}B_e\theta.
 \]
-For (b), subtract the two updates in \eqref{eq:estimator}. The common process realization and measurement noises cancel, giving $b_{i,s}=F_{\mathcal N_i} b_{i,s-1}+\lambda_u^s G_i d_i$, with $b_{i,-1}=0$. Iteration gives \eqref{eq:passive_bias}. Since $\rho(F_{\mathcal N_i}/\lambda_u)<1$, the Neumann series converges to $(I-F_{\mathcal N_i}/\lambda_u)^{-1}G_i d_i$, which is nonzero by hypothesis.
+Since $Z_sH_{0,s}=0$, this attack contributes zero to the parity residual. The residual is therefore unchanged when the same physical noise is used.
+
+For part (b), subtract the nominal estimator update from the attacked update. The shared state and noise terms cancel, leaving
+\[
+b_{i,h}=F_{i,\mathcal N_i}b_{i,h-1}+\lambda_u^hG_id_i,
+\qquad b_{i,-1}=0.
+\]
+Expanding this recursion gives
+\[
+b_{i,h}=\sum_{r=0}^{h}F_{i,\mathcal N_i}^{h-r}\lambda_u^rG_id_i
+=\lambda_u^h\sum_{q=0}^{h}(F_{i,\mathcal N_i}/\lambda_u)^qG_id_i,
+\]
+which is~\eqref{eq:passive_bias}. Because $F_{i,\mathcal N_i}$ is Schur stable and $|\lambda_u|>1$, the matrix series converges to $(I-F_{i,\mathcal N_i}/\lambda_u)^{-1}G_id_i$. This vector is nonzero because the inverse exists and $G_id_i\ne0$. Taking norms after division by $|\lambda_u|^h$ gives the stated positive limit.
 \end{proof}
 \begin{remark}[Onset, cessation, and fusion]
 \label{rem:passive_scope}
-Part (a) applies to a fully affected window. The transition at onset can still be detected when the window contains earlier unaffected measurements. Part (b) describes the forced response while the mode is present. After cessation, the bias of the unprotected estimator decays according to $F_{\mathcal N_i}$. A receiver that switches gains at an alarm has a different error recursion.
+Part (a) applies to a fully affected window. The transition at onset can still be detected when the window contains earlier unaffected measurements. Part (b) describes the forced response while the mode is present. After cessation, the bias of the unprotected estimator decays according to $F_{i,\mathcal N_i}$. A receiver that switches gains at an alarm has a different error recursion.
 \end{remark}
 
-Fix a link, a window, and key sequence $\omega$. Write $F=F_{\omega,e,I}$ and $W=W_L$. For $\operatorname{rank}(F)>0$, define the whitened residual energy per unit decoded perturbation energy by
-\begin{equation}
-g(\omega)\triangleq\inf_{F\theta\ne0}\frac{\|WF\theta\|^2}{\|F\theta\|^2}.
-\label{eq:g_omega}
-\end{equation}
+Fix a link, window, and key sequence $\omega$, and write $F=F_{\omega,e,I}$. An attack is detectable in this window if every nonzero displacement $F\theta$ produces a nonzero parity residual.
 
 \begin{proposition}[Finite-window detectability]
 \label{prop:finite_window}
-If $\operatorname{rank}(F)>0$ and $\ker(W)=\operatorname{im}(O_L)$, let $r_L=\operatorname{rank}(O_L)$ and $r_F=\operatorname{rank}(F)$. Then
+If $\operatorname{rank}(F)>0$ and $Z_s$ contains the full parity space, the following statements are equivalent.
 \begin{equation}
-\begin{aligned}
-g(\omega)>0
-&\iff\operatorname{im}(F)\cap\operatorname{im}(O_L)=\{0\}\\
-&\iff\operatorname{rank}([O_L\;F])=r_L+r_F.
-\end{aligned}
+Z_sF\theta\ne0\quad\text{whenever }F\theta\ne0
+\label{eq:nonzero_residual}
+\end{equation}
+\begin{equation}
+\operatorname{im}(F)\cap\operatorname{im}(H_{0,s})=\{0\},
+\end{equation}
+\begin{equation}
+\operatorname{rank}([H_{0,s}\;F])=\operatorname{rank}(H_{0,s})+\operatorname{rank}(F).
 \label{eq:finite_window_rank}
 \end{equation}
-If the first $h$ packets in the window are unaffected, $1\le h<L$, then $\operatorname{rank}(O_h)=\operatorname{rank}(O_L)$ suffices for $g(\omega)>0$.
+If the first $h$ packets are unaffected, $1\le h<L$, then $\operatorname{rank}(H_{0,h-1})=\operatorname{rank}(H_{0,s})$ is sufficient for detectability.
 \end{proposition}
 \begin{proof}
-\renewcommand{\qedsymbol}{$\blacksquare$}
-The minimum of $\|Wv\|^2$ on the unit sphere in $\operatorname{im}(F)$ is attained by compactness. It is positive exactly when $\operatorname{im}(F)\cap\ker(W)=\{0\}$, which gives the rank equality. For an unaffected prefix, any $v=O_Lx\in\operatorname{im}(F)$ satisfies $O_hx=0$. Since $\ker(O_L)\subseteq\ker(O_h)$ and the ranks agree, the kernels coincide and $v=0$.
+A zero attack residual means $F\theta\in\ker Z_s$. By construction, this kernel is exactly $\operatorname{im}(H_{0,s})$. Thus undetectability occurs when the attack can reproduce an output generated by a different initial state. Excluding every nonzero common vector gives the intersection condition. The rank equality follows from the dimension formula for the sum of the two column spaces.
+
+For an unaffected prefix, any common vector $F\theta=H_{0,s}x$ has first $h$ blocks equal to zero. Hence $H_{0,h-1}x=0$. The prefix matrix is part of $H_{0,s}$, and equal ranks imply equal kernels. Consequently $H_{0,s}x=0$, so the common vector is zero.
 \end{proof}
 
 \begin{remark}[Finite-window certification without output closure]
-The output-closure assumption gives the analytic bound in Section~\ref{sec:scanner}, but it is not required to apply Proposition~\ref{prop:finite_window} to a specified model. For $A=\operatorname{diag}(1.08,1.02,0.90)$, $H=\left[\begin{smallmatrix}1&0&1\\0&1&1\end{smallmatrix}\right]$, $Q=I_3$, and $R^{\mathrm{noise}}=0.5I_2$, the relative least-squares output-closure residual is $0.064$. For a fully affected eight-packet window and a free initial state offset $\theta\in\mathbb R^3$, exhaustive enumeration of the $4\cdot3^7=8{,}748$ axial no-repeat key words gives full rank for every whitened attack design and minimum information eigenvalue $0.200$. This numerical certificate concerns the stated system and finite key set.
+The output-closure assumption gives the analytic bound in Section~\ref{sec:scanner}, but it is not required to apply Proposition~\ref{prop:finite_window} to a specified model. For $A=\operatorname{diag}(1.08,1.02,0.90)$, $H=\left[\begin{smallmatrix}1&0&1\\0&1&1\end{smallmatrix}\right]$, $Q=I_3$, and $R=0.5I_2$, the relative least-squares output-closure residual is $0.064$. For a fully affected eight-packet window and a free initial state offset $\theta\in\mathbb R^3$, exhaustive enumeration of the $4\cdot3^7=8{,}748$ axial no-repeat key words gives full rank for every whitened attack design and minimum information eigenvalue $0.200$. This numerical certificate concerns the stated system and finite key set.
 \end{remark}
 
-After cessation, the same argument applies to the last $h$ block rows, $O_hA^{L-h}$, if their rank equals that of $O_L$. A singular $A$ can reduce this rank. Fully affected windows have no unaffected segment and are governed directly by Proposition~\ref{prop:finite_window}. For full-row-rank $H_j$, a closed output matrix $D_j$ satisfying $H_jA=D_jH_j$ exists exactly when $\ker(H_j)$ is $A$-invariant. In that case $D_j=H_jAH_j^\dagger$ is unique. Physically, two states with the same measured output then have the same next noise-free output. Unmeasured modes may evolve independently of this output.
+After cessation, the same argument applies to the last $h$ block rows, $H_{0,h-1}A^{L-h}$, if their rank equals that of $H_{0,s}$. A singular $A$ can reduce this rank. Fully affected windows have no unaffected segment and are governed directly by Proposition~\ref{prop:finite_window}. For full-row-rank $H_j$, a closed output matrix $D_j$ satisfying $H_jA=D_jH_j$ exists exactly when $\ker(H_j)$ is $A$-invariant. In that case $D_j=H_jAH_j^\dagger$ is unique. Physically, two states with the same measured output then have the same next noise-free output. Unmeasured modes may evolve independently of this output.
 
 We address two coupled problems for early attack detection over unstable distributed networks:
 \begin{enumerate}

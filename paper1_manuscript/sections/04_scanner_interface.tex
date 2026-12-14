@@ -1,174 +1,269 @@
-\section{Causal Key-Matched Detection and Performance Bounds}
+\section{Causal Detection and Estimation Performance}
 \label{sec:scanner}
 
-\subsection{Causal Key-Matched GLRT}
-At step $k$, the receiver uses the decoded packets and realized keys in
+\subsection{Key-Matched Parity-Space Detection}
+At time $k$, use the most recent $L_k=\min(k+1,L)$ decoded packets and let $s=L_k-1$. The window is $I_k=(k-s,\ldots,k)$. Suppress the link indices within this subsection. The residual and its whitened form are
 \begin{equation}
-I_k=(s_k,\ldots,k),\quad L_k=\min(k+1,L),\quad s_k=k-L_k+1.
-\label{eq:active_window}
-\end{equation}
-Monitoring starts at a prescribed step $k_{\min}$ for which a valid whitening map is available. For a full measurement window, define
-\begin{equation}
-Z_k=W_{L_k}\widetilde Y_{I_k},\qquad
-W_{L_k}O_{L_k}=0,\quad
-W_{L_k}\Sigma_{L_k}W_{L_k}^\top=I_{n_r}.
+r_{s,k}=Z_s\widetilde Y_{I_k},\qquad
+\bar r_{s,k}=\Theta_s^{-1/2}r_{s,k}.
 \label{eq:whitened_record}
 \end{equation}
-We suppress the link index and write $L$ for $L_k$ within a fixed window. Startup prefixes use their initialization-specific covariance and candidate set. Section~\ref{sec:experiments} specifies the initialization used in the simulations.
+The complete parity matrix satisfies $Z_sH_{0,s}=0$, and $\Theta_s$ is its nominal residual covariance. Startup windows use the covariance appropriate to their initialization.
 
-Under Assumption~\ref{ass:output_closure}, a candidate onset at offset $\ell$ has a free suffix-initial output displacement $v\in\mathbb R^{m_j}$. Its decoded template is
+For a candidate attack starting at offset $\ell$, let $F_\ell$ contain the decoded response to its initial output displacement $v$. Under output closure, its block at offset $r$ is
 \begin{equation}
-\bigl[F_\ell(\omega_k)\bigr]_r=
-\begin{cases}
-M_{j,s_k+r}D_j^{\,r-\ell},&\ell\le r\le L-1,\\
-0_{m_j\times m_j},&0\le r<\ell.
+[F_\ell]_r=\begin{cases}
+M_{j,k-s+r}D_j^{\,r-\ell},&\ell\le r\le s,\\
+0,&r<\ell.
 \end{cases}
 \label{eq:template_blocks}
 \end{equation}
-For complete windows, $\mathcal C_k(\omega_k)=\{0,\ldots,L-1\}$. Offset zero represents an attack already active at the window start. The other offsets represent onsets within the window. These templates assume that the candidate remains active through its end. For general dynamics, the blocks in \eqref{eq:stacked_attack} define the candidate subspaces instead.
+The realized keys are known to the receiver. Offset $\ell=0$ includes attacks already active at window start. Each candidate assumes continued activity through the current packet. The last-packet candidate $\ell=s$ is included. For a general system without output closure, use the state-response blocks in~\eqref{eq:stacked_attack}.
 
-Set $X_c=W_LF_c$. Under the nominal Gaussian law, the composite test is
+The hypotheses are $\mathcal H_0:\bar r_{s,k}=\xi$ and $\mathcal H_1:\bar r_{s,k}=\Theta_s^{-1/2}Z_sF_\ell v+\xi$, where $\xi\sim\mathcal N(0,I_{n_r})$ and $\ell,v$ are unknown. Least squares gives the maximum-likelihood displacement for each onset~\cite{willsky1976glr,basseville1993detection,kay1998detection}. Let $P_\ell$ be the orthogonal projector onto the columns of $\Theta_s^{-1/2}Z_sF_\ell$. The GLRT score is
 \begin{equation}
 \begin{aligned}
-\mathcal H_0&:\ Z_k=\xi_k,\quad\xi_k\sim\mathcal N(0,I_{n_r}),\\
-\mathcal H_1&:\ Z_k=X_cv+\xi_k,\quad
-c\in\mathcal C_k(\omega_k),\quad X_cv\ne0.
-\end{aligned}
-\label{eq:hypothesis_test}
-\end{equation}
-The unknown onset and displacement are fitted jointly by least squares~\cite{willsky1976glr,basseville1993detection,kay1998detection}. For $X_c=W_LF_c$, set
-\begin{equation}
-P_c=X_cX_c^\dagger,\qquad r_c=\operatorname{rank}(X_c).
-\label{eq:candidate_projection}
-\end{equation}
-The causal GLRT measures the largest reduction in residual energy obtainable with one onset template,
-\begin{equation}
-\begin{aligned}
-S_k&=\max_{c\in\mathcal C_k}
-\left\{\|Z_k\|^2-\min_v\|Z_k-X_cv\|^2\right\}\\
-&=\max_{c\in\mathcal C_k}\|P_cZ_k\|^2.
+S_k&=\max_{0\le\ell\le s}\left\{\|\bar r_{s,k}\|^2
+-\min_v\|\bar r_{s,k}-\Theta_s^{-1/2}Z_sF_\ell v\|^2\right\}\\
+&=\max_{0\le\ell\le s}\|P_\ell\bar r_{s,k}\|^2.
 \end{aligned}
 \label{eq:scanner_score}
 \end{equation}
-The fit is $\widehat v_c=X_c^\dagger Z_k$. Whitening accounts for the variances and correlations of the finite-window residual before this least-squares comparison.
-For a candidate with $r_c>0$, its nominal statistic has distribution $\chi^2_{r_c}$. The scan scores share candidate subspaces, overlapping packets, and physical process noise across links. We therefore calibrate a constant threshold from complete attack-free trajectories. For calibration trajectory $b$, form
-\[
-U_b=\max_{e\in\mathcal E_{\mathrm{mon}},\ k\in\mathcal K}S_{e,k}^{(b)},
-\qquad
-\tau=\widehat Q_{1-\alpha_{\mathrm{fa}}}(\{U_b\}),
-\]
-where $\mathcal E_{\mathrm{mon}}$ is the monitored-link set and $\mathcal K$ is the scoring horizon. For $B$ independent calibration trials we take the ascending order statistic of rank $\lceil(B+1)(1-\alpha_{\mathrm{fa}})\rceil$, with $B$ large enough that this rank does not exceed $B$. Independent attack-free trials estimate the trajectory-level false-alarm rate (FAR).
+The least-squares fit and the finite onset scan require no iterative online optimization. Candidate bases may be precomputed for a finite key set and fixed window length.
 
-At a valid scoring step, the link alarm is $S_{e,k}>\tau$, and the gate is $\varphi_{ji,k}=\mathbf1_{\{S_{e,k}\le\tau\}}$. Unmonitored links and links awaiting a valid score have $\varphi_{ji,k}=1$. The gate is recomputed at every step. Algorithm~\ref{alg:online} combines encoding, detection, and the estimator update.
+Threshold calibration uses complete attack-free trials. For trial $b$, take the maximum score over all monitored links and all scoring times. From $B$ independent trials, select the ascending score of rank $\lceil(B+1)(1-\alpha_{\mathrm{fa}})\rceil$, where the rank must be at most $B$. Denote this threshold by $\tau$. Independent healthy trials estimate the trajectory-level false-alarm rate (FAR). This procedure accounts for dependence among candidates, overlapping windows, and links sharing physical noise.
+
+The alarm on link $j\to i$ is $S_{ij,k}>\tau$, and the gate is
+\[
+\varphi_{ij,k}=\mathbf1_{\{S_{ij,k}\le\tau\}}.
+\]
+The first gate index denotes the receiver, as in the attack vector $\delta_k^{ij}$. Set $\varphi_{ij,k}=1$ on unmonitored links and before a valid score is available. Recompute it at every step using the decoded measurements before gating.
+
+\begin{theorem}[One-step GLRT admission bound]
+\label{thm:admission_bound}
+Consider a monitored link with a valid complete window of $s+1\ge2$ packets. Let $E_{\mathrm{last}}=\operatorname{col}(\mathbf0,\ldots,\mathbf0,I_{m_j})$ select the last packet and define
+\[
+c_s=\sigma_{\min}\!\left(\Theta_s^{-1/2}Z_sE_{\mathrm{last}}\right).
+\]
+Assume $c_s>0$ and that the current channel perturbation $\delta_k^{ij}$ is chosen independently of the current key. If
+\begin{equation}
+\|\delta_k^{ij}\|>\frac{\sqrt{2\tau}}{c_s},
+\label{eq:admission_threshold}
+\end{equation}
+then at most one of the allowed next keys can make the GLRT gate accept the packet. If the preceding key is $M_a$ and the next key follows row $a$ of the transition matrix, then, conditional on the past and the current physical terms,
+\begin{equation}
+\Pr(\varphi_{ij,k}=1)\le\max_{b:P_{ab}>0}P_{ab}\le p_{\mathrm{tr}}.
+\label{eq:conditional_admission}
+\end{equation}
+The result is a one-step bound and does not assert independence of decisions across time.
+\end{theorem}
+\begin{proof}
+For the last-packet candidate $\ell=s$, let $P_s$ be the projector in~\eqref{eq:scanner_score}. Its range is the column space of $\Theta_s^{-1/2}Z_sE_{\mathrm{last}}M_{j,k}$, which equals the column space of $\Theta_s^{-1/2}Z_sE_{\mathrm{last}}$ because $M_{j,k}$ is invertible. Thus $P_s$ does not depend on the current key.
+
+Fix the other terms in the measurement window. For a possible next key $M_b$, the projected last-packet residual has the form
+\[
+z_b=h+\Theta_s^{-1/2}Z_sE_{\mathrm{last}}M_b\delta_k^{ij},
+\]
+where $h$ is common to all possible next keys. If two distinct keys $M_b$ and $M_c$ both pass the gate, then the GLRT score, which includes the last-packet candidate, gives $\|z_b\|,\|z_c\|\le\sqrt\tau$. The triangle inequality and the axial matrix set give
+\[
+\begin{aligned}
+\sqrt2c_s\|\delta_k^{ij}\|
+&\le\left\|\Theta_s^{-1/2}Z_sE_{\mathrm{last}}(M_b-M_c)\delta_k^{ij}\right\|\\
+&=\|z_b-z_c\|\\
+&\le\|z_b\|+\|z_c\|\le2\sqrt\tau,
+\end{aligned}
+\]
+since $(M_b-M_c)^\top(M_b-M_c)\succeq2I_{m_j}$ for distinct matrices in $\mathcal M$. This contradicts~\eqref{eq:admission_threshold}. Hence at most one allowed next key passes, and its probability is no greater than the largest transition probability in row $a$.
+
+Under Assumption~\ref{ass:output_closure}, $c_s>0$ for every $s\ge1$. Indeed, $Z_sE_{\mathrm{last}}u=0$ implies $E_{\mathrm{last}}u\in\operatorname{im}(H_{0,s})$. A state producing this stacked output has zero first output. Invariance of $\ker H_j$ under $A$ then makes every output in the stack zero, including its last block $u$. Thus $u=0$ and $Z_sE_{\mathrm{last}}$ has full column rank.
+\end{proof}
+
+\begin{corollary}[Repeated-step missed-alarm bound]
+\label{cor:repeated_admission}
+Consider $m$ distinct scoring steps $k_1<\cdots<k_m$ at which the complete-window score is valid and the perturbation satisfies~\eqref{eq:admission_threshold}. Then, conditional on the information before $k_1$ and on the physical-noise realization,
+\begin{equation}
+\Pr\!\left(\varphi_{ij,k_1}=\cdots=\varphi_{ij,k_m}=1\right)\le p_{\mathrm{tr}}^m.
+\label{eq:repeated_admission}
+\end{equation}
+Thus the probability of at least one alarm over these scoring steps is at least $1-p_{\mathrm{tr}}^m$. The exponent counts repeated detector updates that each satisfy the amplitude condition. It does not count key transitions inside a single scoring window.
+\end{corollary}
+\begin{proof}
+Condition on the history through $k_{r-1}$. Theorem~\ref{thm:admission_bound} bounds the conditional probability of acceptance at $k_r$ by $p_{\mathrm{tr}}$, including when the windows overlap. Repeated conditioning gives~\eqref{eq:repeated_admission}.
+\end{proof}
+
+\begin{corollary}[Second moment of an admitted perturbation]
+\label{cor:admitted_moment}
+Suppose $\delta_k^{ij}$ is random with finite second moment and is independent of the current key transition. Let $a_{\mathrm{th},s}=\sqrt{2\tau}/c_s$. Then
+\begin{equation}
+\mathbb E\!\left[\varphi_{ij,k}\|\delta_k^{ij}\|^2\right]
+\le p_{\mathrm{tr}}\mathbb E\|\delta_k^{ij}\|^2
++(1-p_{\mathrm{tr}})a_{\mathrm{th},s}^2.
+\label{eq:admitted_moment}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Below or at $a_{\mathrm{th},s}$, the gate can admit the packet with probability at most one. Above this value, Theorem~\ref{thm:admission_bound} bounds that probability by $p_{\mathrm{tr}}$. Therefore,
+\[
+\begin{aligned}
+\mathbb E[\varphi_{ij,k}\|\delta_k^{ij}\|^2]
+&\le\mathbb E[\|\delta_k^{ij}\|^2\mathbf1_{\{\|\delta_k^{ij}\|\le a_{\mathrm{th},s}\}}]
+ +p_{\mathrm{tr}}\mathbb E[\|\delta_k^{ij}\|^2\mathbf1_{\{\|\delta_k^{ij}\|>a_{\mathrm{th},s}\}}]\\
+&\le p_{\mathrm{tr}}\mathbb E\|\delta_k^{ij}\|^2+(1-p_{\mathrm{tr}})a_{\mathrm{th},s}^2.
+\end{aligned}
+\]
+\end{proof}
 
 \begin{algorithm}[!t]
-\caption{Orthogonal encoding, causal GLRT, and gated estimation}
+\caption{Orthogonal encoding, detection, and gated estimation}
 \label{alg:online}
 \small
 \begin{algorithmic}[1]
-\Require Plant and noise model, shared seed, $P$, $L$, $k_{\min}$, $\tau$, gain tables, and initial estimates
-\Ensure Link alarms and state estimates $\hat x_{i,k}$
-\State Initialize each link's measurement history and shared key state.
+\Require Model, shared seed, transition probabilities, $L$, monitoring start $k_{\min}$, threshold $\tau$, and gain tables
+\Ensure Link alarms and local estimates
+\State Initialize the measurement histories and shared key state.
 \For{each time step $k\ge1$}
-  \State Generate $M_{j,k}$ from row $P(M_{j,k-1},\cdot)$ using the shared seed and index $k$.
-  \State Encode $q_{j,k}=M_{j,k}^\top y_{j,k}$ and transmit.
-  \State Decode $\widetilde y_{e,k}=M_{j,k}q_{e,k}^{\mathrm{rx}}$ and update the buffers for $I_k$.
-  \State Set $\varphi_{ji,k}=1$ for each incoming link.
-  \For{each monitored incoming link with a valid window and $k\ge k_{\min}$}
-    \State Form $Z_k$ with the applicable prefix or full-window whitener.
-    \State Form $F_c$, $X_c$, and $P_c$ for $c\in\mathcal C_k(\omega_k)$.
-    \State Compute $S_{e,k}$ by \eqref{eq:scanner_score}.
-    \State Set $\varphi_{ji,k}=\mathbf1_{\{S_{e,k}\le\tau\}}$ and report the link alarm.
-  \EndFor
-  \State Form $\mathcal R_{i,k}=\{j:\varphi_{ji,k}=1\}$, select its gains, and update \eqref{eq:estimator}.
+\State Generate $M_{j,k}$ using the shared seed, packet index, and preceding key.
+\State Send $q_{j,k}=M_{j,k}^\top y_k^j$ and decode received packets with $M_{j,k}$.
+\State Update each link history and set $\varphi_{ij,k}=1$.
+\For{each monitored incoming link with a valid window}
+\State Form $r_{s,k}^{ij}$ and $\Theta_s^{-1/2}r_{s,k}^{ij}$.
+\State Obtain the bases for $Z_sF_\ell$, with the same whitening, for all candidate onsets.
+\State If $k\ge k_{\min}$, compute $S_{ij,k}$ by~\eqref{eq:scanner_score}.
+\State If $k\ge k_{\min}$, set $\varphi_{ij,k}=\mathbf1_{\{S_{ij,k}\le\tau\}}$ and report the alarm.
+\EndFor
+\State Form $\mathcal N_{i,k}$, select its gains, and apply~\eqref{eq:estimator}.
 \EndFor
 \end{algorithmic}
 \end{algorithm}
 
-The sender samples one transition row and applies a structured orthogonal transformation, requiring constant-time state selection and $O(m_j)$ arithmetic for planar or block-planar keys. The receiver stores a fixed-length buffer. With candidate bases available, whitening and scoring require $O(n_yn_r+n_r\sum_c r_c)$ arithmetic per window. Candidate bases can be precomputed for finite key sets and window lengths.
-
-\begin{remark}[Dependence on the receiver state]
+\begin{remark}[Dependence on the state estimate]
 \label{rem:detector}
-An innovation test compares the present measurement with a state predictor. A Kullback--Leibler test can also use changes in the estimated innovation distribution~\cite{ding2022unified,zhou2023watermarking}. Here $W_LO_L=0$ eliminates the window's unknown initial state. Each link score uses its decoded measurements and key history, independently of the current fused estimate or earlier gate decisions. The displacement fit is a projection and the onset scan is finite. Neither step requires an iterative online optimizer.
+Innovation and Kullback--Leibler tests use a state predictor or an estimated innovation distribution~\cite{ding2022unified,zhou2023watermarking}. Here $Z_sH_{0,s}=0$ removes the initial state directly. The link score depends on decoded packets and realized keys. Earlier gate decisions and the current fused estimate do not enter its calculation.
 \end{remark}
 
-\subsection{Finite-Window Information and Detection Bounds}
-\begin{theorem}[Whitened information for a fixed onset]
+\subsection{Information and Estimation Bounds}
+\begin{theorem}[Whitened information from two affected packets]
 \label{thm:whitened_information}
-Fix a complete $L$-packet window, $L\ge2$, at a link satisfying $H_jA=D_jH_j$ and $D_j\in\mathcal D_\alpha$. Let $W_L$ be its full parity whitener. For onset $0\le\ell\le L-2$, let $F_{\ell,\omega}$ have zero blocks before $\ell$ and blocks $M_{j,t_0+r}D_j^{\,r-\ell}$ for $r\ge\ell$. Set $X_{\ell,\omega}=W_LF_{\ell,\omega}$. Under the fixed noise covariances in Assumption~\ref{ass:system}, define
+Consider a complete window of $s+1\ge2$ packets at a link satisfying Assumption~\ref{ass:output_closure}. For an onset $0\le\ell\le s-1$, use its response $F_\ell$ in~\eqref{eq:template_blocks}. The covariance of the two-packet prediction residual is
 \begin{equation}
-\Omega_j=H_jQH_j^\top+R_j^{\mathrm{noise}}+D_jR_j^{\mathrm{noise}}D_j^\top\succ0.
+\Theta_{j,2}
+=H_jQH_j^\top+R_j+D_jR_jD_j^\top\succ0.
 \label{eq:two_step_noise_covariance}
 \end{equation}
-For the realized transition $a\to b$ at the onset, set $N_{ab}(D_j)=R_bD_j-D_jR_a$. For every no-repeat word on $\mathcal R$,
+For the realized onset keys, write $\Delta_\ell=M_{j,k-s+\ell+1}D_j-D_jM_{j,k-s+\ell}$. Every axial no-repeat word satisfies
 \begin{equation}
 \begin{aligned}
-X_{\ell,\omega}^\top X_{\ell,\omega}
-&\succeq N_{ab}(D_j)^\top\Omega_j^{-1}N_{ab}(D_j)\\
-&\succeq\frac{2\alpha^2}{\lambda_{\max}(\Omega_j)}I_{m_j}\succ0.
+F_\ell^\top Z_s^\top\Theta_s^{-1}Z_sF_\ell
+&\succeq\Delta_\ell^\top\Theta_{j,2}^{-1}\Delta_\ell\\
+&\succeq\frac{2\alpha^2}{\lambda_{\max}(\Theta_{j,2})}I_{m_j}.
 \end{aligned}
 \label{eq:whitened_information_bound}
 \end{equation}
-The matrix bound is specific to the fixed link dynamics and noise covariance. The scalar bound follows from the class-wide residual margin in Theorem~\ref{thm:minimax_margin}.
+The covariance and the resulting information bound refer to the fixed link model.
 \end{theorem}
 \begin{proof}
-Let $C_\ell$ select adjacent blocks $\ell,\ell+1$ with coefficients $[-D_j,I]$. Output closure gives $C_\ell O_L=0$. Since $\ker W_L=\operatorname{im}O_L$, the rows of $C_\ell$ lie in the row space of $W_L$, so $C_\ell=C_\ell W_L^\dagger W_L$. Because $W_L\Sigma_LW_L^\top=I$,
+The proof extracts the prediction residual between two consecutive measurements from the full parity residual. Let $T_\ell$ have $-D_j$ in block $\ell$, $I_{m_j}$ in block $\ell+1$, and zeros elsewhere. Output closure gives
 \[
-C_\ell W_L^\dagger(C_\ell W_L^\dagger)^\top=C_\ell\Sigma_LC_\ell^\top=\Omega_j.
+T_\ell H_{0,s}=0,\qquad T_\ell F_\ell=\Delta_\ell.
 \]
-Indeed, $C_\ell Y$ is the one-step output residual $H_jw_t+\epsilon_{j,t+1}-D_j\epsilon_{j,t}$. Hence $\|C_\ell W_L^\dagger\|_2^2=\lambda_{\max}(\Omega_j)$ for every $\ell$. For the transition $R_a\to R_b$ at the onset, the two affected blocks give
-\[
-N_{ab}(D_j)=C_\ell F_{\ell,\omega}
-           =(C_\ell W_L^\dagger)X_{\ell,\omega}.
-\]
-Since $C_\ell W_L^\dagger(C_\ell W_L^\dagger)^\top=\Omega_j\succ0$, the matrix $(C_\ell W_L^\dagger)^\top\Omega_j^{-1}(C_\ell W_L^\dagger)$ is an orthogonal projector and is bounded above by the identity. From $N_{ab}(D_j)=(C_\ell W_L^\dagger)X_{\ell,\omega}$ this gives the matrix inequality in~\eqref{eq:whitened_information_bound}. Theorem~\ref{thm:minimax_margin} then yields $\lambda_{\min}(N_{ab}^\top\Omega_j^{-1}N_{ab})\ge2\alpha^2/\lambda_{\max}(\Omega_j)$, proving the scalar bound.
-\end{proof}
-\begin{corollary}[Detection probability]
-\label{prop:detection_probability}
-Condition on the realized keys, a fixed perturbation parameter $\theta$ chosen independently of the keys and noise, and the calibrated threshold. Under the nominal Gaussian model with exact whitening, write $Z_k=\mu_k+\xi_k$, where $\mu_k=W_LF_{\mathrm{true}}\theta$, $F_{\mathrm{true}}$ is the actual decoded perturbation map, and $\xi_k\sim\mathcal N(0,I)$. For $r_c>0$, set $\lambda_c=\|P_c\mu_k\|^2$. Then
-\begin{equation}
-\Pr(S_k>\tau_k\mid\omega_k,\theta)
-\ge\max_{c:\,r_c>0}\Pr\!\left(\chi'^2_{r_c}(\lambda_c)>\tau_k\right) .
-\label{eq:single_step_bound}
-\end{equation}
-For complete windows ending at $k_1,\ldots,k_s$ with common threshold $\tau$ and conditioned key trajectory $\omega$,
-\begin{equation}
-\Pr\!\left(\max_i S_{k_i}>\tau\mid\omega,\theta\right)
-\ge\max_i \max_{c:\,r_{c,i}>0}
-\Pr\!\left(\chi'^2_{r_{c,i}}(\lambda_{c,i})>\tau\right) .
-\label{eq:multi_step_bound}
-\end{equation}
-Here $c$ ranges over the candidates at each window, and a maximum over an empty set on the right is assigned zero.
-For the true onset in Theorem~\ref{thm:whitened_information}, with output displacement $v$, the template has rank $m_j$ and
-\[
-\lambda_\ell=\|X_{\ell,\omega}v\|^2
-\ge\frac{2\alpha^2}{\lambda_{\max}(\Omega_j)}\|v\|^2.
-\]
-Substituting this bound into the true-template tail probability gives a sufficient detection probability for the scan. An attack already active at window start uses its current output displacement as $v$.
-\end{corollary}
+The rows of $T_\ell$ lie in the left null space of $H_{0,s}$. Because the rows of $Z_s$ are an orthonormal basis for that space, projection onto this row space gives $T_\ell=T_\ell Z_s^\top Z_s$.
 
-\begin{proof}
-In an orthonormal basis for $\operatorname{im}(X_c)$, the projected residual has $r_c$ independent unit-variance Gaussian coordinates with squared mean norm $\lambda_c$. Its squared norm has the stated noncentral chi-square law~\cite{kay1998detection}. A candidate exceedance implies a scan exceedance in its window, which in turn implies an exceedance over the collection of windows. Taking the largest candidate probability gives both bounds without an independence assumption across windows.
-\end{proof}
-
-
-
-\begin{proposition}[Error under data-dependent link gating]
-\label{prop:gate_uniform}
-For receiver $i$ and retained set $\mathcal R$, write $K=K_i(\mathcal R)$, $G=G_i(\mathcal R)$, $\Psi_{\mathcal R}=I-KH_i-G\sum_{j\in\mathcal R}H_j$, and $F_{\mathcal R}=\Psi_{\mathcal R}A$. With $e_t=\hat x_{i,t}-x_t$ and decoded displacement $\delta_{ji,t}$, Eq.~\eqref{eq:estimator} gives
+The same combination applied to the residual noise has covariance
 \[
 \begin{aligned}
-e_t&=F_{\mathcal R}e_{t-1}+d_t,\\
-d_t&=-\Psi_{\mathcal R}w_{t-1}+K\epsilon_{i,t}
-        +G\sum_{j\in\mathcal R}(\epsilon_{j,t}+\delta_{ji,t}).
+T_\ell\Sigma_sT_\ell^\top
+&=(T_\ell Z_s^\top)\Theta_s(T_\ell Z_s^\top)^\top\\
+&=\Theta_{j,2}.
 \end{aligned}
 \]
-Suppose $F_{\mathcal R}^{\top}PF_{\mathcal R}\preceq\rho^2P$ for every admissible mode, with common $P\succ0$ and $\rho<1$, $\rho\ge0$. Define $\|z\|_{P,2}=(\mathbb E[z^\top Pz])^{1/2}$,
+For the two selected packets, this noise is $H_j\omega_q+v_{q+1}^j-D_jv_q^j$. The assumed independence gives the covariance in~\eqref{eq:two_step_noise_covariance}. Thus,
 \[
-\|e_t\|_{P,2}\le\rho^t\|e_0\|_{P,2}+\sum_{s=1}^t \rho^{t-s}\|d_s\|_{P,2}.
+\left(\Theta_{j,2}^{-1/2}T_\ell Z_s^\top\Theta_s^{1/2}\right)
+\left(\Theta_{j,2}^{-1/2}T_\ell Z_s^\top\Theta_s^{1/2}\right)^\top=I_{m_j}.
 \]
-Finite initial and uniformly bounded input second moments thus give a uniform mean-square error bound. After the last affected step $t_c$, if $\|d_t\|_{P,2}\le\sigma$, the bound is $\rho^r\|e_{t_c}\|_{P,2}+\sigma(1-\rho^r)/(1-\rho)$ at $t=t_c+r$.
+The matrix in parentheses therefore has orthonormal rows and cannot increase a vector norm. Using $T_\ell=T_\ell Z_s^\top Z_s$ and $T_\ell F_\ell=\Delta_\ell$ gives
+\[
+\Theta_{j,2}^{-1/2}\Delta_\ell v
+=\left(\Theta_{j,2}^{-1/2}T_\ell Z_s^\top\Theta_s^{1/2}\right)
+  \left(\Theta_s^{-1/2}Z_sF_\ell v\right).
+\]
+Taking squared norms proves the first inequality in~\eqref{eq:whitened_information_bound}. Finally, Theorem~\ref{thm:minimax_margin} gives $\|\Delta_\ell v\|^2\ge2\alpha^2\|v\|^2$, while $\Theta_{j,2}^{-1}\succeq I/\lambda_{\max}(\Theta_{j,2})$. These two bounds prove the second inequality.
+\end{proof}
+
+\begin{corollary}[Detection probability]
+\label{prop:detection_probability}
+Fix the keys, threshold, and attack parameters independently of physical noise. Let the true whitened mean be $\mu_k=\Theta_s^{-1/2}Z_sF_{\mathrm{true}}\theta$. For candidate $\ell$, write $d_\ell=\operatorname{rank}(Z_sF_\ell)$ and $\lambda_\ell=\|P_\ell\mu_k\|^2$. Under exact Gaussian whitening,
+\begin{equation}
+\Pr(S_k>\tau\mid\omega,\theta)
+\ge\max_{\ell:d_\ell>0}\Pr\!\left(\chi'^2_{d_\ell}(\lambda_\ell)>\tau\right).
+\label{eq:single_step_bound}
+\end{equation}
+For several overlapping windows, the probability of at least one alarm is at least the largest of these individual candidate probabilities over all windows. At the true onset covered by Theorem~\ref{thm:whitened_information},
+\[
+\lambda_\ell=\|\Theta_s^{-1/2}Z_sF_\ell v\|^2
+\ge\frac{2\alpha^2\|v\|^2}{\lambda_{\max}(\Theta_{j,2})}.
+\]
+\end{corollary}
+\begin{proof}
+Choose an orthonormal basis for the candidate columns after whitening. Projection onto this basis gives $d_\ell$ Gaussian coordinates, each with unit variance. Their squared norm has the noncentral chi-square distribution in~\eqref{eq:single_step_bound}. If this candidate exceeds $\tau$, the maximum score also exceeds $\tau$. The same event is included in an alarm over several windows. Taking the largest candidate probability proves both claims, with arbitrary dependence across windows. For a true template, its mean lies in the candidate columns, so $P_\ell\mu_k=\mu_k$. Substitution of~\eqref{eq:whitened_information_bound} gives the last inequality.
+\end{proof}
+
+\begin{proposition}[Estimation error with measurement gating]
+\label{prop:gate_uniform}
+For receiver $i$ and a retained set $\mathcal N\subseteq\mathcal N_i$, write $K=K_i(\mathcal N)$, $G=G_i(\mathcal N)$, and
+\[
+\Psi_{i,\mathcal N}=I-KH_i-G\sum_{j\in\mathcal N}H_j,\qquad
+F_{i,\mathcal N}=\Psi_{i,\mathcal N}A.
+\]
+With $e_k^i=\hat x_k^i-x_k$, the estimator gives
+\begin{equation}
+\begin{aligned}
+e_k^i&=F_{i,\mathcal N}e_{k-1}^i+d_k^i,\\
+d_k^i&=-\Psi_{i,\mathcal N}\omega_{k-1}+Kv_k^i\\
+&\quad+G\sum_{j\in\mathcal N}(v_k^j+M_{j,k}\delta_k^{ij}).
+\end{aligned}
+\label{eq:gated_error_recursion}
+\end{equation}
+Suppose a common $P_i\succ0$ and $0\le\rho<1$ satisfy $F_{i,\mathcal N}^\top P_iF_{i,\mathcal N}\preceq\rho^2P_i$ for every admissible retained set. Define $\|z\|_{P_i,2}=(\mathbb E[z^\top P_i z])^{1/2}$. Then
+\[
+\|e_k^i\|_{P_i,2}\le\rho^k\|e_0^i\|_{P_i,2}
++\sum_{q=1}^k\rho^{k-q}\|d_q^i\|_{P_i,2}.
+\]
+Uniformly bounded input second moments imply a uniform mean-square error bound. After the last affected step $k_c$, if $\|d_k^i\|_{P_i,2}\le\sigma$, then at $k=k_c+r$ the bound is
+\[
+\rho^r\|e_{k_c}^i\|_{P_i,2}
++\frac{\sigma(1-\rho^r)}{1-\rho}.
+\]
 \end{proposition}
 \begin{proof}
-Subtraction of the plant state from Eq.~\eqref{eq:estimator} gives the displayed recursion. The common matrix inequality bounds the homogeneous term for each realized gate. Minkowski's inequality gives $\|e_t\|_{P,2}\le\rho\|e_{t-1}\|_{P,2}+\|d_t\|_{P,2}$ without conditioning on the current noise. Iteration yields both claims.
+Insert the plant equation into the estimator and subtract $x_k$. The coefficient of $e_{k-1}^i$ is $F_{i,\mathcal N}$, and the remaining terms give $d_k^i$ in~\eqref{eq:gated_error_recursion}. The common matrix inequality bounds the homogeneous error for each realized gate. Applying the triangle inequality in the weighted mean-square norm gives
+\[
+\|e_k^i\|_{P_i,2}\le\rho\|e_{k-1}^i\|_{P_i,2}+\|d_k^i\|_{P_i,2}.
+\]
+Repeated substitution yields the first bound. Substitution of $\|d_q^i\|_{P_i,2}\le\sigma$ after cessation and summation of the geometric series give the recovery bound. This argument permits correlation between the current gate and the current noise. Bounded admitted-attack second moments remain an explicit condition on the disturbance and detection rule.
 \end{proof}
+
+Let $\mathcal A_i$ be the attacked incoming links and set
+\[
+\bar g_i=\max_{\mathcal N\subseteq\mathcal N_i}
+\|P_i^{1/2}G_i(\mathcal N)\|_2.
+\]
+Let $\bar n_i$ uniformly bound the nominal-noise part of $d_k^i$ in the $P_i$-weighted mean-square norm. The finite gain table and finite noise covariances ensure such a bound, including when the gate depends on the current noise. By the triangle inequality and Corollary~\ref{cor:admitted_moment},
+\[
+a_{\mathrm{th},s}^{ij}=\sqrt{2\tau}/c_s^{ij}
+\]
+denotes the link-specific threshold from Theorem~\ref{thm:admission_bound}. Then
+\[
+\|d_k^i\|_{P_i,2}\le\bar n_i+\bar g_i\sum_{j\in\mathcal A_i}
+\sqrt{p_{\mathrm{tr}}\mathbb E\|\delta_k^{ij}\|^2
++(1-p_{\mathrm{tr}})(a_{\mathrm{th},s}^{ij})^2}
+\triangleq\bar d_{i,k}.
+\]
+Substitution into Proposition~\ref{prop:gate_uniform} gives the explicit bound
+\[
+\sqrt{\mathbb E\|e_k^i\|^2}\le
+\frac{1}{\sqrt{\lambda_{\min}(P_i)}}
+\left(\rho^k\|e_0^i\|_{P_i,2}
++\sum_{q=1}^k\rho^{k-q}\bar d_{i,q}\right).
+\]
+Uniformly bounded attack second moments therefore give a uniform mean-square error bound under the common contraction condition. If the channel perturbation grows without bound, the admitted-energy bound generally grows with its second moment and gives no uniform long-term stability guarantee.

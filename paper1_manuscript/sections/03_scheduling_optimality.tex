@@ -1,124 +1,160 @@
 \section{Orthogonal Switching Watermark Design}
 \label{sec:scheduling}
 
-\subsection{Worst-Case Optimal Orthogonal Switching Set}
+\subsection{Two-Packet Residual and the Encoding Set}
 \begin{assumption}[Output-closed dynamics]
 \label{ass:output_closure}
-On each monitored link, $H_j$ has full row rank, its output dimension is even, and $\ker(H_j)$ is $A$-invariant. Thus $D_j=H_jAH_j^\dagger$ uniquely satisfies $H_jA=D_jH_j$. For a common $\alpha>0$, these matrices belong to
+On each monitored link, $H_j$ has full row rank, its output dimension $m_j$ is even, and $\ker H_j$ is invariant under $A$. Therefore, $D_j=H_jAH_j^\dagger$ satisfies $H_jA=D_jH_j$. For a common $\alpha>0$, assume
 \begin{equation}
-\mathcal D_\alpha
-=\{D\in\mathbb R^{m\times m}:\operatorname{sym}(D)\succeq\alpha I_m\},
+\frac{D_j+D_j^\top}{2}\succeq\alpha I_{m_j}.
 \label{eq:D_alpha}
 \end{equation}
-where $m$ is the output dimension of the link under consideration.
+The design comparison below allows every real matrix satisfying this inequality, with no upper bound on its norm.
 \end{assumption}
-Fix a monitored link and suppress its index. We require three available successor keys at every state and exclude consecutive repetitions. Four states are therefore the minimum for this branching rule. This choice permits randomized switching while excluding deterministic two-state alternation. Let $J$ be skew-symmetric and orthogonal, so $J^2=-I_m$, and set $\mathcal R=\{I_m,J,-I_m,-J\}$. For planar outputs these transformations require only coordinate exchange and sign changes. The same set is used on every monitored link, with all twelve directed non-self transitions available.
-
-Output closure gives $y_{t+1}=Dy_t+\zeta_{t+1}$, where $\zeta_{t+1}=Hw_t+\epsilon_{t+1}-D\epsilon_t$. During two consecutive affected steps, Definition~\ref{def:model_consistent} gives $a_{t+1}=Da_t$. Substituting $\widetilde y_t=y_t+M_ta_t$ into the one-step parity residual yields
+For a fixed link, omit the sender index and write $m=m_j$. Output closure means that the current noise-free output determines its next value. Including noise gives
+\[
+y_{k+1}=Dy_k+H\omega_k+v_{k+1}-Dv_k.
+\]
+For a model-consistent channel attack, $\delta_{k+1}=D\delta_k$. After decoding, the attack contributes
 \begin{equation}
 \begin{aligned}
-r_{t+1}
-&\triangleq \widetilde y_{t+1}-D\widetilde y_t
- =\zeta_{t+1}+(M_{t+1}D-DM_t)a_t,\\
-N_{ab}(D)&\triangleq R_bD-DR_a ,
+\widetilde y_{k+1}-D\widetilde y_k
+&=H\omega_k+v_{k+1}-Dv_k+\Delta_k\delta_k,\\
+\Delta_k&=M_{k+1}D-DM_k.
 \end{aligned}
 \label{eq:Nab_def}
 \end{equation}
-where $M_t=R_a$ and $M_{t+1}=R_b$. The first residual term is attack-free process and measurement noise. The second is the difference between the attack propagated by the plant and the receiver's one-step model prediction of the preceding corrupted measurement. This two-step cancellation mechanism motivates the transition constraints in Fig.~\ref{fig:two_layer_geometry}.
+Thus $\Delta_k\delta_k$ is the attack contribution to the prediction residual. A singular $\Delta_k$ allows a nonzero attack direction to cancel over these two packets.
 
-For a stationary switching policy $\pi$, let $\operatorname{supp}_2(\pi)$ be the adjacent state pairs with positive probability. Its worst-case unwhitened margin is
+Choose a skew-symmetric orthogonal matrix $J$, so that $J^2=-I_m$, and use
+\[
+\mathcal M=\{I_m,J,-I_m,-J\}.
+\]
+For $m=2$, $J=\left[\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right]$. A state index $a$ identifies $M_a\in\mathcal M$. The probability $P_{ab}$ selects $M_b$ after $M_a$. These encoding-state indices are separate from sensor indices $i,j$. Define the normalized residual margin by
 \begin{equation}
-\Gamma_\alpha(\pi)
-=\inf_{D\in\mathcal D_\alpha}\min_{(a,b)\in\operatorname{supp}_2(\pi)}
-\sigma_{\min}(N_{ab}(D)).
+\gamma=\frac{1}{2\alpha}\min_{P_{ab}>0}\ \inf_{D:\,(D+D^\top)/2\succeq\alpha I_m}
+\sigma_{\min}(M_bD-DM_a).
 \label{eq:Gamma_alpha}
 \end{equation}
+Evaluating at $D=\alpha I_m$ gives $0\le\gamma\le1$. The corresponding residual guarantee is $\|\Delta_k\delta_k\|\ge2\alpha\gamma\|\delta_k\|$.
 
-\begin{lemma}[Singular Values by Transition Class]
+\begin{lemma}[Residual gain of the axial transitions]
 \label{lem:fixed_D}
-For every $D\in\mathbb R^{m\times m}$, the twelve transitions between distinct states have the following smallest singular values:
+The twelve directed transitions between distinct matrices in $\mathcal M$ have the following smallest singular values.
 \par\smallskip
 {\centering\small
 \begin{tabular}{@{}lcl@{}}
 \toprule
-Transition class & Count & Smallest singular value\\
+Transition & Number & Smallest singular value\\
 \midrule
-Scalar opposites & 2 & $2\sigma_{\min}(D)$\\
-Scalar and quarter-turn & 8 & $\sqrt{2}\,\sigma_{\min}(D)$\\
-Quarter-turn opposites & 2 & $\sigma_{\min}(JD+DJ)$\\
+$I_m\leftrightarrow-I_m$ & 2 & $2\sigma_{\min}(D)$\\
+Scalar and quarter-turn & 8 & $\sqrt2\sigma_{\min}(D)$\\
+$J\leftrightarrow-J$ & 2 & $\sigma_{\min}(JD+DJ)$\\
 \bottomrule
 \end{tabular}\par}
 \smallskip
-The counts are for directed transitions. The minimum over the twelve transitions is
-\[
-\min\{\sqrt{2}\,\sigma_{\min}(D),\sigma_{\min}(JD+DJ)\}.
-\]
 \end{lemma}
-
 \begin{proof}
-The opposite-state maps are $\pm2D$ and $\pm(JD+DJ)$. A mixed map has the form $(\sigma_1J-\sigma_2I_m)D$ or $D(\sigma_2I_m-\sigma_1J)$, with $\sigma_1,\sigma_2\in\{-1,1\}$. Since $(\sigma_1J-\sigma_2I_m)^\top(\sigma_1J-\sigma_2I_m)=2I_m$, either product scales the singular values of $D$ by $\sqrt{2}$~\cite{horn2013matrix}.
+Substitution into~\eqref{eq:Nab_def} gives $\pm2D$ for the first pair and $\pm(JD+DJ)$ for the last pair. Each remaining map is a product of $D$ and a matrix $\pm I_m\pm J$, in one order or the other. Since $(I_m\pm J)^\top(I_m\pm J)=2I_m$, this factor is $\sqrt2$ times an orthogonal matrix. Multiplication on either side multiplies every singular value of $D$ by $\sqrt2$~\cite{horn2013matrix}. These cases account for all twelve transitions.
 \end{proof}
 
-\begin{theorem}[Worst-Case Residual Margin and Planar Uniqueness]
+\begin{theorem}[Uniform residual margin and planar uniqueness]
 \label{thm:minimax_margin}
 \leavevmode
 \begin{enumerate}
 \renewcommand{\labelenumi}{(\alph{enumi})}
-\item For any even dimension $m=2d$, every no-repeat policy on $\mathcal R$ that assigns positive probability to all twelve directed non-self transitions has $\Gamma_\alpha=\sqrt{2}\alpha$. Any policy whose support contains a self-transition has $\Gamma_\alpha=0$.
-\item For $m=2$, among all sets of four distinct proper planar rotations $\{R(\theta_1),\ldots,R(\theta_4)\}$ with all twelve non-self transitions supported, the maximum worst-case margin over $\mathcal D_\alpha$ is $\sqrt{2}\alpha$. Equality holds only for $\{I_2,J,-I_2,-J\}$ up to relabeling.
+\item In any even output dimension, if the transition support consists of the twelve transitions between distinct matrices in $\mathcal M$, axial switching satisfies $\gamma=1/\sqrt2$. Every such transition obeys $\|\Delta_k\delta_k\|\ge\sqrt2\alpha\|\delta_k\|$. Including a self-transition makes $\gamma=0$.
+\item Among four distinct proper planar rotations, the largest $\gamma$ under the transition rule that allows exactly the twelve non-self transitions is $1/\sqrt2$. Only $\{I_2,J,-I_2,-J\}$ attains it, up to relabeling, over the full class~\eqref{eq:D_alpha}.
 \end{enumerate}
 \end{theorem}
-
 \begin{proof}
-For part~(a), $\operatorname{sym}(D)\succeq\alpha I_m$ implies $\|Dx\|\|x\|\geq x^\top Dx\geq\alpha\|x\|^2$, so $\sigma_{\min}(D)\geq\alpha$~\cite{horn2013matrix}. Also, $-J(JD+DJ)=D+J^\top DJ$ has symmetric part at least $2\alpha I_m$, giving $\sigma_{\min}(JD+DJ)\geq2\alpha$. Lemma~\ref{lem:fixed_D} therefore bounds each non-self transition below by $\sqrt{2}\alpha$. At $D=\alpha I_m$, every mixed transition has margin $\sqrt{2}\alpha$, so the minimum over all twelve transitions equals this bound. A self-transition has zero margin at the same matrix.
-
-For part~(b), consider $D_t=\alpha\operatorname{diag}(1,t)$ for $t\ge1$. With $\Delta=(\theta_b-\theta_a)/2$, direct expansion gives
+\textit{Part (a).} For any vector $v$, assumption~\eqref{eq:D_alpha} gives
 \[
-\frac{\det N_{ab}(D_t)}{\alpha^2}
-=4t\sin^2\Delta-(t-1)^2\sin\theta_a\sin\theta_b .
+\|Dv\|\|v\|\ge v^\top Dv
+=v^\top\frac{D+D^\top}{2}v\ge\alpha\|v\|^2.
 \]
-For two distinct angles whose sines have the same nonzero sign the determinant is positive at $t=1$ and eventually negative. Hence one allowed transition is singular for some $t>1$. Positive margin on all twelve transitions therefore requires both $I_2$ and $-I_2$, with one angle in each open semicircle. At $D=\alpha I_2$ the margin of a pair equals $2\alpha|\sin\Delta|$. The shortest of four circular gaps is at most $\pi/2$, giving the upper bound $\sqrt2\alpha$. Equality forces all four gaps to be $\pi/2$. This exclusion uses the absence of an upper bound on spectral spread. With $I_2$ present the equally spaced set is precisely the axial set, which attains the bound by part~(a).
+Hence $\sigma_{\min}(D)\ge\alpha$. For the quarter-turn opposites, use
+\[
+-J(JD+DJ)=D+J^\top DJ.
+\]
+The symmetric part of the right-hand side is at least $2\alpha I_m$. The same vector inequality gives $\sigma_{\min}(JD+DJ)\ge2\alpha$, since $-J$ preserves singular values. Lemma~\ref{lem:fixed_D} now gives the lower bound for every non-self transition. At $D=\alpha I_m$, a side transition has smallest singular value $\sqrt2\alpha$, so the bound is attained. A repeated key gives zero residual at the same matrix.
+
+\textit{Part (b).} Write a planar rotation as
+\[
+M(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}.
+\]
+First identify which orientations can have a positive uniform margin. For $D=\alpha\operatorname{diag}(1,\eta)$, $\eta\ge1$, matrix multiplication gives
+\begin{equation}
+\begin{split}
+\frac{\det(M_bD-DM_a)}{\alpha^2}
+={}&4\eta\sin^2\!\frac{\theta_b-\theta_a}{2}\\
+&-(\eta-1)^2\sin\theta_a\sin\theta_b.
+\end{split}
+\label{eq:planar_determinant}
+\end{equation}
+If two distinct angles have sines of the same nonzero sign, the determinant is positive at $\eta=1$ and negative for sufficiently large $\eta$. By continuity, it is zero for an intermediate value of $\eta$, so this transition is singular for a matrix in the stated dynamics class. A four-rotation set with a positive uniform margin can therefore contain at most one angle in each open semicircle. Since the set has four distinct angles, its other two angles must be the two boundary angles, $0$ and $\pi$.
+
+Now set $D=\alpha I_2$, which also belongs to the class. For two rotations separated by an angle $d\in[0,\pi]$, direct evaluation gives $\sigma_{\min}(M_bD-DM_a)=2\alpha\sin(d/2)$. The four consecutive angular gaps sum to $2\pi$, so at least one is no larger than $\pi/2$. Its transition therefore gives $\gamma\le1/\sqrt2$. Equality requires every gap to equal $\pi/2$. Combined with the required angles $0$ and $\pi$, this leaves exactly the axial set. Part (a) shows that this set attains the bound.
 \end{proof}
 
-\begin{remark}
-Independent switching has zero class-wide worst-case margin. Alternating between $I_m$ and $-I_m$ gives margin $2\alpha$ and a deterministic successor at each state. Theorem~\ref{thm:minimax_margin}(b) restricts the comparison to four proper planar rotations with all twelve edges over the unbounded class~\eqref{eq:D_alpha}. For $D=\operatorname{diag}(1,t)$, an overall rotation by $\phi$ gives
+\begin{remark}[State count and the next-key choice]
+\label{rem:state_count}
+Section~\ref{sec:scanner} shows that, above a computable disturbance threshold, the GLRT can admit at most one of the possible next keys. Requiring the resulting one-step admission bound to be strictly below $1/2$ needs at least three possible successors and therefore at least four states when repeated keys are excluded. Two-state alternation has the larger two-packet residual margin $2\alpha$, but its deterministic successor cannot satisfy this probability requirement. The bound concerns the stated randomized key process and does not provide cryptographic security.
+\end{remark}
+
+\begin{remark}[Effect of output scaling and noise]
+Independent axial switching permits repetition and has zero uniform margin. A rotated four-state set can also lose its margin. For $D=\operatorname{diag}(1,\eta)$,
 \[
-\det\!\left(R_{\phi+\pi/2}D-DR_\phi\right)=2t-\frac{1}{2}\sin(2\phi)(t-1)^2.
+\det\!\left(M(\phi+\pi/2)D-DM(\phi)\right)
+=2\eta-\tfrac12\sin(2\phi)(\eta-1)^2.
 \]
+Theorem~\ref{thm:minimax_margin} excludes this two-packet cancellation. Whitening additionally depends on noise. With $H=I_2$, $Q=I_2$, and $R=0.5I_2$, the axial residual margin remains $\sqrt2$, while its smallest two-packet whitened information can approach zero as $\eta\to\infty$. Theorem~\ref{thm:whitened_information} gives a fixed-system information guarantee.
 \end{remark}
-
-\begin{remark}[Geometry versus whitened information]
-Theorem~\ref{thm:minimax_margin} removes a structural two-packet blind spot in the unwhitened residual map. Over the class with unbounded channel scaling imbalance, its worst whitened information can approach zero. For $D=\operatorname{diag}(1,t)$, $H=I_2$, $Q=I_2$, and $R^{\mathrm{noise}}=0.5I_2$, the axial two-packet residual margin remains $\sqrt2$, while its worst two-packet whitened information tends to zero as $t\to\infty$. Theorem~\ref{thm:whitened_information} quantifies the information guarantee for fixed dynamics and noise covariances.
-\end{remark}
-
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=.98\textwidth]{transition_topologies.pdf}
-\caption{Transition support for the three axial switching policies. Double arrows indicate both directions. Side and opposite transitions have residual margins of at least $\sqrt{2}\alpha$ and $2\alpha$, respectively, over $\mathcal D_\alpha$. An allowed self-transition gives zero worst-case margin.}
+\caption{Axial transition rules. Side and opposite transitions have residual gains of at least $\sqrt2\alpha$ and $2\alpha$. Repetition gives zero uniform gain. Normalized margins in panels (a)--(c) are $0$, $1/\sqrt2$, and $0$.}
 \label{fig:two_layer_geometry}
 \end{figure*}
 
 \subsection{Markov Transition Weighting}
-Assign probability $p$ to the opposite successor and $p_s=(1-p)/2$ to each side successor. We impose the direct constraints
+Assign probability $p$ to the opposite state and $(1-p)/2$ to each side state. For $0<p<1/2$, all twelve non-self transitions are allowed. Define the largest one-step transition probability by $p_{\mathrm{tr}}=\max_{a,b:P_{ab}>0}P_{ab}$. Under this symmetric rule,
+\[
+p_{\mathrm{tr}}=\max\{p,(1-p)/2\}.
+\]
+It is minimized at $p=1/3$, where $p_{\mathrm{tr}}=1/3$. The single-step admission result in Section~\ref{sec:scanner} therefore gives its strongest probability bound under this symmetric parameterization.
+Impose the direct probability limits
 \begin{equation}
-\epsilon\le p\le p_{\max},\qquad
-\epsilon\le p_s=\frac{1-p}{2}\le p_{\max},
+\epsilon\le p\le\bar p,\qquad
+\epsilon\le(1-p)/2\le\bar p<1/2.
 \label{eq:probability_bounds}
 \end{equation}
-where $\epsilon>0$ preserves all twelve transitions and $p_{\max}<1$ bounds each one-step selection probability given the current key. We search the branch $p\ge1/3$, which assigns at least as much probability to the opposite successor as to either side successor. Both side probabilities then remain at most $1/3$. These are scheduling restrictions. Assumption~\ref{ass:adversary} separately specifies the attacker's access to the keys and physical data.
+The main benchmark uses $p\ge1/3$, so the opposite transition has at least the weight of either side transition. The receiver-aware information objective below selects $p=0.45$, for which $p_{\mathrm{tr}}=0.45$. This weighting improves the finite-window information objective while giving a weaker one-step admission bound than uniform switching. These two criteria describe different properties, and neither implies a general ranking of detection rates.
 
-For offline design, enumerate the 36 admissible three-state sequences. For sender $j$, let $U_j=\operatorname{col}(I,D_j,D_j^2)$ and $E_j=U_j^\top U_j$. The candidate covers the final three packets of the window, with the offset at onset as its parameter. For keys $(a,b,c)$ on that suffix, let $X_{j,abc}$ be the whitened design from Section~\ref{sec:scanner}. Its information in unit-energy coordinates is
+The energy trade-off can be calculated directly. Conditional on the current key and $\delta_k=v$, let $E_+(p;D,v)$ and $E_-(p;D,v)$ be the expected squared attack residuals for $\delta_{k+1}=Dv$ and $\delta_{k+1}=-Dv$. Since $\mathbb E[M_{k+1}\mid M_k]=-pM_k$, expansion gives
 \[
-K_{j,abc}=E_j^{-1/2}X_{j,abc}^\top X_{j,abc}E_j^{-1/2}.
+E_\pm=\|Dv\|^2+\|DM_kv\|^2
+\ \pm2p(Dv)^\top M_k^\top DM_kv.
 \]
-The transition matrix $P(p)$ is doubly stochastic and irreducible, so its unique stationary distribution is uniform~\cite{norris1997markov}. Define
+For unit $v$ and $D$ satisfying~\eqref{eq:D_alpha}, the side transitions give at least $2\alpha^2$ for either waveform. Indeed, $I_m\pm J$ is $\sqrt2$ times an orthogonal matrix, regardless of the sign of $D$ in the transition. For the positive waveform an opposite transition gives at least $4\alpha^2$. For the negative waveform its residual vanishes at $D=\alpha I_m$. Consequently, taking the infimum over all such $D$ and unit attack directions,
 \begin{equation}
 \begin{aligned}
-\mathcal M_j(p)&=\frac{1}{4}\sum_{a\ne b,\ b\ne c}
-P_{ab}(p)P_{bc}(p)K_{j,abc},\\
-\Phi(p)&=\min_j\lambda_{\min}\bigl(\mathcal M_j(p)\bigr).
+E_+^{\min}(p)&=2\alpha^2(1+p),\\
+E_-^{\min}(p)&=2\alpha^2(1-p).
+\end{aligned}
+\label{eq:energy_tradeoff}
+\end{equation}
+Both lower bounds are attained at $D=\alpha I_m$, for every current axial key. Their sum is $4\alpha^2$. For a fixed general $D,v$, the sum is $2\|Dv\|^2+2\|DM_kv\|^2$. Greater opposite-transition weight therefore favors the positive waveform in this worst-case energy comparison.
+
+For the model-consistent benchmark, choose $p$ offline using three-packet whitened information. Let $E_j=I+D_j^\top D_j+(D_j^2)^\top D_j^2$. A word $(a,b,c)$ determines the last-three-packet template $F_{j,abc}$ defined in Section~\ref{sec:scanner}. With the full-window parity matrix and covariance, set
+\begin{equation}
+\begin{aligned}
+\mathcal I_j(p)
+&=\tfrac14\sum_{a\ne b,\,b\ne c}P_{ab}(p)P_{bc}(p)\\
+&\quad\cdot E_j^{-1/2}F_{j,abc}^\top Z_s^\top\Theta_s^{-1}Z_sF_{j,abc}E_j^{-1/2},\\
+\Phi(p)&=\min_j\lambda_{\min}(\mathcal I_j(p)).
 \end{aligned}
 \label{eq:receiver_aware_objective}
 \end{equation}
-We select $p$ offline by maximizing $\Phi(p)$ subject to \eqref{eq:probability_bounds}. The objective is the smallest eigenvalue of the expected whitened information for the weakest sender. Each $\mathcal M_j(p)$ is a quadratic matrix function. When its derivative is positive semidefinite throughout the feasible interval at every sender, the criterion selects the feasible upper endpoint. The information model in Section~\ref{sec:experiments} satisfies this condition. For these models, the design reduces to endpoint weighting. Its role is to enhance early detection while retaining Theorem~\ref{thm:minimax_margin}'s margin. Independent simulations evaluate the selected policy with the full causal scanner and separately calibrated thresholds.
+The factor $1/4$ is the uniform stationary probability of this doubly stochastic chain~\cite{norris1997markov}. The matrix $E_j$ normalizes uncoded attack energy. Enumeration of the 36 allowed words makes each expected matrix quadratic in $p$. On the main network, its derivative is positive definite on the feasible interval and selects the upper endpoint. Section~\ref{sec:experiments} reports both the gain and its waveform dependence. The residual margin is preserved throughout this interval.
