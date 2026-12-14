@@ -1,77 +1,126 @@
-# Theory audit for the gate and estimation claims
+# Control-theoretic gate and estimation audit
 
-## Scope
+## Scope and disposition
 
-This audit checks the claims in the 2026-12-15 note against the frozen manuscript model and the available local platform records. The linked six-page PDF and its calculation script were not present in the local workspace. The numerical MSE intervals quoted in the pasted note therefore could not be independently reproduced.
+This audit checks the supplied 2026-12-15 note against the frozen 50-node model and its archived Monte Carlo results. Its linked six-page PDF was not present in the local attachments, so the note's event-symmetry lower bound and the associated numerical MSE intervals could not be checked line by line. The raw model, gain tables, threshold records, key-word archive, and trial summaries were available.
 
-## Results that follow from the current model
+The archived alternating-sign sample means do fall within the numerical intervals quoted in the note. This is a consistency check only. Without the missing event construction, interval derivation, and node-17 calculation, it does not validate those bounds or the strict ordering inferred from them.
 
-### One-step admission probability
+The following results were independently derived and reproduced without generating Monte Carlo trials:
 
-For a valid full window, the last-onset GLRT template has range
+1. A one-step GLRT admission bound for the frozen axial codebook.
+2. A product bound across distinct scoring updates, under a fresh-key conditional-law assumption.
+3. An admitted-channel-energy bound from the one-step probability.
+4. A conservative finite-time mean-square estimation-error upper bound using the frozen gain tables and the error recursion.
+5. Exact enumeration of legal 8-packet key words and comparison with the archived trial means.
+
+No estimation-error lower bound or universal ranking of the policies is asserted. In particular, the note's proposed lower MSE bounds require a proof that handles the gate's dependence on the current and historical noise. The identity $\bigl(\|f+n\|^2+\|f-n\|^2\bigr)/2=\|f\|^2+\|n\|^2$ alone does not establish such a result for this sliding-window detector.
+
+## One-step admission probability
+
+Let $E_s$ select the last packet of the current window and set
 \[
-\operatorname{im}(\Theta_s^{-1/2}Z_sE_{\rm last}M_{j,k})
-=\operatorname{im}(\Theta_s^{-1/2}Z_sE_{\rm last}),
+B_s=\Theta_s^{-1/2}Z_sE_s,\qquad c_s=\sigma_{\min}(B_s).
 \]
-because the current key is invertible. Set
+For the last-onset candidate, the GLRT projects onto the range of $B_sM_{j,k}$. Since the key is invertible, this range does not depend on the current key. For a fixed background $h$ in the window and a possible current key $M_b$, the projected last-packet residual is
 \[
-c_s=\sigma_{\min}(\Theta_s^{-1/2}Z_sE_{\rm last}).
+z_b=h+B_sM_b\delta_k^{ij}.
 \]
-When $c_s>0$, two distinct axial keys satisfy
+If two distinct axial keys $M_b,M_c$ both pass the GLRT, then $\|z_b\|,\|z_c\|\le\sqrt\tau$. Also, direct calculation gives
 \[
-\|\Theta_s^{-1/2}Z_sE_{\rm last}(M_b-M_c)\delta\|
-\ge \sqrt{2}c_s\|\delta\|.
+(M_b-M_c)^\top(M_b-M_c)\succeq2I_2.
 \]
-If both keys pass a score threshold $\tau$, their last-candidate projected residuals are each at most $\sqrt{\tau}$ apart from the common background. The triangle inequality bounds their separation by $2\sqrt{\tau}$. Hence, for
+Consequently,
 \[
-\|\delta\|>\sqrt{2\tau}/c_s,
+\sqrt2c_s\|\delta_k^{ij}\|
+\le \|B_s(M_b-M_c)\delta_k^{ij}\|
+=\|z_b-z_c\|
+\le2\sqrt\tau.
 \]
-at most one allowed next key can pass. Conditional on the previous key, the physical terms, and an attack chosen independently of the current key, the admission probability is at most the largest transition probability in that row. The full-rank condition follows from the manuscript's output-closure assumption when the window has at least two packets.
+Thus, if $\|\delta_k^{ij}\|>\sqrt{2\tau}/c_s$, at most one allowed next key can pass. Conditional on the preceding key, the current physical terms, and the fresh-key law, its admission probability is no greater than the largest transition probability in that row.
 
-The local platform audit reports $\lambda_{\min}(J_L^\top J_L)$ between 0.312903 and 0.491509 and a frozen threshold of 22.1261807146. The corresponding strict threshold for an admission bound below one half is 9.48861 to 11.89224 in the audited channel-amplitude normalization. On the frozen 50-node waveform, this threshold is reached in packet 1 for $-45^\circ$, packets 13--16 for $0^\circ$, and packets 15--17 for $+45^\circ$. The resulting one-step bound is therefore informative early only in the strong $-45^\circ$ direction. These values are recorded in `reviews/rotation_frontier_50/PLATFORM_AUDIT.md`.
+The complete-window output-closure assumption makes $c_s>0$ for every $s\ge1$. If $Z_sE_su=0$, then the stacked output with a zero first block and last block $u$ lies in $\operatorname{im}(H_{0,s})$. Output closure and invariance of $\ker H_j$ imply that every block of this output is zero, including $u$. Therefore, $Z_sE_s$ has full column rank.
 
-### Product bound across detector updates
+The conclusion assumes the receiver's current score contains no additional same-sender report that reveals the fresh key. If the current key is observed through another report, the stated row-probability bound need not hold. In the frozen test, an attack fixed independently of the keys meets the stated requirement.
 
-The one-step conditional bound can be multiplied across distinct scoring times. If every one of $m$ scoring updates satisfies the amplitude threshold and the conditional transition law remains valid given the past, repeated conditioning gives
+## Repeated updates and admitted channel energy
+
+Suppose there are $m$ distinct scoring updates and, at each update, the current attack and score background are fixed before the corresponding fresh key is drawn, conditional on the preceding history. Applying the one-step result successively gives
 \[
-\Pr(\text{all }m\text{ updates admit})\le p_{\rm tr}^{m},
+\Pr(\text{all $m$ updates admit})\le p_{\mathrm{tr}}^m,
 \]
-where $p_{\rm tr}$ is the largest one-step transition probability. Overlapping windows do not prevent this argument because each step is conditioned on the preceding history.
+where $p_{\mathrm{tr}}$ is the largest allowed one-step transition probability. Overlapping windows do not invalidate conditioning on the preceding history. Here $m$ counts separate detector updates. It does not count the seven key changes contained inside one eight-packet scoring window.
 
-This exponent counts detector updates in a temporal sequence. It does not count the seven key switches contained in one eight-packet window. The pasted claim using an internal-window count $m_k$ needs an additional proof that the current acceptance event imposes a separate conditional constraint at each internal switch. The single terminal-candidate argument does not establish that implication.
-
-### Admitted perturbation second moment
-
-Let $a_{\rm th}=\sqrt{2\tau}/c_s$ and suppose the current channel perturbation is independent of the next key. Below the threshold, use the trivial admission bound one. Above it, use $p_{\rm tr}$. Splitting the expectation at $a_{\rm th}$ yields
+For a link with perturbation fixed before the fresh-key transition, let $a_{\rm th}=\sqrt{2\tau}/c_s$. Below this amplitude, bound the admission probability by one. Above it, use $p_{\mathrm{tr}}$. Splitting the expectation at this threshold yields
 \[
-\mathbb E[\varphi\|\delta\|^2]
-\le p_{\rm tr}\mathbb E\|\delta\|^2+(1-p_{\rm tr})a_{\rm th}^2.
+\mathbb E[\varphi_{ij,k}\|\delta_k^{ij}\|^2]
+\le p_{\mathrm{tr}}\mathbb E\|\delta_k^{ij}\|^2
++(1-p_{\mathrm{tr}})a_{\rm th}^2.
 \]
-This is an upper bound on admitted channel energy. It does not provide a lower bound or a universal ranking of watermarks.
+This is an upper bound on admitted channel energy. It can grow with the attack energy.
 
-The archived alternating-sign experiment reports mean 60-step MSEs of 0.060305 for Q0, 0.065810 for T, 0.064626 for A10, 0.136832 for U, and 0.667976 for F. Each falls inside the corresponding interval quoted in the note.
+## Mean-square estimation-error upper bound
 
-| Policy | Proposed interval | Archived mean MSE |
-|---|---:|---:|
-| Q0 | 0.05326--0.07432 | 0.060305 |
-| T | 0.05319--0.08950 | 0.065810 |
-| A10 | 0.05345--0.09143 | 0.064626 |
-| U | 0.10092--0.26778 | 0.136832 |
-| F | 0.43936--1.06758 | 0.667976 |
+For each retained-neighbor mask $\mathcal N$, write the estimator recursion as
+\[
+e_k^i=F_{i,\mathcal N}e_{k-1}^i+n_{i,k}(\mathcal N)+f_{i,k}(\mathcal N),
+\]
+where $n_{i,k}$ contains the process and sensor noise, and $f_{i,k}$ is the accepted attack input. Set
+\[
+\rho_i=\max_{\mathcal N}\|F_{i,\mathcal N}\|_2<1.
+\]
+For the fixed Gaussian noise model, define
+\[
+\eta_i^2=\sum_{\mathcal N}\mathbb E\|n_{i,k}(\mathcal N)\|^2.
+\]
+The mask is selected using current noisy data, so it can be correlated with $n_{i,k}$. Pointwise,
+\[
+\|n_{i,k}(\mathcal N_k)\|^2\le\sum_{\mathcal N}\|n_{i,k}(\mathcal N)\|^2,
+\]
+which gives $\|n_{i,k}(\mathcal N_k)\|_{L_2}\le\eta_i$ without an independence assumption.
 
-This is a consistency check against existing data, not a verification of the interval derivation. The frozen review package passed its `run.py verify` check, and no new Monte Carlo trials were run.
+For one attacked incoming link, use the maximum singular value of its neighbor gain and the admitted-energy bound above. For receiver 17, which has two attacked inputs, bound their joint admission probability by the Fréchet inequality
+\[
+\Pr(\varphi_1=1,\varphi_2=1)\le\min\{\Pr(\varphi_1=1),\Pr(\varphi_2=1)\}.
+\]
+This retains their shared physical process noise and avoids multiplying the two marginal probabilities. These estimates give a computable upper bound $a_{i,k}$ on $\mathbb E\|f_{i,k}\|^2$. Minkowski's inequality then yields
+\[
+\sqrt{\mathbb E\|e_k^i\|^2}
+\le \rho_i\sqrt{\mathbb E\|e_{k-1}^i\|^2}+\eta_i+\sqrt{a_{i,k}}.
+\]
+Iteration gives a finite-time mean-square upper bound. A uniform bound follows when the attack energy is uniformly bounded. This argument gives no uniform long-term guarantee for an attack whose energy grows without bound.
 
-## Claims withheld pending the missing derivation
+## Deterministic enumeration on the frozen model
 
-1. The pasted table of per-link admitted-energy intervals and the strict ordering among A10, U, and F are not included in the local records and cannot be reproduced from the pasted summary alone.
-2. The pasted lower MSE bound requires a derivation that handles the gate's dependence on the same measurement noise, the state-error history, and the receiver-17 sum of two attacked links. The identity for $\|f+n\|^2+\|f-n\|^2$ alone does not establish this bound.
-3. The numerical separation of the proposed MSE intervals, and the resulting strict method rankings, remain unverified until the six-page derivation and its exact matrices or calculation script are available.
-4. A finite-time MSE upper bound follows by combining the admitted-energy result with the finite gain table and the existing common-contraction recursion. A uniform bound still requires uniformly bounded attack second moments. The admission-energy inequality does not provide this for an attack whose amplitude grows without bound.
+The independent script `scripts/verify_gate_mse_20261215.py` performs the following checks:
 
-## Manuscript treatment
+- Verifies hashes of the frozen platform and every archived confirmation array.
+- Confirms that all 384 three-state and 8,748 four-state legal 8-packet words have a rank-two candidate template for each sender.
+- Computes each candidate noncentrality from the full 8-packet whitening matrix. It bounds admission from above with one candidate's noncentral $\chi^2$ probability and from below with a union bound across the eight candidates, then averages over the exact stationary word probabilities.
+- Combines the admission bounds with the actual gain tables, the covariance $Q=I_2$, $R_j=0.5I_2$, and the estimator recursion.
+- Checks all six archived onset/direction cells against the resulting MSE upper bound.
 
-The revised manuscript includes the matrix-separation admission result, its conditional transition-probability bound, the correctly indexed repeated-update product bound, the admitted-energy upper bound, and a finite-time MSE upper bound through the estimator recursion. It does not include the unverified within-window exponent, the claimed MSE lower bound, or the strict numerical rankings from the unavailable note.
+No physical trajectory or key sequence was generated by this script. The archived evaluation contains 6,144 paired physical trials and is only used as a comparison. Its empirical means are not treated as theoretical guarantees.
 
-## Build check
+| Policy | Admitted channel energy upper, model waveform | Admitted channel energy upper, alternating waveform | MSE upper, model waveform | MSE upper, alternating waveform | Archived alternating MSE mean |
+|---|---:|---:|---:|---:|---:|
+| Q0 | 0.3382 | 1.0621 | 0.1513 | 0.1714 | 0.0603 |
+| T | 0.2534 | 2.1183 | 0.1487 | 0.1939 | 0.0658 |
+| A10 | 0.3192 | 2.0573 | 0.1508 | 0.2111 | 0.0646 |
+| U | 0.2826 | 16.2139 | 0.1497 | 0.5218 | 0.1368 |
+| F | 0.2663 | 89.6552 | 0.1493 | 1.4697 | 0.6680 |
 
-`main.tex` compiled as `main_2_3_17.pdf` with `pdflatex`, `bibtex`, and three final `pdflatex` passes. The PDF has 14 pages, 34 bibliography entries, and no unresolved `??` references. The remaining log messages are author-metadata warnings from `hyperref` and underfull paragraph boxes; there are no overfull boxes or compilation errors.
+All 60 direction-onset cell means are below their corresponding upper bound in `results/gate_admission_bound_20261215/scenario_consistency.csv`. The bounds are conservative and do not establish that Q0, T, A10, U, or F is uniformly better than another policy. The alternating waveform increases the calculated admitted-energy upper bound for U and F substantially, while their archived sample means remain below those bounds.
+
+## Reproduction and deliverables
+
+From `paper1_manuscript`, run:
+
+```powershell
+uv run --python 3.13 --with-requirements reviews/rotation_frontier_50/requirements.txt python scripts/verify_gate_admission_bound_20261215.py
+uv run --python 3.13 --with-requirements reviews/rotation_frontier_50/requirements.txt python scripts/verify_gate_mse_20261215.py
+```
+
+The outputs are stored in `results/gate_admission_bound_20261215/`, including per-link/per-time admission bounds, per-receiver/direction MSE upper bounds, archived-data consistency checks, and SHA-256 input/output records. The linked six-page note was not available locally, so its proposed MSE lower bounds and strict rankings remain unaudited and are not included in the manuscript.
+
+The manuscript was rebuilt as `main_2_3_19.pdf`, with 14 pages, 34 bibliography entries, no unresolved references, and no overfull boxes. The build log still has eight `hyperref` author-metadata warnings and two underfull paragraph boxes. The final audit and reproducible outputs are saved on the branch `paper1-notation-revision-20261214` at `https://github.com/center-666/paperlast/tree/paper1-notation-revision-20261214`.

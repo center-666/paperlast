@@ -55,7 +55,7 @@ then at most one of the allowed next keys can make the GLRT gate accept the pack
 \Pr(\varphi_{ij,k}=1)\le\max_{b:P_{ab}>0}P_{ab}\le p_{\mathrm{tr}}.
 \label{eq:conditional_admission}
 \end{equation}
-The result is a one-step bound and does not assert independence of decisions across time.
+The conditional bound holds when the perturbation is fixed before the fresh key is drawn and the other terms in the current receiver's test contain no additional observation of that key. In particular, it applies to an exogenous key-independent attack waveform. If a same-sender report shares this key and reveals information about it, that information must be included in the conditioning and the bound need not hold. The result is a one-step bound and does not assert independence of decisions across time.
 \end{theorem}
 \begin{proof}
 For the last-packet candidate $\ell=s$, let $P_s$ be the projector in~\eqref{eq:scanner_score}. Its range is the column space of $\Theta_s^{-1/2}Z_sE_{\mathrm{last}}M_{j,k}$, which equals the column space of $\Theta_s^{-1/2}Z_sE_{\mathrm{last}}$ because $M_{j,k}$ is invertible. Thus $P_s$ does not depend on the current key.
@@ -80,7 +80,7 @@ Under Assumption~\ref{ass:output_closure}, $c_s>0$ for every $s\ge1$. Indeed, $Z
 
 \begin{corollary}[Repeated-step missed-alarm bound]
 \label{cor:repeated_admission}
-Consider $m$ distinct scoring steps $k_1<\cdots<k_m$ at which the complete-window score is valid and the perturbation satisfies~\eqref{eq:admission_threshold}. Then, conditional on the information before $k_1$ and on the physical-noise realization,
+Consider $m$ distinct scoring steps $k_1<\cdots<k_m$ at which the complete-window score is valid and the perturbation satisfies~\eqref{eq:admission_threshold}. Suppose that, at every step, the perturbation is fixed before that step's key transition is drawn, conditional on the preceding history, and the current score uses no additional same-sender observation of that fresh key. Then
 \begin{equation}
 \Pr\!\left(\varphi_{ij,k_1}=\cdots=\varphi_{ij,k_m}=1\right)\le p_{\mathrm{tr}}^m.
 \label{eq:repeated_admission}
@@ -93,7 +93,7 @@ Condition on the history through $k_{r-1}$. Theorem~\ref{thm:admission_bound} bo
 
 \begin{corollary}[Second moment of an admitted perturbation]
 \label{cor:admitted_moment}
-Suppose $\delta_k^{ij}$ is random with finite second moment and is independent of the current key transition. Let $a_{\mathrm{th},s}=\sqrt{2\tau}/c_s$. Then
+Suppose $\delta_k^{ij}$ and the other physical terms in its scored window are fixed before the current key transition is drawn, conditional on the past, and $\delta_k^{ij}$ has finite second moment. Let $a_{\mathrm{th},s}=\sqrt{2\tau}/c_s$. Then
 \begin{equation}
 \mathbb E\!\left[\varphi_{ij,k}\|\delta_k^{ij}\|^2\right]
 \le p_{\mathrm{tr}}\mathbb E\|\delta_k^{ij}\|^2
@@ -248,11 +248,7 @@ Let $\mathcal A_i$ be the attacked incoming links and set
 \bar g_i=\max_{\mathcal N\subseteq\mathcal N_i}
 \|P_i^{1/2}G_i(\mathcal N)\|_2.
 \]
-Let $\bar n_i$ uniformly bound the nominal-noise part of $d_k^i$ in the $P_i$-weighted mean-square norm. The finite gain table and finite noise covariances ensure such a bound, including when the gate depends on the current noise. By the triangle inequality and Corollary~\ref{cor:admitted_moment},
-\[
-a_{\mathrm{th},s}^{ij}=\sqrt{2\tau}/c_s^{ij}
-\]
-denotes the link-specific threshold from Theorem~\ref{thm:admission_bound}. Then
+Let $\bar n_i$ uniformly bound the nominal-noise part of $d_k^i$ in the $P_i$-weighted mean-square norm. The finite gain table and finite noise covariances ensure such a bound, including when the gate depends on the current noise. For each monitored link, let $a_{\mathrm{th},s}^{ij}=\sqrt{2\tau}/c_s^{ij}$ denote the threshold from Theorem~\ref{thm:admission_bound}. At a valid scoring step, the triangle inequality and Corollary~\ref{cor:admitted_moment} give
 \[
 \|d_k^i\|_{P_i,2}\le\bar n_i+\bar g_i\sum_{j\in\mathcal A_i}
 \sqrt{p_{\mathrm{tr}}\mathbb E\|\delta_k^{ij}\|^2
@@ -266,4 +262,4 @@ Substitution into Proposition~\ref{prop:gate_uniform} gives the explicit bound
 \left(\rho^k\|e_0^i\|_{P_i,2}
 +\sum_{q=1}^k\rho^{k-q}\bar d_{i,q}\right).
 \]
-Uniformly bounded attack second moments therefore give a uniform mean-square error bound under the common contraction condition. If the channel perturbation grows without bound, the admitted-energy bound generally grows with its second moment and gives no uniform long-term stability guarantee.
+At a step without a valid score, use $\mathbb E\|\delta_k^{ij}\|^2$ in place of the expression under the corresponding square root. Uniformly bounded attack second moments therefore give a uniform mean-square error bound under the common contraction condition. If the channel perturbation grows without bound, the admitted-energy bound generally grows with its second moment and gives no uniform long-term stability guarantee.

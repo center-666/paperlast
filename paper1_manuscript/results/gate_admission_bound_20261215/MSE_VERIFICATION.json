@@ -1,0 +1,165 @@
+{
+  "platform_sha256": "68c5884de284c81e83bd3d987483da39f049f19e84b1527f44d3ea29c6258647",
+  "confirmation_run_sha256": "ad4ec4479873a3c4a797f5989b03ce42d412f43c51ba6366b397c9ba275d7e9f",
+  "thresholds_sha256": "6981facbea43d929bc6d4aff28dc28ea0aee9b76cb1127a8eeac78d088dcab58",
+  "waveforms": "frozen model-consistent and alternating-sign arrays",
+  "attack_protocol": "stationary eight-packet Markov words; attack independent of the fresh key",
+  "noise_protocol": "exact model covariance; overlapping-window and gate/noise dependence retained",
+  "two_input_receiver": "Frechet upper bound for the joint accept event",
+  "monte_carlo_trials_run_by_this_script": 0,
+  "rank_checks": [
+    {
+      "sender": 1,
+      "states": 3,
+      "words": 384,
+      "minimum_template_singular_value": 0.9687720090908186
+    },
+    {
+      "sender": 1,
+      "states": 4,
+      "words": 8748,
+      "minimum_template_singular_value": 0.9706789742356005
+    },
+    {
+      "sender": 3,
+      "states": 3,
+      "words": 384,
+      "minimum_template_singular_value": 0.89776495756334
+    },
+    {
+      "sender": 3,
+      "states": 4,
+      "words": 8748,
+      "minimum_template_singular_value": 0.9423238234399587
+    },
+    {
+      "sender": 16,
+      "states": 3,
+      "words": 384,
+      "minimum_template_singular_value": 0.8900971270984513
+    },
+    {
+      "sender": 16,
+      "states": 4,
+      "words": 8748,
+      "minimum_template_singular_value": 0.9333483136152043
+    },
+    {
+      "sender": 31,
+      "states": 3,
+      "words": 384,
+      "minimum_template_singular_value": 0.8778371952691137
+    },
+    {
+      "sender": 31,
+      "states": 4,
+      "words": 8748,
+      "minimum_template_singular_value": 0.8811993077131115
+    },
+    {
+      "sender": 49,
+      "states": 3,
+      "words": 384,
+      "minimum_template_singular_value": 0.9114635170893018
+    },
+    {
+      "sender": 49,
+      "states": 4,
+      "words": 8748,
+      "minimum_template_singular_value": 0.9186298561110886
+    },
+    {
+      "sender": 34,
+      "states": 3,
+      "words": 384,
+      "minimum_template_singular_value": 0.8883095484327436
+    },
+    {
+      "sender": 34,
+      "states": 4,
+      "words": 8748,
+      "minimum_template_singular_value": 0.9311557187898386
+    }
+  ],
+  "estimator_bounds": [
+    {
+      "receiver": 0,
+      "rho": 0.048866681320981604,
+      "noise_rms_bound": 0.4042887709793743,
+      "noise_gate_masks": 2,
+      "noise_trace_sum": 0.16344941034001298,
+      "attack_links": 1,
+      "gain_norms_by_gate_mask": [
+        0.11409769474814348,
+        0.0989821645635243
+      ]
+    },
+    {
+      "receiver": 2,
+      "rho": 0.02222023157203745,
+      "noise_rms_bound": 0.27907690512865,
+      "noise_gate_masks": 2,
+      "noise_trace_sum": 0.07788391897618552,
+      "attack_links": 1,
+      "gain_norms_by_gate_mask": [
+        0.05002716367027465,
+        0.04672111432622049
+      ]
+    },
+    {
+      "receiver": 14,
+      "rho": 0.019523439047576967,
+      "noise_rms_bound": 0.26623836525612854,
+      "noise_gate_masks": 2,
+      "noise_trace_sum": 0.07088286713425572,
+      "attack_links": 1,
+      "gain_norms_by_gate_mask": [
+        0.04562067217031264,
+        0.04350939787069498
+      ]
+    },
+    {
+      "receiver": 15,
+      "rho": 0.022316458398205546,
+      "noise_rms_bound": 0.27925129431156187,
+      "noise_gate_masks": 2,
+      "noise_trace_sum": 0.07798128537468253,
+      "attack_links": 1,
+      "gain_norms_by_gate_mask": [
+        0.05011587307263314,
+        0.046715561482970486
+      ]
+    },
+    {
+      "receiver": 17,
+      "rho": 0.04259134784185356,
+      "noise_rms_bound": 0.5110502757579231,
+      "noise_gate_masks": 4,
+      "noise_trace_sum": 0.2611723843522492,
+      "attack_links": 2,
+      "gain_norms_by_gate_mask": [
+        0.08962420152259352,
+        0.08190535732299412,
+        0.08003177765843877,
+        0.07379008658409186
+      ]
+    }
+  ],
+  "limitations": [
+    "Only a conservative mean-square upper bound is certified.",
+    "No estimation-error lower bound or universal policy ranking is claimed.",
+    "Values use double-precision arithmetic and are not interval-arithmetic certificates.",
+    "The numerical word average applies to the specified key-independent attack waveforms."
+  ],
+  "outputs_sha256": {
+    "admission_bounds.npy": "c8746176d52c4a2aad081c2207cb80b64ed74a1026766893a8a06bdb602c52bb",
+    "mse_upper_bound.npy": "207c6c6d0272464bfb33a8078ff990fd2f7b45ca3a84c43b43511b3531824712",
+    "mse_summary.csv": "1a82194b819dd664c461673930222000a918f8c851802e9514c18824a0a0e3af",
+    "mse_by_receiver_direction.csv": "2ab4bf9b60d8f212c17604b03d61868317e17ce66e152ea1009f1e77835ad1a6",
+    "admission_probabilities.csv": "cbcbdc00ea5a14c6eb425713a698e536f853930f02441f6eb71e9544a2a3c00d",
+    "archived_metrics.csv": "03fdf5f971599a12c18c231960ae679117b057b8fdb7cf6a67f45a72a08bc670",
+    "scenario_consistency.csv": "6154131c1457efdc0e1e34db51de6a4d4d401b3d0853f42336a550472d5e4dc4",
+    "rank_checks.csv": "ab7735c66c5c22c81e908c898841465a7c78f550b2e2ce82dc1258ac6cf1ba52"
+  },
+  "script_sha256": "26d06970a15f8b609e9ec6b9a00ea744cd9c82a54d300ab405d0400b511430d8"
+}

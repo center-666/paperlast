@@ -1,0 +1,87 @@
+{
+  "source_platform_sha256": "68c5884de284c81e83bd3d987483da39f049f19e84b1527f44d3ea29c6258647",
+  "source_thresholds_sha256": "6981facbea43d929bc6d4aff28dc28ea0aee9b76cb1127a8eeac78d088dcab58",
+  "method": "deterministic terminal-template singular-value check",
+  "monte_carlo_trials": 0,
+  "window_packets": 8,
+  "pairwise_axial_minimum_singular_value": 1.4142135623730947,
+  "expected_pairwise_minimum": 1.4142135623730951,
+  "edge_terminal_maps": [
+    {
+      "receiver": 0,
+      "sender": 1,
+      "c_s": 0.5921930355539866,
+      "lambda_min": 0.3506925913586453,
+      "terminal_map_shape": [
+        14,
+        2
+      ],
+      "max_archive_lambda_error": 5.551115123125783e-17
+    },
+    {
+      "receiver": 2,
+      "sender": 3,
+      "c_s": 0.5759965509160234,
+      "lambda_min": 0.33177202666715516,
+      "terminal_map_shape": [
+        14,
+        2
+      ],
+      "max_archive_lambda_error": 1.1102230246251565e-16
+    },
+    {
+      "receiver": 15,
+      "sender": 16,
+      "c_s": 0.5645201133695039,
+      "lambda_min": 0.3186829583987176,
+      "terminal_map_shape": [
+        14,
+        2
+      ],
+      "max_archive_lambda_error": 0.0
+    },
+    {
+      "receiver": 17,
+      "sender": 31,
+      "c_s": 0.5784220265067544,
+      "lambda_min": 0.33457204074818053,
+      "terminal_map_shape": [
+        14,
+        2
+      ],
+      "max_archive_lambda_error": 1.6653345369377348e-16
+    },
+    {
+      "receiver": 14,
+      "sender": 49,
+      "c_s": 0.7010769134743021,
+      "lambda_min": 0.4915088386066541,
+      "terminal_map_shape": [
+        14,
+        2
+      ],
+      "max_archive_lambda_error": 1.1102230246251565e-16
+    },
+    {
+      "receiver": 17,
+      "sender": 34,
+      "c_s": 0.559376930517925,
+      "lambda_min": 0.3129025503956555,
+      "terminal_map_shape": [
+        14,
+        2
+      ],
+      "max_archive_lambda_error": 0.0
+    }
+  ],
+  "policy_max_transition_probability": {
+    "B": 1.0,
+    "T": 0.5,
+    "Q0": 0.5,
+    "A10": 0.45,
+    "U": 0.3333333333333333,
+    "F": 0.45
+  },
+  "rows": 108,
+  "scope": "A temporal product bound counts distinct scored updates that each exceed their amplitude threshold. This file does not exponentiate over key switches inside one scoring window."
+}
