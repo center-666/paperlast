@@ -1,0 +1,95 @@
+{
+  "commit": "30a68072bdffb6fe0df389bafcbabf89369b44ac",
+  "files": {
+    "main_2_3_19.pdf": "8c267855804411ca7f2cb584bf3968a47a4acef86a6a7cd3696457aec195fefa",
+    "refs.bib": "1499fb6fefa077eea96baab4757214d89eeefc3d79e8caadf9cd2bfdb78bdc67",
+    "reviews/dual_residual_common_g_20261212/inputs/original_platform.npz": "68c5884de284c81e83bd3d987483da39f049f19e84b1527f44d3ea29c6258647",
+    "reviews/rotation_frontier_50/THRESHOLDS.json": "6981facbea43d929bc6d4aff28dc28ea0aee9b76cb1127a8eeac78d088dcab58",
+    "reviews/rotation_frontier_50/compact/confirm/RUN.json": "ad4ec4479873a3c4a797f5989b03ce42d412f43c51ba6366b397c9ba275d7e9f",
+    "sections/00_abstract.tex": "a4662c401714b061d27eee095c762334fcccad753135e5a4d77952862bf72bf4",
+    "sections/01_introduction.tex": "5deab7eed8096c02878c927218d59669e2342f977473ddbd3588ccf75f200c6b",
+    "sections/02_problem_and_detectability.tex": "6ec0a18deb6c8b4b887b5fa194c26bde8290bec4c640621bcb150583d502cced",
+    "sections/03_scheduling_optimality.tex": "32396b36fd5ee15be56cc058706a1371a930a085a2b6d69b512ba1d53c55b943",
+    "sections/04_scanner_interface.tex": "1a4162070cc0b04b800571db041fa87fa7caae09b503a66762a75c57560f2b8c",
+    "sections/05_experiments.tex": "f1d8270c1c1c0922774b953226a77e1e5cae7442459b05aa137abf09e8957772",
+    "sections/07_conclusion.tex": "3baef56c8934787078d882ec192af7edb0ab0054dc65abb2b77fb30133fbdd7c"
+  },
+  "packages": {
+    "structure": {
+      "name": "P1_2319_四态结构与性能极限_20261215.zip",
+      "sha256": "9bf74b137a1296f63c761aed40da22f108c7c5ae291dc1b5bff9ee4545e58936",
+      "verified": 59,
+      "files": 60
+    },
+    "confirmation": {
+      "name": "P1_2319_计数器独立确认_20261215.zip",
+      "sha256": "d0f562ce7605040f657933c785a550ed78983f1bb1330774d91da0de1aa13d1f",
+      "verified": 87,
+      "files": 88,
+      "lock_sha": "dfc27179bbaa6b94b9edfee9e53ad8e6f434d5b8f70a1ad2385a8fda9eaa75b8",
+      "validation_paths": 32768,
+      "FAR": {
+        "C6": 0.0537109375,
+        "P42": 0.055328369140625,
+        "F": 0.053985595703125,
+        "U": 0.052520751953125,
+        "A10": 0.05108642578125,
+        "Q0": 0.052032470703125,
+        "T": 0.05316162109375
+      },
+      "calibration_paths": 32768,
+      "test_paths": 24576,
+      "total_physical_paths": 90112,
+      "measured": {
+        "C6": [
+          0.05664386016336953,
+          0.1096777183557386
+        ],
+        "P42": [
+          0.056668904395244614,
+          0.10230556953237967
+        ],
+        "F": [
+          0.05664092998155625,
+          0.10955736495150518
+        ],
+        "U": [
+          0.056720933749256276,
+          0.08653999039383913
+        ],
+        "A10": [
+          0.05691767489225411,
+          0.06470538454173681
+        ],
+        "Q0": [
+          0.05700959608249134,
+          0.060240850951288
+        ],
+        "T": [
+          0.05657244152675824,
+          0.06571817281109814
+        ]
+      },
+      "C6_minus_P42": 0.007372148823358932,
+      "paired_interval": [
+        0.00702906008995305,
+        0.007710881074481206
+      ],
+      "decision": {
+        "primary_advantage": false,
+        "healthy_point": true,
+        "healthy_upper_pass": false,
+        "protections_worse": [
+          "alternating_early3",
+          "alternating_p99"
+        ],
+        "empirical_pass": false
+      }
+    }
+  },
+  "review_source": {
+    "file": "reviewer_matrix.json",
+    "sha256": "c4ac21cb49c52a1e83b478239e544419371195b7a15b7534e2bcc7ad53083a33",
+    "n": 29
+  }
+}

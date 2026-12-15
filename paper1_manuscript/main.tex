@@ -8,7 +8,6 @@
 \usepackage[hidelinks]{hyperref}
 
 \newtheorem{theorem}{Theorem}
-\newtheorem{lemma}{Lemma}
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
 \theoremstyle{remark}
@@ -27,11 +26,15 @@
 \setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
 \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
 \graphicspath{{figures/}}
-\hypersetup{pdftitle={Orthogonal Switching Watermarks with Guaranteed Residual Margins for Distributed State Estimation}}
+\pdfstringdefDisableCommands{\def\corref#1{}}
+\hypersetup{pdfauthor={Xin Zhong, Wen Yang, Wenjie Ding, Qi Zhang, Jie Wang},pdftitle={Orthogonal Switching Watermarks with Guaranteed Residual Margins for Distributed State Estimation}}
 \makeatletter
 \let\ps@pprintTitle\ps@plain
 \makeatother
 
+\makeatletter
+\let\inputrows\@@input
+\makeatother
 \begin{document}
 \raggedbottom
 \begin{frontmatter}
@@ -57,7 +60,10 @@ city={Shanghai},postcode={200237},country={China}}
 \input{sections/03_scheduling_optimality}
 \input{sections/04_scanner_interface}
 \input{sections/05_experiments}
+\FloatBarrier
 \input{sections/07_conclusion}
+
+\input{sections/08_appendix}
 
 \section*{Acknowledgment}
 This work was supported in part by the National Key R\&D Program of China under Grant 2023YFF1204805, the National Natural Science Foundation of China under Grant 62336005, the Programme of Introducing Talents of Discipline to Universities (the 111 Project) under Grant B17017, the Shuguang Program supported by Shanghai Education Development Foundation and Shanghai Municipal Education Commission, and the Fundamental Research Funds for the Central Universities.

@@ -1,0 +1,98 @@
+{
+  "name": "P1-2320-admission-v1",
+  "design": "fixed before generating additional cases",
+  "prefix": [
+    2320,
+    20261215,
+    1549,
+    82867
+  ],
+  "calibration": "archived 32768-path F,U,A10 thresholds frozen, no retuning",
+  "schedules": {
+    "F": 0.45,
+    "U": 0.3333333333333333,
+    "A10": 0.1
+  },
+  "N_healthy": 4096,
+  "per_cell": 512,
+  "scenes": [
+    [
+      0,
+      50
+    ],
+    [
+      0,
+      65
+    ],
+    [
+      -45,
+      50
+    ],
+    [
+      -45,
+      65
+    ],
+    [
+      45,
+      50
+    ],
+    [
+      45,
+      65
+    ]
+  ],
+  "waves": [
+    "matched",
+    "alternating",
+    "mixture"
+  ],
+  "mixture": "matched and alternating components of equal coefficient at common onset; normalize each 60-sample total to original waveform energy",
+  "rules": [
+    "alarm",
+    "rank",
+    "turn",
+    "E1000",
+    "E3000",
+    "E10000",
+    "E30000",
+    "joint_rank"
+  ],
+  "energy": [
+    1000,
+    3000,
+    10000,
+    30000
+  ],
+  "certificate": "V'V - 8(tau+1)/E T'T positive semidefinite for both separate laws and every active suffix; keep all passing histories; no rule depends on realized waveform",
+  "joint": "simultaneous components, free initial vectors, common onset; use joint rank criterion",
+  "primary": "weighted F, E10000 minus turn, mean paired 60-sample MSE under alternating waveform; always report healthy cost and simple A10 baseline",
+  "secondary": "all schedules, rules, nominal and affected means; rank and projection matrices for the simultaneous family; simulation checks do not certify beyond these fixed models",
+  "CI": "stratified paired bootstrap 4000 resamples for main contrast; independent sampling for healthy and affected",
+  "tol": 1e-9,
+  "healthy_period": [
+    20,
+    150
+  ],
+  "samples": 150,
+  "window": 8,
+  "variance_check": {
+    "model": "normalized multiplicative reference, lambda=2",
+    "variances": [
+      0,
+      1,
+      10,
+      100
+    ],
+    "health_cal": 1024,
+    "health_valid": 1024,
+    "per_cell": 128,
+    "wave": "matched",
+    "report": "early root mean squared error and nominal cost with fixed normalizer convention, recalibrate separately",
+    "seed": [
+      2320,
+      20261215,
+      1549,
+      82868
+    ]
+  }
+}

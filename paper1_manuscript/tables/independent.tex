@@ -1,0 +1,14 @@
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+ & & &\multicolumn{2}{c}{Matched MSE} &\multicolumn{2}{c}{Alternating MSE}&\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Schedule & FAR (\%) & Healthy cost (\%) & Alarm only & History & Alarm only & History & Paired change, alternating (95\% CI)\\
+\midrule
+Weighted (F) & 5.40 & 0.04615 & 0.056644 & 0.056641 & 0.616036 & 0.109557 & $-0.50648\ [-0.53927,-0.47375]$\\
+Uniform (U) & 5.25 & 0.00569 & 0.056721 & 0.056721 & 0.147870 & 0.086540 & $-0.06133\ [-0.07243,-0.05113]$\\
+Fixed $p=0.42$ & 5.53 & 0.02777 & 0.056671 & 0.056669 & 0.415669 & 0.102306 & $-0.31336\ [-0.33948,-0.28829]$\\
+Fixed $p=0.10$ (A10) & 5.11 & $<0.00001$ & 0.056918 & 0.056918 & 0.064706 & 0.064705 & One additional rejection\\
+No opposites (Q0) & 5.20 & 0 & 0.057010 & 0.057010 & 0.060241 & 0.060241 & Identical gates\\
+Uniform three-state (T) & 5.32 & 0 & 0.056572 & 0.056572 & 0.065718 & 0.065718 & Identical gates\\
+\bottomrule
+\end{tabular*}

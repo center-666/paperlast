@@ -1,45 +1,37 @@
-\section{Numerical Simulations}
-\label{sec:experiments}
+\section{Simulation}\label{sec:experiments}
+We first verify the codebook design by enumeration. We then evaluate the parity test and the distributed estimator on a fixed network. Calculations use Python, NumPy and SciPy. The archived simulations use a compiled projection routine. An independent implementation uses orthogonal decomposition and the updates in~\eqref{eq:predict}--\eqref{eq:estimator}.
+\subsection{Number of watermark matrices and attainable gain}
+We considered 141 spacings from $20^\circ$ to $90^\circ$ in steps of $0.5^\circ$. At each spacing, a rational grid included the proposed construction. We iteratively removed any state lacking three feasible successors. No feasible set can lose its first member under this rule. For every spacing, a nonempty set survived at $w_*$ and none survived one grid step below it. The proof in \ref{app:proof} covers the continuous problem.
 
-\subsection{Residual Margins and Whitened Information}
-We consider a 50-node random geometric graph on the unit square, with communication radius $0.31$ and 298 undirected edges. Figure~\ref{fig:network_topology} identifies six attacked directed links and the five receiving nodes $\{0,2,14,15,17\}$. Receiver 17 has two attacked incoming links, from senders 31 and 34.
+At $55^\circ$ the bound for one row exceeds the achievable gain (Table~\ref{tab:states}). At $65^\circ$ a square meets the spacing requirement, but it gives only 0.70711. The gain 0.76604 requires ten states. At $67.5^\circ$ the square ties a ten-state design. Above that point and up to $90^\circ$, the square is unique. A stricter requirement can reduce the state count because it also lowers the target optimum.
+
+\subsection{Effect of a common rotation}
+\label{sec:orientation}
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{network_topology.pdf}
 \caption{Communication graph. Arrows identify attacked links. Italic labels mark senders and blue labels mark receivers.}
 \label{fig:network_topology}
 \end{figure}
-The simulation length is $T=150$, with
+
+The 50-node graph in Fig.~\ref{fig:network_topology} has 298 undirected edges and communication radius 0.31. Each diagonal entry of $H_j$ was drawn independently from $\mathcal U[1,1.5)$ and held fixed. The six monitored links share the plant
 \[
-A_U=\begin{bmatrix}1.08&0.05\\0.01&1.05\end{bmatrix},
-\quad Q=I_2,\quad R_j=0.5I_2.
+ A_U=\begin{bmatrix}1.08&0.05\\0.01&1.05\end{bmatrix},
+ \qquad Q=I_2,\quad R_j=0.5I_2 .
 \]
-The initial state is $\mathcal N(0,I_2)$ and initial estimates are zero. Each diagonal $H_j$ has entries drawn independently from $\mathcal U[1,1.5)$ and then held fixed. The predictor Riccati equation is solved offline for the stacked local measurement and sum of retained neighboring measurements. Partitioning the resulting gain gives $[K_i(\mathcal N)\;G_i(\mathcal N)]$ in~\eqref{eq:estimator}.
+We use $\alpha=1.02$. The smallest eigenvalue of $\operatorname{sym}D_j$ across the six links is 1.02768. The ratios $\sigma_1/\sigma_2$ range from 1.056 to 1.073, within Proposition~\ref{prop:phase}.
 
-Figure~\ref{fig:bounded_geometry} compares the axial and globally rotated $45^\circ$ sets for $D=\operatorname{diag}(1,\eta)$, $H=I_2$, $Q=I_2$, and $R=0.5I_2$. The axial two-packet margin remains $\sqrt2$, while a rotated transition becomes singular at $\eta=3+2\sqrt2$. At that point the minimum two-packet whitened information is 0.192 for the axial set and zero for the rotated set. In an eight-packet window with two affected suffix packets, the minima are 0.678 and 0.456. The unaffected prefix contributes additional information.
+To isolate orientation, we rotated all four matrices through $0^\circ$ to $45^\circ$ in steps of $0.25^\circ$. We held the dynamics, whitening, initial phase law and relative transition probabilities fixed. The uniform rule U has $p=1/3$ and the weighted rule F has $p=0.45$. Table~\ref{tab:phase} gives the minimum raw gain $\Gamma=\min_j\Gamma_{D_j}$, the minimum two-packet whitened information $B_2$ and the weakest normalized three-packet information $B_3$. For $B_2$ take the minimum eigenvalue of $\Delta^\top\Omega^{-1}\Delta$ across links and transitions. For $B_3$ take the smallest eigenvalue of each normalized term in~\eqref{eq:receiver_aware_objective} before averaging, then minimize over all 36 words and six links.
 
-\begin{figure*}[!t]
+\begin{table}[!t]
 \centering
-\includegraphics[width=.94\textwidth]{bounded_geometry_tradeoff.pdf}
-\caption{Effect of channel scaling imbalance on the two-packet residual margin and equal-energy information for a fully affected eight-packet window with $D=\operatorname{diag}(1,\eta)$. The parameter $t$ on the horizontal axis denotes $\eta$.}
-\label{fig:bounded_geometry}
-\end{figure*}
+\caption{Same transition law, different orientations. Each $\Phi$ averages matrices before taking the minimum eigenvalue.}
+\label{tab:phase}
+\footnotesize\setlength{\tabcolsep}{2pt}
+\input{tables/orientation}
+\end{table}
 
-The same figure shows that residual-margin ordering does not determine fixed-system information ordering. At $\eta=1.5$, equal-energy information for a fully affected eight-packet window is 0.502 for the axial set and 0.535 for the rotated set. Theorem~\ref{thm:minimax_margin} gives a class-wide geometric guarantee. Theorem~\ref{thm:whitened_information} and the detector additionally depend on the fixed noise model.
-
-Theorem~\ref{thm:whitened_information} was checked by enumerating all 8,748 no-repeat eight-packet words and seven candidate onsets on each monitored link. The fixed-link matrix bounds range from 0.658 to 0.980, and the corresponding minimum window information ranges from 0.991 to 1.327. An output-closed model with four state variables and two outputs gives 0.861 and 1.293. Supplement~S4 provides the matrices and numerical identity checks.
-
-The two-state deterministic alternator $\{I,-I\}$ gives margin $2\alpha$ and one successor per state. Under the same link-specific detection event used below, its three-packet rate is 95.05\%, versus 85.98\% for weighted four-state switching. The two-state-minus-four-state difference is 9.07 percentage points, with paired 95\% interval $[8.68,9.46]$. Its early fusion MSE is 0.07497 versus 0.07962. These MSEs average all five receivers and steps $k_a,k_a+1,k_a+2$ over all 6,144 attack trials, with no per-state normalization. Table~\ref{tab:estimation_mse} instead evaluates only $k=52$ in the 3,072 onset-50 trials. The four-state design meets the selected three-successor requirement for a one-step admission bound below one half; this requirement does not imply higher three-packet detection or lower early MSE than deterministic alternation.
-
-\subsection{Early Detection and Transition Weighting}
-For a particular attacked link, detection within $r$ packets means at least one strict score exceedance at $k_a,\ldots,k_a+r-1$. We average this indicator over the six links within each physical trial and then over trials. Table~\ref{tab:early_detection} gives direction-specific and equally weighted three-direction means. Earlier false alarms neither remove a trial nor latch its gate. FAR is a separate trajectory-level event over all six monitored links and scoring steps $5,\ldots,149$.
-
-The attacks last 60 packets, with direction $\beta\in\{0^\circ,-45^\circ,+45^\circ\}$ and onset $k_a\in\{50,65\}$. For dominant unit eigenvector $v_U$ with eigenvalue 1.092, let
-\[
-\bar a_{e,r}=H_jA_U^r(6M(\beta) v_U),\qquad
-E_\beta=\sum_{e,r}\|\bar a_{e,r}\|^2.
-\]
-The channel injection is $\tfrac12\sqrt{E_0/E_\beta}\,\bar a_{e,r}$, so each encoder faces the same coded-channel attack budget. Orthogonal decoding preserves this energy. All methods share 6,144 physical attack trials, with 1,024 per direction-onset condition. Each threshold uses 8,192 attack-free calibration trials and 8,192 independent validation trials. Paired intervals resample complete trials within each condition, retaining all link outcomes together.
+The mean information matrices changed by less than $10^{-14}$ per entry. At $45^\circ$, $\Gamma$ fell by 1.50\% and $B_2$ by 2.62\%, whereas $B_3$ rose by 0.65\% (Fig.~\ref{fig:orientation}). Sender 31 limited the raw gain and sender 34 limited both whitened minima. The two-packet margin alone cannot rank three-packet information.
 
 \begin{table*}[!t]
 \centering
@@ -49,33 +41,39 @@ The channel injection is $\tfrac12\sqrt{E_0/E_\beta}\,\bar a_{e,r}$, so each enc
 \input{tables/unified_detection}
 \end{table*}
 
-The probability bounds are $\epsilon=0.05$ and $\bar p=0.45$, giving side probability 0.275. The information criterion rises from $\Phi(1/3)=0.660$ to $\Phi(0.45)=0.701$. Its derivative is positive definite over this interval for each sender, so the selected weight equals the upper bound. Weighting raises three-packet detection from 83.04\% to 85.98\%, a paired gain of 2.94 percentage points with 95\% interval $[2.49,3.36]$.
-
-An independent paired confirmation also uses the waveform multiplied by $(-1)^r$ at packet $r$, preserving its per-packet energy. The methods share physical trials and the causal scanner, with separately calibrated thresholds. For the original waveform, three-packet detection is 95.29\% for deterministic two-state alternation, 87.96\% for uniform three-state switching, 82.79\% for uniform axial switching, and 85.56\% for weighted axial switching. For the alternating-sign waveform the corresponding rates are 34.12\%, 37.90\%, 44.60\%, and 42.72\%. Its attack-window mean MSEs are 262.30, 0.06581, 0.13683, and 0.66798, respectively. These results use 6,144 independent physical attack trials and independent calibration and validation sets of 8,192 attack-free trials each. The alternating-sign waveform is a prescribed stress test, and its results concern that waveform.
-
-The Fibonacci-coded row in Table~1 uses the signed-permutation matrices of Baldoni et al.~\cite{baldoni2021fibonacci} with the common GLRT; the method's Kalman innovation-detector interface is evaluated separately in Section~5.3. The deterministic four-state cycle uses one uniform initial phase per trial, shared by the six senders. Its detection rate is 78.71\%. The same phase protocol is used in both tables and in Figures~\ref{fig:early_det}--\ref{fig:mean_fusion}. Ding et al.'s periodic estimate encoding, which uses a preparation stage followed by periodic reuse of encoded historical data, is described in the Introduction.
-
-The Zhou-inspired adaptation~\cite{zhou2023watermarking} uses the normalized positive-definite decoding matrix
-\[
-M_{j,k}=\frac{2I_2+\beta_{j,k}\beta_{j,k}^{\top}}{c},
-\quad \beta_{j,k}\sim\mathcal N(0,100I_2),
-\quad c=\sqrt{40404}.
-\]
-Each sender draws a new independent vector at every packet. The sender applies $M_{j,k}^{-1}$ and the receiver applies $M_{j,k}$, using a shared private seed and packet index. This scalar normalization defines the adaptation's matrix scale and gives $\mathbb E[M_{j,k}^{\top}M_{j,k}]=I_2$. The sampled decoding singular values range from 0.00995 to 16.96. Under the common channel injection, the decoded-energy ratio relative to the orthogonal encoder is 0.9996, with paired interval $[0.9909,1.0083]$. Table~\ref{tab:early_detection} reports its 88.94\% rate at $-45^\circ$. The comparison adapts the coding family to our measurement-sharing GLRT.
-
-\begin{figure*}[!t]
+\begin{figure}[!t]
 \centering
-\includegraphics[width=\textwidth]{unified_detection.pdf}
-\caption{Cumulative link-specific detection and three-packet means for all nine encoders. White diamonds show third-packet true-onset power bounds from Corollary~\ref{prop:detection_probability} for the eight orthogonal controls.}
-\label{fig:early_det}
-\end{figure*}
+\includegraphics[width=\columnwidth]{orientation.pdf}
+\caption{Effect of rotating the entire four-key set. The reference is the axial set. The mean information is constant, while the minima over individual transitions and records change.}
+\label{fig:orientation}
+\end{figure}
 
-\subsection{Gated Fusion and Mechanism Comparisons}
-Baldoni et al.'s Kalman innovation detector reaches 56.53\% three-packet detection at 4.92\% FAR, compared with 69.81\% when the same signed-permutation schedule is paired with the common GLRT. The measurement-sharing estimator is the same in both implementations. This comparison isolates the detector choice while holding the coding schedule fixed.
+With $c_{\min}=0.55938$ and the F threshold $22.1606$ of Section~\ref{sec:history_exp}, the unique four-state interval maps to $A_0\in[11.9015,15.1477)$ by~\eqref{eq:receiver_target} (rounded endpoints). This illustrates the conversion. The application must specify $A_0$ independently. Supplement S5 also gives a threshold available before calibration.
+
+\subsection{Detection performance on a 50-node network}
+Each run has 150 samples, $x_0\sim\mathcal N(0,I_2)$ and zero initial estimates. We monitor $1\to0$, $3\to2$, $16\to15$, $31\to17$, $49\to14$ and $34\to17$. The receiver solves the predictor Riccati equation offline using its local measurement and the sum of retained neighboring measurements. Partitioning the gain yields the two blocks in~\eqref{eq:estimator}. Estimation MSE is the squared Euclidean state error averaged over the five receivers and the stated times. We do not divide by the state dimension. In this subsection we use the original alarm-only gate.
+
+For a particular attacked link, detection within $r$ packets means at least one strict score exceedance at $k_a,\ldots,k_a+r-1$. We average this indicator over the six links within each physical trial and then over trials. Table~\ref{tab:early_detection} gives direction-specific and equally weighted three-direction means. Earlier false alarms neither remove a trial nor latch its gate. FAR is a separate trajectory-level event over all six monitored links and scoring steps $5,\ldots,149$.
+
+Each disturbance lasts 60 samples. We combine three directions $0^\circ,-45^\circ,45^\circ$ with two onset times $k_a=50,65$. For direction $\beta$ and a dominant unit eigenvector $v_U$ of $A_U$ with eigenvalue approximately 1.092, let
+\[
+\bar a_{e,r}=H_jA_U^r(6\mathsf R(\beta) v_U),\qquad
+E_\beta=\sum_{e,r}\|\bar a_{e,r}\|^2.
+\]
+The channel injection is $\tfrac12\sqrt{E_0/E_\beta}\,\bar a_{e,r}$, so each encoder faces the same coded-channel attack budget. Orthogonal decoding preserves this energy. All methods share 6,144 physical attack trials, with 1,024 per direction-onset condition. Each threshold uses 8,192 attack-free calibration trials and 8,192 independent validation trials. Paired intervals resample complete trials within each condition, retaining all link outcomes together.
+
+
+With $\epsilon=0.05$ and $\bar p=0.45$, the minimum eigenvalue of $\mathcal I_j'(p)$ over the six senders and both endpoints of $[1/3,0.45]$ was 0.3514. The derivative is affine, so $\Phi(p)$ increases from 0.660 to 0.701. Consequently F uses opposite probability 0.45 and side probabilities 0.275.
+
+Averaging the matched third-sample bound in Corollary~\ref{prop:detection_probability} over the 36 possible triples, six links and three directions gives lower bounds of 81.23\% (U) and 84.06\% (F) for detection by sample three. The observed rates were 83.04\% and 85.98\%. The paired increase was 2.94 percentage points with a 95\% interval of $[2.49,3.36]$. At $0^\circ$ and $45^\circ$ the gains were 3.59 and 5.22 points. At $-45^\circ$ both rates reached 100\%.
+
+The deterministic alternator $\{I,-I\}$ reached 95.05\% three-packet detection. Its advantage over F was 9.07 percentage points with paired 95\% interval $[8.68,9.46]$. The first-three-sample MSEs were 0.07497 and 0.07962, respectively. The alternator has one successor, so it does not meet the prescribed cap. For the F threshold, none of the first 18 link-time amplitudes exceeded the sufficient separation threshold at $0^\circ$ or $45^\circ$. All 18 did at $-45^\circ$, where both F and U already had 100\% detection. This limits the role of the one-step guarantee in explaining early detection.
+
+The periodic four-state cycle reached 78.71\%. With the signed permutations of Baldoni et al.~\cite{baldoni2021fibonacci}, the common GLRT reached 69.81\%, compared with 56.53\% for the innovation test at 4.92\% FAR. The adaptation of Zhou et al.~\cite{zhou2023watermarking} reached 48.67\%. Its mean decoded energy was 0.9996 times that of the orthogonal encoders. Supplement S1 specifies each adaptation.
 
 \begin{table}[!t]
 \centering
-\caption{Five-receiver MSE. Observed max is the largest trial-average over the 60-packet attack window.}
+\caption{Five-receiver MSE with the original alarm gate. Observed max is the largest 60-packet trial mean.}
 \label{tab:estimation_mse}
 \scriptsize\setlength{\tabcolsep}{1.5pt}
 \input{tables/unified_fusion}
@@ -83,26 +81,60 @@ Baldoni et al.'s Kalman innovation detector reaches 56.53\% three-packet detecti
 \parbox{\columnwidth}{\footnotesize The $k=52$ column averages the 3,072 onset-50 trials. Recovery covers the first clean packet through $k=149$.}
 \end{table}
 
-We also include an interface-adapted radial innovation-saturation baseline motivated by the distributed-filter defense in~\cite{he2022secure}. It clips each remote innovation before summation and retains the local innovation with the all-neighbor gain table. Radius 5 is the smallest tested radius satisfying a 1\% nominal-MSE budget. Its independently validated nominal MSE is 0.0492, versus 0.0490 for the nine detector policies. Table~\ref{tab:estimation_mse} reports mean attack-window MSEs of 0.3457 for saturation, 364.3 for passive parity, and 0.0566 for weighted switching. Saturation has lower recovery MSE, 0.0492 versus 0.0504. This comparison evaluates the adapted saturation rule at the same measurement-sharing interface.
-
-\begin{figure*}[!t]
+\begin{table*}[!t]
 \centering
-\includegraphics[width=\textwidth]{unified_fusion_mse.pdf}
-\caption{Fusion performance for the methods in Table~\ref{tab:estimation_mse}. (a) Mean transient error over the 3,072 onset-50 trials, with a longer response in the inset. (b) Mean and largest observed trial-average attack MSE. Dots retain complete trial averages exceeding 0.1.}
-\label{fig:mean_fusion}
-\end{figure*}
+\caption{Paired comparison of the two gates on 24,576 paths per waveform. Healthy cost is the percentage increase in mean MSE over the same schedule with the alarm-only gate. Change is history minus alarm only.}
+\label{tab:history}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\input{tables/independent}
+\end{table*}
 
-Figure~\ref{fig:mean_fusion}(a) shows that the detection improvement primarily affects the early response. The weighted and uniform attack-window means remain close. Panel (b) records finite-sample extremes, including the larger error realizations of IID and diagonal-sign encoding. The maximum of these trial averages is an observed simulation statistic.
+Table~\ref{tab:estimation_mse} compares the resulting estimation errors. F reduces the 60-sample MSE to 0.0566, compared with 364.3 for passive parity and 0.3457 for a saturation rule adapted from~\cite{he2022secure}. Saturation has the lower recovery MSE, 0.0492 versus 0.0504. Despite their early detection difference, U and F have similar 60-sample MSEs under the matched dynamics.
 
-The gain matrices and the enumerated eight-packet admission bounds also give conservative upper bounds on the five-receiver mean-square error. For the alternating-sign waveform, the bounds for Q0, uniform three-state switching, A10, uniform four-state switching, and weighted four-state switching are 0.1714, 0.1939, 0.2111, 0.5218, and 1.4697, respectively. The corresponding archived 6,144-trial means are 0.0603, 0.0658, 0.0646, 0.1368, and 0.6680. The six direction-onset cell means all lie below their calculated bounds. These conservative upper bounds give no lower bound on estimation error and do not establish a policy ranking.
+\subsection{Effect of switching history on estimation}
+\label{sec:history_exp}
+We next compare two decisions on the same decoded data. The first admits every report that passes the GLRT. The second also checks for a quarter-turn among the last seven transitions. Both use identical scores, thresholds and alarms. At node 17 the two monitored links enter a single update with the actual retained set.
 
-\begin{figure}[!tb]
+This comparison uses a separate archive of 24,576 paths, 4,096 per direction and onset. Each path was used once with the matched waveform and once with its sign multiplied by $(-1)^r$ at offset $r$. Each schedule used 32,768 healthy paths for calibration and another 32,768 for validation. Table~\ref{tab:history} reports these secondary comparisons. We resampled complete paths within each of the six groups 10,000 times, conditional on the calibrated thresholds.
+
+
+For F, the history check changed matched MSE by $-3.27\times10^{-6}$. Under alternating signs, MSE fell by 82.22\% for F and 41.48\% for U (Fig.~\ref{fig:history}). Both means fell in all six groups. The F 99th percentile fell from 12.070 to 0.225, although 630 paths had higher error. Healthy MSE rose by 0.0462\% for F, with a paired 95\% interval of $[0.0446,0.0477]\%$.
+
+Of 8,847,360 monitored link times, the F history check was triggered 33,377 times under each waveform. Only 582 matched reports and 26,413 alternating reports passed the detector at these times. This difference explains why the same history rule has different effects under the two waveforms.
+
+\begin{figure}[!t]
 \centering
-\includegraphics[width=\columnwidth]{worst_iid_trial.pdf}
-\caption{The trial selected by the largest IID attack-window mean MSE. The upper panel gives minimum link scores. The lower panel compares five-receiver instantaneous errors on the same physical realization.}
-\label{fig:worst_trial}
+\includegraphics[width=\columnwidth]{history.pdf}
+\caption{The two gates use the same alarms within each schedule. The left panel compares MSE under alternating signs. The right panel shows the relative increase in healthy MSE.}
+\label{fig:history}
 \end{figure}
 
-In Figure~\ref{fig:worst_trial}, the identity key on $34\to17$ repeats from $k=99$ through 106. At $k=106$, score 2.28 falls below threshold 22.13 and the packet is admitted. The five-receiver instantaneous MSE reaches 254.8. Weighted switching rejects all six links at that step and gives MSE 0.0208.
+A10 assigns probabilities $(0.10,0.45,0.45)$ to the opposite and two side keys. A10 and F have identical $\pi_{\max}$ and $\gamma$, yet A10 achieved lower alternating MSE even with the original gate. Its matched detection rate was 76.49\%, compared with 85.58\% for F. Q0 excludes opposite turns and the uniform three-state scheme T uses rotations spaced by $120^\circ$. Both have $\pi_{\max}=0.5$ and never trigger the check. Q0 gave the lowest alternating MSE (0.06024) and T the highest matched early detection rate (88.21\%) among these six schedules.
 
-For the six monitored-link masks, the 3,200 receiver error matrices satisfy Proposition~\ref{prop:gate_uniform} with $P=I_2$ and $\rho=0.097$; all other links remain retained. The bound assumes uniformly bounded second moments of the admitted disturbance. With a missing packet, this complete-window implementation pauses scoring until the required reports are present. Supplement~S3 reports the corresponding loss of detection opportunities. Supplement~S2 separates initial- and cumulative-energy matching, and Supplement~S4 distinguishes the four-dimensional information certificate from the closed-loop main experiment.
+Validation FARs ranged from 5.11\% to 5.53\% for the common 5\% target. For F the exact 95\% interval was $[5.16,5.65]\%$. Thresholds were fixed before validation. Supplement S6 reports the primary comparison and the link and group results.
+
+For each link, we checked all 8,748 histories, eight active suffix lengths and both signs with the original matched detector. Only two fully active alternating histories failed the rank test. Among eligible records, the smallest $\sigma_{\min}(V)/\sqrt8$ was at least 0.30115 for matched and 0.02780 for alternating disturbances, using the terminal displacement as parameter. The latter gives a conservative bound of about $3.0\times10^4$ in~\eqref{eq:cap} for F. It guarantees finiteness, whereas the 82.22\% decrease is empirical. All 3,200 error matrices (50 receivers, 64 link masks) satisfied~\eqref{eq:contraction} with $P_i=I_2$ and $\rho=0.097$. The largest norm at the five affected receivers was 0.04887.
+
+\begin{table}[!t]
+\centering
+\caption{New paired trials with fixed scores. A number in the rule column denotes $\mathcal B_j$. Excluded counts distinct histories per link. Cost is the healthy MSE increase over the same schedule with the alarm gate.}
+\label{tab:energy}
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Code & Rule & Excluded & Cost (\%) & Alternating MSE\\
+\midrule
+\inputrows tables/energy.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Design from the admitted energy}
+We fixed four energy limits before generating 4,096 new healthy paths and 3,072 new affected paths, 512 per group. We retained the calibrated thresholds of Table~\ref{tab:history}. The primary comparison was F with $\mathcal B_j=10{,}000$ versus the seven-change rule under alternating signs. Table~\ref{tab:energy} shows a reduction from 0.10973 to 0.09924 (9.56\%). The paired difference was $-0.01049$ with 95\% interval $[-0.01115,-0.00988]$. All six group means fell, although 172 paths worsened. The nominal cost rose from 0.0456\% to 0.2231\%. Tightening the limit to 1,000 brought alternating MSE close to A10 at a 4.2620\% nominal cost. Supplement S7 reports the other limits and the simultaneous input experiment.
+
+\subsection{Tracking and partial observation}
+On the six monitored links, the minimum two-packet matrix bounds ranged from 0.658 to 0.980. The corresponding minimum complete-window information for at least two active packets ranged from 0.991 to 1.327. In a four-state model with two outputs satisfying output closure, the respective values were 0.861 and 1.293. In a separate complementary-sensor calculation, each individual measurement matrix has rank two and the stack has rank four. With a predicted covariance $I_4$, adding the second measurement reduces the posterior trace from 2.449 to 0.888.
+
+For $A=\operatorname{diag}(1.08,1.02,0.90)$ and $H=\left[\begin{smallmatrix}1&0&1\\0&1&1\end{smallmatrix}\right]$, output closure fails. With $Q=I_3$ and $R=0.5I_2$, all 8,748 fully active positive-sign words gave rank three and a minimum information eigenvalue of 0.19987. These are finite-window calculations. Applying the estimator to a new set of sensors would require a separate retained-set stability check. Supplement S4 gives the matrices.
+
+In a four-dimensional constant-velocity example, only position is measured. Two samples determine position and velocity, leaving no parity residual. A third sample makes the terminal map full column rank. For eight samples, $c_j^2=5.45034$. In a separate three-node example every sensor has local observability rank two. All twelve steady-state error matrices have norms below 0.997. For a displacement along a component missed locally, the 12-sample MSE at the receiver fell from 0.98527 with passive history to 0.51774 with the four-state parity test. Supplement S8 gives the protocols and a direction with little improvement.

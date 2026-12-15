@@ -1,0 +1,46 @@
+{
+  "weighted_three_packet": 0.859754774305553,
+  "uniform_three_packet": 0.8303765190972214,
+  "weighted_minus_uniform": 0.029378255208333332,
+  "paired_interval": [
+    0.02490234375,
+    0.03361002604166667
+  ],
+  "objective_uniform": 0.6596460702298034,
+  "objective_weighted": 0.7012205486284224,
+  "saturation_minus_weighted_mse": 0.28901800264551475,
+  "saturation_minus_weighted_mse_interval": [
+    0.28835185714430583,
+    0.28968702023652887
+  ],
+  "weighted_nominal_mse": 0.04902607151367082,
+  "weight": 0.45,
+  "threshold": 22.126180714571447,
+  "minimum_endpoint_derivative_eigenvalue": 0.3514387321421427,
+  "mechanism_example": {
+    "scene": 0,
+    "trial": 730,
+    "batch": 22,
+    "within_batch": 26,
+    "angle": 0.0,
+    "onset": 50,
+    "stop": 110,
+    "iid_attack_window_mean": 4.307555722965412,
+    "weighted_attack_window_mean": 0.05767474408242721,
+    "tick": 106,
+    "sender": 34,
+    "receiver": 17,
+    "iid_code": 0,
+    "key_constant_start": 99,
+    "key_run_length": 8,
+    "iid_score": 2.2814072167552593,
+    "iid_threshold": 22.126180714571447,
+    "weighted_link_score": 661573.632717038,
+    "weighted_threshold": 22.126180714571447,
+    "iid_peak_mse": 254.76896752733646,
+    "weighted_at_iid_peak": 0.020789950861403877,
+    "iid_accepted_links": 1,
+    "weighted_accepted_links": 0,
+    "weighted_probability": 0.45
+  }
+}

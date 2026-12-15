@@ -1,0 +1,272 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,placeins}
+\raggedbottom
+\usepackage{newtxtext,newtxmath}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Supplement to Orthogonal Switching Watermarks with Guaranteed Residual Margins for Distributed State Estimation},pdfauthor={Xin Zhong, Wen Yang, Wenjie Ding, Qi Zhang, Jie Wang}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\title{Supplement to Orthogonal Switching Watermarks with Guaranteed Residual Margins for Distributed State Estimation}
+\author{Xin Zhong \and Wen Yang \and Wenjie Ding \and Qi Zhang \and Jie Wang}
+\date{}
+\makeatletter
+\let\inputrows\@@input
+\makeatother
+\begin{document}
+\maketitle
+
+\section{Detection Events, Protocols, and Source Interfaces}
+For link $e$ and trial $b$, define
+\[
+I_{e,b}^{(r)}=\mathbf1\!\left\{\max_{0\le q<r}S_{e,k_a+q}^{(b)}>\tau\right\}.
+\]
+The reported attack-detection rate is $B^{-1}\sum_b6^{-1}\sum_e I_{e,b}^{(r)}$. A false alarm before onset neither censors the trajectory nor latches the gate. The gate is recomputed at each step. The healthy FAR event is $\max_{e,\,5\le k\le149}S_{e,k}>\tau$, which is a different event. Link indicators are retained together when complete physical trials are resampled within direction-onset conditions.
+
+In the 150-sample simulations, $k=0$ initializes the plant and estimate. Before the first complete window, the tests at $k=5,6,7$ use samples 1 through $k$. The slot at index 0 is zero. With $P_0=I_2$, the raw covariance includes $H_{0,k}P_0H_{0,k}^\top$ and has its first block row and column set to zero. The same parity transformation is applied to the remaining samples. At $k\ge8$ the window contains eight measured outputs.
+
+The nine alarm-only encoders use the same physical trial identifiers, 60-packet half-amplitude waveform, 8,192 calibration records, 8,192 independent validation records, and six groups of 1,024 attack records. The weighted arm uses $p=0.45$ and side probabilities 0.275. Only this arm was recomputed when the direct transition bound was introduced. Uniform, IID, periodic, Haar, diagonal-sign, Fibonacci, passive, and Zhou mechanisms retain their own calibrated thresholds.
+
+The deterministic four-state cycle draws a uniform initial phase once per physical trial and shares that phase across its six senders. It then advances one quarter-turn at every physical step. This is the protocol used for the original alarm-only comparisons.
+
+Zhou's matrix family is adapted to measurement sharing and the common parity GLRT. For independent $\beta_{j,k}\sim\mathcal N(0,100I_2)$, the decoder uses $M_{j,k}=(2I+\beta_{j,k}\beta_{j,k}^{\top})/\sqrt{40404}$ at each packet and the encoder uses its inverse. The source estimate-sharing receiver and KL detector are outside this adaptation. The common attack budget is fixed in the coded channel. Since $\mathbb E[M^\top M]=I$, cumulative decoded energy matches the orthogonal case in expectation. The observed ratio over the 6,144 trials is 0.9996 with paired interval $[0.9909,1.0083]$. Across all generated attack-trial keys, decoder singular values range from 0.00995 to 16.957. The upper endpoint is a sample maximum. The corresponding encoder singular values are the reciprocals.
+
+The Fibonacci row in the main table uses the signed-permutation scheduler with the common GLRT. Its separate source-style innovation detector gives 56.53\% detection at 4.92\% FAR. Innovation saturation clips each remote innovation $v$ to $v\min(1,5/\|v\|)$ for $v\ne0$ and retains the original gains. Radius 5 was the smallest tested radius within a 1\% nominal MSE budget. Its consensus stage and bounded-noise analysis from the source work are outside this measurement-sharing implementation.
+
+\section{State Count, Attack Amplitude, and Energy Normalization}
+Two-state alternation has a single successor at each key and margin $2\alpha$. The main four-state scheme has three successors and margin $\sqrt2\alpha$. Under the link-specific event above, two-state minus four-state three-packet detection is 9.07 percentage points, with paired interval $[8.68,9.46]$. Mean early MSE is 0.07497 versus 0.07962. Both MSEs average five receivers and all three physical steps $k_a,k_a+1,k_a+2$ across all 6,144 attacks. The main $k=52$ column instead uses one step in the 3,072 onset-50 records. All MSEs sum the squared errors of the two state components and average over receivers, with no attack-energy normalization.
+
+The following sensitivity results retain the earlier fixed transition setting $p=0.4605400093$ and threshold 22.107. They use 1,536 paired trials, 256 in each direction-onset condition. They describe the effect of waveform normalization and are kept separate from the current $p=0.45$ main benchmark. Initial-energy matching rescales the onset displacement across directions. Cumulative-energy matching rescales the entire 60-packet waveform across directions.
+
+\begin{table}[ht]
+\centering
+\caption{Three-sample detection rates under two amplitude normalizations at the earlier fixed transition setting.}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Scale & Energy matched & $0^\circ$ & $-45^\circ$ & $+45^\circ$\\
+\midrule
+0.5 & cumulative & 8.04\% & 100.00\% & 4.33\%\\
+0.5 & initial & 8.04\% & 5.79\% & 7.00\%\\
+1.0 & cumulative & 82.85\% & 100.00\% & 73.76\%\\
+1.0 & initial & 82.85\% & 81.38\% & 84.80\%\\
+2.0 & cumulative & 100.00\% & 100.00\% & 100.00\%\\
+2.0 & initial & 100.00\% & 100.00\% & 100.00\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Missing Reports and the Verified Gain Family}
+The complete-window implementation skips a score whenever its eight-packet window contains a missing report. It keeps the physical packet index for key selection and early-detection timing. Using the same earlier fixed setting as Section S2, 5\% and 10\% independent loss leave valid-window fractions 66.44\% and 43.23\%. Three-packet detection decreases from 85.54\% to 60.19\% and 42.27\%. Calibration and independent healthy validation use 8,192 trajectories each. Each loss setting uses 1,536 paired attack trials, with 256 per direction-onset condition. The validation FARs are 5.13\% and 5.63\%, with exact intervals $[4.66,5.63]\%$ and $[5.14,6.15]\%$. The latter condition exceeds the 5\% target on this sample.
+
+In the main network, all 3,200 matrices obtained from the 50 receivers and 64 six-link masks satisfy the common contraction test with $P=I_2$ and $\rho=0.097$. The unmonitored links stay retained. Theorem 3 gives the response bound when each potentially displaced report is covered by a valid score and an eligible history. A skipped score requires separate treatment. These checks certify the implemented gain family.
+
+\section{Fixed-System Information and Higher-Dimensional Examples}
+Consider first $H=I_2$, $D=\operatorname{diag}(1,\eta)$, $Q=I_2$ and $R=0.5I_2$. For $\eta\ge1$ the axial margin stays at $\sqrt2$. At $\eta=3+2\sqrt2$ a side transition of the square rotated by $45^\circ$ has zero margin. The two-packet information minima are then 0.192 and zero. With six clean packets before the pair they are 0.678 and 0.456. The clean prefix helps separate a change from the initial state. In a fully affected eight-packet window at $\eta=1.5$, normalization by input energy gives 0.502 for the axial set and 0.535 for the rotated set. The ordering depends on the window and the criterion.
+
+Table~\ref{tab:system-supp} compares the uniform scalar bound, the minimum eigenvalue of the two-sample matrix bound and the minimum window information. The scalar bound uses $\alpha=1.02$ on the six network links. For the other examples, $\alpha=\lambda_{\min}(\operatorname{sym}D)$. There are $6\cdot8{,}748\cdot7=367{,}416$ network comparisons. The smallest eigenvalue of the difference between the left and middle matrices of Theorem 2 is 0.10353 on this network.
+
+The complete-window numerical check enumerates 8,748 no-repeat eight-packet words and seven candidate onsets for each system. It evaluates the matrix inequality $F_\ell^\top W_s^\top W_sF_\ell\succeq\Delta_{ab}^\top\Omega^{-1}\Delta_{ab}$ and the covariance identity $T_\ell\Sigma_s T_\ell^\top=\Omega$. The smallest eigenvalue of each information-minus-bound matrix is at least $-10^{-9}$ up to floating-point roundoff. Relative covariance-identity discrepancies remain below $10^{-7}$, including the large-scaling diagonal example.
+
+\begin{table}[ht]
+\centering
+\caption{Lower bounds and window information for the axial codebook.}\label{tab:system-supp}
+\small
+\begin{tabular}{lrrr}
+\toprule
+System & Scalar bound & Matrix bound & Window information\\
+\midrule
+$1\to0$ & 0.704 & 0.724 & 0.999\\
+$3\to2$ & 0.670 & 0.695 & 1.032\\
+$16\to15$ & 0.645 & 0.669 & 1.004\\
+$31\to17$ & 0.674 & 0.689 & 0.993\\
+$49\to14$ & 0.956 & 0.980 & 1.327\\
+$34\to17$ & 0.634 & 0.658 & 0.991\\
+Four-dimensional state, two outputs & 0.855 & 0.861 & 1.293\\
+$D=\operatorname{diag}(1,1.5)$ & 0.762 & 0.853 & 1.233\\
+$D=\operatorname{diag}(1,3)$ & 0.333 & 0.485 & 0.914\\
+$D=\operatorname{diag}(1,3+2\sqrt2)$ & 0.108 & 0.192 & 0.678\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\par\noindent\begin{minipage}{\linewidth}
+The four-dimensional example in Table~\ref{tab:system-supp} uses
+\[
+A_U=\begin{bmatrix}1.08&0.05\\0.01&1.05\end{bmatrix},\qquad
+A=\operatorname{diag}(A_U,A_U),\qquad Q=I_4,
+\]
+\[
+H=\begin{bmatrix}0&0&1.38612238&0\\0&0&0&1.09935784\end{bmatrix},
+\qquad R^{\mathrm{noise}}=0.25I_2.
+\]
+The displayed sensor gains are rounded from the stored model.
+\end{minipage}\par
+
+A separate complementary-measurement example uses the same state dynamics and two-dimensional local measurements. Node 0 measures the first block through diagonal gains $(1.18727006,1.47535715)$, and node 1 measures the second block through $(1.36599697,1.29932924)$. Thus each local measurement has rank two and their stack has rank four. With predicted covariance $P^-=I_4$ and measurement covariance $0.5I_2$, the posterior covariance is $(I_4+2H^\top H)^{-1}$, where $H$ contains the available rows. Its trace decreases from 2.449 with local data to 0.888 with both measurements. If $I_4$ is instead the previous posterior, prediction gives $P^-=AA^\top+I_4$ and the corresponding traces are 4.783 and 1.010. This calculation establishes a complementary-information structure. It is separate from the four-dimensional detection experiment and the closed-loop main fusion experiment.
+
+A nonclosed finite-window example uses $A=\operatorname{diag}(1.08,1.02,0.90)$, $H=[\,1\ 0\ 1;\ 0\ 1\ 1\,]$, $Q=I_3$, and $R^{\mathrm{noise}}=0.5I_2$. Its relative output-closure residual is 0.064. The fully affected eight-packet designs have rank three for every no-repeat word and minimum information eigenvalue 0.200. Proposition 1 supplies this finite-system rank certificate. The analytic output-closed bound applies under the additional output-closure assumption.
+
+\section{Mapping a Detection Requirement to an Angle}
+For the six links, the minimum singular values of $W_s E_{\rm last}$ in link order $1\to0$, $3\to2$, $16\to15$, $31\to17$, $49\to14$, $34\to17$ are 0.59219, 0.57600, 0.56452, 0.57842, 0.70108 and 0.55938. A complete window has eight reports. In a preliminary design with a common threshold, suppose the null noise is whitened and every projection has rank at most two. Each null tail is at most $\exp(-\tau/2)$. A union bound over six links, 145 scoring times and at most eight candidate onsets gives
+\[
+ \tau_{\rm ref}=2\log(6\cdot145\cdot8/0.05)=23.68733.
+\]
+This bound permits dependent windows. It gives $12.3046\le A_0<15.6608$ for the unique-square interval on complete windows. The main text also illustrates the conversion at the separately calibrated F threshold. Neither conversion sets an engineering requirement. The numerical comparisons use their recorded calibrations.
+
+As a separate design example, the earlier F calibration based on 8,192 healthy paths gave $\tau=22.25907$. For $c_{\min}=0.559377$ the sufficient specification is $\psi=2\arcsin(\sqrt\tau/(c_{\min}A_0))$. For $A_0=12,14,16$ the angles are $89.31^\circ,74.09^\circ,63.63^\circ$, respectively. Theorem 1 gives minimum state counts of 4, 4 and 10. These calculations hold the design threshold fixed. The new codebook must undergo its own false-alarm calibration.
+
+\paragraph{Checking orientation.}
+For each angle we rebuilt the covariance from the process and measurement terms and computed an orthonormal basis of the complete left null space of the observability matrix. We independently used the seven adjacent prediction differences with their full joint covariance. Both constructions yielded the same information matrices to within $4\times10^{-15}$. Across 181 angles, six links and 12 directed transitions, the error of the singular-value formula was below $2\times10^{-15}$. At each angle and link, 36 three-packet records were evaluated with two probability laws. Thus 39,096 distinct record geometries give 78,192 weighted terms. Averaging over the four possible starts for each relative word also gave agreement below $10^{-14}$ for lengths one through eight at five additional orientations. If the starting phase is fixed, the average need not be invariant.
+
+\FloatBarrier
+\section{Paired comparisons and reproducibility}
+The paired study uses a separate random number stream with 24,576 affected paths. Initial estimates are zero. A path is the resampling unit. We draw the original number of paths within each cell, retaining both waveforms, all links and every method together. The MSE is the mean squared Euclidean error across five receivers and 60 affected samples. Healthy MSE uses samples 20--149, while FAR counts any original alarm on the six links during samples 5--149.
+
+\begin{table}[ht]
+\centering\small
+\caption{Independent calibration and validation. Each column of counts uses 32,768 validation paths. The intervals are exact binomial intervals conditional on the calibrated thresholds.}
+\begin{tabular}{lrrrr}
+\toprule
+Schedule & Threshold & False paths & FAR (\%) & 95\% interval (\%)\\
+\midrule
+F &22.1606&1769&5.40&[5.16,5.65]\\
+U &22.2735&1721&5.25&[5.01,5.50]\\
+Fixed 0.42 &22.1575&1813&5.53&[5.29,5.79]\\
+A10 &22.3603&1674&5.11&[4.87,5.35]\\
+Q0 &22.4076&1705&5.20&[4.97,5.45]\\
+T &22.1998&1742&5.32&[5.08,5.56]\\
+Counter C6 &22.1733&1760&5.37&[5.13,5.62]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Link and condition effects.}
+Table~\ref{tab:bylink} compares detection rates at the same threshold within each schedule. For the matched bound we evaluate the true onset projection at the third sample. With initial key probability $1/4$, its mean over a triple $(u,v,w)$ uses weight $\pi_{uv}\pi_{vw}/4$. Each direction has weight $1/3$. The event of a score exceedance at that projection implies detection by the third sample. Link $49\to14$ has the largest terminal coefficient yet the lowest matched early rate. The coefficient describes the terminal response to a unit displacement. The probability depends on the complete signal and the projection over the window.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Link results for 24,576 paths per waveform. Bound is the matched lower bound. $+$ and $-$ denote observed three-sample detection under matched and alternating signs. All rates are percentages. The last columns give the minimum projected coefficients with the history check, rounded for display.}
+\label{tab:bylink}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+&&\multicolumn{3}{c}{Uniform (U)}&\multicolumn{3}{c}{Weighted (F)}&\multicolumn{2}{c}{Coefficient}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-10}
+Link & $c_j$ & Bound & $+$ & $-$ & Bound & $+$ & $-$ & $\kappa_+$ & $\kappa_-$\\
+\midrule
+\inputrows tables/by_link.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[!ht]
+\centering\small
+\caption{Alternating MSE over 60 samples for each group of 4,096 paths. Change is history minus alarm only. Extra counts passing reports excluded by the history rule.}
+\label{tab:bycell}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+&&\multicolumn{4}{c}{Uniform (U)}&\multicolumn{4}{c}{Weighted (F)}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+$\beta$ & $k_a$ & Alarm only & History & Change & Extra & Alarm only & History & Change & Extra\\
+\midrule
+\inputrows tables/by_cell.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[!ht]
+\centering\small
+\caption{Detection and estimation with the history check. There are 8,847,360 link times per waveform. Each trigger is counted even if an alarm already occurred. Extra counts only the additional exclusions. MSEs refer to the first three and last 30 affected samples and the first 20 recovery samples. Energy is the mean admitted squared displacement per link time.}
+\label{tab:transients}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Detection (\%)}&&\multicolumn{2}{c}{Extra}&\multicolumn{4}{c}{Alternating, history check}\\
+\cmidrule(lr){2-3}\cmidrule(lr){5-6}\cmidrule(l){7-10}
+Rule & $+$ & $-$ & Triggers & $+$ & $-$ & First 3 & Last 30 & Recovery & Energy\\
+\midrule
+\inputrows tables/transients.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The reduction in alternating MSE appears at both onset times for each direction (Table~\ref{tab:bycell}). A single path can still deteriorate. Using $10^{-12}$ as the tolerance, 11,410 F paths improved, 630 worsened and the other 12,536 were unchanged. The corresponding U counts are 2,108, 149 and 22,319. Table~\ref{tab:transients} shows that the effect of schedule choice is most evident before recovery. Under a fixed probability $p$ the trigger probability is $p^7$. Its overlap with ordinary alarms depends on the waveform.
+
+\FloatBarrier
+\paragraph{Original primary comparison.}
+The archived protocol compared a counter schedule (C6) with fixed opposite probability 0.42. Both used the same seven-change permission rule. C6 sets the probability to 0.45 until six consecutive opposite changes have occurred and then uses $1/3$ until a side change resets the counter. The counter starts in its stationary distribution. The larger of the two overall waveform means was computed separately for each schedule and again in each of 10,000 bootstrap samples. C6 had a larger worst-condition MSE, 0.109678 versus 0.102306. The paired difference was $+0.007372$ with a 95\% interval $[0.007029,0.007711]$. The interval with Bonferroni coverage for the two waveforms and their maximum was $[0.006952,0.007784]$. Matched MSE changed by $-0.000025$ and alternating MSE by $+0.007372$. The alternating 99th percentile increased from 0.208870 to 0.225967. This schedule failed its selection criterion. Its nominal cost estimate was 0.02879\% with interval $[0.02761,0.02996]\%$, which includes the illustrative budget 0.0290\%. No further counter values were fitted.
+
+\paragraph{Secondary comparisons.}
+The history versus alarm-only contrasts in the main text are secondary analyses of these same paths. Decisions differ only after scoring. No waveform label or event time enters permission. Under alternating signs the paired F difference was $-0.50648$ and the U difference was $-0.06133$. Adjusting over all fourteen within-schedule, within-waveform contrasts gave simultaneous intervals $[-0.55538,-0.45914]$ and $[-0.07874,-0.04717]$, respectively. F's alternating history check affected 26,413 of 8,847,360 monitored edge-times beyond ordinary alarms. The F nominal MSE rose from 0.04901211 to 0.04903473. Counts and intervals refer to the specified simulated plant and the observed calibration.
+
+\paragraph{Independent numerical check.}
+We reconstructed 24 physical paths using two fixed trial indices and the two extreme F differences in each group. We formed the left null space, whitened the residual and used a QR decomposition for the projections. The estimates were updated by summing individual retained innovations. Both schedules and both waveforms reproduced all 576 link onset-to-alarm times, with 61 denoting no alarm within the 60 samples. The largest absolute difference in a 60-sample MSE was below $2\times10^{-11}$. These selected paths check implementation. The means and intervals above use all paths.
+\FloatBarrier
+\section{Admission under an energy constraint}
+\label{sec:s7}
+For each link and history we check the matrix inequality in Section 4.2 at every active suffix length. We first treat the two prescribed models separately. Because $D$ is invertible, the parameter can be the current displacement. The target matrix is then the final orthogonal key. In this parameterization the smallest coefficient across the two models and all suffixes is
+\[
+ \underline\kappa_j=\min_{\text{model, suffix}}\frac{\sigma_{\min}(V)}{\sqrt L}.
+\]
+For the chosen limit $\mathcal B_j$ the receiver stores one bit for $\mathcal B_j\underline\kappa_j^2\ge\tau+1$. This is equivalent to the proposed matrix inequality. For $L=8$, each link stores $4\cdot3^7=8,748$ bits per selected policy. A base-four initial index and seven base-three relative changes specify the entry. Online cost is one table read and a logical conjunction per report. The scalar $\mathcal B_j$ bounds the second moment including rejections. It is neither a samplewise limit nor an MSE constraint.
+
+\paragraph{Additional paired experiment.}
+We fixed the schedules, energy limits, random number streams and primary comparison before generating the new trials. Healthy performance uses 4,096 trajectories. Each of the six direction and onset groups uses 512 new affected paths with common state and measurement noises. Calibration is inherited from the 32,768-path study in S6. The observed trajectory FARs were 5.57\%, 5.30\% and 5.62\% for F, U and A10, respectively. The primary interval uses 4,000 stratified paired resamples conditional on these cutoffs. In the comparison of F at 10,000 with the seven-change rule, 2,143 paths improved, 172 worsened and 757 were unchanged at tolerance $10^{-10}$. The other contrasts in Table~\ref{tab:energy-all} are descriptive.
+
+\begin{table}[!ht]
+\centering\small
+\caption{New trajectories. Numbers in the rule column are per-link bounds. Excluded is the number of ineligible histories per link. Cost is the percentage increase in healthy MSE over the alarm-only rule for that schedule. The last two columns give the 99th percentile of alternating MSE and the number of additional exclusions among 1,105,920 affected link times.}
+\label{tab:energy-all}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+Code & Rule & Excluded & Cost (\%) & Matched & Alternating & Combined & P99 & Extra\\
+\midrule
+\inputrows tables/energy_all.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Simultaneous components.}
+For a common onset, the two displacements have independent vector parameters. Their sum at a lag $r$ before the current sample is $D^{-r}(v_++(-1)^rv_-)$. Set $x=v_++v_-$ and $y=v_+-v_-$. The current target is $M_kx$. Write the actual projected response as $V_e x+V_o y$, with $V_e$ and $V_o$ the even- and odd-lag blocks. Eliminating the nuisance vector $y$ by least squares gives
+\[
+ \min_y\|V_e x+V_o y\|=\|(I-V_oV_o^\dagger)V_e x\|.
+\]
+Thus the joint rank test uses the smallest singular value of $(I-V_oV_o^\dagger)V_e$. Separate tests alone cannot certify the combined family. On the six fixed links the joint and separate rank tests exclude the same two histories per link. Their coefficients differ. For instance, the smallest joint coefficient on $34\to17$ after the joint rank check is 0.01084. The last waveform in Table~\ref{tab:energy-all} is the sum of equal matched and alternating components rescaled to the original 60-sample energy. It is a stress test for the separately designed tables. The joint rank rule gives the same decisions as the rank row on this platform.
+
+\paragraph{Why a quarter-turn alone can fail.}
+Take $D=\alpha I_2$ and a fully affected window. Divide each noise-free output by the nominal scalar propagation factor. The scaled signal then alternates between $M_t x$ on even lags and $M_t y$ on odd lags. Its parity response is zero exactly when all scaled values are constant. For a nonzero terminal target this is possible precisely when the keys are constant within each lag parity. Indeed, the difference of two distinct planar rotations is invertible. Conversely, for any two such keys the two independent vectors can yield the same nonzero scaled value. Among the 8,748 no-repeat histories, $4\cdot3=12$ repeat one pair. Eight of them contain quarter-turns. This explains why the seven-change guarantee for either model separately cannot be transferred to their superposition over the full uncertainty set.
+
+\FloatBarrier
+\section{Tracking, partial observations and variance sensitivity}
+\label{sec:s8}
+\paragraph{Position-only tracking.}
+Let the state consist of two positions and two velocities with a unit sampling period. The model is
+\[
+ A=\begin{bmatrix}I_2&I_2\\0&I_2\end{bmatrix},\quad
+ H=[I_2\ \ 0],\quad Q=0.02I_4,\quad R=0.05I_2 .
+\]
+All eigenvalues are one. A displacement in velocity gives a linear drift in measured position. A two-sample sequence always admits a constant-velocity fit. For $L=3,4,6,8,12$, the squared terminal sensitivities are 2.77778, 4.43350, 5.38974, 5.45034 and 5.45090. These follow by forming the complete parity matrix for each length. Here $HA=DH$ cannot hold because $HA=[I_2\ I_2]$.
+
+The archived tracking test uses one link, 64 samples, onset 16 and a 12-sample event. Both calibration and validation use 4,096 paths. Each initial offset $(1,0,0,0)$, $(1,0,0,0.4)$ and $(0,0,0.2,0.2)$ is scaled to unit root mean square position displacement. Each case has 256 trials per waveform. With eight samples, F had threshold 20.7709 and validation FAR 5.44\%. Three-sample detection under matching was 96.88\%, 8.20\% and 0.39\%, respectively. By sample 12 all three reached 100\%. The corresponding alternating rates at sample 12 were 98.44\%, 97.66\% and 96.09\%. A positive terminal coefficient does not imply rapid detection of a small initial position error.
+
+\paragraph{Local sensors with incomplete information.}
+A separate three-node study uses $A=\operatorname{diag}(0.99,1.02,0.995,0.98)$, $Q=0.02I_4$ and $R_i=0.05I_2$. The three sensors observe coordinate pairs $(1,2)$, $(2,3)$ and $(2,4)$. Each sensor has local observability rank two. The stacked network has rank four. The largest spectral norm over all twelve fixed steady-state error matrices is 0.996503. If node 1 excludes node 2, the unobserved third coordinate has stable coefficient 0.995.
+
+Only link $2\to1$ is monitored. A 12-sample event begins at 16. The reference uses passive joint histories of all three sensors. The four-state method uses the temporal parity test for the monitored measurement with $p=0.45$. Both use the common neighbor gain with time-varying covariance updates. The steady-state check above applies to the fixed gains only. With 1,024 calibration and 1,024 validation paths the respective validation FARs were 4.30\% and 4.10\%. For initial offsets $0.5e_3$, $0.5e_2$ and $0.5(e_2+e_3)/\sqrt2$, 256 paths per case gave node 1 MSEs of 0.98527, 0.46114 and 0.71696 for passive history and 0.51774, 0.46307 and 0.51898 for the four-state test. The shared coordinate $e_2$ shows a small deterioration.
+
+\paragraph{Variance of the multiplicative reference.}
+In a separate experiment we varied the covariance $s_\beta I_2$ of the Gaussian vector in S1. The decoder is $(2I_2+\beta\beta^\top)/\sqrt{4+4s_\beta+4s_\beta^2}$, so its mean squared gain remains one. At zero variance it is the identity. Each variance has its own threshold from 1,024 calibration paths and 1,024 validation paths. We paired 128 matched trials per direction and onset with their clean counterparts. Early RMSE is the square root of the mean squared Euclidean error over the five receivers, all 768 trials and the first three affected times. This sensitivity study uses fresh paths, separate from the larger comparison in Section 5.3.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Effect of Gaussian coding variance. Gap is affected minus clean early RMSE. Detection refers to the first three samples.}
+\label{tab:variance}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrr@{}}
+\toprule
+$s_\beta$ & Threshold & FAR (\%) & Clean & Affected & Gap & Detection (\%) & 60-sample MSE\\
+\midrule
+\inputrows tables/variance.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+The observed early gap decreased across the four tested variances. The change from 10 to 100 was smaller than the change from 1 to 10. This finite comparison gives no general monotonicity claim. The orthogonal scheme has no Gaussian variance parameter.
+\end{document}

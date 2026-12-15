@@ -1,5 +1,15 @@
 # Paper 1 LaTeX project
 
+## Version 2.3.20
+
+- [Manuscript](main_2_3_20.pdf) and [supplement](supplement_2_3_20.pdf)
+- [Numerical inputs, experiments and reproducibility instructions](reviews/orthogonal_admission_2320/README.md)
+- [Chinese review notes](REVIEW_2_3_20_ZH.md) and [reviewer cross-reference](REVIEWER_CROSSWALK_2_3_20_ZH.md)
+
+The current sources are `main.tex` and `supplement.tex`. From this directory run `python -B reviews/orthogonal_admission_2320/run.py --check` to verify the frozen release. Use `--recompute` to regenerate the numerical tables or `--rebuild` to include figure and paper builds. The analysis uses the original 50-node observations and two new, separately seeded experiments. Previous versioned PDFs remain available.
+
+## Earlier experiments and versions
+
 This is an isolated Elsevier elsarticle preprint project, following the class and front-matter format used in the earlier multiplicative-watermark submission.
 
 The original-results generator reads only the locked attack and health CSV/JSON under `confirm_split42/`. It checks the input lock and source hashes, then writes the tables and figures for the no-repeat, independent, and no-opposite comparison.

@@ -1,0 +1,66 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,newtxtext,newtxmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{173449}
+\definecolor{sea}{HTML}{006D68}
+\definecolor{rust}{HTML}{AB4223}
+\definecolor{slate}{HTML}{566B87}
+\begin{document}
+\begin{tikzpicture}[text=ink,font=\small]
+
+\node[anchor=west,font=\small\bfseries] at (-2.5,5.12){(a) Alternating-sign MSE};
+\node[anchor=west,font=\small\bfseries] at (9.0,5.12){(b) Healthy MSE increase};
+\draw[rust,thick,fill=white] (0,4.52) circle(2.5pt);
+\node[right] at (.14,4.52){Alarm only};
+\fill[sea] (3.02,4.44) rectangle (3.18,4.60);
+\node[right] at (3.22,4.52){With history check};
+\foreach \tick in {0,0.2,0.4,0.6}{
+  \draw[ink!15] ({12*\tick},.3)--({12*\tick},4.14);
+  \node[below] at ({12*\tick},.28){\tick};}
+\foreach \tick in {0,0.01,0.02,0.03,0.04,0.05}{
+  \draw[ink!15] ({9.1+102*\tick},.3)--({9.1+102*\tick},4.14);
+  \node[below,font=\footnotesize] at ({9.1+102*\tick},.28){\tick};}
+\draw[ink!55] (0,.3)--(7.6,.3);
+\draw[ink!55] (9.1,.3)--(14.2,.3);
+\node at (3.75,-.50){Mean over 60 affected samples};
+\node at (11.65,-.50){Relative increase (\%)};
+\node[anchor=west,font=\footnotesize] at (9,4.52){Paired 95\% intervals};
+
+\node[left] at (-.15,0.660){Three states};
+\draw[ink!50,thick] (0.788618,0.660)--(0.788618,0.660);
+\draw[rust,thick,fill=white] (0.788618,0.660) circle(2.5pt);
+\fill[sea] (0.733618,0.605) rectangle (0.843618,0.715);
+\draw[ink,line width=.7pt,|-|] (9.1000000,0.660)--(9.1000000,0.660);
+\fill[sea] (9.1000000,0.660) circle(1.65pt);
+\node[left] at (-.15,1.300){No opposites};
+\draw[ink!50,thick] (0.722890,1.300)--(0.722890,1.300);
+\draw[rust,thick,fill=white] (0.722890,1.300) circle(2.5pt);
+\fill[sea] (0.667890,1.245) rectangle (0.777890,1.355);
+\draw[ink,line width=.7pt,|-|] (9.1000000,1.300)--(9.1000000,1.300);
+\fill[sea] (9.1000000,1.300) circle(1.65pt);
+\node[left] at (-.15,1.940){Fixed 0.10};
+\draw[ink!50,thick] (0.776465,1.940)--(0.776478,1.940);
+\draw[rust,thick,fill=white] (0.776478,1.940) circle(2.5pt);
+\fill[sea] (0.721465,1.885) rectangle (0.831465,1.995);
+\draw[ink,line width=.7pt,|-|] (9.0999949,1.940)--(9.1002948,1.940);
+\fill[sea] (9.1000966,1.940) circle(1.65pt);
+\node[left] at (-.15,2.580){Uniform};
+\draw[ink!50,thick] (1.038480,2.580)--(1.774434,2.580);
+\draw[rust,thick,fill=white] (1.774434,2.580) circle(2.5pt);
+\fill[sea] (0.983480,2.525) rectangle (1.093480,2.635);
+\draw[ink,line width=.7pt,|-|] (9.6266891,2.580)--(9.7371453,2.580);
+\fill[sea] (9.6808334,2.580) circle(1.65pt);
+\node[left] at (-.15,3.220){Fixed 0.42};
+\draw[ink!50,thick] (1.227667,3.220)--(4.988028,3.220);
+\draw[rust,thick,fill=white] (4.988028,3.220) circle(2.5pt);
+\fill[sea] (1.172667,3.165) rectangle (1.282667,3.275);
+\draw[ink,line width=.7pt,|-|] (11.8130829,3.220)--(12.0549245,3.220);
+\fill[sea] (11.9329802,3.220) circle(1.65pt);
+\node[left] at (-.15,3.860){Weighted};
+\draw[ink!50,thick] (1.314688,3.860)--(7.392434,3.860);
+\draw[rust,thick,fill=white] (7.392434,3.860) circle(2.5pt);
+\fill[sea] (1.259688,3.805) rectangle (1.369688,3.915);
+\draw[ink,line width=.7pt,|-|] (13.6526847,3.860)--(13.9638010,3.860);
+\fill[sea] (13.8074885,3.860) circle(1.65pt);
+\end{tikzpicture}
+\end{document}

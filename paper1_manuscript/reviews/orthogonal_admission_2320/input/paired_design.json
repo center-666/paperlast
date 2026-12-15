@@ -1,0 +1,74 @@
+{
+  "order": [
+    "C6",
+    "P42",
+    "F",
+    "U",
+    "A10",
+    "Q0",
+    "T"
+  ],
+  "waves": [
+    "matched",
+    "alternating"
+  ],
+  "per_cell": 4096,
+  "fields": [
+    "early3",
+    "mse60",
+    "last30",
+    "after20",
+    "after_all",
+    "hit1",
+    "hit3",
+    "trigger_count",
+    "extra_count",
+    "pass_count",
+    "admitted_sq_per_edge_tick",
+    "direct_mse60",
+    "cross60",
+    "plain60",
+    "debiased60",
+    "post3_extra",
+    "max_step_mse"
+  ],
+  "scenes": [
+    [
+      0,
+      50
+    ],
+    [
+      0,
+      65
+    ],
+    [
+      -45,
+      50
+    ],
+    [
+      -45,
+      65
+    ],
+    [
+      45,
+      50
+    ],
+    [
+      45,
+      65
+    ]
+  ],
+  "stream_prefix": [
+    20261213,
+    6295,
+    2908203664
+  ],
+  "healthy_fields": [
+    "mse",
+    "alarm_only",
+    "triggers",
+    "extra",
+    "raw_alarms",
+    "maxima"
+  ]
+}
