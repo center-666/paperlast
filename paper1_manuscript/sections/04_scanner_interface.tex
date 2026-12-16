@@ -1,6 +1,17 @@
 \section{Attack Detection and Distributed Estimation}\label{sec:scanner}
 Figure~\ref{fig:receiver} traces a report through the receiver. We first relate the two-sample prediction residual to the information in the full window. We then determine which switching histories allow the latest report to enter the estimator and bound its contribution to the estimation error.
 
+To specify the set in \eqref{eq:estimator}, node $i$ computes
+\begin{equation}
+ b_{ij,k}=\mathbf 1_{\{S_{ij,k}\le\tau\}},\qquad
+ \varphi_{ij,k}=b_{ij,k}h_{ij,k},
+ \label{eq:admission}
+\end{equation}
+for each monitored link. Here $h_{ij,k}$ indicates whether the
+recorded switches qualify. Only $b_{ij,k}=0$ raises an alarm.
+Node $i$ retains all unmonitored links and those monitored
+links with $\varphi_{ij,k}=1$. The following analysis derives this history check and its estimation guarantee.
+
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=.94\textwidth]{receiver.pdf}

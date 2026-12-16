@@ -1,5 +1,15 @@
 # Paper 1 LaTeX project
 
+## Version 2.3.26
+
+- [Chinese Section 3, four pages](reviews/orthogonal_admission_2326/P1_2_3_26_Section_3_ZH.pdf) and [English Section 3, three pages](reviews/orthogonal_admission_2326/P1_2_3_26_Section_3_EN.pdf)
+- [Sections 2 and 3](reviews/orthogonal_admission_2326/P1_2_3_26_Sections_2_3_EN.pdf), [manuscript](main_2_3_26.pdf) and [supplement](supplement_2_3_26.pdf)
+- [Source archive](reviews/orthogonal_admission_2326/P1_2_3_26_source.zip), [mathematical review](reviews/orthogonal_admission_2326/REVIEW_ZH.md) and [reproduction guide](reviews/orthogonal_admission_2326/README.md)
+
+The four-state theorem now has an elementary proof in the main text. The general small-angle state-count formula, proof and examples are preserved in Supplementary Section S9. The orientation analysis retains its independent singular-value proof. Section 2 and the experimental observations are unchanged. The admission equation is now at the beginning of Section 4 and remains equation (29).
+
+From this directory run `python reviews/orthogonal_admission_2326/verify.py` for the algebra and construction checks, then `python reviews/orthogonal_admission_2326/build.py` to rebuild the PDFs and source archive. Earlier version-specific checks refer to their own source revisions.
+
 ## Version 2.3.25
 
 - [One-page Chinese guide](P1_2_3_25_Guide_ZH.pdf), [Sections 2 and 3](P1_2_3_25_Sections_2_3.pdf) and [Section 3 with the design appendix](P1_2_3_25_Section_3.pdf)

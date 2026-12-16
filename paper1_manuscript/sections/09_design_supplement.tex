@@ -1,0 +1,188 @@
+\section{Small-Angle Designs and a Bounded Dynamics Family}\label{supp:structure}
+
+
+
+This section retains the general state-count result used in earlier versions.
+Theorem 1 in the main paper has an independent elementary proof and does not
+use the construction below. All claims in this section use the unbounded
+family $\mathcal D_\alpha=\{D\in\mathbb R^{2\times2}:\operatorname{sym}D\succeq\alpha I_2\}$,
+except the final paragraph, which adds a norm bound.
+
+\paragraph{An elementary single-transition bound}
+Write $D=tI_2+\omega J+C$, where $C$ is symmetric and traceless, and set
+$c=\|C\|_2$. Then $t\ge\alpha+c$, $C\mathcal R(\theta)=\mathcal R(-\theta)C$,
+and, with $s_\pm=|\sin((\theta_v\pm\theta_u)/2)|$,
+\[
+ \sigma_{\min}(\mathcal R(\theta_v)D-D\mathcal R(\theta_u))
+ \ge 2s_-\sqrt{t^2+\omega^2}-2s_+c .
+\]
+If $\sin\theta_u\sin\theta_v\le0$, then $s_+\le s_-$, so the right-hand
+side is at least $2\alpha s_-$. Taking $D=\alpha I_2$ gives equality.
+For equal nonzero sine signs, the determinant argument in the main proof
+provides an admissible singular example. Thus the normalized single-edge
+infimum is $s_-$ for opposite sine signs, including zero, and zero otherwise.
+Reflections are excluded as in the main proof.
+
+For the last paragraph one may also use the exact fixed-matrix identity
+\begin{equation}
+ \sigma_{\min}(\mathcal R(\theta_v)D-D\mathcal R(\theta_u))
+ =| (\sigma_1+\sigma_2)s_--(\sigma_1-\sigma_2)s_+ |,
+ \label{eq:supp_pair}
+\end{equation}
+valid when $\det D>0$. Its short derivation is included in the orientation
+proof in Appendix A of the main paper.
+
+\subsection{Explicit Boundary Witness}
+At $\psi=67.5^\circ$, use the ten angles
+$\{0,\pm45,\pm67.5,\pm112.5,\pm135,180\}^\circ$ and the following rows,
+with probability $1/3$ on each successor. Angles are reduced modulo $360^\circ$.
+\begin{center}
+\begin{tabular}{rl}
+\toprule
+Current angle & Successor angles\\
+\midrule
+$0$ & $112.5,180,247.5$\\
+$45,67.5$ & $180,247.5,315$\\
+$112.5,135$ & $0,225,292.5$\\
+$180$ & $0,67.5,292.5$\\
+$225,247.5$ & $0,67.5,135$\\
+$292.5,315$ & $45,112.5,180$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every row has separation at least $67.5^\circ$, and every edge has opposite
+sine signs or a scalar endpoint and deviation at most $90^\circ$ from the antipode.
+The bound above therefore gives $\gamma\ge1/\sqrt2$.
+The edge $45^\circ\to315^\circ$ gives equality at $D=\alpha I_2$.
+This verifies nonuniqueness at the boundary without invoking the state-count recursion.
+
+\subsection{Full Small-Angle Formula}
+Let $\nu=\lfloor\pi/\psi\rfloor$, $h=\pi/\nu$ and
+$\psi_c=(1-1/(2\nu))h$. For an allowed transition let its
+deviation be the smaller angle between the successor and the
+negative of the current matrix. By the elementary single-transition bound established above,
+if the gain is positive and $w$ is the largest deviation, then
+$\gamma=\cos(w/2)$. The maximum over the finite orthogonal codebooks and transition laws specified in Theorem 1 of the main paper
+for $0<\psi\le\pi/2$ is
+\begin{equation}
+ \begin{aligned}
+ w^\star&=\min\left\{h,\frac{2\nu\psi-\pi}{\nu-1}\right\},
+ &\gamma^\star&=\cos(w^\star/2),\\
+ K_{\min}&=\begin{cases}
+ 6\nu-2,&\psi<\psi_c,\\
+ 2\nu,&\psi\ge\psi_c .
+ \end{cases}
+ \end{aligned}\label{eq:wm_general}
+\end{equation}
+
+\emph{Lower bound on $w$.}
+Three successors require $w\ge\psi$. The regular $2\nu$-gon
+through $I_2$ attains $w=h$ by choosing the opposite vertex
+and its two neighbors in each row. Thus assume
+$\psi\le w\le h<2\psi$. Use coordinates $x$ and $y$ on
+opposite semicircles as in the proof of Theorem 1 in the main paper.
+For any three ordered successors $y_1<y_2<y_3$ of an
+interior point $x$, set $a=2\psi-w>0$ and $b=w-\psi$. Then
+\begin{equation}
+ x-y_1,\ y_3-x\in[a,w],\qquad |y_2-x|\le b .
+ \label{eq:wm_steps}
+\end{equation}
+Following leftmost or rightmost successors reaches an endpoint
+in finitely many steps. If $w<h$, the smallest interior coordinate
+has left successor zero, so it is at most $w$. Its first right
+successor is at least $2\psi$. There must be at least $\nu$
+right steps in total since $\nu w<\pi$. Thus
+$\pi\ge 2\psi+(\nu-1)a$, giving the lower bound in
+\eqref{eq:wm_general}.
+
+\emph{The regular design.}
+Suppose $w=h$ and $\psi>\psi_c$. If any coordinate is not a
+multiple of $h$, let $x$ be the smallest one and write
+$(s-1)h<x<sh$. Its leftmost successor must be $(s-1)h$.
+Its rightmost lies in $[(s-1)h+2\psi,(s+1)h)$, so reaching
+$\pi$ takes at least $\nu-s$ more steps. Hence
+$(\nu-s+1)h\ge2\psi+(\nu-s)a$, or $2(\nu-s+1)b\ge h$,
+contrary to $2\nu b<h$. On the grid each interior point
+requires the opposite point and both its neighbors. Iterating
+fills the two semicircles and forces the endpoint rows too.
+
+At equality $\psi=\psi_c$, a path through an off-grid point
+from the left endpoint to the right, formed by the two extreme
+paths, has at least $\nu+1$ steps. Otherwise every step must
+equal $h$. For $\nu\ge3$, the interior points on this path are
+separated by at least $a>2b$. Their middle successors on the
+opposite semicircle are therefore distinct and off the path.
+This requires at least $2\nu+2$ states. For $\nu=2$, the
+probability cap already requires four. Thus the regular design
+has minimum size at equality as well.
+
+\emph{The smaller-angle interval.}
+For $\psi<\psi_c$ take $w=(2\nu\psi-\pi)/(\nu-1)$.
+Then $\pi=(\nu+1)a+2b$, $0<2b<a$ and $\nu w<\pi$.
+The two extreme paths through any interior point have exactly
+$\nu+1$ steps in total, since $(\nu+2)a>\pi$.
+Fixing one path shows that the length of the other is unique.
+A point $s$ steps from the left endpoint must lie in
+$[sa,sa+2b]$. Call this interval layer $s$.
+Its extreme successors lie in layers $s-1$ and $s+1$,
+counting the endpoints as layers $0$ and $\nu+1$.
+Their maximum span is $2a+2b=2\psi$. Thus the three required
+successors have coordinates
+\begin{equation}
+ (s-1)a,\qquad sa+b,\qquad (s+1)a+2b .
+ \label{eq:wm_layers}
+\end{equation}
+Taking the middle choice twice forces the center on both semicircles.
+The extreme choices then propagate this requirement to all
+layers. Each semicircle needs $\nu$ centers, the left ends
+of layers $1,\ldots,\nu-1$ and the right ends of layers
+$2,\ldots,\nu$. Including both scalar matrices gives
+$2(3\nu-2)+2=6\nu-2$ states.
+
+Conversely, take exactly these points and use
+\eqref{eq:wm_layers} at every interior point. At the endpoints
+use the opposite point and its offsets $\pm\psi$, supplied
+by the first and last centers. The largest deviation is
+$a+2b=w$. This construction also works at $\psi=\psi_c$,
+where it ties the regular design.
+
+\emph{A bound on the size of $D$.}
+If $\|D\|_2\le\bar\sigma$, the interval can change. For example,
+take $\bar\sigma=1.1\alpha$ and $\psi=2\pi/5$. On a regular decagon
+use the antipode and its offsets $\pm2\pi/5$. Every edge has
+$s_-\ge\cos(\pi/5)$, so \eqref{eq:supp_pair} gives
+a gain of at least $1.05\cos(\pi/5)-0.05>1/\sqrt2$ over this
+bounded family.
+At $\psi=\pi/2$ with $\bar\sigma>\alpha$, $D=\alpha I_2$ forces each row attaining $1/\sqrt2$ to include the opposite matrix and both quarter
+turns. A rotated square not containing $I_2$ has a quarter
+turn with $s_+>s_-$. Taking
+$D=\operatorname{diag}(\alpha+\epsilon,\alpha)$ for small
+$\epsilon>0$ reduces its gain by \eqref{eq:supp_pair}.
+For a square of reflections the positive quarter turn has
+normalized gain $\sin(\pi/4-\beta)/\cos\beta=(1-\tan\beta)/\sqrt2<1/\sqrt2$ at
+$D=\alpha \mathcal R(\beta)/\cos\beta$ for small $\beta>0$.
+Only $\{I_2,J,-I_2,-J\}$ remains. If $\bar\sigma=\alpha$, all rotated
+squares tie.
+
+\subsection{Numerical Illustration of the General Formula}
+Table~\ref{tab:supp_states} evaluates~\eqref{eq:wm_general}. In a single row, three choices separated by $\psi$ require a largest deviation of at least $\psi$ from the antipode. Thus $\cos(\psi/2)$ bounds the gain. At $48^\circ$ this gives 0.91355, whereas the best complete table attains 0.89101. Figure~\ref{fig:supp_selection} illustrates the difference at $65^\circ$. The row starting at $65^\circ$ meets the single-row bound, but the row starting at $50^\circ$ limits the ten-state design to 0.76604.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=.99\textwidth]{selection.pdf}
+\caption{The row bound and the attainable gain. The two rows at $\psi=65^\circ$ share three successors. Moving the source from $65^\circ$ to $50^\circ$ shifts the opposite direction from $245^\circ$ to $230^\circ$. The largest deviation rises from $65^\circ$ to $80^\circ$, reducing the row gain from 0.84339 to the table minimum 0.76604.}
+\label{fig:supp_selection}
+\end{figure}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Single-row upper bound and optimal gain over the full table. The last column describes a minimum-size optimum.}
+\label{tab:supp_states}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrl@{}}
+\toprule
+$\psi$ & $\cos(\psi/2)$ & $\gamma^\star$ & $K_{\min}$ & Sign/swap only\\
+\midrule
+\inputrows tables/states.tex
+\bottomrule
+\end{tabular*}
+\end{table}

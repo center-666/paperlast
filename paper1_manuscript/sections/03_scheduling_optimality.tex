@@ -1,13 +1,13 @@
-% Compile twice using pdfLaTeX for Section 3 and its design appendix.
+% Compile twice using pdfLaTeX. The four-state theorem is self-contained.
 % In the full paper, input this file after Section 2.
-% Call \WatermarkDesignAppendix once after \appendix.
+% Call \WatermarkDesignAppendix once after \appendix for the orientation proof.
 % Standalone citations use the numbering of the complete manuscript.
 \ifdefined\thesection\else
 \def\WatermarkReadingCopy{1}
 \def\WatermarkPageLayout{1}
 \documentclass[10pt,a4paper,twocolumn]{article}
 \usepackage[top=24mm,bottom=24mm,left=16mm,right=16mm,columnsep=19pt,footskip=25pt]{geometry}
-\usepackage{amsmath,amssymb,amsthm,newtxtext,newtxmath,microtype}
+\usepackage{amsmath,amssymb,amsthm,newtxtext,newtxmath,microtype,graphicx}
 \pdfinfo{/Title (Design of the Switching Watermark) /Subject (Section 3 and its mathematical appendix)}
 \DeclareMathOperator{\rank}{rank}
 \makeatletter
@@ -16,6 +16,7 @@
 \makeatother
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
+\theoremstyle{remark}\newtheorem{remark}{Remark}
 \theoremstyle{definition}
 \newtheorem{assumption}{Assumption}
 \setlength\parindent{1.15em}
@@ -24,6 +25,7 @@
 \setcounter{section}{2}
 \setcounter{equation}{17}
 \setcounter{assumption}{3}
+\graphicspath{{figures/}{../../figures/}}
 \begin{document}
 \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
@@ -43,20 +45,20 @@
 \WMpreceding{ass:sync}{2}
 \WMpreceding{ass:indep}{3}
 \WMpreceding{sec:threat}{2.3}
-\@namedef{b@khazraei2022intermittent}{29}
-\@namedef{b@willsky1976glr}{30}
-\@namedef{b@basseville1993detection}{31}
-\@namedef{b@kay1998detection}{32}
-\@namedef{b@horn2013matrix}{34}
+\@namedef{b@willsky1976glr}{29}
+\@namedef{b@basseville1993detection}{30}
+\@namedef{b@kay1998detection}{31}
+\@namedef{b@horn2013matrix}{33}
 \makeatother
 \fi
 \section{Design of the Switching Watermark}\label{sec:scheduling}
 
-The perturbation that vanishes from the passive residual
-in \eqref{eq:passive_equality} can still bias the estimate
-in \eqref{eq:passive_error}. Problem~1 asks how to make this
-perturbation visible in the residual while preserving the
-nominal measurements.
+A model-consistent false data injection attack can vanish from the passive
+residual while biasing the estimate. We first show how switching makes this
+attack visible, then translate the detector requirements into constraints
+on the possible successors. These constraints determine the planar
+watermark structure, after which the transition probabilities remain
+available for design.
 
 \subsection{Effect of Switching on the Prediction Residual}\label{sec:encoding}
 
@@ -70,9 +72,8 @@ $y^{\rm tx}_{j,k}=M_{j,k}^{\top}y_{j,k}$. Node $i$ uses the synchronized matrix 
  \label{eq:decode}
 \end{equation}
 Thus the nominal measurement and its noise are recovered exactly.
-Only the perturbation is rotated or reflected. We assume intact
-packet indices under Assumption~\ref{ass:sync}. Authentication of
-measurement data is a separate option~\cite{khazraei2022intermittent}.
+Only the injected attack is rotated or reflected, under the synchronized
+packet indices in Assumption~\ref{ass:sync}.
 
 On a fixed link write $H=H_j$, $y_k=y_{j,k}$,
 $\tilde y_k=\tilde y_{ij,k}$ and $\delta_k=\delta_{ij,k}$.
@@ -89,7 +90,9 @@ $HA=DH$ for some $D$ in the set
 \end{equation}
 \end{assumption}
 
-$HA=DH$ gives $D=HAH^\dagger$, or $HAH^{-1}$ if $H$ is invertible.
+For full-row-rank $H$, output closure is equivalent to $A$-invariance of
+$\ker H$, and $D=HAH^\dagger$. It requires neither invertibility of $H$
+nor local observability of $(A,H)$.
 The matrix $[-D\ \ I_m]$ annihilates
 $\mathcal O_2$ and defines a two-sample parity relation.
 For two consecutive affected samples in \eqref{eq:attack},
@@ -146,7 +149,7 @@ Here $F_\ell$ maps a state offset to the decoded perturbation.
 An earlier matched onset is covered by $\ell=0$ while the
 attack remains active.
 
-Under Assumption~\ref{ass:output}, $HA^s=D^sH$ and $H$ has
+Under Assumption~\ref{ass:output}, $HA^r=D^rH$ and $H$ has
 full row rank. We may then replace $HA^{r-\ell}$ by
 $D^{r-\ell}$ in \eqref{eq:template} and use the first affected
 output as the parameter. This leaves the column space unchanged.
@@ -200,7 +203,7 @@ For switching laws with at least two choices per row, define
                   \sigma_{\min}(M_v-M_{v'}).
  \label{eq:separation}
 \end{equation}
-The difference of the projections has norm at least
+Because their difference lies in the same candidate space, its norm is at least
 $2c_jd\|\delta_k\|$. Thus for
 $\|\delta_k\|>\delta_0$ at most one successor can pass if
 \begin{equation}
@@ -219,7 +222,7 @@ If $\pi_{uv}\le\bar\pi$, each row needs at least
 $\lceil1/\bar\pi\rceil$ successors. We study $1/3\le\bar\pi<1/2$.
 For instance, two choices at $\bar\pi=0.45$ carry at most $0.90$.
 Three successors and no repetitions require at least four states.
-\ifdefined\WatermarkPageLayout\clearpage\fi
+
 \subsection{Optimal Planar Watermarks}\label{sec:structure}
 
 We now take $m=2$. Write $J=\left[\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right]$
@@ -230,77 +233,108 @@ Thus the requirement $d\ge d_0$ translates into a minimum
 angle $\psi=2\arcsin d_0$ between any two successors of the
 same matrix.
 
-\begin{theorem}[Optimal switching structure]\label{thm:minimax_margin}
-Under Assumption~\ref{ass:output}, fix $1/3\le\bar\pi<1/2$.
-Maximize \eqref{eq:margin} over all finite sets of planar
-orthogonal matrices and all transition laws satisfying
+Choosing three separated successors for one state is insufficient.
+Each selected successor must itself admit a feasible row. The following
+result uses this requirement to determine the entire switching structure,
+without fixing the number of states.
+
+\begin{theorem}[Optimal planar switching structure]\label{thm:minimax_margin}
+Under Assumption~\ref{ass:output}, fix $1/3\le\bar\pi<1/2$ and maximize
+\eqref{eq:margin} over all finite sets of distinct planar orthogonal matrices
+and all transition laws satisfying
 \[
  \pi_{uu}=0,\qquad \pi_{uv}\le\bar\pi,\qquad d\ge\sin(\psi/2).
 \]
-If $67.5^\circ<\psi\le90^\circ$, the unique maximizing set and
-transition structure, up to relabeling, are
+For $67.5^\circ\le\psi\le90^\circ$, the maximum is $1/\sqrt2$ and is attained by
 \begin{equation}
  \mathcal M^\star=\{I_2,J,-I_2,-J\},\qquad
  \mathcal S_u=\{v:v\ne u\}.
  \label{eq:axial}
 \end{equation}
-The maximum is $\gamma^\star=1/\sqrt2$. At $67.5^\circ$ a
-ten-state design attains the same gain. Appendix~\ref{app:structure}
-gives the maximum and the fewest states attaining it for
-every $0<\psi\le90^\circ$.
+For $67.5^\circ<\psi\le90^\circ$, this set and all twelve non-self
+transitions are unique up to relabeling. At $67.5^\circ$, a ten-state set also attains the maximum.
 \end{theorem}
-
 \begin{proof}
-Each matrix in \eqref{eq:axial} admits two quarter turns and
-one half turn. Their minimum separation is $90^\circ$ and
-probability $1/3$ per choice is feasible. For a
-quarter turn, $\Delta_{uv}$ equals $(I_2\pm J)D$ or
-$D(I_2\pm J)$ up to sign. Since
-$(I_2\pm J)^\top(I_2\pm J)=2I_2$, its smallest singular value
-is at least $\sqrt2\alpha$. For a half turn the matrices are
-$\pm2D$ or $\pm(JD+DJ)$. Multiplying the latter by $J^\top$
-gives, up to sign, $D+J^\top DJ$, whose symmetric part is at
-least $2\alpha I_2$. Taking $D=\alpha I_2$ shows that the
-quarter turns set the gain at $1/\sqrt2$.
+\emph{Attainability.}
+For \eqref{eq:axial}, the quarter-turn residual matrices are
+$\pm(I_2\pm J)D$ or $\pm D(I_2\pm J)$, with minimum singular value at least
+$\sqrt2\alpha$. The half-turn matrices are $\pm2D$ or $\pm(JD+DJ)$.
+Since $J^\top(JD+DJ)=D+J^\top DJ$ has symmetric part at least $2\alpha I_2$,
+these have minimum singular value at least $2\alpha$.
+At $D=\alpha I_2$ a quarter turn attains $\sqrt2\alpha$.
+The successor separation is $90^\circ$, and uniform probabilities are feasible.
 
-Now suppose a set attains at least this gain for
-$\psi>67.5^\circ$.
-Appendix~\ref{app:edges} proves that positive gain requires
-rotations. A rotation at $x$ strictly between $0^\circ$ and
-$180^\circ$ must have its successors on the opposite
-semicircle. Write their angles as $180^\circ+y$ with
-$0^\circ\le y\le180^\circ$. The same argument applies with the
-semicircles interchanged. At $D=\alpha I_2$, the normalized gain
-from $x$ to $180^\circ+y$ is $\cos((x-y)/2)$. To attain at least
-$1/\sqrt2$, each successor must satisfy $|x-y|\le90^\circ$.
-
-Write $y_1<y_2<y_3$ for any three successors. Their
-separation gives
+\emph{Restrictions on an edge.}
+Positive gain excludes a rotation--reflection edge. At $D=\alpha I_2$,
+its difference is singular because $M_vM_u^\top$ is a reflection with eigenvalue $1$.
+A reflection $M_u$ has at least three successors, so if they are all
+reflections, at least one is not $-M_u$. Write
+$M_vM_u^\top=\mathcal R(2\beta)$ with $|\beta|<\pi/2$.
+The choice $D=\alpha\mathcal R(\beta)/\cos\beta\in\mathcal D_\alpha$
+satisfies $M_vD=DM_u$, because a reflection reverses a rotation.
+Thus only rotations can occur. For two rotation angles,
+$D=\alpha\operatorname{diag}(r,1)$, $r\ge1$, gives
 \[
- y_3-y_1\ge2\psi>135^\circ,\quad
- y_1<45^\circ,\quad y_3>135^\circ .
+ \begin{aligned}
+ \frac{\det(\mathcal R(\theta_v)D-D\mathcal R(\theta_u))}{\alpha^2 r}
+ &=2(1-\cos\theta_u\cos\theta_v)\\
+ &\quad -(r+r^{-1})\sin\theta_u\sin\theta_v .
+ \end{aligned}
 \]
-Since $|x-y_i|\le90^\circ$, we have $45^\circ<x<135^\circ$.
-\emph{Every successor must itself have three successors.}
-The same restriction thus applies to
-every interior point on either semicircle. The two extremes
-can only be the endpoints $0^\circ$ and $180^\circ$.
-Both are within $90^\circ$ of $x$ only for $x=90^\circ$.
-This leaves the four matrices in \eqref{eq:axial}. Each must
-allow all three others.
+If the sine product is positive, this expression starts nonnegative at
+$r=1$ and tends to $-\infty$, so some admissible $D$ makes the edge singular.
+Hence every edge of a positive-gain design satisfies
+$\sin\theta_u\sin\theta_v\le0$.
+
+\emph{Restrictions on successive rows.}
+Suppose $\gamma\ge1/\sqrt2$ and $\psi>67.5^\circ$.
+An interior angle $x\in(0^\circ,180^\circ)$ has successors on the opposite
+semicircle. Write any three as $180^\circ+y_1,180^\circ+y_2,180^\circ+y_3$
+modulo $360^\circ$, with $0^\circ\le y_1<y_2<y_3\le180^\circ$.
+Taking $D=\alpha I_2$ gives the necessary condition $|x-y_i|\le90^\circ$.
+Separation gives $y_3-y_1\ge2\psi>135^\circ$, so
+$y_1<45^\circ$, $y_3>135^\circ$ and $45^\circ<x<135^\circ$.
+The same restriction applies to every interior state on either semicircle,
+because each has its own feasible row. Consequently the extreme successors
+must be the endpoints $y_1=0^\circ$, $y_3=180^\circ$, which force $x=90^\circ$.
+At least four states are required, so only \eqref{eq:axial} remains and every
+row must use the other three states. This also excludes any larger gain.
+At $\psi=67.5^\circ$, a strictly larger gain would give $|x-y_i|<90^\circ$,
+while $y_1\le45^\circ$ and $y_3\ge135^\circ$ still imply the same strict
+exclusion of interior states near the endpoints. The endpoint successors
+then contradict the strict $90^\circ$ bound. The boundary maximum is therefore
+also $1/\sqrt2$.
 \end{proof}
 
-The cap and the ban on repetitions set the minimum size. The gain selects the
-matrices and determines when more states help. At
-$65^\circ$ the best gain is $0.7660$ and requires ten states.
-The four-state set remains feasible but gives $0.7071$.
-If $\|D\|_2\le\bar\sigma$ is imposed for some $\bar\sigma>\alpha$, the
-uniqueness result at $90^\circ$ still holds. The interval can
-change, as shown in Appendix~\ref{app:structure}.
+\begin{figure}[t]
+\centering
+\includegraphics[width=.82\columnwidth]{four_state_exclusion.pdf}
+\caption{The gray arcs cannot contain an interior state when
+$\psi>67.5^\circ$ and $\gamma\ge1/\sqrt2$. The marked endpoints remain eligible.
+Every successor must itself admit a feasible row, leaving only the axial positions.}
+\label{fig:exclusion}
+\end{figure}
 
-\newpage
-Rotating all four matrices by the same angle preserves
-their separation. Does it preserve the residual gain?
+\begin{remark}[Sharpness and design range]
+At $\psi=67.5^\circ$, the angles
+$\{0,\pm45,\pm67.5,\pm112.5,\pm135,180\}^\circ$ admit three successors per
+state and attain $1/\sqrt2$.
+Their explicit rows are given in Supplementary Section S9.
+For the regular $2\nu$-gon with an axial vertex, choosing the antipode and its
+two neighbors gives $d=\sin(\pi/(2\nu))$ and $\gamma=\cos(\pi/(2\nu))$.
+Thus a regular hexagon is feasible for $\psi\le60^\circ$ and improves the gain
+to $\sqrt3/2$. The full small-angle state-count formula and the effect of
+bounding $\|D\|_2$ are retained in Supplementary Section S9.
+The unbounded dynamics family is essential to the edge-exclusion argument.
+The uniqueness claim concerns matrices and allowed edges, while the
+probabilities remain design variables.
+\end{remark}
+
+A common rotation preserves successor separation. Its effect on residual
+sensitivity is different because the watermark matrices need not commute
+with $D$. The next proposition separates average information from the
+weakest transition response.
+\begin{samepage}
 \begin{proposition}[Orientation]\label{prop:orientation}
 Rotate all four matrices in \eqref{eq:axial} through a common
 angle $\theta\in[0,45^\circ]$. With fixed whitening, a uniform initial key and
@@ -312,9 +346,12 @@ $1<\sigma_1/\sigma_2\le3+2\sqrt2$, the minimum of
 $\sigma_{\min}(\Delta_{uv})$ over the twelve transitions
 decreases strictly with $\theta$.
 \end{proposition}
+\end{samepage}
+\begin{remark}
 At the limiting ratio $3+2\sqrt2$, a $45^\circ$ shift reduces
 the weakest gain from $\sqrt2\sigma_2$ to zero despite the
-unchanged average. See Appendix~\ref{app:edges}.
+unchanged average. Appendix~\ref{app:edges} proves this proposition.
+\end{remark}
 
 \subsection{Choice of Transition Probabilities}\label{sec:probabilities}
 
@@ -322,16 +359,16 @@ Theorem~\ref{thm:minimax_margin} fixes the allowed transitions.
 Given the current matrix $M$, assign
 probability $p$ to $-M$ and split the remainder equally
 between the two quarter turns. For $M=I_2$, the three
-choices act on a received vector $s=(s_1,s_2)^\top$ as follows.
+choices act on a received vector $\xi=(\xi_1,\xi_2)^\top$ as follows.
 \begin{center}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{@{}ccc@{}}
 \hline
-Next matrix $N$ & Decoded vector $Ns$ & Probability \\
+Next matrix $M^+$ & Decoded vector $M^+\xi$ & Probability \\
 \hline
-$J$  & $(-s_2,s_1)^\top$ & $(1-p)/2$\\
-$-I_2$ & $(-s_1,-s_2)^\top$ & $p$\\
-$-J$ & $(s_2,-s_1)^\top$ & $(1-p)/2$\\
+$J$  & $(-\xi_2,\xi_1)^\top$ & $(1-p)/2$\\
+$-I_2$ & $(-\xi_1,-\xi_2)^\top$ & $p$\\
+$-J$ & $(\xi_2,-\xi_1)^\top$ & $(1-p)/2$\\
 \hline
 \end{tabular}
 \end{center}
@@ -346,11 +383,11 @@ $\bar\pi=0.45$, every $p\in[0.10,0.45]$ gives the same gain
 in \eqref{eq:margin}.
 
 \begin{proposition}[Mean residual energy]\label{prop:energy}
-Let $N$ denote the next matrix given $M$. For the matched
+Let $M^+$ denote the next matrix given $M$. For the matched
 $(+)$ and alternating $(-)$ models in Section~\ref{sec:threat}, define
 \[
  E_\pm(p)=\inf_{\substack{D\in\mathcal D_\alpha\\\|a\|=1}}
-        \mathbb E\!\left[\|(ND\mp DM)a\|^2\mid M\right].
+        \mathbb E\!\left[\|(M^+D\mp DM)a\|^2\mid M\right].
 \]
 For every $M\in\mathcal M^\star$,
 \begin{equation}
@@ -360,7 +397,8 @@ For every $M\in\mathcal M^\star$,
 \end{equation}
 \end{proposition}
 \begin{proof}
-For either sign, a quarter turn contributes at least $2\alpha^2$
+Bounding each transition term before taking the infimum, a quarter turn
+contributes at least $2\alpha^2$
 by the factorization in Theorem~\ref{thm:minimax_margin}.
 A half turn contributes at least $4\alpha^2$ for the matched
 model and at least zero for the alternating model. Weighting these
@@ -368,24 +406,18 @@ bounds by $1-p$ and $p$ gives \eqref{eq:mean_energy}.
 The choice $D=\alpha I_2$ attains both bounds.
 \end{proof}
 
-The sum is $4\alpha^2$. Increasing $p$ favors the matched model
-at the expense of the alternating one. These bounds alone
-do not order the estimation errors.
+Consequently, $E_+(p)+E_-(p)=4\alpha^2$.
+Increasing the half-turn probability raises the matched energy bound while
+lowering the alternating bound. Section~4 incorporates the full window and
+the admission rule into the estimation analysis.
 
-To specify the set in \eqref{eq:estimator}, node $i$ computes
-\begin{equation}
- b_{ij,k}=\mathbf 1_{\{S_{ij,k}\le\tau\}},\qquad
- \varphi_{ij,k}=b_{ij,k}h_{ij,k},
- \label{eq:admission}
-\end{equation}
-for each monitored link. Here $h_{ij,k}$ indicates whether the
-recorded switches qualify. Only $b_{ij,k}=0$ raises an alarm.
-Node $i$ retains all unmonitored links and those monitored
-links with $\varphi_{ij,k}=1$. Section~4 relates \eqref{eq:Nab_def} to the
-full window and derives the history check $h_{ij,k}$.
+The watermark set and transition law are now fixed. The receiver must
+next determine which reports provide sufficient information for detection
+and which can safely enter the current estimate.
+
 % Call this macro after \appendix. Equation numbering is local to this appendix.
 \newcommand{\WatermarkDesignAppendix}{%
-\section{Proofs for the Planar Design}\label{app:design}
+\section{Orientation Analysis}\label{app:design}
 \begingroup
 \ifdefined\WatermarkPageLayout
 \setlength{\abovedisplayskip}{4pt}
@@ -397,24 +429,14 @@ full window and derives the history check $h_{ij,k}$.
 \renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
 \ifdefined\theHequation\renewcommand{\theHequation}{wmappendix.\arabic{equation}}\fi
 \setcounter{equation}{0}
-\subsection{Gain of a Single Transition}\label{app:edges}
-
-Use radians throughout this appendix. At $D=\alpha I_2$, the
-difference between a rotation and a reflection is singular.
-If a reflection $\mathcal R(u)S$, $S=\operatorname{diag}(1,-1)$, has
-only reflection successors, at least one, $\mathcal R(v)S$, is not its
-negative. Take $\beta=(v-u)/2$ modulo $\pi$ in
-$(-\pi/2,\pi/2)$. Then $D=\alpha \mathcal R(\beta)/\cos\beta$ belongs
-to $\mathcal D_\alpha$ and $\mathcal R(v)SD=DR(u)S$. Hence a positive
-uniform gain excludes reflections.
-
-For rotations $\mathcal R(u),\mathcal R(v)$ put $s_\pm=|\sin((v\pm u)/2)|$.
+\subsection{Proof of the Orientation Proposition}\label{app:edges}
+Use radians in this proof. Let $E=\operatorname{diag}(1,-1)$. For rotations $\mathcal R(\theta_u),\mathcal R(\theta_v)$ put $s_\pm=|\sin((\theta_v\pm\theta_u)/2)|$.
 When $\det D>0$, both singular bases can be chosen in
 $SO(2)$~\cite{horn2013matrix}. These
 factors commute with the rotations, so it suffices to take
 $D=\operatorname{diag}(\sigma_1,\sigma_2)$, $\sigma_1\ge\sigma_2$.
-Writing $2D=(\sigma_1+\sigma_2)I_2+(\sigma_1-\sigma_2)S$ and
-using $SR(u)=\mathcal R(-u)S$ gives
+Writing $2D=(\sigma_1+\sigma_2)I_2+(\sigma_1-\sigma_2)E$ and
+using $E\mathcal R(\theta_u)=\mathcal R(-\theta_u)E$ gives
 \begin{equation}
  \sigma_{\min}(\Delta_{uv})=
  \big|(\sigma_1+\sigma_2)s_--(\sigma_1-\sigma_2)s_+\big|.
@@ -424,15 +446,8 @@ The two terms are a scaled rotation and a scaled reflection.
 Removing the rotation leaves a scalar matrix plus a multiple
 of a reflection with eigenvalues $1,-1$.
 
-For $D\in\mathcal D_\alpha$, $x^\top Dx\ge\alpha$ for unit $x$
-implies $\sigma_2\ge\alpha$. The segment from $\alpha I_2$ to
-$D$ stays nonsingular, hence $\det D>0$.
-Since $s_+^2-s_-^2=\sin u\sin v$, the infimum in
-\eqref{eq:margin} for this edge is $s_-$ if $\sin u\sin v\le0$,
-attained at $\alpha I_2$. Otherwise it is zero, attained at
-$D=\alpha\operatorname{diag}((s_++s_-)/(s_+-s_-),1)$.
 
-\emph{Proof of Proposition~\ref{prop:orientation}.}
+
 Fix the relative turns. Write $X,Y$ for the templates with
 initial angles $0,\pi/2$. The four shifted templates are
 $\pm(X\cos\theta+Y\sin\theta)$ and
@@ -447,119 +462,12 @@ $2\sigma_2$. The minimum over all transitions is therefore
        -(\sigma_1-\sigma_2)\sin(\pi/4+\theta).
 \end{equation}
 It decreases strictly on $[0,\pi/4]$ when $\sigma_1>\sigma_2$.
+
 \hfill$\square$
 
-\subsection{Maximum Gain and Minimum Number of States}\label{app:structure}
-
-Let $\nu=\lfloor\pi/\psi\rfloor$, $h=\pi/\nu$ and
-$\psi_c=(1-1/(2\nu))h$. For an allowed transition let its
-deviation be the smaller angle between the successor and the
-negative of the current matrix. By Appendix~\ref{app:edges},
-if the gain is positive and $w$ is the largest deviation, then
-$\gamma=\cos(w/2)$. The optimum in Theorem~\ref{thm:minimax_margin}
-for $0<\psi\le\pi/2$ is
-\begin{equation}
- \begin{aligned}
- w^\star&=\min\left\{h,\frac{2\nu\psi-\pi}{\nu-1}\right\},
- &\gamma^\star&=\cos(w^\star/2),\\
- K_{\min}&=\begin{cases}
- 6\nu-2,&\psi<\psi_c,\\
- 2\nu,&\psi\ge\psi_c .
- \end{cases}
- \end{aligned}\label{eq:wm_general}
-\end{equation}
-
-\emph{Lower bound on $w$.}
-Three successors require $w\ge\psi$. The regular $2\nu$-gon
-through $I_2$ attains $w=h$ by choosing the opposite vertex
-and its two neighbors in each row. Thus assume
-$\psi\le w\le h<2\psi$. Use coordinates $x$ and $y$ on
-opposite semicircles as in the proof of Theorem~\ref{thm:minimax_margin}.
-For any three ordered successors $y_1<y_2<y_3$ of an
-interior point $x$, set $a=2\psi-w>0$ and $b=w-\psi$. Then
-\begin{equation}
- x-y_1,\ y_3-x\in[a,w],\qquad |y_2-x|\le b .
- \label{eq:wm_steps}
-\end{equation}
-Following leftmost or rightmost successors reaches an endpoint
-in finitely many steps. If $w<h$, the smallest interior coordinate
-has left successor zero, so it is at most $w$. Its first right
-successor is at least $2\psi$. There must be at least $\nu$
-right steps in total since $\nu w<\pi$. Thus
-$\pi\ge 2\psi+(\nu-1)a$, giving the lower bound in
-\eqref{eq:wm_general}.
-
-\emph{The regular design.}
-Suppose $w=h$ and $\psi>\psi_c$. If any coordinate is not a
-multiple of $h$, let $x$ be the smallest one and write
-$(s-1)h<x<sh$. Its leftmost successor must be $(s-1)h$.
-Its rightmost lies in $[(s-1)h+2\psi,(s+1)h)$, so reaching
-$\pi$ takes at least $\nu-s$ more steps. Hence
-$(\nu-s+1)h\ge2\psi+(\nu-s)a$, or $2(\nu-s+1)b\ge h$,
-contrary to $2\nu b<h$. On the grid each interior point
-requires the opposite point and both its neighbors. Iterating
-fills the two semicircles and forces the endpoint rows too.
-
-At equality $\psi=\psi_c$, a path through an off-grid point
-from the left endpoint to the right, formed by the two extreme
-paths, has at least $\nu+1$ steps. Otherwise every step must
-equal $h$. For $\nu\ge3$, the interior points on this path are
-separated by at least $a>2b$. Their middle successors on the
-opposite semicircle are therefore distinct and off the path.
-This requires at least $2\nu+2$ states. For $\nu=2$, the
-probability cap already requires four. Thus the regular design
-has minimum size at equality as well.
-
-\emph{The smaller-angle interval.}
-For $\psi<\psi_c$ take $w=(2\nu\psi-\pi)/(\nu-1)$.
-Then $\pi=(\nu+1)a+2b$, $0<2b<a$ and $\nu w<\pi$.
-The two extreme paths through any interior point have exactly
-$\nu+1$ steps in total, since $(\nu+2)a>\pi$.
-Fixing one path shows that the length of the other is unique.
-A point $s$ steps from the left endpoint must lie in
-$[sa,sa+2b]$. Call this interval layer $s$.
-Its extreme successors lie in layers $s-1$ and $s+1$,
-counting the endpoints as layers $0$ and $\nu+1$.
-Their maximum span is $2a+2b=2\psi$. Thus the three required
-successors have coordinates
-\begin{equation}
- (s-1)a,\qquad sa+b,\qquad (s+1)a+2b .
- \label{eq:wm_layers}
-\end{equation}
-Taking the middle choice twice forces the center on both semicircles.
-The extreme choices then propagate this requirement to all
-layers. Each semicircle needs $\nu$ centers, the left ends
-of layers $1,\ldots,\nu-1$ and the right ends of layers
-$2,\ldots,\nu$. Including both scalar matrices gives
-$2(3\nu-2)+2=6\nu-2$ states.
-
-Conversely, take exactly these points and use
-\eqref{eq:wm_layers} at every interior point. At the endpoints
-use the opposite point and its offsets $\pm\psi$, supplied
-by the first and last centers. The largest deviation is
-$a+2b=w$. This construction also works at $\psi=\psi_c$,
-where it ties the regular design.
-
-\emph{A bound on the size of $D$.}
-If $\|D\|_2\le\bar\sigma$, the interval can change. For example,
-take $\bar\sigma=1.1\alpha$ and $\psi=2\pi/5$. On a regular decagon
-use the antipode and its offsets $\pm2\pi/5$. Every edge has
-$s_-\ge\cos(\pi/5)$, so \eqref{eq:wm_pair_svd} gives
-a gain of at least $1.05\cos(\pi/5)-0.05>1/\sqrt2$ over this
-bounded family.
-At $\psi=\pi/2$ with $\bar\sigma>\alpha$, $D=\alpha I_2$ forces each row attaining $1/\sqrt2$ to include the opposite matrix and both quarter
-turns. A rotated square not containing $I_2$ has a quarter
-turn with $s_+>s_-$. Taking
-$D=\operatorname{diag}(\alpha+\epsilon,\alpha)$ for small
-$\epsilon>0$ reduces its gain by \eqref{eq:wm_pair_svd}.
-For a square of reflections the positive quarter turn has
-normalized gain $\sin(\pi/4-\beta)/\cos\beta<1/\sqrt2$ at
-$D=\alpha \mathcal R(\beta)/\cos\beta$ for small $\beta>0$.
-Only \eqref{eq:axial} remains. If $\bar\sigma=\alpha$, all rotated
-squares tie.
 \endgroup
 }
 \ifdefined\WatermarkReadingCopy\else\expandafter\endinput\fi
-\clearpage\appendix
+\appendix
 \WatermarkDesignAppendix
 \end{document}

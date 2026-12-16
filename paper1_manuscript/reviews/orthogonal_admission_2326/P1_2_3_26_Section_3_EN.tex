@@ -1,0 +1,473 @@
+% Compile twice using pdfLaTeX. The four-state theorem is self-contained.
+% In the full paper, input this file after Section 2.
+% Call \WatermarkDesignAppendix once after \appendix for the orientation proof.
+% Standalone citations use the numbering of the complete manuscript.
+\ifdefined\thesection\else
+\def\WatermarkReadingCopy{1}
+\def\WatermarkPageLayout{1}
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[top=24mm,bottom=24mm,left=16mm,right=16mm,columnsep=19pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,newtxtext,newtxmath,microtype,graphicx}
+\pdfinfo{/Title (Design of the Switching Watermark) /Subject (Section 3 and its mathematical appendix)}
+\DeclareMathOperator{\rank}{rank}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2ex}{1ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-2ex}{.8ex}{\normalsize\bfseries}}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}\newtheorem{remark}{Remark}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\setlength\parindent{1.15em}
+\setlength{\emergencystretch}{1.3em}
+\hyphenpenalty=900
+\setcounter{section}{2}
+\setcounter{equation}{17}
+\setcounter{assumption}{3}
+\graphicspath{{figures/}{../../figures/}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+% References to the preceding section in the reading copy only.
+\makeatletter
+\def\WMpreceding#1#2{\expandafter\gdef\csname r@#1\endcsname{{#2}{}{Section 2}{section.3}{}}}
+\WMpreceding{eq:estimator}{4}
+\WMpreceding{eq:whiten}{9}
+\WMpreceding{eq:z}{10}
+\WMpreceding{eq:passive}{11}
+\WMpreceding{eq:attack}{12}
+\WMpreceding{eq:passive_equality}{14}
+\WMpreceding{eq:passive_error}{16}
+\WMpreceding{ass:sync}{2}
+\WMpreceding{ass:indep}{3}
+\WMpreceding{sec:threat}{2.3}
+\@namedef{b@willsky1976glr}{29}
+\@namedef{b@basseville1993detection}{30}
+\@namedef{b@kay1998detection}{31}
+\@namedef{b@horn2013matrix}{33}
+\makeatother
+\fi
+\section{Design of the Switching Watermark}\label{sec:scheduling}
+
+A model-consistent false data injection attack can vanish from the passive
+residual while biasing the estimate. We first show how switching makes this
+attack visible, then translate the detector requirements into constraints
+on the possible successors. These constraints determine the planar
+watermark structure, after which the transition probabilities remain
+available for design.
+
+\subsection{Effect of Switching on the Prediction Residual}\label{sec:encoding}
+
+Sensor $j$ selects $M_{j,k}$ from a finite set of distinct orthogonal
+matrices $\mathcal M=\{M_1,\ldots,M_K\}$. It transmits
+$y^{\rm tx}_{j,k}=M_{j,k}^{\top}y_{j,k}$. Node $i$ uses the synchronized matrix to recover
+\begin{equation}
+ \tilde y_{ij,k}
+ =M_{j,k}(M_{j,k}^\top y_{j,k}+\delta_{ij,k})
+ =y_{j,k}+M_{j,k}\delta_{ij,k}.
+ \label{eq:decode}
+\end{equation}
+Thus the nominal measurement and its noise are recovered exactly.
+Only the injected attack is rotated or reflected, under the synchronized
+packet indices in Assumption~\ref{ass:sync}.
+
+On a fixed link write $H=H_j$, $y_k=y_{j,k}$,
+$\tilde y_k=\tilde y_{ij,k}$ and $\delta_k=\delta_{ij,k}$.
+We first consider sensors for which one noise-free output
+determines the next.
+
+\begin{assumption}[Output dynamics]\label{ass:output}
+For the two-sample design, $H$ has full row rank and
+$HA=DH$ for some $D$ in the set
+\begin{equation}
+ \mathcal D_\alpha=\{D\in\mathbb R^{m\times m}:(D+D^\top)/2\succeq\alpha I_m\},
+ \quad \alpha>0.
+ \label{eq:D_alpha}
+\end{equation}
+\end{assumption}
+
+For full-row-rank $H$, output closure is equivalent to $A$-invariance of
+$\ker H$, and $D=HAH^\dagger$. It requires neither invertibility of $H$
+nor local observability of $(A,H)$.
+The matrix $[-D\ \ I_m]$ annihilates
+$\mathcal O_2$ and defines a two-sample parity relation.
+For two consecutive affected samples in \eqref{eq:attack},
+$\delta_{k+1}=D\delta_k$. If the matrix changes from $M_u$
+to $M_v$, then
+\begin{equation}
+ \begin{aligned}
+ \tilde y_{k+1}-D\tilde y_k
+ &=y_{k+1}-Dy_k+\Delta_{uv}\delta_k,\\
+ \Delta_{uv}&=M_vD-DM_u .
+ \end{aligned}\label{eq:Nab_def}
+\end{equation}
+Here $y_{k+1}-Dy_k=H\omega_k+v_{j,k+1}-Dv_{j,k}$.
+With identity encoding
+$\Delta_{uv}=0$. Switching from $I_m$ to $-I_m$ gives
+$\Delta_{uv}=-2D$, so the additional residual has norm at
+least $2\alpha\|\delta_k\|$.
+
+The matrix index follows a Markov chain with transition
+probabilities $\pi_{uv}$. Let $\mathcal S_u=\{v:\pi_{uv}>0\}$
+be the set of permitted successors. We exclude repetitions,
+so $u\notin\mathcal S_u$. For a unit perturbation,
+$\sigma_{\min}(\Delta_{uv})$ is the smallest possible change
+in the residual. Minimizing over transitions and admissible
+matrices $D$ gives the normalized gain
+\begin{equation}
+ \gamma=\min_u\min_{v\in\mathcal S_u}
+ \inf_{D\in\mathcal D_\alpha}
+ \frac{\sigma_{\min}(M_vD-DM_u)}{2\alpha}.
+ \label{eq:margin}
+\end{equation}
+Alternating between $I_m$ and $-I_m$ attains $\gamma=1$,
+the upper bound obtained by taking $D=\alpha I_m$.
+It also specifies the next matrix with certainty.
+
+\subsection{Separation Required by the Detector}\label{sec:requirements}
+
+Equation~\eqref{eq:margin} compares consecutive matrices.
+We now compare two possible successors of the \emph{same}
+matrix. The window test determines how far apart they
+should be, even when $HA=DH$ fails.
+
+For a candidate onset at offset $\ell=0,\ldots,L-1$, use the
+recorded matrices in the window starting at $t=k-L+1$ to form
+\begin{equation}
+ [F_\ell]_r=
+ \begin{cases}
+  0,&0\le r<\ell,\\
+  M_{j,t+r} H A^{r-\ell},&\ell\le r<L .
+ \end{cases}
+ \label{eq:template}
+\end{equation}
+Here $F_\ell$ maps a state offset to the decoded perturbation.
+An earlier matched onset is covered by $\ell=0$ while the
+attack remains active.
+
+Under Assumption~\ref{ass:output}, $HA^r=D^rH$ and $H$ has
+full row rank. We may then replace $HA^{r-\ell}$ by
+$D^{r-\ell}$ in \eqref{eq:template} and use the first affected
+output as the parameter. This leaves the column space unchanged.
+
+The receiver uses these matched candidates for both models. Let $Q_\ell$ have orthonormal columns spanning the
+range of $W_LF_\ell$. Least squares fits the projection of $z_k$ onto this space. The generalized
+likelihood ratio test (GLRT) uses the largest of these
+energies~\cite{willsky1976glr,basseville1993detection,kay1998detection},
+\begin{equation}
+ S_k=\max_{0\le\ell<L}\|Q_\ell^\top z_k\|^2 .
+ \label{eq:score}
+\end{equation}
+The test passes if $S_k\le\tau$. We calibrate $\tau$ from the maximum
+score over all monitored links and times on each nominal
+trajectory. The single-window threshold $\tau_0$ in
+\eqref{eq:passive} applies only to the passive test.
+
+Write $W_{L,\mathrm{last}}$ for the last $m$ columns of $W_L$
+and let $c_j=\min_{\|a\|=1}\|W_{L,\mathrm{last}}a\|$.
+\begin{proposition}[Information retained by the parity test]\label{prop:rank}
+For any $F$ with $Lm$ rows, every fixed nonzero signal in
+its range changes the mean of $z_k$ if and only if
+\[
+ \rank[\,\mathcal O_L\ \ F\,]=\rank\mathcal O_L+\rank F .
+\]
+In particular, $c_j>0$ if and only if
+$\rank\mathcal O_L=\rank\mathcal O_{L-1}$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:whiten}, $\ker W_L$ is the range of $\mathcal O_L$.
+The first equality states that the two ranges intersect only at
+zero. A signal confined to the last sample belongs to $\ker W_L$
+precisely when its last block is $HA^{L-1}x$ for some
+$x\in\ker\mathcal O_{L-1}$. All such blocks vanish exactly
+when the last block row adds no rank.
+\end{proof}
+
+Both observability ranks may be below $n$. Suppose $c_j>0$ and
+$H$ has full row rank. For $\ell=L-1$ the candidate space
+after whitening is the range of $W_{L,\mathrm{last}}$, independent
+of the last key. Fix the past, the physical data and the
+perturbation. If two successors $M_v,M_{v'}$ both pass, the two
+projections onto this space have norms at most $\sqrt\tau$.
+Their difference therefore satisfies
+\[
+ \|W_{L,\mathrm{last}}(M_v-M_{v'})\delta_k\|\le2\sqrt\tau .
+\]
+For switching laws with at least two choices per row, define
+\begin{equation}
+ d=\tfrac12\min_u\min_{\substack{v,v'\in\mathcal S_u\\v\ne v'}}
+                  \sigma_{\min}(M_v-M_{v'}).
+ \label{eq:separation}
+\end{equation}
+Because their difference lies in the same candidate space, its norm is at least
+$2c_jd\|\delta_k\|$. Thus for
+$\|\delta_k\|>\delta_0$ at most one successor can pass if
+\begin{equation}
+ d\ge d_0=\frac{\sqrt{\bar\tau}}{c_j\delta_0},
+ \qquad \tau\le\bar\tau .
+ \label{eq:separation_req}
+\end{equation}
+Use the largest $d_0$ over monitored links and verify the
+design bound $\bar\tau$ after calibration. If $d_0>1$,
+\eqref{eq:separation_req} is infeasible.
+
+Suppose the next key retains its prescribed law given the
+past keys, physical data, perturbation and threshold. For $\|\delta_k\|>\delta_0$, the conditional
+probability of passing is then at most $\max_v\pi_{uv}$.
+If $\pi_{uv}\le\bar\pi$, each row needs at least
+$\lceil1/\bar\pi\rceil$ successors. We study $1/3\le\bar\pi<1/2$.
+For instance, two choices at $\bar\pi=0.45$ carry at most $0.90$.
+Three successors and no repetitions require at least four states.
+
+\subsection{Optimal Planar Watermarks}\label{sec:structure}
+
+We now take $m=2$. Write $J=\left[\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right]$
+and $\mathcal R(\theta)=I_2\cos\theta+J\sin\theta$. For two rotations
+separated by the smaller angle $\theta$, half the smallest
+singular value of their difference is $\sin(\theta/2)$.
+Thus the requirement $d\ge d_0$ translates into a minimum
+angle $\psi=2\arcsin d_0$ between any two successors of the
+same matrix.
+
+Choosing three separated successors for one state is insufficient.
+Each selected successor must itself admit a feasible row. The following
+result uses this requirement to determine the entire switching structure,
+without fixing the number of states.
+
+\begin{theorem}[Optimal planar switching structure]\label{thm:minimax_margin}
+Under Assumption~\ref{ass:output}, fix $1/3\le\bar\pi<1/2$ and maximize
+\eqref{eq:margin} over all finite sets of distinct planar orthogonal matrices
+and all transition laws satisfying
+\[
+ \pi_{uu}=0,\qquad \pi_{uv}\le\bar\pi,\qquad d\ge\sin(\psi/2).
+\]
+For $67.5^\circ\le\psi\le90^\circ$, the maximum is $1/\sqrt2$ and is attained by
+\begin{equation}
+ \mathcal M^\star=\{I_2,J,-I_2,-J\},\qquad
+ \mathcal S_u=\{v:v\ne u\}.
+ \label{eq:axial}
+\end{equation}
+For $67.5^\circ<\psi\le90^\circ$, this set and all twelve non-self
+transitions are unique up to relabeling. At $67.5^\circ$, a ten-state set also attains the maximum.
+\end{theorem}
+\begin{proof}
+\emph{Attainability.}
+For \eqref{eq:axial}, the quarter-turn residual matrices are
+$\pm(I_2\pm J)D$ or $\pm D(I_2\pm J)$, with minimum singular value at least
+$\sqrt2\alpha$. The half-turn matrices are $\pm2D$ or $\pm(JD+DJ)$.
+Since $J^\top(JD+DJ)=D+J^\top DJ$ has symmetric part at least $2\alpha I_2$,
+these have minimum singular value at least $2\alpha$.
+At $D=\alpha I_2$ a quarter turn attains $\sqrt2\alpha$.
+The successor separation is $90^\circ$, and uniform probabilities are feasible.
+
+\emph{Restrictions on an edge.}
+Positive gain excludes a rotation--reflection edge. At $D=\alpha I_2$,
+its difference is singular because $M_vM_u^\top$ is a reflection with eigenvalue $1$.
+A reflection $M_u$ has at least three successors, so if they are all
+reflections, at least one is not $-M_u$. Write
+$M_vM_u^\top=\mathcal R(2\beta)$ with $|\beta|<\pi/2$.
+The choice $D=\alpha\mathcal R(\beta)/\cos\beta\in\mathcal D_\alpha$
+satisfies $M_vD=DM_u$, because a reflection reverses a rotation.
+Thus only rotations can occur. For two rotation angles,
+$D=\alpha\operatorname{diag}(r,1)$, $r\ge1$, gives
+\[
+ \begin{aligned}
+ \frac{\det(\mathcal R(\theta_v)D-D\mathcal R(\theta_u))}{\alpha^2 r}
+ &=2(1-\cos\theta_u\cos\theta_v)\\
+ &\quad -(r+r^{-1})\sin\theta_u\sin\theta_v .
+ \end{aligned}
+\]
+If the sine product is positive, this expression starts nonnegative at
+$r=1$ and tends to $-\infty$, so some admissible $D$ makes the edge singular.
+Hence every edge of a positive-gain design satisfies
+$\sin\theta_u\sin\theta_v\le0$.
+
+\emph{Restrictions on successive rows.}
+Suppose $\gamma\ge1/\sqrt2$ and $\psi>67.5^\circ$.
+An interior angle $x\in(0^\circ,180^\circ)$ has successors on the opposite
+semicircle. Write any three as $180^\circ+y_1,180^\circ+y_2,180^\circ+y_3$
+modulo $360^\circ$, with $0^\circ\le y_1<y_2<y_3\le180^\circ$.
+Taking $D=\alpha I_2$ gives the necessary condition $|x-y_i|\le90^\circ$.
+Separation gives $y_3-y_1\ge2\psi>135^\circ$, so
+$y_1<45^\circ$, $y_3>135^\circ$ and $45^\circ<x<135^\circ$.
+The same restriction applies to every interior state on either semicircle,
+because each has its own feasible row. Consequently the extreme successors
+must be the endpoints $y_1=0^\circ$, $y_3=180^\circ$, which force $x=90^\circ$.
+At least four states are required, so only \eqref{eq:axial} remains and every
+row must use the other three states. This also excludes any larger gain.
+At $\psi=67.5^\circ$, a strictly larger gain would give $|x-y_i|<90^\circ$,
+while $y_1\le45^\circ$ and $y_3\ge135^\circ$ still imply the same strict
+exclusion of interior states near the endpoints. The endpoint successors
+then contradict the strict $90^\circ$ bound. The boundary maximum is therefore
+also $1/\sqrt2$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.82\columnwidth]{four_state_exclusion.pdf}
+\caption{The gray arcs cannot contain an interior state when
+$\psi>67.5^\circ$ and $\gamma\ge1/\sqrt2$. The marked endpoints remain eligible.
+Every successor must itself admit a feasible row, leaving only the axial positions.}
+\label{fig:exclusion}
+\end{figure}
+
+\begin{remark}[Sharpness and design range]
+At $\psi=67.5^\circ$, the angles
+$\{0,\pm45,\pm67.5,\pm112.5,\pm135,180\}^\circ$ admit three successors per
+state and attain $1/\sqrt2$.
+Their explicit rows are given in Supplementary Section S9.
+For the regular $2\nu$-gon with an axial vertex, choosing the antipode and its
+two neighbors gives $d=\sin(\pi/(2\nu))$ and $\gamma=\cos(\pi/(2\nu))$.
+Thus a regular hexagon is feasible for $\psi\le60^\circ$ and improves the gain
+to $\sqrt3/2$. The full small-angle state-count formula and the effect of
+bounding $\|D\|_2$ are retained in Supplementary Section S9.
+The unbounded dynamics family is essential to the edge-exclusion argument.
+The uniqueness claim concerns matrices and allowed edges, while the
+probabilities remain design variables.
+\end{remark}
+
+A common rotation preserves successor separation. Its effect on residual
+sensitivity is different because the watermark matrices need not commute
+with $D$. The next proposition separates average information from the
+weakest transition response.
+\begin{samepage}
+\begin{proposition}[Orientation]\label{prop:orientation}
+Rotate all four matrices in \eqref{eq:axial} through a common
+angle $\theta\in[0,45^\circ]$. With fixed whitening, a uniform initial key and
+relative turns independent of that key and of $\theta$,
+the mean information matrix $\mathbb E[X^\top X]$ is unchanged
+for any fixed window, where $X=W_LF_\ell$.
+For fixed $D$ with $\det D>0$ and singular values satisfying
+$1<\sigma_1/\sigma_2\le3+2\sqrt2$, the minimum of
+$\sigma_{\min}(\Delta_{uv})$ over the twelve transitions
+decreases strictly with $\theta$.
+\end{proposition}
+\end{samepage}
+\begin{remark}
+At the limiting ratio $3+2\sqrt2$, a $45^\circ$ shift reduces
+the weakest gain from $\sqrt2\sigma_2$ to zero despite the
+unchanged average. Appendix~\ref{app:edges} proves this proposition.
+\end{remark}
+
+\subsection{Choice of Transition Probabilities}\label{sec:probabilities}
+
+Theorem~\ref{thm:minimax_margin} fixes the allowed transitions.
+Given the current matrix $M$, assign
+probability $p$ to $-M$ and split the remainder equally
+between the two quarter turns. For $M=I_2$, the three
+choices act on a received vector $\xi=(\xi_1,\xi_2)^\top$ as follows.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ccc@{}}
+\hline
+Next matrix $M^+$ & Decoded vector $M^+\xi$ & Probability \\
+\hline
+$J$  & $(-\xi_2,\xi_1)^\top$ & $(1-p)/2$\\
+$-I_2$ & $(-\xi_1,-\xi_2)^\top$ & $p$\\
+$-J$ & $(\xi_2,-\xi_1)^\top$ & $(1-p)/2$\\
+\hline
+\end{tabular}
+\end{center}
+The probability cap requires both $p\le\bar\pi$ and
+$(1-p)/2\le\bar\pi$, so
+\begin{equation}
+             1-2\bar\pi\le p\le\bar\pi .
+ \label{eq:p_range}
+\end{equation}
+The choice $p=1/3$ minimizes $\max_{u,v}\pi_{uv}$. With
+$\bar\pi=0.45$, every $p\in[0.10,0.45]$ gives the same gain
+in \eqref{eq:margin}.
+
+\begin{proposition}[Mean residual energy]\label{prop:energy}
+Let $M^+$ denote the next matrix given $M$. For the matched
+$(+)$ and alternating $(-)$ models in Section~\ref{sec:threat}, define
+\[
+ E_\pm(p)=\inf_{\substack{D\in\mathcal D_\alpha\\\|a\|=1}}
+        \mathbb E\!\left[\|(M^+D\mp DM)a\|^2\mid M\right].
+\]
+For every $M\in\mathcal M^\star$,
+\begin{equation}
+ E_+(p)=2\alpha^2(1+p),\quad
+ E_-(p)=2\alpha^2(1-p).
+ \label{eq:mean_energy}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Bounding each transition term before taking the infimum, a quarter turn
+contributes at least $2\alpha^2$
+by the factorization in Theorem~\ref{thm:minimax_margin}.
+A half turn contributes at least $4\alpha^2$ for the matched
+model and at least zero for the alternating model. Weighting these
+bounds by $1-p$ and $p$ gives \eqref{eq:mean_energy}.
+The choice $D=\alpha I_2$ attains both bounds.
+\end{proof}
+
+Consequently, $E_+(p)+E_-(p)=4\alpha^2$.
+Increasing the half-turn probability raises the matched energy bound while
+lowering the alternating bound. Section~4 incorporates the full window and
+the admission rule into the estimation analysis.
+
+The watermark set and transition law are now fixed. The receiver must
+next determine which reports provide sufficient information for detection
+and which can safely enter the current estimate.
+
+% Call this macro after \appendix. Equation numbering is local to this appendix.
+\newcommand{\WatermarkDesignAppendix}{%
+\section{Orientation Analysis}\label{app:design}
+\begingroup
+\ifdefined\WatermarkPageLayout
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\else
+\small
+\fi
+\renewcommand{\theequation}{\Alph{section}.\arabic{equation}}
+\renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
+\ifdefined\theHequation\renewcommand{\theHequation}{wmappendix.\arabic{equation}}\fi
+\setcounter{equation}{0}
+\subsection{Proof of the Orientation Proposition}\label{app:edges}
+Use radians in this proof. Let $E=\operatorname{diag}(1,-1)$. For rotations $\mathcal R(\theta_u),\mathcal R(\theta_v)$ put $s_\pm=|\sin((\theta_v\pm\theta_u)/2)|$.
+When $\det D>0$, both singular bases can be chosen in
+$SO(2)$~\cite{horn2013matrix}. These
+factors commute with the rotations, so it suffices to take
+$D=\operatorname{diag}(\sigma_1,\sigma_2)$, $\sigma_1\ge\sigma_2$.
+Writing $2D=(\sigma_1+\sigma_2)I_2+(\sigma_1-\sigma_2)E$ and
+using $E\mathcal R(\theta_u)=\mathcal R(-\theta_u)E$ gives
+\begin{equation}
+ \sigma_{\min}(\Delta_{uv})=
+ \big|(\sigma_1+\sigma_2)s_--(\sigma_1-\sigma_2)s_+\big|.
+ \label{eq:wm_pair_svd}
+\end{equation}
+The two terms are a scaled rotation and a scaled reflection.
+Removing the rotation leaves a scalar matrix plus a multiple
+of a reflection with eigenvalues $1,-1$.
+
+
+
+Fix the relative turns. Write $X,Y$ for the templates with
+initial angles $0,\pi/2$. The four shifted templates are
+$\pm(X\cos\theta+Y\sin\theta)$ and
+$\pm(-X\sin\theta+Y\cos\theta)$. Their mean Gram matrix is
+$(X^\top X+Y^\top Y)/2$. For a quarter turn,
+$s_-=1/\sqrt2$ and $\max s_+=\sin(\pi/4+\theta)$.
+The ratio bound keeps the difference in
+\eqref{eq:wm_pair_svd} nonnegative. Half turns give at least
+$2\sigma_2$. The minimum over all transitions is therefore
+\begin{equation}\label{eq:orientation}
+ \Gamma_D(\theta)=\tfrac{\sigma_1+\sigma_2}{\sqrt2}
+       -(\sigma_1-\sigma_2)\sin(\pi/4+\theta).
+\end{equation}
+It decreases strictly on $[0,\pi/4]$ when $\sigma_1>\sigma_2$.
+
+\hfill$\square$
+
+\endgroup
+}
+\ifdefined\WatermarkReadingCopy\else\expandafter\endinput\fi
+\appendix
+\WatermarkDesignAppendix
+\end{document}

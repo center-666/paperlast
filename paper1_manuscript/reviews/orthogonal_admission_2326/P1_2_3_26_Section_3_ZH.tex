@@ -1,0 +1,265 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{fontspec,xeCJK}
+\setmainfont{Times New Roman}
+\setCJKmainfont[BoldFont=Microsoft YaHei Bold,ItalicFont=Microsoft YaHei]{Microsoft YaHei}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}{命题}
+\theoremstyle{definition}
+\newtheorem{assumption}{假设}
+\newtheorem{remark}{注}
+\renewcommand{\proofname}{证明}
+\DeclareMathOperator{\rank}{rank}
+\setlength{\emergencystretch}{2em}
+\setcounter{section}{2}
+\setcounter{equation}{17}
+\setcounter{assumption}{3}
+\title{第三节\quad 切换水印的设计}
+\author{中文阅读稿\quad 与英文 2.3.26 对照}
+\date{}
+\graphicspath{{figures/}{../../figures/}}
+\begin{document}
+\maketitle
+\vspace{-6mm}
+\noindent 本稿承接保持不变的第二节。式（18）至（28）与新版英文第三节一致，量测接纳式（29）已移至第四节开头。一般小角度的状态数公式保存在补充材料 S9。
+
+\section{切换水印的设计}
+遵循系统动力学的虚假数据注入攻击可能不改变被动奇偶残差，却使状态估计产生偏差。本节先解释水印切换如何使这类攻击重新出现在残差中，再从检测要求得到后继矩阵的分离约束，进而确定二维水印结构。结构确定后，切换概率仍可根据检测目标选择。
+
+\subsection{切换对预测残差的影响}
+传感器 $j$ 从互异的正交矩阵集合 $\mathcal M=\{M_1,\ldots,M_K\}$ 中选择 $M_{j,k}$，发送 $M_{j,k}^{\top}y_{j,k}$。接收节点使用同步矩阵解码，得到
+\begin{equation}
+ \tilde y_{ij,k}=M_{j,k}(M_{j,k}^{\top}y_{j,k}+\delta_{ij,k})
+ =y_{j,k}+M_{j,k}\delta_{ij,k}.
+\end{equation}
+正常量测及其噪声完整恢复，只有注入的攻击向量被旋转或反射。以下固定一条链路，省略节点下标。
+
+\begin{assumption}[输出动力学]
+两拍设计中，$H$ 行满秩，且存在 $D$ 使 $HA=DH$，其中
+\begin{equation}
+ \mathcal D_\alpha=\{D\in\mathbb R^{m\times m}:(D+D^{\top})/2\succeq\alpha I_m\},
+ \qquad \alpha>0.
+\end{equation}
+\end{assumption}
+在 $H$ 行满秩时，输出闭合条件等价于 $\ker H$ 在 $A$ 下不变，并有 $D=HAH^\dagger$。这里既不要求 $H$ 可逆，也不要求单个传感器局部可观。它使两拍输出之间满足奇偶关系 $[-D\ I_m]\mathcal O_2=0$。
+
+对连续两拍的模型一致攻击，$\delta_{k+1}=D\delta_k$。水印由 $M_u$ 切换至 $M_v$ 时，
+\begin{equation}
+ \begin{aligned}
+ \tilde y_{k+1}-D\tilde y_k&=y_{k+1}-Dy_k+\Delta_{uv}\delta_k,\\
+ \Delta_{uv}&=M_vD-DM_u.
+ \end{aligned}
+\end{equation}
+其中正常项为 $H\omega_k+v_{k+1}-Dv_k$。恒等编码使攻击项消失。若从 $I_m$ 切至 $-I_m$，则 $\Delta_{uv}=-2D$，攻击引起的残差范数至少为 $2\alpha\|\delta_k\|$。
+
+记转移概率为 $\pi_{uv}$，允许后继集合为 $\mathcal S_u=\{v:\pi_{uv}>0\}$，禁止自环，即 $u\notin\mathcal S_u$。定义归一化最坏残差增益
+\begin{equation}
+ \gamma=\min_u\min_{v\in\mathcal S_u}\inf_{D\in\mathcal D_\alpha}
+ \frac{\sigma_{\min}(M_vD-DM_u)}{2\alpha}.
+\end{equation}
+它表示任一允许切换、任一规定动力学和任一单位攻击方向下，能够保证的最小残差响应。仅在 $I_m$ 与 $-I_m$ 之间交替可达到 $\gamma=1$，但下一拍矩阵也就完全确定。
+
+\subsection{检测器要求的后继分离度}
+残差增益比较相邻两拍的矩阵。为限制攻击通过检测的概率，还要比较同一当前状态下的不同候选后继。
+
+长度为 $L$ 的窗口从 $t=k-L+1$ 开始。对候选起点 $\ell=0,\ldots,L-1$，使用记录的水印矩阵构造
+\begin{equation}
+ [F_\ell]_r=
+ \begin{cases}
+ 0,&0\le r<\ell,\\
+ M_{j,t+r}HA^{r-\ell},&\ell\le r<L.
+ \end{cases}
+\end{equation}
+它把起始状态偏差映射为解码后的攻击序列。在假设 4 下，$HA^r=D^rH$。由于 $H$ 行满秩，也可将参数改为首拍输出偏差，把模板中的 $HA^{r-\ell}$ 替换成 $D^{r-\ell}$，白化后的列空间保持不变。
+
+沿用第二节的白化矩阵 $W_L$ 和残差 $z_k$。令 $Q_\ell$ 的列组成 $W_LF_\ell$ 列空间的标准正交基。最小二乘拟合给出投影能量，广义似然比检测器取其中最大值
+\begin{equation}
+ S_k=\max_{0\le\ell<L}\|Q_\ell^\top z_k\|^2.
+\end{equation}
+当 $S_k\le\tau$ 时检测通过。门限由健康轨迹上全部监测链路和时刻的最大分数统一标定。
+
+记 $W_{L,\mathrm{last}}$ 为 $W_L$ 的末 $m$ 列，并令
+$c_j=\min_{\|a\|=1}\|W_{L,\mathrm{last}}a\|$。
+\begin{proposition}[奇偶检测保留的信息]
+对任意具有 $Lm$ 行的模板 $F$，其列空间内每个固定非零信号都改变白化残差均值，当且仅当
+\[
+ \rank[\mathcal O_L\ F]=\rank\mathcal O_L+\rank F.
+\]
+特别地，$c_j>0$ 当且仅当 $\rank\mathcal O_L=\rank\mathcal O_{L-1}$。
+\end{proposition}
+\begin{proof}
+完整奇偶空间满足 $\ker W_L=\operatorname{im}\mathcal O_L$。第一式恰好要求两个列空间只在零向量处相交。若只有末拍非零的向量落入 $\ker W_L$，则其末块等于某个 $x\in\ker\mathcal O_{L-1}$ 对应的 $HA^{L-1}x$。这些末块全部为零，等价于增加末块行后秩不再增长。
+\end{proof}
+上述秩可以小于状态维数，因此该条件本身不要求局部可观。
+
+若 $c_j>0$ 且 $H$ 行满秩，末拍候选的白化列空间就是 $\operatorname{im}W_{L,\mathrm{last}}$，与末拍密钥无关。固定历史、物理数据和攻击，若两个后继均通过检测，它们在此空间内的投影范数都不超过 $\sqrt\tau$。投影之差仍属于同一空间，由三角不等式得到
+\[
+ \|W_{L,\mathrm{last}}(M_v-M_{v'})\delta_k\|\le2\sqrt\tau.
+\]
+定义同一行的最小后继分离度
+\begin{equation}
+ d=\frac12\min_u\min_{\substack{v,v'\in\mathcal S_u\\v\ne v'}}
+ \sigma_{\min}(M_v-M_{v'}).
+\end{equation}
+上式左端至少为 $2c_jd\|\delta_k\|$。因此，对 $\|\delta_k\|>\delta_0$，以下充分条件保证至多一个后继能够通过检测
+\begin{equation}
+ d\ge d_0=\frac{\sqrt{\bar\tau}}{c_j\delta_0},\qquad \tau\le\bar\tau.
+\end{equation}
+多链路设计使用各链路所需 $d_0$ 的最大值，并在标定后核对实际门限不超过 $\bar\tau$。若 $d_0>1$，该充分条件不可行。
+
+若给定历史、物理数据、攻击和门限后，当前密钥仍服从指定转移行，则攻击通过检测的条件概率至多为 $\max_v\pi_{uv}$。设计上要求 $\pi_{uv}\le\bar\pi$，每行便至少需要 $\lceil1/\bar\pi\rceil$ 个后继。本文研究 $1/3\le\bar\pi<1/2$。例如 $\bar\pi=0.45$ 时，两个后继的概率之和最多为 $0.90$，所以至少需要三个后继。加上禁止重复的当前状态，至少需要四态。
+
+\subsection{最优二维水印}
+取 $m=2$，令
+\[
+ J=\begin{bmatrix}0&-1\\1&0\end{bmatrix},\qquad
+ \mathcal R(\theta)=I_2\cos\theta+J\sin\theta.
+\]
+两个旋转相差较小夹角 $\theta$ 时，其差矩阵最小奇异值的一半为 $\sin(\theta/2)$。因此，后继分离要求对应最小夹角 $\psi=2\arcsin d_0$。
+
+单独为一个状态安排三个后继还不够。每个后继也必须能继续合法切换，这一要求使不同行相互约束。
+\begin{theorem}[最优二维切换结构]
+在假设 4 下，固定 $1/3\le\bar\pi<1/2$，在任意有限个互异二维正交矩阵及转移律中最大化 $\gamma$，约束为
+\[
+ \pi_{uu}=0,\qquad\pi_{uv}\le\bar\pi,\qquad d\ge\sin(\psi/2).
+\]
+当 $67.5^\circ\le\psi\le90^\circ$ 时，最大值为 $1/\sqrt2$，由
+\begin{equation}
+ \mathcal M^\star=\{I_2,J,-I_2,-J\},\qquad
+ \mathcal S_u=\{v:v\ne u\}
+\end{equation}
+达到。当 $67.5^\circ<\psi\le90^\circ$ 时，除状态重新编号外，该矩阵集合和全部十二条非自环转移唯一。临界点 $67.5^\circ$ 另有十态方案达到同一最大值。
+\end{theorem}
+\begin{proof}
+\textbf{第一步，验证可达性。}
+四态的侧向切换矩阵可写为 $\pm(I_2\pm J)D$ 或 $\pm D(I_2\pm J)$，最小奇异值至少为 $\sqrt2\alpha$。反相切换矩阵为 $\pm2D$ 或 $\pm(JD+DJ)$。后者左乘 $J^\top$ 得到 $D+J^\top DJ$，其对称部分至少为 $2\alpha I_2$，故最小奇异值至少为 $2\alpha$。取 $D=\alpha I_2$，侧向切换取到下界。三个后继相隔至少 $90^\circ$，各取概率 $1/3$ 可行。
+
+\textbf{第二步，确定单条边的必要条件。}
+旋转与反射之间的差矩阵在 $D=\alpha I_2$ 时奇异，因此正增益设计不允许此类边。若反射矩阵 $M_u$ 的后继全部是反射，至少有一个后继不等于 $-M_u$。写成 $M_vM_u^\top=\mathcal R(2\beta)$，其中 $|\beta|<\pi/2$。利用反射使旋转方向反转的性质，取
+\[
+ D=\frac{\alpha\mathcal R(\beta)}{\cos\beta}\in\mathcal D_\alpha
+ \quad\Longrightarrow\quad M_vD=DM_u.
+\]
+因此正增益设计只能包含旋转。
+
+对旋转角 $\theta_u,\theta_v$，取 $D=\alpha\operatorname{diag}(r,1)$，$r\ge1$。直接计算二阶行列式得
+\[
+ \frac{\det(\mathcal R(\theta_v)D-D\mathcal R(\theta_u))}{\alpha^2r}
+ =2(1-\cos\theta_u\cos\theta_v)
+ -(r+r^{-1})\sin\theta_u\sin\theta_v.
+\]
+若两个正弦同号且非零，右侧在 $r=1$ 时非负，随 $r\to\infty$ 趋向负无穷。连续性保证存在 $r\ge1$ 使行列式为零。因此正增益设计的每条边都必须满足 $\sin\theta_u\sin\theta_v\le0$。
+
+\textbf{第三步，用相邻行的约束锁定四态。}
+设 $\gamma\ge1/\sqrt2$ 且 $\psi>67.5^\circ$。任一上半圆内点 $x\in(0^\circ,180^\circ)$ 的后继只能在对面半圆。任选三个后继，按角度模 $360^\circ$ 写为 $180^\circ+y_i$，其中
+$0^\circ\le y_1<y_2<y_3\le180^\circ$。取 $D=\alpha I_2$，得到必要条件 $|x-y_i|\le90^\circ$。
+后继分离要求又给出
+\[
+ y_3-y_1\ge2\psi>135^\circ,
+ \qquad y_1<45^\circ,\quad y_3>135^\circ.
+\]
+所以 $45^\circ<x<135^\circ$。交换两个半圆，结论相同。由于每个后继也必须拥有自己的三个合法后继，两个半圆的所有内点均受此限制。因此外侧的 $y_1,y_3$ 只能是端点 $0^\circ,180^\circ$。同时距两端不超过 $90^\circ$ 的位置只有 $x=90^\circ$。至少四态的要求随即确定集合恰为 $\{I_2,J,-I_2,-J\}$，每行必须使用另外三态，且其增益已经等于 $1/\sqrt2$。
+
+在临界点 $\psi=67.5^\circ$，若增益严格大于 $1/\sqrt2$，则有严格限制 $|x-y_i|<90^\circ$。此时虽然仅有 $y_1\le45^\circ$、$y_3\ge135^\circ$，仍推出 $45^\circ<x<135^\circ$，继而迫使两个外侧后继为端点。但没有内点能同时距两个端点严格小于 $90^\circ$，产生矛盾。因此临界点的最大值同样为 $1/\sqrt2$。
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.48\textwidth]{four_state_exclusion.pdf}
+\caption{当 $\psi>67.5^\circ$ 且 $\gamma\ge1/\sqrt2$ 时，灰色弧段不能包含任何内点状态。标出的端点仍可使用。每个后继都要有自己的合法后继，最终只留下四个轴向位置。}
+\end{figure}
+
+\begin{remark}[边界与适用范围]
+在 $67.5^\circ$ 处，十个角度 $\{0,\pm45,\pm67.5,\pm112.5,\pm135,180\}^\circ$ 可与四态并列最优，完整后继表见文末。若 $\psi\le60^\circ$，正六边形已能达到更高增益 $\sqrt3/2$。一般地，含轴向顶点的正 $2\nu$ 边形选择对径顶点及其两个相邻顶点时，$d=\sin(\pi/(2\nu))$、$\gamma=\cos(\pi/(2\nu))$。一般小角度的最少状态数证明保存在补充材料 S9。定理中的动力学族没有范数上界，增加上界后不能直接沿用整个唯一性区间。
+\end{remark}
+
+整体旋转保持后继间距，但水印与动力学矩阵通常不交换，因此残差性能仍可能改变。
+\begin{proposition}[整体朝向的影响]
+将轴向四态整体旋转 $\theta\in[0,45^\circ]$。若白化矩阵固定，初始相位均匀，且相对切换规律与初始相位及 $\theta$ 无关，则任意固定窗长的平均信息矩阵 $\mathbb E[X^\top X]$ 保持不变，其中 $X=W_LF_\ell$。对固定 $D$，若 $\det D>0$ 且 $1<\sigma_1/\sigma_2\le3+2\sqrt2$，十二条转移的最小残差增益随 $\theta$ 严格下降。
+\end{proposition}
+当奇异值比等于 $3+2\sqrt2$ 时，整体旋转 $45^\circ$ 可使最弱增益从 $\sqrt2\sigma_2$ 降至零，平均信息仍不变。该命题的独立证明见附录 A，四态唯一性证明无需调用它。
+
+\subsection{切换概率的选择}
+四态结构确定后，将下一拍选择 $-M$ 的概率记为 $p$，另两个四分之一转的概率各为 $(1-p)/2$。例如当前矩阵为 $I_2$ 时，下一拍矩阵及其对向量 $\xi$ 的作用为
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+下一拍矩阵 & 解码向量 & 概率\\
+\midrule
+$J$ & $(-\xi_2,\xi_1)^\top$ & $(1-p)/2$\\
+$-I_2$ & $(-\xi_1,-\xi_2)^\top$ & $p$\\
+$-J$ & $(\xi_2,-\xi_1)^\top$ & $(1-p)/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+概率上限要求
+\begin{equation}
+ 1-2\bar\pi\le p\le\bar\pi.
+\end{equation}
+$p=1/3$ 最小化最大单步概率。取 $\bar\pi=0.45$ 时，$p\in[0.10,0.45]$ 均保持相同的最坏残差增益。
+
+\begin{proposition}[平均残差能量]
+记给定当前矩阵 $M$ 后的下一拍矩阵为 $M^+$。对模型一致攻击 $(+)$ 与交替符号攻击 $(-)$，定义
+\[
+ E_\pm(p)=\inf_{\substack{D\in\mathcal D_\alpha\\\|a\|=1}}
+ \mathbb E[\|(M^+D\mp DM)a\|^2\mid M].
+\]
+对每个 $M\in\mathcal M^\star$，有
+\begin{equation}
+ E_+(p)=2\alpha^2(1+p),\qquad E_-(p)=2\alpha^2(1-p).
+\end{equation}
+\end{proposition}
+\begin{proof}
+先分别下界每条切换的贡献。两种攻击下，四分之一转的能量均至少为 $2\alpha^2$。反相切换在模型一致攻击下至少为 $4\alpha^2$，在交替攻击下至少为零。按概率加权得到上述下界，取 $D=\alpha I_2$ 同时达到它们。
+\end{proof}
+因此 $E_+(p)+E_-(p)=4\alpha^2$。提高反相概率会提高模型一致攻击的残差能量下界，同时降低交替攻击的下界。最终估计误差还取决于完整窗口与量测接纳机制，第四节继续分析这两部分。
+
+\appendix
+\section{朝向命题的独立证明}
+\setcounter{equation}{0}
+\renewcommand{\theequation}{A.\arabic{equation}}
+以下角度使用弧度。令 $E=\operatorname{diag}(1,-1)$，$s_\pm=|\sin((\theta_v\pm\theta_u)/2)|$。当 $\det D>0$ 时，奇异值分解的两个正交因子可均取为二维旋转，并与 $\mathcal R(\theta)$ 交换。因此计算 $\sigma_{\min}(\Delta_{uv})$ 时可将 $D$ 替换为 $\operatorname{diag}(\sigma_1,\sigma_2)$。由
+$2D=(\sigma_1+\sigma_2)I_2+(\sigma_1-\sigma_2)E$ 以及 $E\mathcal R(\theta)=\mathcal R(-\theta)E$，得到
+\begin{equation}
+ \sigma_{\min}(\Delta_{uv})
+ =|(\sigma_1+\sigma_2)s_--(\sigma_1-\sigma_2)s_+|.
+\end{equation}
+固定相对切换序列，记初始相位为 $0,\pi/2$ 时的白化模板为 $X,Y$。整体转过 $\theta$ 后，四个模板为 $\pm(X\cos\theta+Y\sin\theta)$ 和 $\pm(-X\sin\theta+Y\cos\theta)$，平均 Gram 矩阵均为 $(X^\top X+Y^\top Y)/2$。
+
+四分之一转有 $s_-=1/\sqrt2$，且所有这类转移中最大的 $s_+$ 为 $\sin(\pi/4+\theta)$。规定的奇异值比保证绝对值内非负，反相切换的最小奇异值至少为 $2\sigma_2$。因此
+\begin{equation}
+ \Gamma_D(\theta)=\frac{\sigma_1+\sigma_2}{\sqrt2}
+ -(\sigma_1-\sigma_2)\sin(\pi/4+\theta).
+\end{equation}
+当 $\sigma_1>\sigma_2$ 时，该函数在 $[0,\pi/4]$ 严格下降。这里的奇异值比限制不能删除。
+
+\section{边界十态的显式核对}
+表中角度单位为度，每个后继的概率均为 $1/3$。同一行左侧列出两个当前状态时，两者使用相同后继。
+\begin{center}
+\begin{tabular}{rl}
+\toprule
+当前角度 & 后继角度\\
+\midrule
+$0$ & $112.5,180,247.5$\\
+$45,67.5$ & $180,247.5,315$\\
+$112.5,135$ & $0,225,292.5$\\
+$180$ & $0,67.5,292.5$\\
+$225,247.5$ & $0,67.5,135$\\
+$292.5,315$ & $45,112.5,180$\\
+\bottomrule
+\end{tabular}
+\end{center}
+每行三个后继的最小间隔至少为 $67.5^\circ$。每条边的两端正弦异号或含标量端点，且后继偏离反相位置不超过 $90^\circ$。
+
+为验证这些边对整个动力学族均有保证，写 $D=tI_2+\omega J+C$，其中 $C$ 对称且迹为零，$c=\|C\|_2$，则 $t\ge\alpha+c$。由 $C\mathcal R(\theta)=\mathcal R(-\theta)C$ 和最小奇异值的三角不等式，
+\[
+ \sigma_{\min}(\mathcal R(\theta_v)D-D\mathcal R(\theta_u))
+ \ge2s_-\sqrt{t^2+\omega^2}-2s_+c\ge2\alpha s_-.
+\]
+最后一步使用正弦异号时 $s_+\le s_-$。因此表中所有边均达到至少 $1/\sqrt2$ 的归一化增益，而 $45^\circ\to315^\circ$ 在 $D=\alpha I_2$ 取到等号。该边界核对独立于一般小角度的层构造。
+\end{document}

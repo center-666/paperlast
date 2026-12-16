@@ -1,0 +1,26 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{244858}
+\definecolor{accent}{HTML}{087F76}
+\begin{document}
+\begin{tikzpicture}[scale=1.05,>=Stealth,font=\small]
+ \draw[ink!55,line width=.6pt] (0,0) circle (1.8);
+ \foreach \a/\b in {0/45,135/180,180/225,315/360}{
+  \draw[gray!35,line width=9pt] (\a:1.8) arc (\a:\b:1.8);
+ }
+ \draw[ink!35,dashed] (-1.8,0)--(1.8,0) (0,-1.8)--(0,1.8);
+ \foreach \a in {45,135,225,315}{
+  \draw[ink!50] (\a:1.65)--(\a:1.95);
+ }
+ \foreach \a/\label in {0/{0^\circ},90/{90^\circ},180/{180^\circ},270/{270^\circ}}{
+  \fill[accent] (\a:1.8) circle (2.3pt);
+  \node[text=ink] at (\a:2.22) {$\label$};
+ }
+ \node[anchor=south west,text=ink!75] at (45:1.93) {$45^\circ$};
+ \node[anchor=south east,text=ink!75] at (135:1.93) {$135^\circ$};
+ \node[text=accent] at (0,.55) {$\psi>67.5^\circ$};
+ \node[text=accent] at (0,.05) {$\gamma\ge1/\sqrt2$};
+ \node[text=ink!75,align=center] at (0,-.65) {Every state needs\\three successors};
+\end{tikzpicture}
+\end{document}
