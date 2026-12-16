@@ -1,5 +1,79 @@
 \section{Design of Orthogonal Switching Watermarks}\label{sec:scheduling}
-A switching table answers two questions. Which matrices may follow the current one, and how often should each be selected? To separate these choices, we first compare two sets that differ only in orientation. We then translate receiver requirements into constraints on the table and select its entries before assigning probabilities.
+In~\eqref{eq:shifted_window} a single state offset explains every affected measurement. Switching the encoding matrix can break this consistency without changing the nominal measurements. We first describe how the receiver tests the resulting sequence. Its response to the last sample sets a separation requirement for the sender. We then choose the matrices and the allowed switches before assigning probabilities.
+
+\subsection{Encoding, Detection and Admission}\label{sec:receiver}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.94\textwidth]{receiver.pdf}
+\caption{Processing one report on link $j\to i$. Node $i$ stores the decoded measurement before testing it. Only the window test can raise an alarm. The key history determines whether a report that passes can enter the current estimate. All retained neighbors share one gain.}
+\label{fig:receiver}
+\end{figure*}
+
+\paragraph{Encoding and decoding}
+Let $\mathcal M=\{M_1,\ldots,M_K\}$ contain distinct orthogonal matrices with $M_u^\top M_u=I_m$. Sender $j$ selects an index $u_{j,k}$ by a Markov chain with transition probabilities $\Pi=[\pi_{uv}]$. The successors of $u$ are $\mathcal S_u=\{v:\pi_{uv}>0\}$. At time $k$ the sender uses $M_{j,k}=M_{u_{j,k}}$ on all its outgoing links. As shown in Fig.~\ref{fig:receiver}, it transmits $y^{\rm tx}_{j,k}=M_{j,k}^\top y_{j,k}$. Using the same key, node $i$ recovers
+\begin{equation}
+ \tilde y_{ij,k}=M_{j,k}(y^{\rm tx}_{j,k}+\delta_{ij,k})
+              =y_{j,k}+M_{j,k}\delta_{ij,k}.
+ \label{eq:decoded_meas}
+\end{equation}
+An intact measurement is recovered exactly. Decoding preserves the norm of an additive perturbation but can change its direction. Assumption~\ref{ass:sync} lets the receiver reproduce the sender's key from the packet index. The analysis does not require authentication of each measurement~\cite{khazraei2022intermittent}.
+
+\paragraph{What the residual retains}
+Fix one link and write $M_k=M_{j,k}$, $\delta_k=\delta_{ij,k}$, $H=H_j$ and $R=R_j$. With the notation of Section~\ref{sec:parity}, the decoded window and residual satisfy
+\begin{equation}
+ \tilde Y_k=Y_k+F_{\rm true}\xi,\qquad
+ z_k=W_L\eta_k+W_LF_{\rm true}\xi .
+ \label{eq:decoded_window}
+\end{equation}
+Here $F_{\rm true}\xi$ stacks the actual decoded perturbations in~\eqref{eq:decoded_meas} for fixed keys, affected samples and model. It is used only for analysis. Let $W_{L,\rm last}$ be the last $m$ columns of $W_L$ and set $c_j=\min_{\|v\|=1}\|W_{L,\rm last}v\|$. This coefficient measures the weakest response to a change confined to the current report.
+
+\begin{proposition}[Finite-window detectability]\label{prop:rank}
+For the complete parity space in~\eqref{eq:whiten}, every nonzero signal in $\im F_{\rm true}$ changes the residual mean if and only if
+\[
+ \rank[\mathcal O_L\ \ F_{\rm true}]=\rank\mathcal O_L+\rank F_{\rm true}.
+\]
+Furthermore,
+\[
+ c_j>0\quad\Longleftrightarrow\quad
+ \rank\mathcal O_L=\rank\mathcal O_{L-1}.
+\]
+\end{proposition}
+\begin{proof}
+Whitening preserves the kernel of the full parity matrix, so $\ker W_L=\im\mathcal O_L$. A nonzero decoded attack is invisible exactly when it lies in $\im F_{\rm true}\cap\im\mathcal O_L$. The dimension formula for the sum of these spaces gives the first claim. For the second, $W_{L,\rm last}v=0$ precisely when some $x$ satisfies $\mathcal O_{L-1}x=0$ and $HA^{L-1}x=v$. Every such $v$ vanishes exactly when the final block adds no rank.
+\end{proof}
+On link $2\to1$ in Section~\ref{sec:local}, sensor 2 observes two coordinates of a four-dimensional state with diagonal dynamics. Thus $\rank\mathcal O_{L-1}=\rank\mathcal O_L=2$ for $L\ge2$ and $c_2>0$. A change in residual mean alone does not ensure an alarm in noise.
+
+\paragraph{Testing possible onsets}
+The receiver knows the model and the keys but does not know when the attack began. For each possible offset $\ell=0,\ldots,L-1$, let $F_\ell$ map a state offset at time $t+\ell$ to a candidate sequence. Under the matched model its block at $r=0,\ldots,L-1$ is
+\[
+ [F_\ell]_r=\begin{cases}
+  0,&r<\ell,\\
+  M_{t+r}HA^{r-\ell},&r\ge\ell .
+ \end{cases}
+\]
+For $L=3$ the three candidates allow changes from $k-2$, $k-1$ or $k$ onward. The first candidate also covers an earlier onset if the matched attack remains active through $k$. Each fit uses the same complete residual $z_k$. The receiver uses the matched candidates for both models in Section~\ref{sec:threat}.
+
+Let $Q_\ell$ have orthonormal columns spanning $\im(W_LF_\ell)$. Fitting the unknown offset $a$ by least squares gives the decrease in unexplained energy. Maximizing this decrease over onsets yields the causal GLRT score~\cite{willsky1976glr,basseville1993detection,kay1998detection}
+\begin{equation}
+\begin{aligned}
+ S_k&=\max_\ell\left(\|z_k\|^2-\min_a\|z_k-W_LF_\ell a\|^2\right)\\
+    &=\max_\ell\|Q_\ell^\top z_k\|^2 .
+\end{aligned}\label{eq:score}
+\end{equation}
+The passive statistic $T_k$ in~\eqref{eq:passive} counts all residual energy. The score $S_k$ counts the largest part explained by a matched candidate. We calibrate its threshold $\tau$ on independent nominal trajectories, using the maximum over monitored links and scoring times on each trajectory (Supplement S1). This targets the probability of at least one false alarm over the entire monitoring period. The single-window quantile $\tau_0$ applies only to~\eqref{eq:passive}.
+
+\paragraph{Measurement admission}
+Restore the link indices and let $h_{ij,k}$ indicate whether the key history qualifies under the rule in Section~\ref{sec:admission}. For a monitored link, set
+\begin{equation}
+ b_{ij,k}=\mathbf1_{\{S_{ij,k}\le\tau\}},\qquad
+ \varphi_{ij,k}=b_{ij,k}h_{ij,k}.
+ \label{eq:gate}
+\end{equation}
+Only $b_{ij,k}=0$ raises an alarm. A passing report with $h_{ij,k}=0$ is withheld from the update. Both decisions leave the stored window intact. With $\varphi_{ij,k}=1$ on unmonitored links, node $i$ forms
+\[
+ \mathcal N_{i,k}=\{j\in\mathcal N_i:\varphi_{ij,k}=1\}
+\]
+and applies~\eqref{eq:estimator} once. Section~\ref{sec:design_ex} describes startup before a full window is available.
 
 \subsection{Effect of Watermark Orientation}
 Consider the four rotations through $0^\circ$, $90^\circ$, $180^\circ$ and $270^\circ$. Form a second set by adding $45^\circ$ to each angle. The sets have identical relative turns, and we assign them the same transition probabilities. Does the receiver obtain the same residual response from both?
@@ -12,7 +86,14 @@ For the structural design, $H$ has full row rank and $HA=DH$, with $D=D_j$ in th
  \label{eq:uncertain}
 \end{equation}
 \end{assumption}
-In single-link formulas we use $M_k=M_{j,k}$ and $\delta_k=\delta_{ij,k}$. The additional relation $HA=DH$ means that equal noise-free outputs give equal next outputs. It is required for the structural design and for results that explicitly invoke it. Since $HA^r=D^rH$, we have $D=HAH^\dagger$ and $\rank\mathcal O_L=m$ for every $L\ge1$. Proposition~\ref{prop:rank} therefore gives $c_j>0$ for $L\ge2$, even when $m<n$. For consecutive matched attack samples, $\delta_{k+1}=D\delta_k$. When the decoding matrix changes from $M_u$ to $M_v$, the prediction residual becomes
+The additional relation $HA=DH$ means that equal noise-free outputs give equal next outputs. It is required for the structural design and for results that explicitly invoke it. Since $HA^r=D^rH$, we have $D=HAH^\dagger$ and $\rank\mathcal O_L=m$ for every $L\ge1$. Proposition~\ref{prop:rank} therefore gives $c_j>0$ for $L\ge2$, even when $m<n$. Because $H$ maps onto $\mathbb R^m$, fitting a state offset is equivalent to fitting the first active output. In~\eqref{eq:score} we can therefore use the $m$-column template
+\begin{equation}
+ [F_\ell]_r=\begin{cases}
+  0,&r<\ell,\\
+  M_{t+r}D^{r-\ell},&r\ge\ell .
+ \end{cases}\label{eq:template}
+\end{equation}
+For consecutive matched attack samples, $\delta_{k+1}=D\delta_k$. When the decoding matrix changes from $M_u$ to $M_v$, the prediction residual becomes
 \begin{equation}
 \begin{aligned}
  \tilde y_{k+1}-D\tilde y_k&=H\omega_k+v_{k+1}-Dv_k+\Delta_{uv}\delta_k,\\
@@ -56,7 +137,7 @@ Suppose that, given the previous keys and physical data, the next key retains it
                      \sigma_{\min}(M_v-M_{v'}).
  \label{eq:sep}
 \end{equation}
-Equation~\eqref{eq:pair} compares the current key with the next key through the output dynamics. Equation~\eqref{eq:sep} compares two possible successors of the same key. To see why this matters, recall that the detector tests the projection onto $\im W_{L,\rm last}$ against a squared threshold $\tau$. Keeping the same physical data and earlier keys, changing only the current key changes the projected residual by $W_{L,\rm last}(M_v-M_{v'})\delta_k$. If both choices pass, the triangle inequality gives
+Equation~\eqref{eq:pair} compares the current key with the next key through the output dynamics. Equation~\eqref{eq:sep} compares two possible successors of the same key. The candidate $\ell=L-1$ in~\eqref{eq:template} tests the projection onto $\im W_{L,\rm last}$ against the threshold $\tau$. Keeping the same physical data and earlier keys, changing only the current key changes the projected residual by $W_{L,\rm last}(M_v-M_{v'})\delta_k$. If both choices pass, the triangle inequality gives
 \[
  2c_jd\|\delta_k\|\le\|W_{L,\rm last}(M_v-M_{v'})\delta_k\|\le2\sqrt\tau .
 \]

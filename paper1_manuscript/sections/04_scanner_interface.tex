@@ -2,25 +2,7 @@
 A large response in a pair of samples is useful only if the detector retains it. We first relate the pair to the full window, then examine the report that reaches the estimator. This leads to a test for a finite energy bound and a way to select histories for a prescribed bound.
 
 \subsection{Finite-Window Detection Performance}\label{sec:performance}
-We now give the templates used in Section~\ref{sec:parity}. For a matched attack under Assumption~\ref{ass:closure}, $F_\ell$ maps the first active output to a sequence with zero prefix and affected suffix,
-\begin{equation}
- [F_\ell]_r=\begin{cases}
-  0,&r<\ell,\\
-  M_{k-L+1+r}D^{r-\ell},&\ell\le r<L .
- \end{cases}\label{eq:template}
-\end{equation}
-For general outputs the receiver can parameterize the candidate by a state, using $H_j A^{r-\ell}$ in place of $D^{r-\ell}$. In either form $F_\ell$ is known for each candidate, whereas $F_{\rm true}\xi$ in~\eqref{eq:window} is the unknown signal used in the analysis.
-
-With the basis $Q_\ell$ defined in Section~\ref{sec:parity}, let $\mathsf P_\ell=Q_\ell Q_\ell^\top$. Least squares projects $z_k$ onto $\im(W_LF_\ell)$. For each candidate, the fitted vector $a$ minimizes the unexplained energy. Maximizing the decrease in squared error over possible onsets gives the causal GLRT score~\cite{willsky1976glr,basseville1993detection,kay1998detection}
-\begin{equation}
-\begin{aligned}
- S_k&=\max_\ell\left(\|z_k\|^2-\min_a\|z_k-W_LF_\ell a\|^2\right)\\
-    &=\max_\ell\|Q_\ell^\top z_k\|^2 .
-\end{aligned}\label{eq:score}
-\end{equation}
-Each fit explains part of the whitened residual energy. The largest explained energy is compared with $\tau$ to form $b_{ij,k}$ in~\eqref{eq:gate}. The history check leaves this fit unchanged.
-
-Two different guarantees follow from this scan. With a matching model, the first two affected reports give a lower bound on the information retained by the full window. For the single-step probability of passing, the relevant candidate is the one confined to the latest sample. With a free terminal output its range is $\im W_{L,\rm last}$ for every key.
+Let $\mathsf P_\ell=Q_\ell Q_\ell^\top$ project onto the whitened candidate space in~\eqref{eq:score}. Two different guarantees follow from this scan. With a matching model, the first two affected reports give a lower bound on the information retained by the full window. For the single-step probability of passing, the relevant candidate is the one confined to the latest sample. With a free terminal output its whitened range is $\im W_{L,\rm last}$ for every key.
 \begin{theorem}[Information and probability of passing]\label{thm:information}
 For a complete window with the full parity space, the following bounds hold.
 \begin{enumerate}
@@ -32,7 +14,7 @@ For a complete window with the full parity space, the following bounds hold.
  &\succeq\frac{4\alpha^2\gamma^2}{\lambda_{\max}(\Omega_j)} I_m .
 \end{aligned}\label{eq:information}
 \end{equation}
-\item \emph{Large attacks.} Suppose $c_jd>0$ and the scan includes the entire terminal subspace. Let $\mathcal G_k$ fix the past keys, physical data, attack through $k$ and threshold, with the conditional next key distributed according to the prescribed row. Without requiring $HA=DH$,
+\item \emph{Large attacks.} Suppose $c_jd>0$ and the scan includes the entire terminal subspace. Let $\mathcal G_k$ fix the past keys, physical data, attack through $k$ and threshold, with the current key $M_k$ conditionally distributed according to the row for $M_{k-1}$. Without requiring $HA=DH$,
 \begin{equation}
  \Pr(S_{ij,k}\le\tau\mid\mathcal G_k)\le\pi_{\max}
  \quad\text{if }\|\delta_{ij,k}\|>\frac{\sqrt\tau}{c_jd}.
@@ -79,7 +61,7 @@ To decide which histories qualify, fix a sequence of keys, an attack family and 
 The receiver needs to know whether two attacks with identical projections must also have identical effects on the last report. Subtracting their parameter vectors gives the condition $\ker V\subseteq\ker T$. Equivalently, every row of $T$ is in the row space of $V$, so appending $T$ cannot increase the rank.
 
 \begin{proposition}[Terminal attack energy]\label{prop:target}
-Fix a complete history, a linear attack family with unrestricted parameter $\xi$, and a finite threshold $\tau>0$. Suppose the nominal score passes with positive probability and the whitened noise has a finite second moment and a law independent of $\xi$. With $b_k$ from~\eqref{eq:gate}, the following are equivalent.
+Fix a complete history, a linear attack family with unrestricted parameter $\xi$, and a finite threshold $\tau>0$. Suppose the nominal score passes with positive probability and the whitened noise has a finite second moment and a law independent of $\xi$. With $b_k=b_{ij,k}$ from~\eqref{eq:gate}, the following are equivalent.
 \begin{enumerate}
 \item $\sup_\xi\mathbb E[b_k\|T\xi\|^2]<\infty$.
 \item $\rank\left[\begin{smallmatrix}V\\T\end{smallmatrix}\right]=\rank V$.
@@ -119,7 +101,7 @@ For $\mathcal N=\mathcal N_{i,k}$ write $K_i=K_i(\mathcal N)$ and $G_i=G_i(\math
  \Psi_{i,\mathcal N}=I-K_iH_i-G_i\sum_{j\in\mathcal N}H_j,
  \qquad A^{\rm cl}_{i,\mathcal N}=\Psi_{i,\mathcal N}A .
 \]
-For the error $e_{i,k}=\hat x_{i,k}-x_k$, subtracting the state from~\eqref{eq:estimator} yields
+For a nonempty set this is the transition in~\eqref{eq:passive_error}. When $\mathcal N$ is empty we set $G_i=0$. With the actual sets chosen by~\eqref{eq:gate}, subtracting the state from~\eqref{eq:estimator} gives
 \begin{equation}
 \begin{aligned}
  e_{i,k}&=A^{\rm cl}_{i,\mathcal N}e_{i,k-1}+n_{i,\mathcal N,k}
@@ -168,7 +150,7 @@ Squaring and using $\|T\xi\|=\|\delta_{ij,k}\|$ gives~\eqref{eq:energy} after av
 \begin{aligned}
  \nu_i^2&=\sum_{\mathcal N}\|n_{i,\mathcal N,k}\|_{P_i,2}^2,\qquad
  g_i=\max_{\mathcal N}\|P_i^{1/2}G_i(\mathcal N)\|,\\
- \bar\eta_i&=\nu_i+g_i\sum_{j\in\mathcal N_i^{\rm a}}\sqrt{\tau+1}/\kappa_{ij}.
+ \bar\eta_i&=\nu_i+g_i\sum_{j\in\mathcal N_i^{\rm mon}}\sqrt{\tau+1}/\kappa_{ij}.
 \end{aligned}
 \]
 The squared noise norm of the selected mode is bounded pathwise by the sum over all fixed modes. Applying~\eqref{eq:contraction} and Minkowski's inequality to~\eqref{eq:recursion}, then using orthogonality and~\eqref{eq:energy}, gives
@@ -177,6 +159,13 @@ The squared noise norm of the selected mode is bounded pathwise by the sum over 
 \]
 Summing this geometric recursion proves the assertion.
 \end{proof}
+
+\paragraph{Regional detectability}
+To see why~\eqref{eq:contraction} implies the detectability stated in Section~\ref{sec:problem}, take $v\ne0$ with $Av=\lambda v$ and $\bar H_i(\mathcal N)v=0$. The correction vanishes along this mode, so $A^{\rm cl}_{i,\mathcal N}v=\lambda v$. By~\eqref{eq:contraction},
+\[
+ |\lambda|^2v^*P_i v\le\rho^2v^*P_i v,\qquad |\lambda|\le\rho<1 ,
+\]
+where $v^*$ denotes the conjugate transpose. This argument applies to each admissible set, including a local update alone. Detectability of each pair does not by itself give a common contraction for the chosen gains.
 
 \paragraph{Interpreting the bound}
 The expectation in~\eqref{eq:energy} counts every update, with zero attack input on rejection. It is not a conditional average over the reports used. For example, $\tau=15$ and $\kappa_{ij}=1/2$ give a per-update upper bound of $(15+1)/(1/2)^2=64$. In the error bound the gains scale the corresponding root mean square input, and the factor $1/(1-\rho)$ accounts for its accumulation across updates.

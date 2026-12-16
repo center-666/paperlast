@@ -1,5 +1,15 @@
 # Paper 1 LaTeX project
 
+## Version 2.3.24
+
+- [Manuscript](main_2_3_24.pdf), [supplement](supplement_2_3_24.pdf) and [two-page Section 2](P1_2_3_24_Section_2.pdf)
+- [Section 2 source](sections/02_problem_and_detectability.tex), [Chinese guide](reviews/orthogonal_admission_2324/guide_ZH.md), [theory checks](reviews/orthogonal_admission_2324/section2_checks_ZH.md) and [reviewer cross-reference](reviews/orthogonal_admission_2324/reviewers_ZH.md)
+- [Verification guide](reviews/orthogonal_admission_2324/README.md) and [notation](reviews/orthogonal_admission_2324/notation.md)
+
+Section 2 develops the passive parity test and compares its response with the estimation error for a fixed neighbor set. Section 3 introduces the encoder, the matched scan and the two receiver decisions. Section 4 analyzes data-dependent selection.
+
+The article includes the same Section 2 file that produces the reading copy. Compile `sections/02_problem_and_detectability.tex` twice with pdfLaTeX for the separate version. Run `python -B reviews/orthogonal_admission_2324/run.py --check` from this directory to verify the tables and ranks, or use `--rebuild` to check covariance, whitening, error moments and gains and regenerate all three documents.
+
 ## Version 2.3.23
 
 - [Manuscript](main_2_3_23.pdf) and [supplement](supplement_2_3_23.pdf)
@@ -8,7 +18,7 @@
 
 Node 1 needs its neighbor to observe one state component. Section 1 asks when a report that passes the detector can be used in the update. Section 2 defines the regional observation, the adversary's information and the parity test on each link. Section 5.3 returns to the example.
 
-Use `main.tex` and `supplement.tex` for this version. From this directory, run `python -B reviews/orthogonal_admission_2323/run.py --check` to check the tabulated results and exact ranks. Use `--rebuild` to recompute the gains and rebuild the figures and both PDFs.
+Earlier Section 1–5 sources are in `reviews/orthogonal_admission_2323/previous_source/`. From this directory, run `python -B reviews/orthogonal_admission_2323/run.py --check` to check the tabulated results and exact ranks. Use `--rebuild` to recompute the gains and rebuild the figures and both PDFs.
 
 ## Version 2.3.22
 

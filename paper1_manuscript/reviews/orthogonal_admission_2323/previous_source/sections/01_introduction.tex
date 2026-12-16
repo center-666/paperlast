@@ -1,0 +1,17 @@
+\section{Introduction}\label{sec:introduction}
+In distributed state estimation, a sensor may need its neighbors to observe the full state~\cite{olfati2007distributed,cattivelli2010diffusion,battistelli2014kl,niu2023innovation}. In the three-node network of Section~\ref{sec:local}, for example, node 1 can observe the third component only through reports from node 2. Discarding the link sacrifices accuracy, yet a corrupted report can pass a consistency test and bias the estimate. When should node 1 use the latest report?
+
+A parity test projects a window of measurements onto a subspace that eliminates the unknown initial state~\cite{chow1984parity,frank1990diagnosis,ding2013diagnosis}. The same projection removes any false data injection (FDI) attack that follows a possible output trajectory~\cite{mo2016degradation,he2022secure}. The ability to detect an attack depends on the available measurements and the adversary's knowledge~\cite{pasqualetti2013attacks,fawzi2014secure,teixeira2015secure,griffioen2024resilience,wei2025integrity}. Recent methods account for model uncertainty~\cite{ji2026projection} and propagation between subsystems~\cite{li2027parity}.
+
+Watermarking can excite a control input~\cite{mo2009secure,satchidanandan2017dynamic,fang2020periodic} or encode measurements and estimates~\cite{miao2017coding,baldoni2021fibonacci,guo2022stochastic,zhou2023watermarking,ding2024periodic}. Prior designs address synchronization, filter parameters and the choice of protected links~\cite{ferrari2021switching,gallo2025switching,huang2026partial}. Here the sender switches among orthogonal matrices. Decoding recovers an intact measurement exactly but can change the direction of an injected signal, making it visible to the parity test.
+
+The sender must choose the matrices and transitions together because each possible successor must also admit further switches. At the receiver, a low test score for the whole window may place no bound on the attack in the latest report. The switching sequence links these decisions.
+\begin{enumerate}
+\item For planar outputs, we find the largest guaranteed prediction residual gain and the fewest matrices that attain it under prescribed separation and probability constraints.
+\item For a matched model, two consecutive affected samples give a lower bound on the information in a finite-window generalized likelihood ratio test (GLRT). The terminal response gives a sufficient separation between successor matrices.
+\item For each switching history, we characterize when the expected attack energy entering the estimator is uniformly bounded. Under a common contraction, the resulting selection rule ensures a bounded mean-square estimation error.
+\end{enumerate}
+
+After formulating the problem in Section~\ref{sec:problem}, we design the encoder in Section~\ref{sec:scheduling}, derive the detection and admission rules in Section~\ref{sec:scanner} and evaluate them on two networks in Section~\ref{sec:experiments}.
+
+\textit{Notation.} We write $\col$ for vertical concatenation, $\diag$ for block diagonal assembly and $\otimes$ for the Kronecker product. The symbols $X^\dagger$, $\im X$, $\ker X$ and $\sym X$ denote the pseudoinverse, range, kernel and $(X+X^\top)/2$. Norms are Euclidean or spectral, with $\sigma_{\min}(X)=\min_{\|v\|=1}\|Xv\|$. We use $\mathbb E$, $\Pr$, $\mathbf1$ and $\mathcal N(\mu,\Sigma)$ for expectation, probability, an indicator and a Gaussian law.
