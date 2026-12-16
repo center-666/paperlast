@@ -1,5 +1,15 @@
 # Paper 1 LaTeX project
 
+## Version 2.3.23
+
+- [Manuscript](main_2_3_23.pdf) and [supplement](supplement_2_3_23.pdf)
+- [Guide to the first two sections](reviews/orthogonal_admission_2323/guide_ZH.md), [observability analysis](reviews/orthogonal_admission_2323/observability_ZH.md) and [reviewer cross-reference](reviews/orthogonal_admission_2323/reviewers_ZH.md)
+- [Verification guide](reviews/orthogonal_admission_2323/README.md) and [notation](reviews/orthogonal_admission_2323/notation.md)
+
+Node 1 needs its neighbor to observe one state component. Section 1 asks when a report that passes the detector can be used in the update. Section 2 defines the regional observation, the adversary's information and the parity test on each link. Section 5.3 returns to the example.
+
+Use `main.tex` and `supplement.tex` for this version. From this directory, run `python -B reviews/orthogonal_admission_2323/run.py --check` to check the tabulated results and exact ranks. Use `--rebuild` to recompute the gains and rebuild the figures and both PDFs.
+
 ## Version 2.3.22
 
 - [English manuscript](main_2_3_22.pdf) and [supplement](supplement_2_3_22.pdf)
@@ -8,7 +18,7 @@
 
 Section 2 introduces the two receiver decisions. Figure 2 compares the same three successors from two starting angles. Section 4 distinguishes the rank test from the prescribed energy limit. The studies use the frozen observations from earlier versions.
 
-From this directory, run `python -B reviews/orthogonal_admission_2322/run.py --check` to verify the examples and main tables or `--rebuild` to regenerate the revised figures and both PDFs. The current LaTeX sources are `main.tex` and `supplement.tex`.
+From this directory, run `python -B reviews/orthogonal_admission_2322/run.py --check` to verify the examples and main tables or `--rebuild` to regenerate the revised figures and both PDFs. Archived 2.3.22 sections are in `reviews/orthogonal_admission_2322/previous_source/`.
 
 ## Version 2.3.21
 

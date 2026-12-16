@@ -12,7 +12,7 @@ For the structural design, $H$ has full row rank and $HA=DH$, with $D=D_j$ in th
  \label{eq:uncertain}
 \end{equation}
 \end{assumption}
-This relation means that equal noise-free outputs give equal next outputs. In particular, $D=HAH^\dagger$ and $c_j>0$ for $L\ge2$. For consecutive matched attack samples, $\delta_{k+1}=D\delta_k$. When the decoding matrix changes from $M_u$ to $M_v$, the prediction residual becomes
+In single-link formulas we use $M_k=M_{j,k}$ and $\delta_k=\delta_{ij,k}$. The additional relation $HA=DH$ means that equal noise-free outputs give equal next outputs. It is required for the structural design and for results that explicitly invoke it. Since $HA^r=D^rH$, we have $D=HAH^\dagger$ and $\rank\mathcal O_L=m$ for every $L\ge1$. Proposition~\ref{prop:rank} therefore gives $c_j>0$ for $L\ge2$, even when $m<n$. For consecutive matched attack samples, $\delta_{k+1}=D\delta_k$. When the decoding matrix changes from $M_u$ to $M_v$, the prediction residual becomes
 \begin{equation}
 \begin{aligned}
  \tilde y_{k+1}-D\tilde y_k&=H\omega_k+v_{k+1}-Dv_k+\Delta_{uv}\delta_k,\\
@@ -20,7 +20,7 @@ This relation means that equal noise-free outputs give equal next outputs. In pa
 \end{aligned}\label{eq:pair}
 \end{equation}
 
-The sender draws its indices from a Markov chain with transition matrix $\Pi=[\pi_{uv}]$ on the distinct orthogonal matrices $\mathcal M=\{M_1,\ldots,M_K\}$. Write $\mathcal S_u=\{v:\pi_{uv}>0\}$. For one transition, $\sigma_{\min}(\Delta_{uv})$ measures the response to a unit attack in the least favorable direction. To guarantee a response for the entire table, we minimize over allowed transitions and take the infimum over admissible dynamics. Dividing by $2\alpha$ gives the normalized gain
+For a transition $u\to v$ with $v\in\mathcal S_u$, $\sigma_{\min}(\Delta_{uv})$ measures the response to a unit attack in the least favorable direction. To guarantee a response for the entire table, we minimize over allowed transitions and take the infimum over admissible dynamics. Dividing by $2\alpha$ gives the normalized gain
 \begin{equation}
  \gamma=\min_u\min_{v\in\mathcal S_u}\inf_{D\in\mathcal D_\alpha}
                \frac{\sigma_{\min}(\Delta_{uv})}{2\alpha}.

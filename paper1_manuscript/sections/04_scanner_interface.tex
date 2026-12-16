@@ -2,25 +2,23 @@
 A large response in a pair of samples is useful only if the detector retains it. We first relate the pair to the full window, then examine the report that reaches the estimator. This leads to a test for a finite energy bound and a way to select histories for a prescribed bound.
 
 \subsection{Finite-Window Detection Performance}\label{sec:performance}
-Suppose that the window is $(k-2,k-1,k)$. The receiver fits three possible onsets to these same data. A candidate starting at $k-2$ covers all three samples, including an attack already in progress. A second starting at $k-1$ uses the last pair. The third allows a change only at $k$. Thus a new attack can be tested as soon as the report arrives, provided the receiver already has a complete window.
-
-The matrix $F_{\rm true}$ in~\eqref{eq:window} describes the actual attack for analysis. The receiver instead constructs $F_\ell$ from the recorded keys and a candidate onset $\ell=0,\ldots,L-1$. For a matched attack under Assumption~\ref{ass:closure}, $F_\ell$ maps the first active output to a sequence with zero prefix and affected suffix,
+We now give the templates used in Section~\ref{sec:parity}. For a matched attack under Assumption~\ref{ass:closure}, $F_\ell$ maps the first active output to a sequence with zero prefix and affected suffix,
 \begin{equation}
  [F_\ell]_r=\begin{cases}
   0,&r<\ell,\\
   M_{k-L+1+r}D^{r-\ell},&\ell\le r<L .
  \end{cases}\label{eq:template}
 \end{equation}
-For general outputs the receiver can parameterize the candidate by a state, using $H_j A^{r-\ell}$ in place of $D^{r-\ell}$.
+For general outputs the receiver can parameterize the candidate by a state, using $H_j A^{r-\ell}$ in place of $D^{r-\ell}$. In either form $F_\ell$ is known for each candidate, whereas $F_{\rm true}\xi$ in~\eqref{eq:window} is the unknown signal used in the analysis.
 
-Let $Q_\ell$ have orthonormal columns spanning $\im(W_LF_\ell)$ and set $\mathsf P_\ell=Q_\ell Q_\ell^\top$. Fitting each candidate by least squares gives the causal GLRT score~\cite{willsky1976glr,basseville1993detection,kay1998detection}
+With the basis $Q_\ell$ defined in Section~\ref{sec:parity}, let $\mathsf P_\ell=Q_\ell Q_\ell^\top$. Least squares projects $z_k$ onto $\im(W_LF_\ell)$. For each candidate, the fitted vector $a$ minimizes the unexplained energy. Maximizing the decrease in squared error over possible onsets gives the causal GLRT score~\cite{willsky1976glr,basseville1993detection,kay1998detection}
 \begin{equation}
 \begin{aligned}
- S_k&=\max_\ell\left(\|z_k\|^2-\min_x\|z_k-W_LF_\ell x\|^2\right)\\
+ S_k&=\max_\ell\left(\|z_k\|^2-\min_a\|z_k-W_LF_\ell a\|^2\right)\\
     &=\max_\ell\|Q_\ell^\top z_k\|^2 .
 \end{aligned}\label{eq:score}
 \end{equation}
-Each fit explains part of the whitened residual energy. The largest explained energy is compared with $\tau$ to form $b_{ij,k}$ in~\eqref{eq:gate}. The history check does not enter the score.
+Each fit explains part of the whitened residual energy. The largest explained energy is compared with $\tau$ to form $b_{ij,k}$ in~\eqref{eq:gate}. The history check leaves this fit unchanged.
 
 Two different guarantees follow from this scan. With a matching model, the first two affected reports give a lower bound on the information retained by the full window. For the single-step probability of passing, the relevant candidate is the one confined to the latest sample. With a free terminal output its range is $\im W_{L,\rm last}$ for every key.
 \begin{theorem}[Information and probability of passing]\label{thm:information}

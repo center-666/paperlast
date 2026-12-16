@@ -1,119 +1,193 @@
 \section{System Model and Problem Formulation}\label{sec:problem}
 \subsection{System Model and Distributed Estimator}
-Consider a discrete-time linear system monitored by sensors on a directed graph $\mathcal G=(\mathcal V,\mathcal E)$,
+Consider a discrete-time linear system observed by a network of sensors,
 \begin{align}
  x_{k+1}&=Ax_k+\omega_k,\label{eq:sys_model}\\
- y_{i,k}&=H_i x_k+v_{i,k},\qquad i\in\mathcal V,\label{eq:measurement}
+ y_{i,k}&=H_i x_k+v_{i,k},\quad i\in\mathcal V,\label{eq:measurement}
 \end{align}
-where $x_k\in\mathbb R^n$ and $y_{i,k}\in\mathbb R^m$. A link $j\to i$ carries a report from $j$ to $i$. We place the receiver first in link subscripts and time last. Let $\mathcal N_i$ contain the sending neighbors of $i$, excluding $i$ itself.
+where $x_k\in\mathbb R^n$ is the common state and $y_{i,k}\in\mathbb R^m$ is the measurement at node $i$. The matrices $A\in\mathbb R^{n\times n}$ and $H_i\in\mathbb R^{m\times n}$ are known.
 
-\begin{assumption}\label{ass:system}
-The process and measurement noises are mutually independent, zero-mean white Gaussian sequences with covariances $Q\succeq0$ and $R_i\succ0$, respectively. The initial state has finite second moment and is independent of the noises.
+The communication graph $\mathcal G=(\mathcal V,\mathcal E)$ is directed. Node $i$ receives reports from its incoming neighbors $\mathcal N_i=\{j\ne i:(j\to i)\in\mathcal E\}$. The subset $\mathcal N_i^{\rm a}\subseteq\mathcal N_i$ lists the senders whose links to $i$ are monitored. This set is fixed in advance. An attack may affect any subset of these links. The local measurement and reports on unmonitored links are trusted.
+
+\begin{assumption}[Process and measurement noises]\label{ass:system}
+The process noise $\omega_k$ and sensor noises $v_{i,k}$ are mutually independent, zero-mean white Gaussian sequences with covariances $Q\succeq0$ and $R_i\succ0$, respectively. The initial state has finite second moment and is independent of these sequences.
 \end{assumption}
 
-Figure~\ref{fig:receiver} follows one report from sensor $j$ to node $i$. The receiver decodes the report as $\tilde y_{ij,k}$ and appends it to the detection window. It asks first whether the window passes the test and then whether the recorded switches qualify the latest report for use. Only the first decision determines the alarm.
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.94\textwidth]{receiver.pdf}
+\caption{Processing one report on link $j\to i$. Node $i$ stores the decoded measurement before testing it. Only the window test can raise an alarm. The key history determines whether a report that passes can enter the current estimate. All retained neighbors share one gain.}
+\label{fig:receiver}
+\end{figure*}
 
-Let $S_{ij,k}$ be the window score and $\tau$ its threshold. The indicator $b_{ij,k}$ equals one if the window passes. The indicator $h_{ij,k}$ equals one if the key history qualifies according to the offline test in Section~\ref{sec:admission}. A monitored report enters the estimate when both conditions hold,
+\paragraph{From a report to an update}
+Figure~\ref{fig:receiver} follows a report from sensor $j$ to node $i$. The first subscript in the decoded measurement $\tilde y_{ij,k}$ identifies the receiver. Node $i$ stores the report in the window for that link before making either of two decisions.
+
+The window passes if its score $S_{ij,k}$ does not exceed the threshold $\tau$. A separate test in Section~\ref{sec:admission} determines whether the recorded sequence of encoding matrices qualifies the latest report for use. Let $b_{ij,k}$ and $h_{ij,k}$ denote the two binary decisions. Their product determines whether node $i$ uses the report,
 \begin{equation}
  b_{ij,k}=\mathbf1_{\{S_{ij,k}\le\tau\}},\qquad
  \varphi_{ij,k}=b_{ij,k}h_{ij,k}.
  \label{eq:gate}
 \end{equation}
-If $b_{ij,k}=0$, the receiver raises an alarm and omits the report. If $b_{ij,k}=1$ but $h_{ij,k}=0$, it omits the report without raising an alarm. In all cases the report stays in the window for subsequent tests. Unmonitored reports are always used.
+Only $b_{ij,k}=0$ raises an alarm. If $b_{ij,k}=1$ and $h_{ij,k}=0$, node $i$ withholds the report without an alarm. Every decoded report remains in the window. Unmonitored links have $\varphi_{ij,k}=1$.
 
-The retained set is $\mathcal N_{i,k}=\{j\in\mathcal N_i:\varphi_{ij,k}=1\}$. Writing $\mathcal N=\mathcal N_{i,k}$, node $i$ predicts and corrects its estimate using the measurement-sharing structure of~\cite{niu2023innovation},
+Once all link decisions are available, node $i$ forms
+\[
+ \mathcal N_{i,k}=\{j\in\mathcal N_i:\varphi_{ij,k}=1\}.
+\]
+It selects the gains for this set and updates its estimate once. For example, node 17 in Section~\ref{sec:design_ex} tests reports from nodes 31 and 34 separately and uses both decisions in one update.
+
+\paragraph{Common neighbor gain}
+Writing $\mathcal N=\mathcal N_{i,k}$, we use the measurement-sharing structure of Niu et al.~\cite{niu2023innovation},
 \begin{align}
  \hat x^-_{i,k}&=A\hat x_{i,k-1},\label{eq:predict}\\
  \hat x_{i,k}&=\hat x^-_{i,k}+K_i(\mathcal N)(y_{i,k}-H_i\hat x^-_{i,k})\notag\\
  &\quad+G_i(\mathcal N)\sum_{j\in\mathcal N}
        (\tilde y_{ij,k}-H_j\hat x^-_{i,k}).\label{eq:estimator}
 \end{align}
-The local measurement is always used. A common gain $G_i$ multiplies the sum of neighbor innovations, which explains the common measurement dimension. When a neighbor is omitted, the receiver changes the sum and looks up both gains for the new set. Thus the decision can also change the weight on the local measurement. For a fixed nonempty set the equivalent nominal matrices are
+For each admissible set we compute $K_i(\mathcal N),G_i(\mathcal N)\in\mathbb R^{n\times m}$ offline. The first weights the local innovation. The second multiplies the sum of the retained neighbor innovations, which explains the common measurement dimension. Omitting a neighbor changes the sum and can also change the weight on the local measurement.
+
+For a fixed nonempty set $\mathcal N$, the estimator thus uses $y_{i,k}$ and $\sum_{j\in\mathcal N}\tilde y_{ij,k}$. The corresponding regional observation matrix and nominal noise covariance are
 \begin{equation}
  \widehat H_{i,\mathcal N}=\begin{bmatrix}H_i\\\sum_{j\in\mathcal N}H_j\end{bmatrix},
  \quad\widehat R_{i,\mathcal N}=\diag\left(R_i,\sum_{j\in\mathcal N}R_j\right).
  \label{eq:aggregate}
 \end{equation}
-Only the first block remains if $\mathcal N$ is empty. Regional observability concerns $(A,\widehat H_{i,\mathcal N})$. Stacking all sensors separately can retain information lost in this sum, while a local pair $(A,H_i)$ can lack information supplied by a neighbor.
+The covariance in~\eqref{eq:aggregate} is computed for a set fixed in advance. Conditioning on a decision made from the measurements can change that covariance. Every admissible set contains $\mathcal N_i\setminus\mathcal N_i^{\rm a}$. If the empty set is admissible, only the local block and gain remain.
 
-\subsection{Measurement Encoding and Attack Model}
-Write $M_u$ for an available orthogonal matrix and $u_{j,k}$ for the index selected by sensor $j$ at time $k$. The realized matrix is $M_{j,k}=M_{u_{j,k}}$. The sensor transmits $y^{\rm tx}_{j,k}=M_{j,k}^\top y_{j,k}$. If an adversary adds $\delta_{ij,k}$ in the channel, the receiver obtains
+\paragraph{Observability and stability}
+Node $i$ observes the plant locally through $H_i$. Stacking all sensors gives the network observation matrix. We require neither local nor network-wide observability as a separate assumption. For a fixed retained set, the update in~\eqref{eq:estimator} uses the regional pair $(A,\widehat H_{i,\mathcal N})$. Unlike a stack of individual reports, the sum can lose a mode. For instance, neighbor contributions $x_1$ and $-x_1$ in the same channel cancel.
+
+Theorem~\ref{thm:bound} uses the common quadratic contraction in~\eqref{eq:contraction} for all admissible sets. This implies that every such regional pair must be \emph{detectable}. To see this, take $v\in\mathbb C^n$, $v\ne0$, with $Av=\lambda v$ and $\widehat H_{i,\mathcal N}v=0$. Along this mode the measurement correction vanishes. The error transition in Section~\ref{sec:mse} therefore satisfies
+\[
+\begin{aligned}
+ A^{\rm cl}_{i,\mathcal N}v
+ &=\big(I-[K_i(\mathcal N)\ \ G_i(\mathcal N)]\widehat H_{i,\mathcal N}\big)Av\\
+ &=\lambda v .
+\end{aligned}
+\]
+For a local update alone use $I-K_iH_i$ in the same calculation. Applying~\eqref{eq:contraction} to $v$ gives
+\[
+ |\lambda|^2 v^*P_i v\le \rho^2 v^*P_i v,\qquad
+ |\lambda|\le\rho<1 .
+\]
+Here $v^*$ is the conjugate transpose. Thus every unobservable mode must be strictly stable. Detectability of the individual pairs alone does not establish common contraction for the chosen gains.
+
+In Section~\ref{sec:local}, node 1 can distinguish the third and fourth components over two samples when both neighbors are retained. Without node 2, the third component is unobservable. Its eigenvalue is 0.995, so the remaining pair is still detectable.
+
+\subsection{Measurement Encoding and Threat Model}
+\paragraph{Encoding and decoding}
+Let $\mathcal M=\{M_1,\ldots,M_K\}$ be a finite set of distinct orthogonal matrices, $M_u^\top M_u=I_m$. Sensor $j$ selects an index $u_{j,k}$ according to a Markov chain with transition matrix $\Pi=[\pi_{uv}]$. Here $\pi_{uv}$ is the probability of moving from $u$ to $v$, and $\mathcal S_u=\{v:\pi_{uv}>0\}$ is the set of allowed successors. Section~\ref{sec:scheduling} determines the matrices and allowed transitions.
+
+At time $k$, sensor $j$ uses $M_{j,k}=M_{u_{j,k}}$ and transmits $y^{\rm tx}_{j,k}=M_{j,k}^\top y_{j,k}$. An additive attack $\delta_{ij,k}$ on link $j\to i$ gives the decoded report
 \begin{equation}
  \tilde y_{ij,k}=M_{j,k}(y^{\rm tx}_{j,k}+\delta_{ij,k})
                =y_{j,k}+M_{j,k}\delta_{ij,k}.
  \label{eq:decoded_meas}
 \end{equation}
-The channel attack $\delta_{ij,k}$ and its decoded contribution $M_{j,k}\delta_{ij,k}$ have equal norm and generally different directions. An intact measurement is recovered exactly for every key.
+An intact report recovers $y_{j,k}$ exactly. The channel attack and its decoded contribution have equal norm but may differ in direction. All outgoing links of $j$ share the same key at a given time, although the injected vectors can differ across links.
 
 \begin{assumption}[Synchronization]\label{ass:sync}
-Each sender and its receivers share a random seed independent of the plant and noises. They generate the same matrix from the seed and packet index. Reports arrive in order with intact indices. All outgoing links of a sender share its current matrix.
+Each sender and its receivers share a random seed independent of the plant state and physical noises. Reports arrive in order with intact packet indices and without loss. The seed and index give each receiver the matrix used by the sender.
 \end{assumption}
 
-Let $\mathcal N_i^{\rm a}$ denote the potentially attacked neighbors on monitored links. On a monitored link $e=(j\to i)$ we consider the model-matched FDI attack
+\paragraph{Threat model}
+The sensors and receivers are trusted. An adversary may add false data in transit on monitored links. On an affected link $e=(j\to i)$, the model-matched FDI attack is
 \begin{equation}
- \delta_{ij,k}=H_jA^{k-k_a}C_e\xi,\qquad
-                k_a\le k<k_a+L_a ,
+ \delta_{ij,k}=H_jA^{k-k_a}C_e\xi,\qquad k_a\le k<k_a+L_a ,
  \label{eq:attack}
 \end{equation}
-with zero input outside this interval. Here $C_e$ maps the parameter $\xi$ into the state space. To examine model mismatch we also consider an alternating attack obtained by multiplying~\eqref{eq:attack} by $(-1)^{k-k_a}$. The two signals have the same energy at every sample.
+with zero input outside this interval. The fixed map $C_e\in\mathbb R^{n\times q_e}$ takes $\xi\in\mathbb R^{q_e}$ to an initial state offset. The onset $k_a$, duration $L_a$ and parameter $\xi$ may depend on the link. We suppress their link indices for clarity.
+
+To examine mismatch, we also consider an alternating attack obtained by multiplying~\eqref{eq:attack} by $(-1)^{k-k_a}$. For the same offset, onset and duration, the two attacks have equal energy at each sample. Both cases use the same detector built for the matched model.
 
 \begin{assumption}[Adversary information]\label{ass:indep}
-The adversary may know the plant, network, detector and transition probabilities. Attack parameters and timing are independent of the switching sequence and the physical noises.
+The adversary may know the system matrices, noise covariances, topology, detector and transition probabilities. The seed and realized keys are private. The attack parameters and timing are jointly independent of the switching sequence and the physical noises.
 \end{assumption}
+
+\paragraph{Information at the receiver}
+Node $i$ knows the system and noise models, its recorded keys, the threshold and the prescribed attack families. It observes the received reports but has no direct access to the injected vector, its onset or its parameter. It therefore tests all candidate onsets. Attacks may occur simultaneously, and alarms on different links may be correlated.
+
 \begin{remark}
-These assumptions describe synchronized encoding on trusted end nodes. Loss of synchronization, disclosure of the current key and feedback from online decisions change the available information~\cite{khazraei2022intermittent,zhao2025replay}.
+The analysis assumes synchronized keys and trusted packet indices. Disclosure of current keys, feedback from online decisions or loss of synchronization changes the information available to the parties~\cite{khazraei2022intermittent,zhao2025replay}.
 \end{remark}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=.93\textwidth]{receiver.pdf}
-\caption{One report, two decisions. An alarm prevents use of the latest measurement. If the window passes, the receiver checks the key history before using the measurement. The report remains in the detection buffer in either case.}
-\label{fig:receiver}
-\end{figure*}
+\subsection{Parity Residual and Detection Procedure}\label{sec:parity}
+\paragraph{One window on one link}
+Fix a monitored link $j\to i$. The detector reads the last $L\ge2$ decoded reports from sensor $j$ before selection. The neighbor sum in~\eqref{eq:aggregate} enters only the estimator. In single-link calculations we suppress the link indices and write $H=H_j$, $R=R_j$.
 
-\subsection{Parity Residual and Detection Procedure}
-For a single link write $H=H_j$, $R=R_j$ and suppress link indices. Stack the $L\ge2$ decoded reports in $\mathcal I_k=\{k-L+1,\ldots,k\}$ in chronological order. Iterating~\eqref{eq:sys_model} gives
+Stack the reports over $\mathcal I_k=\{k-L+1,\ldots,k\}$ in chronological order. Iterating~\eqref{eq:sys_model} gives
 \begin{equation}
  \tilde Y_k=\mathcal O_Lx_{k-L+1}+\mathcal H_L\omega_{k,L}
-          +v_{k,L}+F_{\rm true}\xi ,
+          +v_{k,L}+F_{\rm true}\xi .
  \label{eq:window}
 \end{equation}
-where $\omega_{k,L}$ stacks the $L-1$ process noises, $v_{k,L}$ stacks the $L$ sensor noises and $F_{\rm true}\xi$ stacks the decoded attack. For offsets $r=0,\ldots,L-1$ and $t=0,\ldots,L-2$,
+The matrix $\mathcal O_L$ propagates the unknown state at the start of the window. The matrix $\mathcal H_L$ maps the $L-1$ process noises in $\omega_{k,L}$ to subsequent reports, and $v_{k,L}$ stacks the $L$ sensor noises. The term $F_{\rm true}\xi$ stacks the actual decoded attack contributions in~\eqref{eq:decoded_meas} and is used only for analysis. For $0\le r<L$ and $0\le t<L-1$, the blocks are
 \[
  [\mathcal O_L]_r=HA^r,\qquad
  [\mathcal H_L]_{rt}=\begin{cases}HA^{r-1-t},&t<r,\\0,&t\ge r.\end{cases}
 \]
-Choose the rows of $Z_L$ as an orthonormal basis of the entire left null space of $\mathcal O_L$. The receiver removes the unknown initial state with $Z_L$, computes the covariance $\Theta_L$ of the remaining noise, and whitens the residual with $\Theta_L^{-1/2}$. For $Lm>\rank\mathcal O_L$, these operations give
+
+\paragraph{Removing the unknown state}
+Suppose $Lm>\rank\mathcal O_L$. Choose the rows of $Z_L$ as an orthonormal basis of the entire left null space of $\mathcal O_L$. Multiplication by $Z_L$ removes the initial state. Since process noise affects successive reports, the covariance $\Sigma_L$ of the stacked noise includes correlations across time. The residual covariance $\Theta_L$ determines the whitening matrix $W_L$,
 \begin{align}
  r_k&=Z_L\tilde Y_k,\qquad Z_L\mathcal O_L=0,\label{eq:parity}\\
  \Sigma_L&=\mathcal H_L(I_{L-1}\otimes Q)\mathcal H_L^\top+I_L\otimes R,\notag\\
  \Theta_L&=Z_L\Sigma_L Z_L^\top,\qquad W_L=\Theta_L^{-1/2}Z_L,\label{eq:whiten}\\
  z_k&=W_L\tilde Y_k=\Theta_L^{-1/2}r_k .\label{eq:z}
 \end{align}
-Here $R\succ0$ makes $\Theta_L$ invertible. The process term in $\Sigma_L$ accounts for temporal correlation. In a complete nominal window $z_k$ is standard Gaussian.
+Since $R\succ0$, the residual covariance is positive definite. Under nominal operation $z_k$ is standard Gaussian in a complete window.
 
-To compute $S_k$, the receiver fits one candidate for each possible attack onset and takes the largest energy explained by any fit. One candidate allows a change confined to the latest measurement. This candidate determines the separation requirement in Section~\ref{sec:requirements}. Section~\ref{sec:performance} gives the full score.
+\paragraph{Testing possible onsets}
+For each offset $\ell=0,\ldots,L-1$, the receiver builds a matched template $F_\ell$ from the model and recorded keys. Let the columns of $Q_\ell$ form an orthonormal basis of $\im(W_LF_\ell)$. The score is the largest projected energy,
+\[
+ S_k=\max_{0\le\ell<L}\|Q_\ell^\top z_k\|^2,\qquad
+ b_k=\mathbf1_{\{S_k\le\tau\}} .
+\]
+For example, with reports at $k-2,k-1,k$, all three candidates use the same whitened residual. They differ only in the samples on which the fitted attack can be nonzero.
+\[
+\begin{array}{c|l}
+ \ell & \text{Possibly affected samples}\\ \hline
+ 0 & k-2,\ k-1,\ k\\
+ 1 & k-1,\ k\\
+ 2 & k
+\end{array}
+\]
+Offset zero also covers an earlier onset when the propagated initial offset belongs to the fitted model. Even the last candidate uses the complete window to test a change confined to the current report. An alarm occurs only if $S_k>\tau$. The history bit $h_k$ affects only the state update. A report withheld by this bit alone does not count as a false alarm. Section~\ref{sec:performance} derives the score by least squares. The full-window guarantees apply once $L$ reports are available. Section~\ref{sec:design_ex} and Supplement S1 describe startup.
 
-Write $W_{L,\rm last}$ for the last $m$ columns of $W_L$ and $c_j=\sigma_{\min}(W_{L,\rm last})$. A positive $c_j$ means that the parity map retains every direction of a change confined to the current report.
+\paragraph{Information retained by the residual}
+Fix the keys, affected samples and linear attack model so that $F_{\rm true}$ is fixed. Two properties matter. The first concerns a nonzero attack across the window. The second concerns a change confined to the current report. To measure the latter, let $W_{L,\rm last}$ contain the final $m$ columns of $W_L$ and define
+\[
+ c_j=\min_{\|v\|=1}\|W_{L,\rm last}v\|.
+\]
+If a nonzero direction is lost, $c_j=0$. This includes the case in which the block has fewer rows than columns.
 
 \begin{proposition}[Finite-window detectability]\label{prop:rank}
-For the complete parity space in~\eqref{eq:whiten}, every nonzero vector in $\im F_{\rm true}$ changes the residual mean if and only if
+For the complete parity space in~\eqref{eq:whiten}, every nonzero signal in $\im F_{\rm true}$ changes the residual mean if and only if
 \[
  \rank[\mathcal O_L\ \ F_{\rm true}]=\rank\mathcal O_L+\rank F_{\rm true}.
 \]
-Moreover, $c_j>0$ if and only if $\rank\mathcal O_L=\rank\mathcal O_{L-1}$.
+Furthermore,
+\[
+ c_j>0\quad\Longleftrightarrow\quad
+ \rank\mathcal O_L=\rank\mathcal O_{L-1}.
+\]
 \end{proposition}
 \begin{proof}
-Since whitening preserves the kernel of the full parity matrix, $\ker W_L=\im\mathcal O_L$. The dimension formula for the sum of two spaces gives the first claim. For the second, $W_{L,\rm last}v=0$ precisely when some $x$ satisfies $\mathcal O_{L-1}x=0$ and $HA^{L-1}x=v$. Every such $v$ vanishes if and only if the final block adds no rank.
+Whitening preserves the kernel of the full parity matrix, so $\ker W_L=\im\mathcal O_L$. A nonzero decoded attack is invisible exactly when it lies in $\im F_{\rm true}\cap\im\mathcal O_L$. The dimension formula for the sum of these spaces gives the first claim. For the second, $W_{L,\rm last}v=0$ precisely when some $x$ satisfies $\mathcal O_{L-1}x=0$ and $HA^{L-1}x=v$. Every such $v$ vanishes exactly when the final block adds no rank.
 \end{proof}
-The two ranks can coincide below $n$, so this terminal test also applies to a locally unobservable sensor.
-In particular, this condition does not require $HA=DH$.
 
-With identity encoding, a matched attack active throughout the window has the form $\mathcal O_L A^{k-L+1-k_a}C_e\xi$. The parity projection removes it along with the initial state. Yet a persistent unit mode can bias a stable estimator, and an unstable mode can drive the error unbounded if the neighbor gain transmits that mode.
+On link $2\to1$ in Section~\ref{sec:local}, sensor 2 measures only the second and third components of a four-dimensional state. Since $A$ is diagonal, $\rank\mathcal O_{L-1}=\rank\mathcal O_L=2$ for all $L\ge2$, which gives $c_2>0$. This test concerns the sender's reports. Using $c_j$ to bound the probability of passing also requires the scan to include all directions in $\im W_{L,\rm last}$, as required in Theorem~\ref{thm:information}.
+
+The first statement concerns $F_{\rm true}\xi\ne0$. A nonzero parameter can produce a zero signal. Even when the mean changes, noise can keep the score below threshold. For identity encoding and a matched attack active throughout the window, the decoded attack equals $\mathcal O_L A^{k-L+1-k_a} C_e\xi$. The parity projection then removes the entire attack along with the initial state.
 
 \subsection{Design Problems}
-\emph{Problem 1.} Which matrices and transitions maximize the worst residual gain with the fewest states among maximizers (Theorem~\ref{thm:selection})?
+The sender selects the matrices and their switching rule. The receiver tests a window on each monitored link and decides whether to use its latest report. These operations lead to three questions.
 
-\emph{Problem 2.} How much of the two-sample response remains in a noisy window (Theorem~\ref{thm:information} and Corollary~\ref{cor:power})?
+\emph{Problem 1. Watermark structure.} Given a minimum separation between possible successors and a cap on each transition probability, which planar orthogonal matrices and allowed transitions maximize the worst two-sample prediction residual gain? How many matrices are needed to attain this gain? Section~\ref{sec:requirements} relates the required separation to a prescribed attack magnitude and the detection threshold.
 
-\emph{Problem 3.} When does a passing window justify using the latest report, and what estimation guarantee follows (Proposition~\ref{prop:target} and Theorem~\ref{thm:bound})?
+\emph{Problem 2. Finite-window detection.} For a given switching rule, how much information does the whitened window retain from two consecutive affected samples under the matched model? Under what conditions can we bound the probability that the window passes when the current attack exceeds a specified magnitude?
+
+\emph{Problem 3. Admission and estimation.} With the detector fixed, which switching histories allow the expected attack energy entering the update to be bounded uniformly over all amplitudes in the prescribed families? What further condition ensures that the distributed estimation error remains mean-square bounded?
+
+Theorems~\ref{thm:selection}, \ref{thm:information} and~\ref{thm:bound} address these questions in order.

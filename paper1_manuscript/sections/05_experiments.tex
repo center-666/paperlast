@@ -14,7 +14,7 @@ The network in Fig.~\ref{fig:network} has 50 sensors and 298 undirected edges. S
 \label{fig:network}
 \end{figure}
 
-Each $H_j$ is diagonal with entries drawn independently from $\mathcal U[1,1.5)$ and held fixed. We compute the steady-state gains from~\eqref{eq:aggregate} for every retained set. All 3,200 receiver and link-mask combinations satisfy~\eqref{eq:contraction} with $P_i=I_2$ and $\rho=0.097$. Starting at $k=1$ with zero initial estimates and $x_0\sim\mathcal N(0,I_2)$, receivers admit all reports until scoring starts at $k=5$. The history check begins at $k=8$, when the first complete window of $L=8$ reports is available.
+The diagonal entries of each $H_j$ are drawn independently from $\mathcal U[1,1.5)$ and held fixed, so every local observation matrix in this network is invertible. We compute the steady-state gains from~\eqref{eq:aggregate} for every retained set. All 3,200 receiver and link-mask combinations satisfy~\eqref{eq:contraction} with $P_i=I_2$ and $\rho=0.097$. Starting at $k=1$ with zero initial estimates and $x_0\sim\mathcal N(0,I_2)$, receivers admit all reports until scoring starts at $k=5$. The history check begins at $k=8$, when the first complete window of $L=8$ reports is available.
 Each detector is calibrated on nominal trajectories to target a 5\% probability of at least one false alarm over all monitored links and scoring times.
 
 \paragraph{Choice of probabilities}
@@ -90,7 +90,7 @@ We now examine the decision faced by node 1 in the introduction. We keep the sen
  A=\diag(0.99,1.02,0.995,0.98),\quad Q=0.02I_4,
  \quad R_i=0.05I_2 .
 \]
-The rows of $H_1,H_2,H_3$ are the coordinate pairs $(1,2)$, $(2,3)$ and $(2,4)$ of $I_4$, respectively. Each local observability matrix has rank two. Node 1 always uses node 3 and monitors node 2, its only source for the third state. With both neighbors the aggregate pair has observability rank four. Excluding node 2 reduces it to three. The missing mode is stable, with coefficient 0.995. All twelve error matrices have Euclidean norms below 0.997, giving~\eqref{eq:contraction} with $P_i=I_4$.
+The rows of $H_1,H_2,H_3$ are the coordinate pairs $(1,2)$, $(2,3)$ and $(2,4)$ of $I_4$, respectively. Each local observability matrix has rank two. Node 1 always uses node 3 and monitors node 2, its only source for the third state. With both neighbors the single-sample matrix $\widehat H_{1,\{2,3\}}$ has rank three. Ignoring noise, the last row of the aggregate gives $x_3+x_4$ at one sample and $0.995x_3+0.98x_4$ at the next, where $x_3,x_4$ denote the initial components. These independent equations raise the two-sample observability rank to four. With only node 3 retained, every row misses the third component, so the observability rank stays at three. The missing mode is stable, with coefficient 0.995, so the remaining regional pair is detectable. Only these two sets occur at node 1 in the experiment. We also checked all four subsets at each of the three nodes. The largest induced two-norm over the twelve error matrices is 0.996503, giving~\eqref{eq:contraction} with $P_i=I_4$ and $\rho=0.997$.
 
 \begin{table}[!t]
 \centering\footnotesize
