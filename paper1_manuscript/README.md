@@ -1,5 +1,15 @@
 # Paper 1 LaTeX project
 
+## Version 2.3.22
+
+- [English manuscript](main_2_3_22.pdf) and [supplement](supplement_2_3_22.pdf)
+- [Chinese review and ten-minute presentation](REVIEW_2_3_22_ZH.md), [revision notes](REVISION_2_3_22_ZH.md) and [reviewer cross-reference](REVIEWER_CROSSWALK_2_3_22_ZH.md)
+- [Verification guide](reviews/orthogonal_admission_2322/README.md) and [notation](reviews/orthogonal_admission_2322/notation.md)
+
+Section 2 introduces the two receiver decisions. Figure 2 compares the same three successors from two starting angles. Section 4 distinguishes the rank test from the prescribed energy limit. The studies use the frozen observations from earlier versions.
+
+From this directory, run `python -B reviews/orthogonal_admission_2322/run.py --check` to verify the examples and main tables or `--rebuild` to regenerate the revised figures and both PDFs. The current LaTeX sources are `main.tex` and `supplement.tex`.
+
 ## Version 2.3.21
 
 - [English manuscript](main_2_3_21.pdf) and [supplement](supplement_2_3_21.pdf)
@@ -8,7 +18,7 @@
 
 The paper selects orthogonal switching matrices, derives a finite-window detection bound and uses the observed key history to decide which measurements enter a distributed estimator. Figure 5 aligns 3,072 trajectories at attack onset. Table 4 uses a separate three-node experiment with incomplete local observations.
 
-Run `python -B reviews/orthogonal_admission_2321/run.py --check` from this directory. Use `--recompute` for the path replay and partial-observation study or `--rebuild` to include figures and both PDFs. The current sources are `main.tex` and `supplement.tex`.
+Run `python -B reviews/orthogonal_admission_2321/run.py --check` from this directory. Use `--recompute` for the path replay and partial-observation study or `--rebuild` to include figures and both PDFs. Version 2.3.21 uses the earlier files in `reviews/orthogonal_admission_2321/previous_source/`.
 
 ## Version 2.3.20
 

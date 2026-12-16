@@ -1,15 +1,17 @@
-\section{Finite-window detection and measurement admission}\label{sec:scanner}
-The residual gain in Section~\ref{sec:scheduling} concerns a pair of samples. We now show which part of that gain survives whitening over a longer window. We then ask whether a passing score constrains the current attack and translate this condition into a mean-square bound for the estimator.
+\section{Attack Detection and Distributed Estimation}\label{sec:scanner}
+A large response in a pair of samples is useful only if the detector retains it. We first relate the pair to the full window, then examine the report that reaches the estimator. This leads to a test for a finite energy bound and a way to select histories for a prescribed bound.
 
-\subsection{Causal detection}
-At time $k$ the receiver tests each possible onset $\ell=0,\ldots,L-1$ in the available window. In particular, it can test a newly affected report together with $L-1$ earlier reports. Under Assumption~\ref{ass:closure} the candidate matrix mapping the first active output to the decoded attack has blocks
+\subsection{Finite-Window Detection Performance}\label{sec:performance}
+Suppose that the window is $(k-2,k-1,k)$. The receiver fits three possible onsets to these same data. A candidate starting at $k-2$ covers all three samples, including an attack already in progress. A second starting at $k-1$ uses the last pair. The third allows a change only at $k$. Thus a new attack can be tested as soon as the report arrives, provided the receiver already has a complete window.
+
+The matrix $F_{\rm true}$ in~\eqref{eq:window} describes the actual attack for analysis. The receiver instead constructs $F_\ell$ from the recorded keys and a candidate onset $\ell=0,\ldots,L-1$. For a matched attack under Assumption~\ref{ass:closure}, $F_\ell$ maps the first active output to a sequence with zero prefix and affected suffix,
 \begin{equation}
  [F_\ell]_r=\begin{cases}
   0,&r<\ell,\\
   M_{k-L+1+r}D^{r-\ell},&\ell\le r<L .
  \end{cases}\label{eq:template}
 \end{equation}
-Offset zero also covers an attack already in progress. For general outputs the state form uses $H_j A^{r-\ell}$ in place of $D^{r-\ell}$.
+For general outputs the receiver can parameterize the candidate by a state, using $H_j A^{r-\ell}$ in place of $D^{r-\ell}$.
 
 Let $Q_\ell$ have orthonormal columns spanning $\im(W_LF_\ell)$ and set $\mathsf P_\ell=Q_\ell Q_\ell^\top$. Fitting each candidate by least squares gives the causal GLRT score~\cite{willsky1976glr,basseville1993detection,kay1998detection}
 \begin{equation}
@@ -18,10 +20,9 @@ Let $Q_\ell$ have orthonormal columns spanning $\im(W_LF_\ell)$ and set $\mathsf
     &=\max_\ell\|Q_\ell^\top z_k\|^2 .
 \end{aligned}\label{eq:score}
 \end{equation}
-Node $i$ issues an alarm when $S_{ij,k}>\tau$. The window always contains decoded reports before any admission decision (Fig.~\ref{fig:receiver}).
+Each fit explains part of the whitened residual energy. The largest explained energy is compared with $\tau$ to form $b_{ij,k}$ in~\eqref{eq:gate}. The history check does not enter the score.
 
-The first affected pair provides one residual available within the window. The terminal candidate serves a different purpose. With a free terminal output, its subspace is $\im W_{L,\rm last}$ for every current key.
-
+Two different guarantees follow from this scan. With a matching model, the first two affected reports give a lower bound on the information retained by the full window. For the single-step probability of passing, the relevant candidate is the one confined to the latest sample. With a free terminal output its range is $\im W_{L,\rm last}$ for every key.
 \begin{theorem}[Information and probability of passing]\label{thm:information}
 For a complete window with the full parity space, the following bounds hold.
 \begin{enumerate}
@@ -52,12 +53,15 @@ Consequently $U_\ell^\top U_\ell\preceq I$ and $U_\ell W_LF_\ell=\Omega_j^{-1/2}
 Conditionally on $\mathcal G_k$, two passing keys would give $c_jd\|\delta_{ij,k}\|\le\sqrt\tau$ by the projection argument preceding~\eqref{eq:spec}. Above that threshold at most one successor passes, which gives~\eqref{eq:pass}.
 \end{proof}
 
+\paragraph{Reading the bound in both directions}
+In~\eqref{eq:spec} the designer specifies $\delta_0$ and solves for the required separation. In~\eqref{eq:pass} the receiver knows the actual separation and solves for the amplitude above which the guarantee holds. For example, if $c_j=1/2$, $\tau=16$ and $d=1/\sqrt2$, the required strict inequality is $\|\delta_{ij,k}\|>8\sqrt2$. With a cap of 0.45, the conditional probability of passing is then at most 0.45. These numbers illustrate the calculation independently of the network calibration.
+
 \begin{corollary}[Detection probability]\label{cor:power}
 Under Assumptions~\ref{ass:system}--\ref{ass:indep}, fix the keys, attack and an independently calibrated threshold. For a complete window and a candidate of rank $r_\ell>0$, let $\mu=W_L F_{\rm true}\xi$. Then
 \[
  \Pr(S_k>\tau)\ge\Pr\{\chi'^2_{r_\ell}(\|\mathsf P_\ell\mu\|^2)>\tau\}.
 \]
-For a matched candidate, $\mathsf P_\ell\mu=\mu$ and~\eqref{eq:information} bounds its squared norm when at least two samples are affected.
+For a matched candidate under Assumption~\ref{ass:closure}, $\mathsf P_\ell\mu=\mu$ and~\eqref{eq:information} bounds its squared norm when at least two samples are affected.
 \end{corollary}
 \begin{proof}
 The Gaussian vector $Q_\ell^\top z_k$ has mean $Q_\ell^\top\mu$ and identity covariance. Its squared norm is one of the terms maximized in~\eqref{eq:score}.
@@ -66,16 +70,18 @@ The Gaussian vector $Q_\ell^\top z_k$ has mean $Q_\ell^\top\mu$ and identity cov
 For overlapping windows the largest individual lower bound also bounds the probability of at least one alarm from below. Multiplying single-window miss probabilities would require additional assumptions.
 \end{remark}
 
-\subsection{Which passing measurements can be used?}
-An alarm concerns the whole record, whereas~\eqref{eq:estimator} uses only the last measurement. For a fixed key history, let $T\xi$ be the last block of $F_{\rm true}\xi$. The detector sees the projected attack through
+\subsection{History-Based Measurement Admission}\label{sec:admission}
+The test examines a whole window, whereas the estimator uses only the latest report. Consider two windows that both pass. One contains a quarter-turn, and the other contains only opposite turns. Consider the axial keys and a fully active alternating attack with $D=\alpha I_2$. The opposite turns in the second window cancel the sign changes of the attack. In that case a passing score need not constrain the latest report. Under the rule below the receiver uses the first report and withholds the second. Both decoded reports remain in the detection buffer.
+
+To decide which histories qualify, fix a sequence of keys, an attack family and an onset. The last block $T\xi$ of $F_{\rm true}\xi$ is the attack component in the decoded report that the estimator might use. By comparison, $V_\ell\xi$ is the attack component in the detector coordinates for candidate $\ell$. Collect all such coordinates in $V\xi$ by defining
 \[
  V_\ell=Q_\ell^\top W_L F_{\rm true},\qquad
  V=\col(V_0,\ldots,V_{L-1}).
 \]
-Here $F_{\rm true}$ may differ from every tested template. The relevant question is whether all changes that escape these projections also leave the last block unchanged.
+The receiver needs to know whether two attacks with identical projections must also have identical effects on the last report. Subtracting their parameter vectors gives the condition $\ker V\subseteq\ker T$. Equivalently, every row of $T$ is in the row space of $V$, so appending $T$ cannot increase the rank.
 
 \begin{proposition}[Terminal attack energy]\label{prop:target}
-Fix a complete history, a linear attack family and $\tau>0$. Suppose the nominal score passes with positive probability and the noise law is independent of the unrestricted parameter $\xi$. With $b_k=\mathbf1_{\{S_k\le\tau\}}$, the following are equivalent.
+Fix a complete history, a linear attack family with unrestricted parameter $\xi$, and a finite threshold $\tau>0$. Suppose the nominal score passes with positive probability and the whitened noise has a finite second moment and a law independent of $\xi$. With $b_k$ from~\eqref{eq:gate}, the following are equivalent.
 \begin{enumerate}
 \item $\sup_\xi\mathbb E[b_k\|T\xi\|^2]<\infty$.
 \item $\rank\left[\begin{smallmatrix}V\\T\end{smallmatrix}\right]=\rank V$.
@@ -83,34 +89,39 @@ Fix a complete history, a linear attack family and $\tau>0$. Suppose the nominal
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-If the rank condition fails there is a direction $x$ with $Vx=0$ and $Tx\ne0$. Along $\xi=tx$ the probability of passing remains nominal while the target energy grows as $t^2$. Conversely, the rank condition gives $T=TV^\dagger V$ by the row-space criterion for a linear target~\cite{montanari2022functional}. Since $\|V\xi\|\le\sqrt L\max_\ell\|V_\ell\xi\|$, we can take $\kappa=1/(\sqrt L\|TV^\dagger\|)$ when $T\ne0$. If $T=0$ any positive value works. The scalar estimate in the first part of the proof of Theorem~\ref{thm:bound} gives the remaining implication.
+If the rank condition fails, there is a direction $x$ with $Vx=0$ and $Tx\ne0$. Along $\xi=tx$ the probability of passing stays nominal while the energy of the last attack grows as $t^2$. Thus part 1 implies part 2.
+
+Under part 2, $T=TV^\dagger V$ by the row-space criterion for a linear target~\cite{montanari2022functional}. Since $\|V\xi\|\le\sqrt L\max_\ell\|V_\ell\xi\|$, part 3 follows with $\kappa=1/(\sqrt L\|TV^\dagger\|)$ for $T\ne0$. If $T=0$, any positive value works.
+
+Finally let $\varepsilon_k$ denote the whitened noise. On $b_k=1$ all projected norms are at most $\sqrt\tau$, so by part 3 and the triangle inequality,
+\[
+ \kappa\|T\xi\|\le\max_\ell\|V_\ell\xi\|
+      \le\sqrt\tau+\|\varepsilon_k\|.
+\]
+The right side has a finite second moment independent of $\xi$. Squaring on the passing event and counting zero otherwise proves part 1.
 \end{proof}
 
-Offline, test the rank for each possible history and each prescribed model and onset. Store $h_{ij,k}=1$ if all tests pass. At run time use
-\begin{equation}
- b_{ij,k}=\mathbf1_{\{S_{ij,k}\le\tau\}},\qquad
- \varphi_{ij,k}=b_{ij,k}h_{ij,k}.
- \label{eq:gate}
-\end{equation}
-For a finite list, this rule admits the largest set of positive-probability histories that guarantees finiteness among history-only permissions combined with the same detector. The scaling argument rules out every failing history.
+\paragraph{Computing the history decision}
+For each possible switching record, test the rank offline for every prescribed model and onset. Store $h_{ij,k}=1$ exactly when the record qualifies for all of them. At run time the receiver reads this bit and uses~\eqref{eq:gate}. For a finite list, this retains the largest set of positive-probability histories with the stated finiteness guarantee among rules that use only the key history to supplement the same test. Admitting a failing record would reintroduce the scaling argument above.
 
+The axial design admits a simpler sufficient check. A receiver can inspect seven changes directly, without scanning a table of eight-key records.
 \begin{corollary}[Quarter-turn rule]\label{cor:turn}
 Under Assumption~\ref{ass:closure} use the axial keys without repetition and scan all matched suffixes. A quarter-turn among the last seven transitions of an eight-sample window suffices for Proposition~\ref{prop:target} under either the matched or the alternating model.
 \end{corollary}
 \begin{proof}
 Concatenating the suffix matrices in~\eqref{eq:template} gives a block triangular matrix with invertible diagonal blocks. Thus their whitened columns span the entire parity space. For a fully affected record a quarter-turn gives a pair response of gain at least $\sqrt2\alpha$ for either sign, since it factors as $D_j(I_2\pm J)$ or $(I_2\pm J)D_j$ up to sign. A clean prefix forces any nominal output starting at zero to remain zero. Since $D_j$ is invertible, a nonzero final attack implies a nonzero attack at every preceding active sample. Hence at least one projection responds.
 \end{proof}
-The four histories of consecutive opposite turns fail for alternating attacks at $D=\alpha I_2$. With fixed $p$ they occur with probability $p^7$, and only a passing report can be additionally withheld.
+The four histories with seven opposite turns fail for a fully active alternating attack at $D=\alpha I_2$. Their combined probability is $p^7$ for the symmetric schedule. A particular $D$ can make some of these histories informative, so the quarter-turn rule can withhold more reports than the exact rank test.
 
-\subsection{Mean-square error of the distributed estimator}
-The same noises enter both the test statistic and the update. To retain this dependence, we bound the noise along a single projected direction before propagating the error through the actual retained set.
+\subsection{Mean-Square Estimation Error}\label{sec:mse}
+Proposition~\ref{prop:target} establishes finiteness. We now derive a numerical bound by projecting the noise onto the direction of a single signal. The score and the estimator depend on the same noise, so this step must retain their dependence.
 
 For $\mathcal N=\mathcal N_{i,k}$ write $K_i=K_i(\mathcal N)$ and $G_i=G_i(\mathcal N)$. Define
 \[
  \Psi_{i,\mathcal N}=I-K_iH_i-G_i\sum_{j\in\mathcal N}H_j,
  \qquad A^{\rm cl}_{i,\mathcal N}=\Psi_{i,\mathcal N}A .
 \]
-Subtracting the state from~\eqref{eq:estimator} yields
+For the error $e_{i,k}=\hat x_{i,k}-x_k$, subtracting the state from~\eqref{eq:estimator} yields
 \begin{equation}
 \begin{aligned}
  e_{i,k}&=A^{\rm cl}_{i,\mathcal N}e_{i,k-1}+n_{i,\mathcal N,k}
@@ -121,7 +132,7 @@ Subtracting the state from~\eqref{eq:estimator} yields
 \end{equation}
 
 \begin{theorem}[Admitted energy and estimation error]\label{thm:bound}
-Suppose Assumptions~\ref{ass:system}--\ref{ass:indep} hold and whitening is exact. Fix a deterministic or independently calibrated threshold. At each affected time require a valid complete window and~\eqref{eq:gate}. Suppose each eligible history satisfies part 3 of Proposition~\ref{prop:target} with $\kappa_{ij}>0$ common to the prescribed models and times. Then
+Suppose Assumptions~\ref{ass:system}--\ref{ass:indep} hold and whitening is exact. Condition on a fixed or independently calibrated threshold. At each affected time require a valid complete window and~\eqref{eq:gate}. Suppose each qualifying history satisfies part 3 of Proposition~\ref{prop:target} with $\kappa_{ij}>0$ common to the prescribed models and times. Then
 \begin{equation}
  \mathbb E\|\varphi_{ij,k}\delta_{ij,k}\|^2
                \le(\tau+1)/\kappa_{ij}^2 .
@@ -133,7 +144,7 @@ If $P_i\succ0$ and $0\le\rho<1$ satisfy
  \preceq\rho^2P_i
  \label{eq:contraction}
 \end{equation}
-for every admissible set, then from finite initial error
+for every admissible set, then for any initial error with finite second moment
 \[
  \limsup_{k\to\infty}\mathbb E[e_{i,k}^\top P_i e_{i,k}]
        \le\left(\frac{\bar\eta_i}{1-\rho}\right)^2 ,
@@ -141,7 +152,7 @@ for every admissible set, then from finite initial error
 with $\bar\eta_i$ defined below independently of attack amplitude.
 \end{theorem}
 \begin{proof}
-\emph{Admitted energy.} Fix an eligible history, the threshold and the attack parameter. If $T\xi\ne0$, choose the largest projected signal before drawing the physical noise. Along its unit direction the signal has magnitude $u_0\ge\kappa_{ij}\|T\xi\|$ and the noise is $\zeta\sim\mathcal N(0,1)$. On passage, $u_0+\zeta\le\sqrt\tau$, so $b_k u_0\le b_k\sqrt\tau-b_k\zeta$. Taking conditional expectations with $p_b=\mathbb E b_k$ gives
+\emph{Admitted energy.} Fix a qualifying history, the threshold and the attack parameter. If $T\xi\ne0$, choose the largest projected signal before drawing the physical noise. Along its unit direction the signal has magnitude $u_0\ge\kappa_{ij}\|T\xi\|$ and the noise is $\zeta\sim\mathcal N(0,1)$. On passage, $u_0+\zeta\le\sqrt\tau$, so $b_k u_0\le b_k\sqrt\tau-b_k\zeta$. Taking conditional expectations with $p_b=\mathbb E b_k$ gives
 \[
 \begin{aligned}
  p_b u_0 &\le p_b\sqrt\tau-\mathbb E[(b_k-p_b)\zeta]\\
@@ -169,14 +180,24 @@ The squared noise norm of the selected mode is bounded pathwise by the sum over 
 Summing this geometric recursion proves the assertion.
 \end{proof}
 
+\paragraph{Interpreting the bound}
+The expectation in~\eqref{eq:energy} counts every update, with zero attack input on rejection. It is not a conditional average over the reports used. For example, $\tau=15$ and $\kappa_{ij}=1/2$ give a per-update upper bound of $(15+1)/(1/2)^2=64$. In the error bound the gains scale the corresponding root mean square input, and the factor $1/(1-\rho)$ accounts for its accumulation across updates.
+
 \begin{remark}
 For matched axial switching the onset gives $c_j$, while the final active pair gives $\sqrt2\alpha/(\|D_j\|\sqrt{\lambda_{\max}(\Omega_j)})$. Take the smaller of the two. Applying the same difference to a clean sample followed by the onset yields $c_j\ge1/\sqrt{\lambda_{\max}(\Omega_j)}$. With this conservative substitution the onset limits the bound when $\|D_j\|\le\sqrt2\alpha$. For mismatch use the actual projections in Proposition~\ref{prop:target}.
 \end{remark}
 
-\paragraph{Selecting a prescribed energy limit}
-Theorem~\ref{thm:bound} turns a per-link limit $\bar E_j$ into an offline design. Retain a history if all prescribed models and onsets satisfy
+\subsection{Admission Under a Prescribed Energy Limit}\label{sec:budget}
+A receiver may need a particular energy limit rather than mere finiteness. Let $\bar E_j>0$ be the largest allowed expected attack energy entering one update from neighbor $j$. For each key history, set $h_{ij,k}=1$ exactly when every prescribed model and onset satisfies
 \begin{equation}
  \bar E_j V^\top V\succeq L(\tau+1)T^\top T .
  \label{eq:budget}
 \end{equation}
-Indeed, $\max_\ell\|V_\ell\xi\|^2\ge\|V\xi\|^2/L$ gives $\kappa_{ij}^2=(\tau+1)/\bar E_j$. This sufficient test bounds the expected energy including zero contributions from rejections. If only~\eqref{eq:pass} and~\eqref{eq:spec} hold, splitting at $\delta_0$ gives the weaker bound $\pi_{\max}\mathbb E\|\delta_{ij,k}\|^2+(1-\pi_{\max})\delta_0^2$, which still depends on the input energy.
+Indeed, for any $\xi$ this test gives
+\[
+ \max_\ell\|V_\ell\xi\|^2\ge\frac{\|V\xi\|^2}{L}
+       \ge\frac{\tau+1}{\bar E_j}\|T\xi\|^2 .
+\]
+Thus $\kappa_{ij}^2=(\tau+1)/\bar E_j$ suffices in~\eqref{eq:energy}. For the preceding example, $\bar E_j=64$ requires a certified gain of at least $1/2$. Halving the limit requires a gain of at least $1/\sqrt2$. The stricter test can only reduce the set of qualifying histories. It does not impose a monotone ordering on estimation errors.
+
+If only the probability guarantee in~\eqref{eq:pass} is available, splitting at $\delta_0$ under~\eqref{eq:spec} gives the weaker upper bound $\pi_{\max}\mathbb E\|\delta_{ij,k}\|^2+(1-\pi_{\max})\delta_0^2$. This dependence on the original attack energy explains why the second decision in~\eqref{eq:gate} matters.

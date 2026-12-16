@@ -1,0 +1,102 @@
+\section{Numerical studies}\label{sec:experiments}
+We first examine how the orientation of a watermark affects its weakest response. We then compare detection and estimation on a network with unstable plant dynamics. A second network isolates the value of a neighbor that measures a state component unavailable locally. Within each comparison the methods share the same physical trajectories and noises. We calibrate each GLRT separately on healthy trials for a target probability of 5\% of at least one false alarm per trajectory.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Matched attacks on the 50-node network. Detection is measured by the third sample. FAR denotes the trajectory false-alarm rate. The last two columns average squared errors during the attack and after its removal. Each alarm affects only the current update.}
+\label{tab:matched}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+& &\multicolumn{4}{c}{Early detection (\%)}&\multicolumn{2}{c}{MSE}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-8}
+Method & FAR (\%) & $0^\circ$ & $-45^\circ$ & $45^\circ$ & Mean & Attack & Recovery\\
+\midrule
+\inputrows tables/matched21.tex
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Network and structural design}
+The network in Fig.~\ref{fig:network} has 50 sensors and 298 undirected communication edges. The six monitored directions have five receivers, including node 17 with two monitored neighbors. The plant and noise covariances are
+\[
+ A=\begin{bmatrix}1.08&0.05\\0.01&1.05\end{bmatrix},
+ \qquad Q=I_2,\qquad R_j=0.5I_2 .
+\]
+Each $H_j$ is diagonal with entries drawn independently from $\mathcal U[1,1.5)$ and held fixed. We compute the steady-state gains from~\eqref{eq:aggregate} for every retained set. All 3,200 receiver and link-mask combinations satisfy~\eqref{eq:contraction} with $P_i=I_2$ and $\rho=0.097$. Starting at $k=1$ with zero initial estimates and $x_0\sim\mathcal N(0,I_2)$, receivers admit all reports until scoring starts at $k=5$. The history check begins at $k=8$, when the first complete window of $L=8$ reports is available.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=.86\columnwidth]{network_topology.pdf}
+\caption{Sensor network. Arrows mark the monitored directions. Node 17 combines both incoming decisions in one update.}
+\label{fig:network}
+\end{figure}
+
+On the monitored links $\lambda_{\min}(\sym D_j)\ge1.02768$ and the singular value ratios lie between 1.055 and 1.073. We use $\alpha=1.02$. To study the choice of probabilities, write $X$ for the whitened template of the last three matched samples, normalized to unit attack energy. We maximize $\Phi(p)=\min_j\lambda_{\min}(\mathbb E[X^\top X])$ over $1/3\le p\le0.45$. Enumerating the 36 triples gives $\Phi(1/3)=0.660$ and a maximum of 0.701 at $p=0.45$. We denote these schedules by \Ufour{} and \Wfour{}, respectively.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{orientation.pdf}
+\caption{Effect of rotating the entire axial set. Changes are relative to the unrotated set. The mean information criterion is invariant for both probability choices.}
+\label{fig:phase}
+\end{figure}
+
+Figure~\ref{fig:phase} illustrates Proposition~\ref{prop:phase}. As the common angle increases to $45^\circ$, the minimum raw gain $\Gamma=\min_j\Gamma_{D_j}$ falls by 1.50\%. The minimum eigenvalue $\underline{\lambda}_2$ of the two-sample information matrix in~\eqref{eq:information} falls by 2.62\%. Yet the minimum $\underline{\lambda}_3$ of $\lambda_{\min}(X^\top X)$ over triples and links rises by 0.65\%. Averaging before taking the minimum gives a different design criterion from protecting each transition.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Effect of admission with identical alarms within each row. The paired study uses a separate calibration from Table~\ref{tab:matched}. P99 is the 99th percentile of the alternating attack-period MSE across paths. Cost is the percentage change in nominal MSE relative to the same schedule with the alarm gate alone.}
+\label{tab:history}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Early detection (\%)}&\multicolumn{2}{c}{Matched MSE}&\multicolumn{2}{c}{Alternating MSE}&\multicolumn{2}{c}{Alternating P99}&\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Code & Matched & Alternating & Alarm & History & Alarm & History & Alarm & History & Cost (\%)\\
+\midrule
+\inputrows tables/history21.tex
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.94\textwidth]{temporal.pdf}
+\caption{Alternating attack with \Wfour{}, averaged over 3,072 paired trajectories aligned at onset. Shading covers the 60 affected samples. (a) Mean GLRT score on link $1\to0$. Each realization is thresholded individually. (b) Root mean squared error at node 0 with all reports admitted, with the alarm gate alone and with the additional quarter-turn check. The transmitted measurements, keys and noise are identical. Both vertical scales are logarithmic.}
+\label{fig:time}
+\end{figure*}
+
+\subsection{Detection and history-based admission}
+We apply matched and alternating FDI attacks of equal energy for 60 samples starting at $k_a=50$ or 65. Each onset is paired with three initial directions relative to the dominant mode of $A$. Early detection is the fraction of monitored links reporting an alarm within the first three affected samples, averaged over trials. Mean squared error (MSE) averages $\|e_{i,k}\|^2$ over the five receivers, indicated times and trials.
+
+\emph{Matched detection.} The averaged lower bounds from the true onset projection at sample three in Corollary~\ref{cor:power} are 81.23\% for \Ufour{} and 84.06\% for \Wfour{}. Table~\ref{tab:matched} gives corresponding detection rates of 83.04\% and 85.98\%. The largest gain occurs at $45^\circ$, where weighting raises detection by 5.22 percentage points. At $-45^\circ$ both schedules detect every trial on every link. The resulting attack-period MSEs are close, even though early detection differs. For comparison, deterministic two-state alternation achieves 95.05\% early detection with only one successor per state.
+
+\emph{Effect of switching history.} We now hold the detector and its alarms fixed within each schedule. In addition to \Wfour{} and \Ufour{}, the comparison includes opposite probabilities 0.42 (\Pforty), 0.10 (\Aten) and zero (\Qzero), and three equally spaced rotations with uniform non-self switching (\Uthree). The last two schedules cannot produce seven consecutive opposite turns, so their decisions coincide under both rules.
+
+For \Wfour{}, Table~\ref{tab:history} shows that the quarter-turn check reduces alternating MSE from 0.6160 to 0.1096 (82.22\%) and the 99th percentile from 12.070 to 0.225. The nominal MSE increases by 0.0462\%. The benefit is concentrated in histories where alternating signs can cancel the effect of opposite turns. With matched dynamics, the score already rejects most affected reports on these histories. The additional check therefore changes matched MSE by less than $4\times10^{-6}$.
+
+\emph{Time evolution.} Figure~\ref{fig:time} follows the same receiver on a separate set of paired trajectories. Early in the attack, the two gates give similar errors. As the attack grows, occasional admissions dominate the error even while the mean score is high. At the last affected sample the root mean squared error at node 0 is 69.69 without gating, 4.56 with the alarm gate and 0.30 with the history check. The score remains elevated while the window still contains attacked reports.
+
+\subsection{Estimation with locally unobservable sensors}
+To isolate the value of neighbor information, consider a fully connected three-node network with
+\[
+ A=\diag(0.99,1.02,0.995,0.98),\quad Q=0.02I_4,
+ \quad R_i=0.05I_2 .
+\]
+The rows of $H_1,H_2,H_3$ are the coordinate pairs $(1,2)$, $(2,3)$ and $(2,4)$ of $I_4$, respectively. Each local observability matrix has rank two. Node 1 always retains node 3 and monitors node 2, its only source for the third state. With both neighbors the aggregate pair has observability rank four. Excluding node 2 reduces it to three. The missing mode is stable and all twelve fixed error matrices have norms below 0.997.
+
+We use \Wfour{} on link $2\to1$ with a 12-sample attack starting at $k_a=16$ and initial state offset $0.5$ along the third coordinate. Table~\ref{tab:regional} compares the same time interval for nominal and attacked trajectories. Always excluding node 2 raises the nominal third-coordinate MSE from 0.4854 to 1.2034. Under alternating signs, adding the history check to the alarm gate reduces total MSE from 0.9339 to 0.9237. The history rule also lowers nominal error here. Each switch changes the observation sum and the gain, so a temporary exclusion can have a different effect from permanent isolation.
+
+\begin{table}[!t]
+\centering\footnotesize
+\caption{Node 1 MSE over the same 12 samples. The last column isolates the third state under nominal operation.}
+\label{tab:regional}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Link $2\to1$ & Nominal & Matched & Alternating & State 3\\
+\midrule
+\inputrows tables/regional21.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Discussion and limitations}
+A larger opposite probability favors matched early detection at the expense of alternating residual energy. In Table~\ref{tab:history}, \Aten{} meets the same probability cap as \Wfour{} and achieves a lower alternating MSE with the alarm gate alone, but detects fewer matched attacks early. Both \Qzero{} and \Uthree{} have maximum probability $1/2$. The bound in Theorem~\ref{thm:bound} certifies finiteness for covered histories. Its conservative alternating energy limit of about $3\times10^4$ on the main network cannot predict the measured MSE reduction. For \Wfour{}, tightening the energy limit reduces the measured alternating MSE at a higher nominal cost. The supplement reports the paired comparisons and sensitivity studies.

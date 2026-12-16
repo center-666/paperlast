@@ -1,0 +1,173 @@
+\section{Optimal design of orthogonal switching watermarks}\label{sec:scheduling}
+A receiver must distinguish the possible reports at the next sample. We first identify the sensitivity of the parity residual to this sample and show why the orientation of the encoder matters. These results lead to a constrained choice of matrices and transitions. We then study how their probabilities affect the two attack models.
+
+\subsection{Terminal sensitivity and watermark orientation}
+Write $W_{L,\rm last}$ for the last $m$ columns of $W_L$ and $c_j=\sigma_{\min}(W_{L,\rm last})$. A positive $c_j$ means that the parity map retains every direction of a change confined to the current report.
+
+\begin{proposition}[Finite-window detectability]\label{prop:rank}
+For the complete parity space in~\eqref{eq:whiten}, every nonzero vector in $\im F_{\rm true}$ changes the residual mean if and only if
+\[
+ \rank[\mathcal O_L\ \ F_{\rm true}]=\rank\mathcal O_L+\rank F_{\rm true}.
+\]
+Moreover, $c_j>0$ if and only if $\rank\mathcal O_L=\rank\mathcal O_{L-1}$.
+\end{proposition}
+\begin{proof}
+Since whitening preserves the kernel of the full parity matrix, $\ker W_L=\im\mathcal O_L$. The dimension formula for the sum of two spaces gives the first claim. For the second, $W_{L,\rm last}v=0$ precisely when some $x$ satisfies $\mathcal O_{L-1}x=0$ and $HA^{L-1}x=v$. Every such $v$ vanishes if and only if the final block adds no rank.
+\end{proof}
+The two ranks can coincide below $n$, so this terminal test also applies to a locally unobservable sensor.
+
+\begin{assumption}[Output dynamics]\label{ass:closure}
+For the structural design, $H$ has full row rank and $HA=DH$, with $D=D_j$ in the uncertainty set
+\begin{equation}
+ \mathcal D_\alpha=\{D\in\mathbb R^{m\times m}:\sym D\succeq\alpha I_m\},
+ \qquad \alpha>0 .
+ \label{eq:uncertain}
+\end{equation}
+\end{assumption}
+This relation means that equal noise-free outputs give equal next outputs. In particular, $D=HAH^\dagger$ and $c_j>0$ for $L\ge2$. For consecutive matched attack samples, $\delta_{k+1}=D\delta_k$. When the decoding matrix changes from $M_u$ to $M_v$, the prediction residual becomes
+\begin{equation}
+\begin{aligned}
+ \tilde y_{k+1}-D\tilde y_k&=H\omega_k+v_{k+1}-Dv_k+\Delta_{uv}\delta_k,\\
+ \Delta_{uv}&=M_vD-DM_u .
+\end{aligned}\label{eq:pair}
+\end{equation}
+
+The sender selects indices from a Markov chain with transition matrix $\Pi=[\pi_{uv}]$ on the distinct orthogonal matrices $\mathcal M=\{M_1,\ldots,M_K\}$. Write $\mathcal S_u=\{v:\pi_{uv}>0\}$. Our design criterion is the normalized worst gain
+\begin{equation}
+ \gamma=\min_u\min_{v\in\mathcal S_u}\inf_{D\in\mathcal D_\alpha}
+               \frac{\sigma_{\min}(\Delta_{uv})}{2\alpha}.
+ \label{eq:gain}
+\end{equation}
+Even if two sets give the same average detection information, the order of rotation and propagation in~\eqref{eq:pair} can distinguish their weakest transitions.
+
+For $m=2$, let $\mathcal R(\theta)=I_2\cos\theta+J\sin\theta$ with $J=\left[\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right]$. Rotate the axial set $\{I_2,J,-I_2,-J\}$ through a common angle $\phi$. Let $X_\phi$ denote a whitened attack template that is linear in the sequence of decoding matrices, with fixed whitening and right normalization.
+
+\begin{proposition}[Orientation]\label{prop:phase}
+If the initial key is uniform and the law of relative turns is independent of that key and $\phi$, then $\mathbb E[X_\phi^\top X_\phi]=\mathbb E[X_0^\top X_0]$ for any fixed window length. For a fixed $D$ with $\det D>0$ and singular values $\sigma_1\ge\sigma_2>0$, suppose $\sigma_1/\sigma_2\le3+2\sqrt2$. Over all non-self transitions and $0\le\phi\le\pi/4$,
+\begin{equation}
+\begin{aligned}
+ \Gamma_D(\phi)&=\min_{u\ne v}\sigma_{\min}(\Delta_{uv})\\
+ &=\sqrt2\sigma_2-(\sigma_1-\sigma_2)
+ \left[\sin(\pi/4+\phi)-1/\sqrt2\right].
+\end{aligned}\label{eq:rotation}
+\end{equation}
+Thus the axial orientation uniquely maximizes this gain on the stated interval when $\sigma_1>\sigma_2$.
+\end{proposition}
+\begin{proof}
+Fix the relative turns. If $X,Y$ are the templates starting at $0,\pi/2$, the shifted templates are $X\cos\phi+Y\sin\phi$ and $-X\sin\phi+Y\cos\phi$, together with their negatives. Their mean Gram matrix is $(X^\top X+Y^\top Y)/2$.
+
+To obtain the minimum, choose both singular bases of $D$ as rotations, possible because $\det D>0$~\cite{horn2013matrix}. They commute with the keys, so we may work with diagonal $D$. For angles $\theta_u,\theta_v$, put $J_{\rm ref}=\diag(1,-1)$ and $s_{uv}^{\pm}=|\sin((\theta_v\pm\theta_u)/2)|$. Since
+\[
+ D=\tfrac12(\sigma_1+\sigma_2)I_2+\tfrac12(\sigma_1-\sigma_2)J_{\rm ref},
+ \quad J_{\rm ref}\mathcal R(\theta)=\mathcal R(-\theta)J_{\rm ref},
+\]
+each difference of two rotations factors as a scalar times a rotation. Thus
+\[
+ \Delta_{uv}=(\sigma_1+\sigma_2)s_{uv}^-\,\mathcal R_1
+            +(\sigma_1-\sigma_2)s_{uv}^+\,\mathcal R_2J_{\rm ref}.
+\]
+Here $\mathcal R_1,\mathcal R_2$ are rotations. Multiplying by $\mathcal R_1^\top$ leaves a scaled identity plus a symmetric reflection with eigenvalues $\pm1$. Hence for any such pair
+\begin{equation}
+ \sigma_{\min}(\Delta_{uv})=
+ |(\sigma_1+\sigma_2)s_{uv}^--(\sigma_1-\sigma_2)s_{uv}^+|.
+ \label{eq:sv}
+\end{equation}
+A quarter-turn gives $s_{uv}^-=1/\sqrt2$ and the largest $s_{uv}^+$ is $\sin(\pi/4+\phi)$. The ratio condition keeps the expression inside the absolute value nonnegative. An opposite turn gives at least $2\sigma_2$, so a quarter-turn attains~\eqref{eq:rotation}.
+\end{proof}
+\begin{remark}
+At $\sigma_1/\sigma_2=3+2\sqrt2$ a $45^\circ$ shift reduces the minimum gain to zero, while the axial set retains $\sqrt2\sigma_2$. The average information alone cannot reveal this loss.
+\end{remark}
+
+\subsection{Receiver requirements and optimal structure}
+Suppose the receiver requires an attack of norm greater than $\delta_0$ to pass its test with probability at most $\bar\pi$. It suffices to ensure that at most one successor can pass and that no successor has probability above $\bar\pi$. Define the separation between alternatives at a given state by
+\begin{equation}
+ d=\tfrac12\min_u\min_{\substack{v,v'\in\mathcal S_u\\v\ne v'}}
+                     \sigma_{\min}(M_v-M_{v'}).
+ \label{eq:sep}
+\end{equation}
+The detector in Section~\ref{sec:scanner} tests the projection onto $\im W_{L,\rm last}$ against a squared threshold $\tau$. Holding the physical data and preceding keys fixed, changing only the current key changes the projected residual by $W_{L,\rm last}(M_v-M_{v'})\delta_k$. If both choices pass, the triangle inequality gives
+\[
+ 2c_jd\|\delta_k\|\le\|W_{L,\rm last}(M_v-M_{v'})\delta_k\|\le2\sqrt\tau .
+\]
+Consequently the following sufficient specification excludes two passing choices whenever $\|\delta_k\|>\delta_0$,
+\begin{equation}
+ d\ge d_0=\frac{\sqrt\tau}{c_j\delta_0},\qquad
+ \psi=2\arcsin d_0 .
+ \label{eq:spec}
+\end{equation}
+For rotations, $\psi$ is the required angular separation. Across links use the largest required $d_0$. The application supplies $\delta_0$ and a threshold bound. A common threshold bound avoids choosing the specification after calibration. If $d_0>1$ the requirement is infeasible. To cover equality at $\delta_0$, require $d>d_0$.
+
+Since each probability row sums to one,
+\[
+ \pi_{\max}=\max_{u,v}\pi_{uv}\le\bar\pi
+ \quad\Longrightarrow\quad|\mathcal S_u|\ge\lceil1/\bar\pi\rceil .
+\]
+We consider $1/3\le\bar\pi<1/2$, for which three successors permit a feasible allocation. Let $\mathcal F_\psi$ collect all finite planar orthogonal sets and supports satisfying $u\notin\mathcal S_u$, $|\mathcal S_u|\ge3$ and~\eqref{eq:spec}. We first maximize $\gamma$ over $\mathcal F_\psi$ and then minimize $K$ among maximizers.
+
+For $D=\alpha I_2$, a large gain places all successors near the direction opposite the current key. Three separated choices may fit within this arc for one state, yet each of them needs its own feasible row. This requirement determines the smallest complete switching table.
+
+\begin{theorem}[Structure and minimum state count]\label{thm:selection}
+For~\eqref{eq:uncertain} with $m=2$ and $0<\psi\le\pi/2$, the following statements hold.
+\begin{enumerate}
+\item If $3\pi/8<\psi\le\pi/2$, the unique maximizer up to relabeling is $\{I_2,J,-I_2,-J\}$ with all twelve non-self transitions and $\gamma_*=1/\sqrt2$. At $3\pi/8$ a ten-state solution ties.
+\item In general, let $n_*=\lfloor\pi/\psi\rfloor$, $\theta_n=\pi/n_*$ and $\psi_*=(1-1/(2n_*))\theta_n$. The optimal half-width $\vartheta_*$ about the opposite direction, gain and state count are
+\begin{equation}
+\begin{aligned}
+ \vartheta_*&=\min\{\theta_n,(2n_*\psi-\pi)/(n_*-1)\},\\
+ \gamma_*&=\cos(\vartheta_*/2),\\
+ K_{\min}&=\begin{cases}6n_*-2,&\psi<\psi_*,\\2n_*,&\psi\ge\psi_*.\end{cases}
+\end{aligned}\label{eq:opt}
+\end{equation}
+For $\psi>\psi_*$ the unique optimum is the regular $2n_*$-gon through $I_2$. Each row selects the opposite vertex and its two adjacent vertices.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:edges} restricts positive-gain transitions to rotations on opposite semicircles, including their endpoints. For the four-state case a square attains half-width $\pi/2$. If an equally good set contains a nonaxial key, reverse the semicircle coordinates if needed so the smallest interior coordinate is below $\pi/2$. Its left successor must be zero, so its right successor is at least $2\psi$ and strictly below $\pi$. By Lemma~\ref{lem:width}, the next right step is at least $2\psi-\vartheta$. Thus $\pi\ge4\psi-\vartheta$, which with $\vartheta\le\pi/2$ implies $\psi\le3\pi/8$. The general bound, construction and equality case follow from Lemmas~\ref{lem:width} and~\ref{lem:count}.
+\end{proof}
+\begin{remark}
+At $48^\circ$ the single-row bound is 0.91355, but the best complete table attains 0.89101 (Table~\ref{tab:states}). The axial set needs only sign changes and component exchanges. With a norm bound on $D$ the optimal interval may change. Lemma~\ref{lem:bounded} covers the endpoint.
+\end{remark}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Gain attainable with a complete transition table. The last column describes a minimum-size optimum.}
+\label{tab:states}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrrrl@{}}
+\toprule
+$\psi$ & $\cos(\psi/2)$ & $\gamma_*$ & $K_{\min}$ & Sign/swap only\\
+\midrule
+\inputrows tables/states.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.90\textwidth]{selection.pdf}
+\caption{A single row gives an upper bound on the gain. At $65^\circ$ the square is feasible, but attaining the largest gain requires ten states. The arrows show the successors of the $65^\circ$ key.}
+\label{fig:selection}
+\end{figure*}
+
+\subsection{Choice of transition probabilities}
+On the axial set, assign probability $p$ to the opposite key and $(1-p)/2$ to each quarter-turn. The minimum of $\pi_{\max}$ occurs at $p=1/3$. The choice of $p$ also changes the residual energy even though the worst matched gain is fixed.
+
+\begin{proposition}[Residual energy trade-off]\label{prop:energy}
+Fix the current axial key $M$ and a unit attack vector $z$. For the matched and alternating laws let $E_\pm$ be the conditional mean of $\|M_{k+1}Dz\mp DMz\|^2$ given $M_k=M$. Taking the minimum over $D\in\mathcal D_\alpha$ and unit $z$ gives
+\begin{equation}
+ E_+^{\min}=2\alpha^2(1+p),\qquad E_-^{\min}=2\alpha^2(1-p).
+ \label{eq:trade}
+\end{equation}
+Both minima occur at $\alpha I_2$ and sum to $4\alpha^2$.
+\end{proposition}
+\begin{proof}
+Since $\mathbb E[M_{k+1}\mid M_k=M]=-pM$, expansion yields
+\[
+ E_\pm=\|Dz\|^2+\|DMz\|^2\pm2p(MDz)^\top DMz .
+\]
+For $M=\pm I_2$ the inner product is $\|Dz\|^2$. For $M=\pm J$ it equals $\det D$ by $(JD)^\top DJ=(\det D)I_2$. Since $\sym D\succeq\alpha I_2$ implies $\sigma_2\ge\alpha$ and $\det D>0$, both are at least $\alpha^2$. This proves the positive bound. For the negative sign write
+\[
+ E_-=(1-p)(\|Dz\|^2+\|DMz\|^2)+p\|MDz-DMz\|^2 .
+\]
+The first term is at least $2(1-p)\alpha^2$ and the second is nonnegative. Substitution of $\alpha I_2$ proves attainment.
+\end{proof}
+Increasing $p$ therefore strengthens the matched lower bound at the expense of the alternating one. Section~\ref{sec:experiments} compares both effects at fixed switching probabilities.

@@ -1,0 +1,53 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,newtxtext,newtxmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{173449}
+\definecolor{sea}{HTML}{006D68}
+\definecolor{rust}{HTML}{AB4223}
+\begin{document}
+\begin{tikzpicture}[text=ink,font=\small]
+\begin{scope}[x=.174cm,y=15.5cm]
+\fill[sea!7] (67.5,0.69) rectangle (90,.951);
+\foreach \y in {0.7,0.8,0.9}{\draw[ink!17] (40,\y)--(90,\y);\node[left] at (40,\y){\y};}
+\foreach \x in {40,45,50,55,60,65,70,75,80,85,90}{\draw[ink!50] (\x,.690)--(\x,.686) node[below,ink]{\x};}
+\draw[ink!60] (40,.95)--(40,.69)--(90,.69);
+\draw[ink!55,dashed,thick,domain=40:90,samples=100] plot (\x,{cos(\x/2)});
+\draw[sea,very thick] (40,.92387953)--(45,.92387953);
+\draw[sea,very thick,domain=45:50,samples=45] plot (\x,{cos((3*\x-90)/2)});
+\draw[sea,very thick] (50,.8660254)--(60,.8660254);
+\draw[sea,very thick,domain=60:67.5,samples=50] plot (\x,{cos((4*\x-180)/2)});
+\draw[sea,very thick] (67.5,.70710678)--(90,.70710678);
+\draw[rust,densely dotted,semithick] (67.5,.690)--(67.5,.947);
+\node[anchor=west,sea,font=\footnotesize\bfseries] at (70,.732){Four states};
+\node[anchor=west,rust,font=\footnotesize] at (68,.933){$67.5^\circ$};
+\fill[rust] (65,.76604444) circle[radius=2pt];
+\node[anchor=east,rust,font=\footnotesize] at (64.6,.751){Ten states at $65^\circ$};
+\node[anchor=east,sea,font=\footnotesize] at (59.8,.847){Six states};
+\node[anchor=west,font=\small\bfseries] at (38,.989){(a) Gain versus required successor spacing};
+\node at (65,.633){Minimum spacing $\psi$ (degrees)};
+\node[rotate=90] at (33.8,.82){Normalized gain};
+\draw[ink!55,thick,dashed] (42,.965)--(46,.965);
+\node[anchor=west,font=\footnotesize] at (46,.965){One-row bound};
+\draw[sea,very thick] (66,.965)--(70,.965);
+\node[anchor=west,font=\footnotesize] at (70,.965){Attainable gain};
+\end{scope}
+\begin{scope}[shift={(20.1,12.56)}]
+\node[font=\small\bfseries] at (0,2.77){(b) One row of the ten-state solution};
+\draw[ink!38] (0,0) circle(1.78);
+\foreach \a in {0,50,65,115,130,180,230,245,295,310}{
+  \fill[ink!55] (\a:1.78) circle(2pt);
+  \node[font=\footnotesize] at (\a:2.14){$\a^\circ$};
+}
+\fill[rust] (65:1.78) circle(3pt);
+\foreach \a in {180,245,310}{
+  \draw[sea,semithick,-{Stealth[length=2mm]},shorten <=3pt,shorten >=3pt] (65:1.78)--(\a:1.78);
+  \fill[sea] (\a:1.78) circle(2.7pt);
+}
+\draw[sea,very thick] (180:1.55) arc(180:245:1.55);
+\draw[sea,very thick] (245:1.55) arc(245:310:1.55);
+\node[font=\footnotesize,sea,fill=white,inner sep=.8pt] at (212.5:1.32){$65^\circ$};
+\node[font=\footnotesize,sea,fill=white,inner sep=.8pt] at (277.5:1.32){$65^\circ$};
+\node[font=\footnotesize] at (0,-2.68){\textcolor{rust}{Source} and \textcolor{sea}{three allowed successors}};
+\end{scope}
+\end{tikzpicture}
+\end{document}

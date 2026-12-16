@@ -1,0 +1,91 @@
+\section{Problem formulation}\label{sec:problem}
+\subsection{System model and distributed estimator}
+Consider a discrete-time linear system monitored by sensors on a directed graph $\mathcal G=(\mathcal V,\mathcal E)$,
+\begin{align}
+ x_{k+1}&=Ax_k+\omega_k,\label{eq:sys_model}\\
+ y_{i,k}&=H_i x_k+v_{i,k},\qquad i\in\mathcal V,\label{eq:measurement}
+\end{align}
+where $x_k\in\mathbb R^n$ and $y_{i,k}\in\mathbb R^m$. A link $j\to i$ carries a report from $j$ to $i$. We place the receiver first in link subscripts and time last. Let $\mathcal N_i$ contain the sending neighbors of $i$, excluding $i$ itself.
+
+\begin{assumption}\label{ass:system}
+The process and measurement noises are mutually independent, zero-mean white Gaussian sequences with covariances $Q\succeq0$ and $R_i\succ0$, respectively. The initial state has finite second moment and is independent of the noises.
+\end{assumption}
+
+Let $\tilde y_{ij,k}$ denote the decoded report and let $\varphi_{ij,k}$ indicate whether node $i$ uses it. With $\mathcal N=\mathcal N_{i,k}=\{j\in\mathcal N_i:\varphi_{ij,k}=1\}$, the update follows the measurement-sharing structure of~\cite{niu2023innovation},
+\begin{align}
+ \hat x^-_{i,k}&=A\hat x_{i,k-1},\label{eq:predict}\\
+ \hat x_{i,k}&=\hat x^-_{i,k}+K_i(\mathcal N)(y_{i,k}-H_i\hat x^-_{i,k})\notag\\
+ &\quad+G_i(\mathcal N)\sum_{j\in\mathcal N}
+       (\tilde y_{ij,k}-H_j\hat x^-_{i,k}).\label{eq:estimator}
+\end{align}
+The receiver always uses its trusted local measurement. A common gain $G_i$ multiplies the sum of the retained neighbor innovations, which explains the common measurement dimension. The two gains are tabulated offline for each possible set. For a fixed nonempty set, the equivalent nominal matrices are
+\begin{equation}
+ \widehat H_{i,\mathcal N}=\begin{bmatrix}H_i\\\sum_{j\in\mathcal N}H_j\end{bmatrix},
+ \quad\widehat R_{i,\mathcal N}=\diag\left(R_i,\sum_{j\in\mathcal N}R_j\right).
+ \label{eq:aggregate}
+\end{equation}
+Only the first block remains if $\mathcal N$ is empty. Regional observability concerns $(A,\widehat H_{i,\mathcal N})$. Stacking all sensors separately can retain information lost in this sum, while a local pair $(A,H_i)$ can lack information supplied by a neighbor.
+
+\subsection{Measurement encoding and attack model}
+Sensor $j$ transmits $y^{\rm tx}_{j,k}=M_{j,k}^\top y_{j,k}$, where $M_{j,k}$ belongs to a finite orthogonal set. If an adversary adds $\delta_{ij,k}$ to the channel, the receiver obtains
+\begin{equation}
+ \tilde y_{ij,k}=M_{j,k}(y^{\rm tx}_{j,k}+\delta_{ij,k})
+               =y_{j,k}+M_{j,k}\delta_{ij,k}.
+ \label{eq:decoded_meas}
+\end{equation}
+Orthogonality recovers each intact measurement exactly and preserves the norm of an injected signal.
+
+\begin{assumption}[Synchronization]\label{ass:sync}
+Each sender and its receivers share a random seed independent of the plant and noises. They generate the same matrix from the seed and packet index. Reports arrive in order with intact indices. All outgoing links of a sender share its current matrix.
+\end{assumption}
+
+Let $\mathcal N_i^{\rm a}$ denote the potentially attacked neighbors on monitored links. Other reports are always admitted. On a monitored link $e=(j\to i)$ we consider the model-matched FDI attack
+\begin{equation}
+ \delta_{ij,k}=H_jA^{k-k_a}C_e\xi,\qquad
+                k_a\le k<k_a+L_a ,
+ \label{eq:attack}
+\end{equation}
+with zero input outside this interval. Here $C_e$ maps the parameter $\xi$ into the state space. To examine model mismatch we also consider an alternating attack obtained by multiplying~\eqref{eq:attack} by $(-1)^{k-k_a}$. The two signals have the same energy at every sample.
+
+\begin{assumption}[Adversary information]\label{ass:indep}
+The adversary may know the plant, network, detector and transition probabilities. Attack parameters and timing are independent of the switching sequence and the physical noises.
+\end{assumption}
+\begin{remark}
+These assumptions describe synchronized encoding on trusted end nodes. Loss of synchronization, disclosure of the current key and feedback from online decisions change the available information~\cite{khazraei2022intermittent,zhao2025replay}.
+\end{remark}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.93\textwidth]{receiver.pdf}
+\caption{Measurement sharing on link $j\to i$. The receiver stores each decoded report before testing it. The history decision affects the estimator only, so withholding a measurement leaves subsequent scores unchanged.}
+\label{fig:receiver}
+\end{figure*}
+
+\subsection{Parity residual and design problems}
+For a single link write $H=H_j$, $R=R_j$ and suppress link indices. Stack the $L$ decoded reports in $\mathcal I_k=\{k-L+1,\ldots,k\}$ in chronological order. Iterating~\eqref{eq:sys_model} gives
+\begin{equation}
+ \tilde Y_k=\mathcal O_Lx_{k-L+1}+\mathcal H_L\omega_{k,L}
+          +v_{k,L}+F_{\rm true}\xi ,
+ \label{eq:window}
+\end{equation}
+where $\omega_{k,L}$ stacks the $L-1$ process noises, $v_{k,L}$ stacks the $L$ sensor noises and $F_{\rm true}\xi$ stacks the decoded attack. For offsets $r=0,\ldots,L-1$ and $t=0,\ldots,L-2$,
+\[
+ [\mathcal O_L]_r=HA^r,\qquad
+ [\mathcal H_L]_{rt}=\begin{cases}HA^{r-1-t},&t<r,\\0,&t\ge r.\end{cases}
+\]
+Let the rows of $Z_L$ form an orthonormal basis of the entire left null space of $\mathcal O_L$. For $Lm>\rank\mathcal O_L$, define
+\begin{align}
+ r_k&=Z_L\tilde Y_k,\qquad Z_L\mathcal O_L=0,\label{eq:parity}\\
+ \Sigma_L&=\mathcal H_L(I_{L-1}\otimes Q)\mathcal H_L^\top+I_L\otimes R,\notag\\
+ \Theta_L&=Z_L\Sigma_L Z_L^\top,\qquad W_L=\Theta_L^{-1/2}Z_L,\label{eq:whiten}\\
+ z_k&=W_L\tilde Y_k=\Theta_L^{-1/2}r_k .\label{eq:z}
+\end{align}
+Here $R\succ0$ makes $\Theta_L$ invertible. The process term in $\Sigma_L$ accounts for temporal correlation. In a complete nominal window $z_k$ is standard Gaussian.
+
+With identity encoding, an attack active throughout the window has the form $\mathcal O_L A^{k-L+1-k_a}C_e\xi$. The parity matrix removes it along with the initial state. Yet a persistent unit mode can bias a stable estimator, and an unstable mode can drive its error unbounded if the neighbor gain transmits that mode. This motivates three problems.
+
+\emph{Problem 1.} Given receiver constraints, which orthogonal matrices and transitions maximize the worst prediction residual gain with the fewest states among maximizers?
+
+\emph{Problem 2.} What information about an attack does this gain guarantee in a finite, noisy window?
+
+\emph{Problem 3.} When can the receiver use a passing measurement while bounding the mean-square estimation error?

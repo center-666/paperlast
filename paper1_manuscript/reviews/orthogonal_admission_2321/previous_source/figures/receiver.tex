@@ -1,0 +1,40 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath,newtxtext,newtxmath}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{16344C}
+\definecolor{teal}{HTML}{006A67}
+\definecolor{rust}{HTML}{A83E24}
+\begin{document}
+\begin{tikzpicture}[font=\small,text=ink,block/.style={draw=ink!70,fill=white,rounded corners=1mm,align=center,inner sep=4pt,minimum height=10mm,minimum width=20mm},
+ flow/.style={draw=ink,semithick,-{Stealth[length=1.9mm]}},
+ shared/.style={draw=teal,dashed,semithick,-{Stealth[length=1.8mm]}},
+ heading/.style={font=\bfseries\small,anchor=west}]
+\filldraw[rounded corners=1.5mm,fill=ink!3,draw=ink!20] (5.45,-1.52) rectangle (18.15,2.38);
+
+\node[heading] at (-.9,2.09) {Sender $j$};
+\node[block] (start) at (0,0) {Measurement\\$y_{j,k}$};
+\node[block] (enc) at (2.65,0) {Encode\\$M_{j,k}^{\top}$};
+\node[circle,draw=rust,text=rust,semithick,inner sep=2pt] (sum) at (4.6,0) {$+$};
+\node[block] (dec) at (6.78,0) {Decode\\$M_{j,k}$};
+\node[block,minimum width=27mm] (hist) at (9.83,0) {Decoded history\\$\tilde Y_k$};
+\node[block,minimum width=27mm,draw=teal] (test) at (9.83,1.60) {Detection\\$b_{ij,k}=\mathbf1_{\{S_{ij,k}\le\tau\}}$};
+\node[block,draw=teal,minimum width=28mm] (keys) at (13.52,1.60) {Eligibility\\$h_{ij,k}$};
+\node[block,minimum width=24mm] (gate) at (13.52,0) {Admission\\$\varphi_{ij,k}=b_{ij,k}h_{ij,k}$};
+\node[block,minimum width=24mm] (update) at (16.60,0) {Update\\$K_i,G_i$};
+\draw[flow] (start)--(enc);
+\draw[flow] (enc)--node[above]{$y^{\rm tx}_{j,k}$}(sum);
+\draw[flow] (sum)--(dec);
+\draw[flow,rust] (4.6,-1.02) node[below]{$\delta_{ij,k}$} -- (sum);
+\draw[flow] (dec)--(hist);
+\draw[flow] (hist)--(test);
+\draw[flow] (hist)--node[below]{$\tilde y_{ij,k}$}(gate);
+\draw[flow] (test.east)--++(.72,0) |- ([yshift=2.5mm]gate.west);
+\draw[flow] (keys)--(gate);
+\draw[flow] (gate)--(update);
+\draw[flow] (update.east)--++(.72,0) node[right]{$\hat x_{i,k}$};
+\draw[flow] (13.6,-1.10) node[left]{Trusted local measurement $y_{i,k}$} -| (update.south);
+\draw[teal,semithick,dashed] (2.65,2.97) -- node[above,text=teal]{Shared key sequence and sample index} (13.52,2.97);
+\foreach \n in {enc,dec,test,keys}{\draw[shared] (\n.north |- 0,2.97) -- (\n.north);}
+\node[heading,fill=ink!3,inner sep=1.3pt] at (5.55,2.09) {Receiver $i$};
+\end{tikzpicture}
+\end{document}

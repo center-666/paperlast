@@ -6,7 +6,7 @@
 \definecolor{rust}{HTML}{AB4223}
 \begin{document}
 \begin{tikzpicture}[text=ink,font=\small]
-\begin{scope}[x=.174cm,y=15.5cm]
+\begin{scope}[x=.159cm,y=15.5cm]
 \fill[sea!7] (67.5,0.69) rectangle (90,.951);
 \foreach \y in {0.7,0.8,0.9}{\draw[ink!17] (40,\y)--(90,\y);\node[left] at (40,\y){\y};}
 \foreach \x in {40,45,50,55,60,65,70,75,80,85,90}{\draw[ink!50] (\x,.690)--(\x,.686) node[below,ink]{\x};}
@@ -23,7 +23,7 @@
 \fill[rust] (65,.76604444) circle[radius=2pt];
 \node[anchor=east,rust,font=\footnotesize] at (64.6,.751){Ten states at $65^\circ$};
 \node[anchor=east,sea,font=\footnotesize] at (59.8,.847){Six states};
-\node[anchor=west,font=\small\bfseries] at (38,.989){(a) Gain versus required successor spacing};
+\node[anchor=west,font=\small\bfseries] at (38,.989){(a) Gain versus successor separation};
 \node at (65,.633){Minimum spacing $\psi$ (degrees)};
 \node[rotate=90] at (33.8,.82){Normalized gain};
 \draw[ink!55,thick,dashed] (42,.965)--(46,.965);
@@ -31,23 +31,27 @@
 \draw[sea,very thick] (66,.965)--(70,.965);
 \node[anchor=west,font=\footnotesize] at (70,.965){Attainable gain};
 \end{scope}
-\begin{scope}[shift={(20.1,12.56)}]
-\node[font=\small\bfseries] at (0,2.77){(b) One row of the ten-state solution};
-\draw[ink!38] (0,0) circle(1.78);
-\foreach \a in {0,50,65,115,130,180,230,245,295,310}{
-  \fill[ink!55] (\a:1.78) circle(2pt);
-  \node[font=\footnotesize] at (\a:2.14){$\a^\circ$};
+\foreach \source/\opposite/\offset/\panel/\worst/\result in {65/245/17.5/b/65/0.84339,50/230/23.1/c/80/0.76604}{
+\begin{scope}[shift={(\offset,12.63)}]
+\node[font=\small\bfseries] at (0,2.65){(\panel) Source $\,\source^\circ$};
+\draw[ink!42] (0,0) circle (1.73);
+\foreach \anglekey in {0,50,65,115,130,180,230,245,295,310}{
+ \fill[ink!50] (\anglekey:1.73) circle (1.8pt);
+ \node[font=\scriptsize] at (\anglekey:2.08){$\anglekey^\circ$};
 }
-\fill[rust] (65:1.78) circle(3pt);
-\foreach \a in {180,245,310}{
-  \draw[sea,semithick,-{Stealth[length=2mm]},shorten <=3pt,shorten >=3pt] (65:1.78)--(\a:1.78);
-  \fill[sea] (\a:1.78) circle(2.7pt);
+\draw[rust,densely dashed,line width=.9pt] (\source:1.73)--(\opposite:1.73);
+\foreach \dest in {180,245,310}{
+ \draw[sea,-{Stealth[length=1.8mm]},line width=.7pt,shorten <=3pt,shorten >=3pt] (\source:1.73)--(\dest:1.73);
+ \fill[sea] (\dest:1.73) circle (2.7pt);
 }
-\draw[sea,very thick] (180:1.55) arc(180:245:1.55);
-\draw[sea,very thick] (245:1.55) arc(245:310:1.55);
-\node[font=\footnotesize,sea,fill=white,inner sep=.8pt] at (212.5:1.32){$65^\circ$};
-\node[font=\footnotesize,sea,fill=white,inner sep=.8pt] at (277.5:1.32){$65^\circ$};
-\node[font=\footnotesize] at (0,-2.68){\textcolor{rust}{Source} and \textcolor{sea}{three allowed successors}};
-\end{scope}
+\draw[rust,thick] (\opposite:1.73) circle (4.4pt);
+\fill[rust] (\source:1.73) circle (3pt);
+\draw[sea,line width=1.2pt] (180:1.46) arc (180:310:1.46);
+\node[sea,font=\scriptsize,fill=white,inner sep=0.9pt] at (212.5:1.21){$65^\circ$};
+\node[sea,font=\scriptsize,fill=white,inner sep=0.9pt] at (277.5:1.21){$65^\circ$};
+\node[font=\footnotesize] at (0,-2.47){Opposite $\,\opposite^\circ$};
+\node[font=\footnotesize] at (0,-2.91){Max.\ deviation $\,\worst^\circ$};
+\node[font=\small\bfseries,text=sea] at (0,-3.38){Row gain $\,\result$};
+\end{scope}}
 \end{tikzpicture}
 \end{document}

@@ -17,9 +17,9 @@
 \node[circle,draw=rust,text=rust,semithick,inner sep=2pt] (sum) at (4.6,0) {$+$};
 \node[block] (dec) at (6.78,0) {Decode\\$M_{j,k}$};
 \node[block,minimum width=27mm] (hist) at (9.83,0) {Decoded history\\$\tilde Y_k$};
-\node[block,minimum width=27mm,draw=teal] (test) at (9.83,1.60) {Detection\\$b_{ij,k}=\mathbf1_{\{S_{ij,k}\le\tau\}}$};
-\node[block,draw=teal,minimum width=28mm] (keys) at (13.52,1.60) {Eligibility\\$h_{ij,k}$};
-\node[block,minimum width=24mm] (gate) at (13.52,0) {Admission\\$\varphi_{ij,k}=b_{ij,k}h_{ij,k}$};
+\node[block,minimum width=27mm,draw=teal] (test) at (9.83,1.60) {Window test\\$b_{ij,k}=\mathbf1_{\{S_{ij,k}\le\tau\}}$};
+\node[block,draw=teal,minimum width=28mm] (keys) at (13.52,1.60) {Key history check\\$h_{ij,k}$};
+\node[block,minimum width=24mm] (gate) at (13.52,0) {Use report\\$\varphi_{ij,k}=b_{ij,k}h_{ij,k}$};
 \node[block,minimum width=24mm] (update) at (16.60,0) {Update\\$K_i,G_i$};
 \draw[flow] (start)--(enc);
 \draw[flow] (enc)--node[above]{$y^{\rm tx}_{j,k}$}(sum);
