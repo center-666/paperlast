@@ -1,0 +1,96 @@
+\appendix
+\section{Proofs of Watermark Design Results}\label{app:proof}
+
+\paragraph{Singular values in Proposition~\ref{prop:phase}}
+To obtain the minimum, choose both singular bases of $D$ as rotations, possible because $\det D>0$~\cite{horn2013matrix}. They commute with the keys, so we may work with diagonal $D$. For angles $\theta_u,\theta_v$, put $J_{\rm ref}=\diag(1,-1)$ and $s_{uv}^{\pm}=|\sin((\theta_v\pm\theta_u)/2)|$. Since
+\[
+ D=\tfrac12(\sigma_1+\sigma_2)I_2+\tfrac12(\sigma_1-\sigma_2)J_{\rm ref},
+ \quad J_{\rm ref}\mathcal R(\theta)=\mathcal R(-\theta)J_{\rm ref},
+\]
+each difference of two rotations factors as a scalar times a rotation. Thus
+\[
+ \Delta_{uv}=(\sigma_1+\sigma_2)s_{uv}^-\,\mathcal R_1
+            +(\sigma_1-\sigma_2)s_{uv}^+\,\mathcal R_2J_{\rm ref}.
+\]
+Here $\mathcal R_1,\mathcal R_2$ are rotations. Multiplying by $\mathcal R_1^\top$ leaves a scaled identity plus a symmetric reflection with eigenvalues $\pm1$. Hence for any such pair
+\begin{equation}
+ \sigma_{\min}(\Delta_{uv})=
+ |(\sigma_1+\sigma_2)s_{uv}^--(\sigma_1-\sigma_2)s_{uv}^+|.
+ \label{eq:sv}
+\end{equation}
+A quarter-turn gives $s_{uv}^-=1/\sqrt2$ and the largest $s_{uv}^+$ is $\sin(\pi/4+\theta_{\rm off})$. The ratio condition keeps the expression inside the absolute value nonnegative. An opposite turn gives at least $2\sigma_2$, so a quarter-turn attains~\eqref{eq:rotation}.
+
+\paragraph{From individual transitions to a switching table}
+The following lemmas identify edges with positive gain, bound the attainable half-width $w$ and count the keys required to attain it. We use radians and the notation of Theorem~\ref{thm:selection}.
+
+\begin{lemma}[Admissible transitions]\label{lem:edges}
+A positive uniform gain requires rotations. For rotations through $\theta_u,\theta_v$ the normalized edge minimum is $s_{uv}^-$ if $\sin\theta_u\sin\theta_v\le0$ and zero otherwise.
+\end{lemma}
+\begin{proof}
+At $D=\alpha I_2$ a rotation and a reflection differ by a singular matrix. If a reflection $\mathcal R(\theta_u)J_{\rm ref}$ has only reflection successors, choose one other than its antipode and take $\beta=(\theta_v-\theta_u)/2$ modulo $\pi$ in $(-\pi/2,\pi/2)$. Then $D=\alpha\mathcal R(\beta)/\cos\beta$ has symmetric part $\alpha I_2$ and $\Delta_{uv}=0$ by the reflection identity.
+
+For rotations, $\sym D\succeq\alpha I_2$ implies $\sigma_2\ge\alpha$ by Cauchy--Schwarz and $\det D>0$ by continuity along the segment from $\alpha I_2$ to $D$. The identity $(s_{uv}^+)^2-(s_{uv}^-)^2=\sin\theta_u\sin\theta_v$ fixes the sign of the difference. If $s_{uv}^-\ge s_{uv}^+$, the expression inside~\eqref{eq:sv} is
+\[
+ 2\sigma_2s_{uv}^-+(\sigma_1-\sigma_2)(s_{uv}^--s_{uv}^+)
+ \ge 2\alpha s_{uv}^- .
+\]
+Equality holds at $\alpha I_2$. Otherwise choosing
+$D=\alpha\diag((s_{uv}^++s_{uv}^-)/(s_{uv}^+-s_{uv}^-),1)$ makes~\eqref{eq:sv} zero. The absolute-value identity holds without the ratio restriction in Proposition~\ref{prop:phase}.
+\end{proof}
+
+\begin{lemma}[From one row to the complete table]\label{lem:width}
+One row requires $w\ge\psi$. A complete table requires $w\ge\min\{\theta_n,(2n_*\psi-\pi)/(n_*-1)\}$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:edges} all successors lie within $w$ of the antipode. Three choices separated by $\psi$ need an arc of length at least $2\psi$. The regular $2n_*$-gon through $I_2$ with the three choices in Theorem~\ref{thm:selection} attains $w=\theta_n$. We may therefore restrict attention to $\psi\le w\le\theta_n<2\psi$.
+
+Represent angles $x$ and $\pi+x$ by coordinate $x$ on their respective semicircles, $0<x<\pi$. The endpoints $0,\pi$ represent the two scalar keys in reversed order on the other semicircle. An interior key has successors on the opposite semicircle, including its endpoints. Each coordinate lies within $w$ of $x$. Write
+\[
+ \Delta_-=2\psi-w>0,\qquad
+ \Delta_+=w-\psi\ge0 .
+\]
+For any three ordered choices $y_1<y_2<y_3$ the two gaps give
+\begin{equation}
+ x-y_1,\ y_3-x\in[\Delta_-,w],
+ \qquad |y_2-x|\le\Delta_+ .
+ \label{eq:steps}
+\end{equation}
+Thus following the leftmost or rightmost choices reaches an endpoint in finitely many steps.
+
+If $w<\theta_n$, the smallest interior coordinate has left successor zero, so it is at most $w$. Its first right successor is at least $2\psi$. Reaching $\pi$ requires at least $n_*$ right steps from the starting coordinate, since otherwise $\pi\le n_*w$. Therefore $\pi\ge2\psi+(n_*-1)\Delta_-$, giving the claimed bound.
+\end{proof}
+
+\begin{lemma}[Minimum size and attaining sets]\label{lem:count}
+Both branches of~\eqref{eq:opt} are attainable with the stated minimum counts. The regular solution is unique for $\psi>\psi_*$.
+\end{lemma}
+\begin{proof}
+\emph{Upper interval.} Take $w=\theta_n$. If an off-grid point exists, let $x$ be the smallest such coordinate and $(r-1)\theta_n<x<r\theta_n$. Its left successor must be $(r-1)\theta_n$. Its right successor is at least $(r-1)\theta_n+2\psi$ but below $(r+1)\theta_n$, so at least $n_*-r$ further steps are needed. Consequently
+\[
+ (n_*-r+1)\theta_n\ge2\psi+(n_*-r)\Delta_-,
+\]
+or $2(n_*-r+1)\Delta_+\ge\theta_n$, impossible above $\psi_*$. On the grid each interior row requires the opposite coordinate and its two neighbors. Repetition fills both semicircles and forces both endpoint rows.
+
+At $\psi=\psi_*$ a chain through an off-grid point takes at least $n_*+1$ steps between endpoints, since $n_*$ steps would all have length $\theta_n$. The chain has at least $n_*$ interior points. For $n_*\ge3$ their spacing is at least $\Delta_->2\Delta_+$. Each needs a distinct middle successor on the other side within $\Delta_+$, outside this chain. This requires at least $2n_*+2$ keys. For $n_*=2$, four keys force all non-self edges, hence four circular gaps of at least $\pi/2$. Lemma~\ref{lem:edges} forces the axial square.
+
+\emph{Lower interval.} Set $w=(2n_*\psi-\pi)/(n_*-1)<\theta_n$. Substitution gives
+\[
+ \pi=(n_*+1)\Delta_-+2\Delta_+,\quad
+ 0<2\Delta_+<\Delta_-,\quad n_*w<\pi .
+\]
+From an interior point the left and right paths together have exactly $n_*+1$ steps because $(n_*+2)\Delta_->\pi$. Holding one path fixed and varying the other shows that each length is determined by the starting point. Call the points requiring $r$ left steps layer $r$. The left path gives $x\ge r\Delta_-$. The right path gives $\pi-x\ge(n_*+1-r)\Delta_-$. Substituting for $\pi$ puts layer $r$ in $[r\Delta_-,r\Delta_-+2\Delta_+]$. Their extreme successors need $r-1$ and $r+1$ left steps, respectively, counting the endpoints as layers zero and $n_*+1$. The available span between these extremes is at most $2\Delta_-+2\Delta_+=2\psi$. Thus the three choices are forced,
+\begin{equation}
+ (r-1)\Delta_-,\quad r\Delta_-+\Delta_+,\quad
+ (r+1)\Delta_-+2\Delta_+ .
+ \label{eq:triple}
+\end{equation}
+The middle choice forces the center on the other side and in turn the center on the original side. The extremes propagate this requirement through every layer. Each semicircle needs $n_*$ centers, the left endpoints of layers $1,\ldots,n_*-1$ and the right endpoints of layers $2,\ldots,n_*$. With the scalar keys the count is $2(3n_*-2)+2$.
+
+Take exactly these points, assign~\eqref{eq:triple} to each interior key and choose the antipode and offsets $\pm\psi$ at each scalar key. For a point in layer $r$ both extreme steps in~\eqref{eq:triple} lie between $\Delta_-$ and $\Delta_-+2\Delta_+=w$. The center differs from the source by at most $\Delta_+$. At the endpoints the first and last centers supply the required offsets since $\Delta_-+\Delta_+=\psi$. This verifies feasibility and also constructs the larger tied set at $\psi=\psi_*$.
+\end{proof}
+
+\begin{lemma}[Bounded dynamics at the endpoint]\label{lem:bounded}
+With $\|D\|\le\bar\sigma$ added to~\eqref{eq:uncertain} and $\bar\sigma>\alpha$, the axial set remains uniquely optimal at $\psi=\pi/2$.
+\end{lemma}
+\begin{proof}
+At $\alpha I_2$, mixed edges are singular and the separation and gain requirements force the three offsets $0,\pm\pi/2$ from each antipode. Each resulting orbit is a square. A nonaxial rotation square has a side with $s_{uv}^+>s_{uv}^-$. Taking $D=\diag(\alpha+\varepsilon,\alpha)$ for sufficiently small $\varepsilon>0$ reduces its gain by~\eqref{eq:sv}. For a reflection side with angle difference $\pi/2$, $D=\alpha\mathcal R(\beta)/\cos\beta$ gives normalized gain $\sin(\pi/4-\beta)/\cos\beta<1/\sqrt2$ for small $\beta>0$. Only the axial rotation square remains. If $\bar\sigma=\alpha$, only $\alpha I_2$ is admissible and rotated squares tie.
+\end{proof}

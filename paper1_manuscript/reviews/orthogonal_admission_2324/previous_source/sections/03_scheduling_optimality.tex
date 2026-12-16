@@ -1,0 +1,250 @@
+\section{Design of Orthogonal Switching Watermarks}\label{sec:scheduling}
+In~\eqref{eq:shifted_window} a single state offset explains every affected measurement. Switching the encoding matrix can break this consistency without changing the nominal measurements. We first describe how the receiver tests the resulting sequence. Its response to the last sample sets a separation requirement for the sender. We then choose the matrices and the allowed switches before assigning probabilities.
+
+\subsection{Encoding, Detection and Admission}\label{sec:receiver}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.94\textwidth]{receiver.pdf}
+\caption{Processing one report on link $j\to i$. Node $i$ stores the decoded measurement before testing it. Only the window test can raise an alarm. The key history determines whether a report that passes can enter the current estimate. All retained neighbors share one gain.}
+\label{fig:receiver}
+\end{figure*}
+
+\paragraph{Encoding and decoding}
+Let $\mathcal M=\{M_1,\ldots,M_K\}$ contain distinct orthogonal matrices with $M_u^\top M_u=I_m$. Sender $j$ selects an index $u_{j,k}$ by a Markov chain with transition probabilities $\Pi=[\pi_{uv}]$. The successors of $u$ are $\mathcal S_u=\{v:\pi_{uv}>0\}$. At time $k$ the sender uses $M_{j,k}=M_{u_{j,k}}$ on all its outgoing links. As shown in Fig.~\ref{fig:receiver}, it transmits $y^{\rm tx}_{j,k}=M_{j,k}^\top y_{j,k}$. Using the same key, node $i$ recovers
+\begin{equation}
+ \tilde y_{ij,k}=M_{j,k}(y^{\rm tx}_{j,k}+\delta_{ij,k})
+              =y_{j,k}+M_{j,k}\delta_{ij,k}.
+ \label{eq:decoded_meas}
+\end{equation}
+An intact measurement is recovered exactly. Decoding preserves the norm of an additive perturbation but can change its direction. Assumption~\ref{ass:sync} lets the receiver reproduce the sender's key from the packet index. The analysis does not require authentication of each measurement~\cite{khazraei2022intermittent}.
+
+\paragraph{What the residual retains}
+Fix one link and write $M_k=M_{j,k}$, $\delta_k=\delta_{ij,k}$, $H=H_j$ and $R=R_j$. With the notation of Section~\ref{sec:parity}, the decoded window and residual satisfy
+\begin{equation}
+ \tilde Y_k=Y_k+F_{\rm true}\xi,\qquad
+ z_k=W_L\eta_k+W_LF_{\rm true}\xi .
+ \label{eq:decoded_window}
+\end{equation}
+Here $F_{\rm true}\xi$ stacks the actual decoded perturbations in~\eqref{eq:decoded_meas} for fixed keys, affected samples and model. It is used only for analysis. Let $W_{L,\rm last}$ be the last $m$ columns of $W_L$ and set $c_j=\min_{\|v\|=1}\|W_{L,\rm last}v\|$. This coefficient measures the weakest response to a change confined to the current report.
+
+\begin{proposition}[Finite-window detectability]\label{prop:rank}
+For the complete parity space in~\eqref{eq:whiten}, every nonzero signal in $\im F_{\rm true}$ changes the residual mean if and only if
+\[
+ \rank[\mathcal O_L\ \ F_{\rm true}]=\rank\mathcal O_L+\rank F_{\rm true}.
+\]
+Furthermore,
+\[
+ c_j>0\quad\Longleftrightarrow\quad
+ \rank\mathcal O_L=\rank\mathcal O_{L-1}.
+\]
+\end{proposition}
+\begin{proof}
+Whitening preserves the kernel of the full parity matrix, so $\ker W_L=\im\mathcal O_L$. A nonzero decoded attack is invisible exactly when it lies in $\im F_{\rm true}\cap\im\mathcal O_L$. The dimension formula for the sum of these spaces gives the first claim. For the second, $W_{L,\rm last}v=0$ precisely when some $x$ satisfies $\mathcal O_{L-1}x=0$ and $HA^{L-1}x=v$. Every such $v$ vanishes exactly when the final block adds no rank.
+\end{proof}
+On link $2\to1$ in Section~\ref{sec:local}, sensor 2 observes two coordinates of a four-dimensional state with diagonal dynamics. Thus $\rank\mathcal O_{L-1}=\rank\mathcal O_L=2$ for $L\ge2$ and $c_2>0$. A change in residual mean alone does not ensure an alarm in noise.
+
+\paragraph{Testing possible onsets}
+The receiver knows the model and the keys but does not know when the attack began. For each possible offset $\ell=0,\ldots,L-1$, let $F_\ell$ map a state offset at time $t+\ell$ to a candidate sequence. Under the matched model its block at $r=0,\ldots,L-1$ is
+\[
+ [F_\ell]_r=\begin{cases}
+  0,&r<\ell,\\
+  M_{t+r}HA^{r-\ell},&r\ge\ell .
+ \end{cases}
+\]
+For $L=3$ the three candidates allow changes from $k-2$, $k-1$ or $k$ onward. The first candidate also covers an earlier onset if the matched attack remains active through $k$. Each fit uses the same complete residual $z_k$. The receiver uses the matched candidates for both models in Section~\ref{sec:threat}.
+
+Let $Q_\ell$ have orthonormal columns spanning $\im(W_LF_\ell)$. Fitting the unknown offset $a$ by least squares gives the decrease in unexplained energy. Maximizing this decrease over onsets yields the causal GLRT score~\cite{willsky1976glr,basseville1993detection,kay1998detection}
+\begin{equation}
+\begin{aligned}
+ S_k&=\max_\ell\left(\|z_k\|^2-\min_a\|z_k-W_LF_\ell a\|^2\right)\\
+    &=\max_\ell\|Q_\ell^\top z_k\|^2 .
+\end{aligned}\label{eq:score}
+\end{equation}
+The passive statistic $T_k$ in~\eqref{eq:passive} counts all residual energy. The score $S_k$ counts the largest part explained by a matched candidate. We calibrate its threshold $\tau$ on independent nominal trajectories, using the maximum over monitored links and scoring times on each trajectory (Supplement S1). This targets the probability of at least one false alarm over the entire monitoring period. The single-window quantile $\tau_0$ applies only to~\eqref{eq:passive}.
+
+\paragraph{Measurement admission}
+Restore the link indices and let $h_{ij,k}$ indicate whether the key history qualifies under the rule in Section~\ref{sec:admission}. For a monitored link, set
+\begin{equation}
+ b_{ij,k}=\mathbf1_{\{S_{ij,k}\le\tau\}},\qquad
+ \varphi_{ij,k}=b_{ij,k}h_{ij,k}.
+ \label{eq:gate}
+\end{equation}
+Only $b_{ij,k}=0$ raises an alarm. A passing report with $h_{ij,k}=0$ is withheld from the update. Both decisions leave the stored window intact. With $\varphi_{ij,k}=1$ on unmonitored links, node $i$ forms
+\[
+ \mathcal N_{i,k}=\{j\in\mathcal N_i:\varphi_{ij,k}=1\}
+\]
+and applies~\eqref{eq:estimator} once. Section~\ref{sec:design_ex} describes startup before a full window is available.
+
+\subsection{Effect of Watermark Orientation}
+Consider the four rotations through $0^\circ$, $90^\circ$, $180^\circ$ and $270^\circ$. Form a second set by adding $45^\circ$ to each angle. The sets have identical relative turns, and we assign them the same transition probabilities. Does the receiver obtain the same residual response from both?
+
+\begin{assumption}[Output dynamics]\label{ass:closure}
+For the structural design, $H$ has full row rank and $HA=DH$, with $D=D_j$ in the uncertainty set
+\begin{equation}
+ \mathcal D_\alpha=\{D\in\mathbb R^{m\times m}:\sym D\succeq\alpha I_m\},
+ \qquad \alpha>0 .
+ \label{eq:uncertain}
+\end{equation}
+\end{assumption}
+The additional relation $HA=DH$ means that equal noise-free outputs give equal next outputs. It is required for the structural design and for results that explicitly invoke it. Since $HA^r=D^rH$, we have $D=HAH^\dagger$ and $\rank\mathcal O_L=m$ for every $L\ge1$. Proposition~\ref{prop:rank} therefore gives $c_j>0$ for $L\ge2$, even when $m<n$. Because $H$ maps onto $\mathbb R^m$, fitting a state offset is equivalent to fitting the first active output. In~\eqref{eq:score} we can therefore use the $m$-column template
+\begin{equation}
+ [F_\ell]_r=\begin{cases}
+  0,&r<\ell,\\
+  M_{t+r}D^{r-\ell},&r\ge\ell .
+ \end{cases}\label{eq:template}
+\end{equation}
+For consecutive matched attack samples, $\delta_{k+1}=D\delta_k$. When the decoding matrix changes from $M_u$ to $M_v$, the prediction residual becomes
+\begin{equation}
+\begin{aligned}
+ \tilde y_{k+1}-D\tilde y_k&=H\omega_k+v_{k+1}-Dv_k+\Delta_{uv}\delta_k,\\
+ \Delta_{uv}&=M_vD-DM_u .
+\end{aligned}\label{eq:pair}
+\end{equation}
+
+For a transition $u\to v$ with $v\in\mathcal S_u$, $\sigma_{\min}(\Delta_{uv})$ measures the response to a unit attack in the least favorable direction. To guarantee a response for the entire table, we minimize over allowed transitions and take the infimum over admissible dynamics. Dividing by $2\alpha$ gives the normalized gain
+\begin{equation}
+ \gamma=\min_u\min_{v\in\mathcal S_u}\inf_{D\in\mathcal D_\alpha}
+               \frac{\sigma_{\min}(\Delta_{uv})}{2\alpha}.
+ \label{eq:gain}
+\end{equation}
+Even if two sets give the same average detection information, the order of rotation and propagation in~\eqref{eq:pair} can distinguish their weakest transitions.
+
+For $m=2$, let $\mathcal R(\theta)=I_2\cos\theta+J\sin\theta$ with $J=\left[\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right]$. Rotate the axial set $\{I_2,J,-I_2,-J\}$ through a common angle $\theta_{\rm off}$. Let $X(\theta_{\rm off})$ denote a whitened attack template that is linear in the sequence of decoding matrices, with fixed whitening and right normalization.
+
+\begin{proposition}[Orientation]\label{prop:phase}
+If the initial key is uniform over the four rotations and the law of relative turns is independent of that key and $\theta_{\rm off}$, then $\mathbb E[X(\theta_{\rm off})^\top X(\theta_{\rm off})]=\mathbb E[X(0)^\top X(0)]$ for any fixed window length. For a fixed $D$ with $\det D>0$ and singular values $\sigma_1\ge\sigma_2>0$, suppose $\sigma_1/\sigma_2\le3+2\sqrt2$. Over all non-self transitions and $0\le\theta_{\rm off}\le\pi/4$,
+\begin{equation}
+\begin{aligned}
+ \Gamma_D(\theta_{\rm off})&=\min_{u\ne v}\sigma_{\min}(\Delta_{uv})\\
+ &=\sqrt2\sigma_2-(\sigma_1-\sigma_2)
+ \left[\sin(\pi/4+\theta_{\rm off})-1/\sqrt2\right].
+\end{aligned}\label{eq:rotation}
+\end{equation}
+Thus the axial orientation uniquely maximizes this gain on the stated interval when $\sigma_1>\sigma_2$.
+\end{proposition}
+\begin{proof}
+Fix the relative turns. If $X,Y$ are the templates starting at $0,\pi/2$, the shifted templates are $X\cos\theta_{\rm off}+Y\sin\theta_{\rm off}$ and $-X\sin\theta_{\rm off}+Y\cos\theta_{\rm off}$, together with their negatives. Their mean Gram matrix is $(X^\top X+Y^\top Y)/2$.
+The singular-value calculation at the start of \ref{app:proof} gives~\eqref{eq:rotation}. Thus averaging over the initial key can hide a change in the weakest response.
+\end{proof}
+\begin{remark}
+At $\sigma_1/\sigma_2=3+2\sqrt2$ a $45^\circ$ shift reduces the minimum gain to zero, while the axial set retains $\sqrt2\sigma_2$. The average information alone cannot reveal this loss.
+\end{remark}
+
+\subsection{Detection Requirements}\label{sec:requirements}
+Suppose that, given the previous keys and physical data, the next key retains its prescribed transition law. The receiver requires the probability of passing to be at most $\bar\pi$ whenever the attack norm exceeds $\delta_0$. It suffices to ensure that at most one successor can pass and that no successor has probability above $\bar\pi$. Define the separation between alternatives at a given state by
+\begin{equation}
+ d=\tfrac12\min_u\min_{\substack{v,v'\in\mathcal S_u\\v\ne v'}}
+                     \sigma_{\min}(M_v-M_{v'}).
+ \label{eq:sep}
+\end{equation}
+Equation~\eqref{eq:pair} compares the current key with the next key through the output dynamics. Equation~\eqref{eq:sep} compares two possible successors of the same key. The candidate $\ell=L-1$ in~\eqref{eq:template} tests the projection onto $\im W_{L,\rm last}$ against the threshold $\tau$. Keeping the same physical data and earlier keys, changing only the current key changes the projected residual by $W_{L,\rm last}(M_v-M_{v'})\delta_k$. If both choices pass, the triangle inequality gives
+\[
+ 2c_jd\|\delta_k\|\le\|W_{L,\rm last}(M_v-M_{v'})\delta_k\|\le2\sqrt\tau .
+\]
+For a specified amplitude $\delta_0$, at most one choice can pass when $\|\delta_k\|>\delta_0$ if
+\begin{equation}
+ d\ge d_0=\frac{\sqrt\tau}{c_j\delta_0},\qquad
+ \psi=2\arcsin d_0 .
+ \label{eq:spec}
+\end{equation}
+For rotations, $\psi$ is the required angular separation. Across links use the largest required $d_0$. For design before calibration, the application specifies $\delta_0$ and uses a common upper bound on $\tau$ in~\eqref{eq:spec}. If $d_0>1$ the requirement is infeasible. To cover equality at $\delta_0$, require $d>d_0$.
+
+Since each probability row sums to one,
+\[
+ \pi_{\max}=\max_{u,v}\pi_{uv}\le\bar\pi
+ \quad\Longrightarrow\quad|\mathcal S_u|\ge\lceil1/\bar\pi\rceil .
+\]
+We study $1/3\le\bar\pi<1/2$. Two choices cannot sum to one under this cap. Three choices allow a feasible distribution, although the assigned probabilities must still satisfy the cap.
+
+\subsection{Optimal Watermark Structure}\label{sec:structure}
+Let $\mathcal F_\psi$ collect all finite planar orthogonal sets and supports satisfying $u\notin\mathcal S_u$, $|\mathcal S_u|\ge3$ and~\eqref{eq:spec}. We first maximize the gain guaranteed over all transitions and all $D$ in~\eqref{eq:uncertain}. Among the maximizers we seek the fewest encoder states.
+
+For a positive uniform gain, Lemma~\ref{lem:edges} restricts the keys to rotations. For each source, measure the angular deviation of each successor from the direction opposite the source. The largest deviation is the half-width of that row. Let $w$ denote the largest row half-width in the table. On the edges identified in Lemma~\ref{lem:edges}, the table gain is $\cos(w/2)$, so the best table has the smallest possible $w$.
+
+\paragraph{Two rows with identical successors}
+Let $\psi=65^\circ$. In Fig.~\ref{fig:selection}, the keys at $65^\circ$ and $50^\circ$ both allow $180^\circ$, $245^\circ$ and $310^\circ$ as successors. The two adjacent gaps are $65^\circ$, yet changing the source moves the opposite direction. The three deviations below follow this successor order.
+\[
+\begin{array}{c|c|ccc|c}
+\text{Source}&\text{Opposite}&\multicolumn{3}{c|}{\text{Deviations}}&\text{Gain}\\ \hline
+65^\circ&245^\circ&65^\circ&0^\circ&65^\circ&\cos32.5^\circ\\
+50^\circ&230^\circ&50^\circ&15^\circ&80^\circ&\cos40^\circ
+\end{array}
+\]
+The first row guarantees 0.84339, but the second guarantees only 0.76604. The sender must supply a feasible row for every successor it can visit. In this ten-state construction no deviation exceeds $80^\circ$, so the second row attains the minimum over the table.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.99\textwidth]{selection.pdf}
+\caption{The row bound and the attainable gain. The two rows at $\psi=65^\circ$ share three successors. Moving the source from $65^\circ$ to $50^\circ$ shifts the opposite direction from $245^\circ$ to $230^\circ$. The largest deviation rises from $65^\circ$ to $80^\circ$, reducing the row gain from 0.84339 to the table minimum 0.76604.}
+\label{fig:selection}
+\end{figure*}
+
+\paragraph{Where the four-state interval begins}
+For $60^\circ<\psi\le90^\circ$, the integer $\lfloor180^\circ/\psi\rfloor$ equals two. In this interval the general formula below reduces to
+\[
+ w_*=\min\{90^\circ,4\psi-180^\circ\}.
+\]
+The two terms agree at $4\psi-180^\circ=90^\circ$, giving $\psi=67.5^\circ$. At $65^\circ$ a square is feasible, but $w_*=80^\circ$ requires ten keys. At $67.5^\circ$ the square and a ten-state set tie at $w_*=90^\circ$. At $70^\circ$ the same half-width forces the axial square.
+
+\begin{theorem}[Structure and minimum state count]\label{thm:selection}
+Consider $\mathcal F_\psi$ under~\eqref{eq:uncertain} with $m=2$ and $0<\psi\le\pi/2$. Uniqueness concerns the matrix set and permitted transitions up to relabeling.
+\begin{enumerate}
+\item If $3\pi/8<\psi\le\pi/2$, the unique maximizer is $\{I_2,J,-I_2,-J\}$ with all twelve non-self transitions and $\gamma_*=1/\sqrt2$. At $3\pi/8$ a ten-state solution ties.
+\item \emph{General separation angles.} Let $n_*=\lfloor\pi/\psi\rfloor$, $\theta_n=\pi/n_*$ and $\psi_*=(1-1/(2n_*))\theta_n$. The optimal half-width $w_*$ about the opposite direction, gain and state count are
+\begin{equation}
+\begin{aligned}
+ w_*&=\min\{\theta_n,(2n_*\psi-\pi)/(n_*-1)\},\\
+ \gamma_*&=\cos(w_*/2),\\
+ K_{\min}&=\begin{cases}6n_*-2,&\psi<\psi_*,\\2n_*,&\psi\ge\psi_*.\end{cases}
+\end{aligned}\label{eq:opt}
+\end{equation}
+For $\psi>\psi_*$ the unique optimum is the regular $2n_*$-gon through $I_2$. Each row selects the opposite vertex and its two adjacent vertices.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Give the angles $x$ and $180^\circ+x$ the same coordinate $x$ on opposite semicircles. Lemma~\ref{lem:edges} requires the successors of each interior key to lie on the opposite semicircle or its endpoints. The axial square attains $w=90^\circ$. Suppose a table with $w\le90^\circ$ also contains a nonaxial key. Reverse the coordinates if needed so that the smallest interior coordinate satisfies $x<90^\circ$.
+
+Take $\psi=70^\circ$. Three successors span at least $140^\circ$. Since the rightmost lies at most $90^\circ$ to the right of $x$, the leftmost lies at least $50^\circ$ to its left. By minimality of $x$, it can only be the endpoint zero. The rightmost successor is therefore at least $140^\circ$ and still interior since $x+w<180^\circ$. Its own right step is at least $50^\circ$, requiring $190^\circ$ in a semicircle.
+
+In general the same steps require $180^\circ\ge2\psi+(2\psi-w)$. With $w\le90^\circ$, this implies $\psi\le67.5^\circ$. Above this angle only the four axial keys remain and each needs all three other keys as successors. Lemmas~\ref{lem:width} and~\ref{lem:count} give the general bound, the attaining sets and the minimum counts.
+\end{proof}
+\begin{remark}
+At $48^\circ$ the single-row bound is 0.91355, but the best complete table attains 0.89101 (Table~\ref{tab:states}). The axial set needs only sign changes and component exchanges. With a norm bound on $D$ the optimal interval may change. Lemma~\ref{lem:bounded} covers the endpoint.
+\end{remark}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Gain attainable with a complete transition table. The last column describes a minimum-size optimum.}
+\label{tab:states}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrrrl@{}}
+\toprule
+$\psi$ & $\cos(\psi/2)$ & $\gamma_*$ & $K_{\min}$ & Sign/swap only\\
+\midrule
+\inputrows tables/states.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Selection of Transition Probabilities}
+The optimal structure specifies the permitted transitions. It leaves the choice of probabilities open. On the axial set, assign probability $p$ to the opposite key and $(1-p)/2$ to each quarter-turn. The minimum of $\pi_{\max}$ occurs at $p=1/3$. The choice of $p$ also changes the residual energy even though the worst matched gain is fixed.
+
+\begin{proposition}[Residual energy trade-off]\label{prop:energy}
+Fix the current axial key $M$ and a unit attack vector $a$. For the matched and alternating laws let $E_\pm$ be the conditional mean of $\|M_{k+1}Da\mp DMa\|^2$ given $M_k=M$. Taking the minimum over $D\in\mathcal D_\alpha$ and unit $a$ gives
+\begin{equation}
+ E_+^{\min}=2\alpha^2(1+p),\qquad E_-^{\min}=2\alpha^2(1-p).
+ \label{eq:trade}
+\end{equation}
+Both minima occur at $\alpha I_2$ and sum to $4\alpha^2$.
+\end{proposition}
+\begin{proof}
+Since $\mathbb E[M_{k+1}\mid M_k=M]=-pM$, expansion yields
+\[
+ E_\pm=\|Da\|^2+\|DMa\|^2\pm2p(MDa)^\top DMa .
+\]
+For $M=\pm I_2$ the inner product is $\|Da\|^2$. For $M=\pm J$ it equals $\det D$ by $(JD)^\top DJ=(\det D)I_2$. Since $\sym D\succeq\alpha I_2$ implies $\sigma_2\ge\alpha$ and $\det D>0$, both are at least $\alpha^2$. This proves the positive bound. For the negative sign write
+\[
+ E_-=(1-p)(\|Da\|^2+\|DMa\|^2)+p\|MDa-DMa\|^2 .
+\]
+The first term is at least $2(1-p)\alpha^2$ and the second is nonnegative. Substitution of $\alpha I_2$ proves attainment.
+\end{proof}
+Increasing $p$ raises the matched lower bound and reduces the alternating one. These are bounds on expected residual energy. To study the benefit of favoring matched detection, we search from the uniform value $p=1/3$ to the cap $\bar\pi=0.45$ using the three-sample information criterion in Section~\ref{sec:experiments}. Smaller values remain admissible. For instance, $p=0.10$ gives $(0.10,0.45,0.45)$ and provides a comparison under the same cap.

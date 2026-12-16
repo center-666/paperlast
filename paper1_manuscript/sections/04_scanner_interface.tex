@@ -1,12 +1,25 @@
 \section{Attack Detection and Distributed Estimation}\label{sec:scanner}
-A large response in a pair of samples is useful only if the detector retains it. We first relate the pair to the full window, then examine the report that reaches the estimator. This leads to a test for a finite energy bound and a way to select histories for a prescribed bound.
+Figure~\ref{fig:receiver} traces a report through the receiver. We first relate the two-sample prediction residual to the information in the full window. We then determine which switching histories allow the latest report to enter the estimator and bound its contribution to the estimation error.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.94\textwidth]{receiver.pdf}
+\caption{Processing one report on link $j\to i$. Node $i$ stores the decoded measurement before testing it. Only the window test can raise an alarm. The key history determines whether a report that passes can enter the current estimate. All retained neighbors share one gain.}
+\label{fig:receiver}
+\end{figure*}
 
 \subsection{Finite-Window Detection Performance}\label{sec:performance}
-Let $\mathsf P_\ell=Q_\ell Q_\ell^\top$ project onto the whitened candidate space in~\eqref{eq:score}. Two different guarantees follow from this scan. With a matching model, the first two affected reports give a lower bound on the information retained by the full window. For the single-step probability of passing, the relevant candidate is the one confined to the latest sample. With a free terminal output its whitened range is $\im W_{L,\rm last}$ for every key.
+Fix link $j\to i$ and write $M_k=M_{j,k}$ and $D=D_j$ when the output dynamics exist. The receiver uses the candidate spaces in~\eqref{eq:template}. For analysis, let $F_{\rm true}\xi$ stack the actual decoded perturbations from~\eqref{eq:decode} at fixed keys, onset and model. By~\eqref{eq:z},
+\[
+ z_k=W_L\eta_k+W_LF_{\rm true}\xi,\qquad
+ \mathsf P_\ell=Q_\ell Q_\ell^\top .
+\]
+The first two affected reports give a lower bound on the information in a matched candidate. The candidate confined to the latest report gives a probability bound that also applies under mismatch.
+
 \begin{theorem}[Information and probability of passing]\label{thm:information}
 For a complete window with the full parity space, the following bounds hold.
 \begin{enumerate}
-\item \emph{Matched information.} Under Assumption~\ref{ass:closure}, let $\ell<L-1$, let $u,v$ index the first two active keys and set $\Omega_j=H_j Q H_j^\top+R_j+D_jR_jD_j^\top$. Then
+\item \emph{Matched information.} Under Assumption~\ref{ass:output}, use the $Lm\times m$ output form of $F_\ell$ in~\eqref{eq:template}. Let $\ell<L-1$, let $u,v$ index the first two active keys and set $\Omega_j=H_j Q H_j^\top+R_j+D_jR_jD_j^\top$. Then
 \begin{equation}
 \begin{aligned}
  F_\ell^\top W_L^\top W_LF_\ell
@@ -14,7 +27,7 @@ For a complete window with the full parity space, the following bounds hold.
  &\succeq\frac{4\alpha^2\gamma^2}{\lambda_{\max}(\Omega_j)} I_m .
 \end{aligned}\label{eq:information}
 \end{equation}
-\item \emph{Large attacks.} Suppose $c_jd>0$ and the scan includes the entire terminal subspace. Let $\mathcal G_k$ fix the past keys, physical data, attack through $k$ and threshold, with the current key $M_k$ conditionally distributed according to the row for $M_{k-1}$. Without requiring $HA=DH$,
+\item \emph{Large attacks.} Let $\pi_{\max}=\max_{u,v}\pi_{uv}$. Suppose $c_jd>0$ and the scan includes the entire range of $W_{L,\rm last}$ for every last key. Let $\mathcal G_k$ fix the past keys, physical data, attack through $k$ and threshold, with the current key $M_k$ conditionally distributed according to the row for $M_{k-1}$. Without requiring $HA=DH$,
 \begin{equation}
  \Pr(S_{ij,k}\le\tau\mid\mathcal G_k)\le\pi_{\max}
  \quad\text{if }\|\delta_{ij,k}\|>\frac{\sqrt\tau}{c_jd}.
@@ -23,25 +36,25 @@ For a complete window with the full parity space, the following bounds hold.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Let $L_\ell$ extract the two active blocks with coefficients $-D_j,I_m$. Then $L_\ell\mathcal O_L=0$ and $L_\ell F_\ell=\Delta_{uv}$. By~\eqref{eq:pair}, $L_\ell\Sigma_L L_\ell^\top=\Omega_j$. Since $L_\ell=L_\ell Z_L^\top Z_L$,
+Let $L_\ell$ extract the two active blocks with coefficients $-D_j,I_m$. Then $L_\ell\mathcal O_L=0$ and $L_\ell F_\ell=\Delta_{uv}$. By~\eqref{eq:Nab_def}, $L_\ell\Sigma_L L_\ell^\top=\Omega_j$. Since $L_\ell=L_\ell Z_L^\top Z_L$,
 \[
  U_\ell=\Omega_j^{-1/2}L_\ell Z_L^\top\Theta_L^{1/2}
  \quad\Longrightarrow\quad U_\ell U_\ell^\top=I_m .
 \]
-Consequently $U_\ell^\top U_\ell\preceq I$ and $U_\ell W_LF_\ell=\Omega_j^{-1/2}\Delta_{uv}$. This proves the first inequality in~\eqref{eq:information}. The second follows from~\eqref{eq:gain}.
+Consequently $U_\ell^\top U_\ell\preceq I$ and $U_\ell W_LF_\ell=\Omega_j^{-1/2}\Delta_{uv}$. This proves the first inequality in~\eqref{eq:information}. The second follows from~\eqref{eq:margin}.
 
-Conditionally on $\mathcal G_k$, two passing keys would give $c_jd\|\delta_{ij,k}\|\le\sqrt\tau$ by the projection argument preceding~\eqref{eq:spec}. Above that threshold at most one successor passes, which gives~\eqref{eq:pass}.
+Conditionally on $\mathcal G_k$, two passing keys would give $c_jd\|\delta_{ij,k}\|\le\sqrt\tau$ by the projection argument preceding~\eqref{eq:separation_req}. Above that threshold at most one successor passes, which gives~\eqref{eq:pass}.
 \end{proof}
 
 \paragraph{Reading the bound in both directions}
-In~\eqref{eq:spec} the designer specifies $\delta_0$ and solves for the required separation. In~\eqref{eq:pass} the receiver knows the actual separation and solves for the amplitude above which the guarantee holds. For example, if $c_j=1/2$, $\tau=16$ and $d=1/\sqrt2$, the required strict inequality is $\|\delta_{ij,k}\|>8\sqrt2$. With a cap of 0.45, the conditional probability of passing is then at most 0.45. These numbers illustrate the calculation independently of the network calibration.
+In~\eqref{eq:separation_req} the designer uses $\delta_0$ and $\bar\tau$ to set the minimum separation. In~\eqref{eq:pass} the receiver knows the actual separation and solves for the amplitude above which the guarantee holds. For example, if $c_j=1/2$, $\tau=16$ and $d=1/\sqrt2$, the required strict inequality is $\|\delta_{ij,k}\|>8\sqrt2$. With a cap of 0.45, the conditional probability of passing is then at most 0.45. These numbers illustrate the calculation independently of the network calibration.
 
 \begin{corollary}[Detection probability]\label{cor:power}
 Under Assumptions~\ref{ass:system}--\ref{ass:indep}, fix the keys, attack and an independently calibrated threshold. For a complete window and a candidate of rank $r_\ell>0$, let $\mu=W_L F_{\rm true}\xi$. Then
 \[
  \Pr(S_k>\tau)\ge\Pr\{\chi'^2_{r_\ell}(\|\mathsf P_\ell\mu\|^2)>\tau\}.
 \]
-For a matched candidate under Assumption~\ref{ass:closure}, $\mathsf P_\ell\mu=\mu$ and~\eqref{eq:information} bounds its squared norm when at least two samples are affected.
+For a matched candidate under Assumption~\ref{ass:output}, $\mathsf P_\ell\mu=\mu$ and~\eqref{eq:information} bounds its squared norm when at least two samples are affected.
 \end{corollary}
 \begin{proof}
 The Gaussian vector $Q_\ell^\top z_k$ has mean $Q_\ell^\top\mu$ and identity covariance. Its squared norm is one of the terms maximized in~\eqref{eq:score}.
@@ -61,7 +74,7 @@ To decide which histories qualify, fix a sequence of keys, an attack family and 
 The receiver needs to know whether two attacks with identical projections must also have identical effects on the last report. Subtracting their parameter vectors gives the condition $\ker V\subseteq\ker T$. Equivalently, every row of $T$ is in the row space of $V$, so appending $T$ cannot increase the rank.
 
 \begin{proposition}[Terminal attack energy]\label{prop:target}
-Fix a complete history, a linear attack family with unrestricted parameter $\xi$, and a finite threshold $\tau>0$. Suppose the nominal score passes with positive probability and the whitened noise has a finite second moment and a law independent of $\xi$. With $b_k=b_{ij,k}$ from~\eqref{eq:gate}, the following are equivalent.
+Fix a complete history, a linear attack family with unrestricted parameter $\xi$, and a finite threshold $\tau>0$. Suppose the nominal score passes with positive probability and the whitened noise has a finite second moment and a law independent of $\xi$. With $b_k=b_{ij,k}$ from~\eqref{eq:admission}, the following are equivalent.
 \begin{enumerate}
 \item $\sup_\xi\mathbb E[b_k\|T\xi\|^2]<\infty$.
 \item $\rank\left[\begin{smallmatrix}V\\T\end{smallmatrix}\right]=\rank V$.
@@ -82,14 +95,14 @@ The right side has a finite second moment independent of $\xi$. Squaring on the 
 \end{proof}
 
 \paragraph{Computing the history decision}
-For each possible switching record, test the rank offline for every prescribed model and onset. Store $h_{ij,k}=1$ exactly when the record qualifies for all of them. At run time the receiver reads this bit and uses~\eqref{eq:gate}. For a finite list, this retains the largest set of positive-probability histories with the stated finiteness guarantee among rules that use only the key history to supplement the same test. Admitting a failing record would reintroduce the scaling argument above.
+For each possible switching record, test the rank offline for every prescribed model and onset. Store $h_{ij,k}=1$ exactly when the record qualifies for all of them. At run time the receiver reads this bit and uses~\eqref{eq:admission}. For a finite list, this retains the largest set of positive-probability histories with the stated finiteness guarantee among rules that use only the key history to supplement the same test. Admitting a failing record would reintroduce the scaling argument above.
 
 The axial design admits a simpler sufficient check. A receiver can inspect seven changes directly, without scanning a table of eight-key records.
 \begin{corollary}[Quarter-turn rule]\label{cor:turn}
-Under Assumption~\ref{ass:closure} use the axial keys without repetition and scan all matched suffixes. A quarter-turn among the last seven transitions of an eight-sample window suffices for Proposition~\ref{prop:target} under either the matched or the alternating model.
+Under Assumption~\ref{ass:output} use the axial keys without repetition and scan all matched suffixes. A quarter-turn among the last seven transitions of an eight-sample window suffices for Proposition~\ref{prop:target} under either the matched or the alternating model.
 \end{corollary}
 \begin{proof}
-Concatenating the suffix matrices in~\eqref{eq:template} gives a block triangular matrix with invertible diagonal blocks. Thus their whitened columns span the entire parity space. For a fully affected record a quarter-turn gives a pair response of gain at least $\sqrt2\alpha$ for either sign, since it factors as $D_j(I_2\pm J)$ or $(I_2\pm J)D_j$ up to sign. A clean prefix forces any nominal output starting at zero to remain zero. Since $D_j$ is invertible, a nonzero final attack implies a nonzero attack at every preceding active sample. Hence at least one projection responds.
+Concatenating the output-parameterized suffix matrices from~\eqref{eq:template} gives a block triangular matrix with invertible diagonal blocks. Thus their whitened columns span the entire parity space. For a fully affected record a quarter-turn gives a pair response of gain at least $\sqrt2\alpha$ for either sign, since it factors as $D_j(I_2\pm J)$ or $(I_2\pm J)D_j$ up to sign. A clean prefix forces any nominal output starting at zero to remain zero. Since $D_j$ is invertible, a nonzero final attack implies a nonzero attack at every preceding active sample. Hence at least one projection responds.
 \end{proof}
 The four histories with seven opposite turns fail for a fully active alternating attack at $D=\alpha I_2$. Their combined probability is $p^7$ for the symmetric schedule. A particular $D$ can make some of these histories informative, so the quarter-turn rule can withhold more reports than the exact rank test.
 
@@ -101,7 +114,7 @@ For $\mathcal N=\mathcal N_{i,k}$ write $K_i=K_i(\mathcal N)$ and $G_i=G_i(\math
  \Psi_{i,\mathcal N}=I-K_iH_i-G_i\sum_{j\in\mathcal N}H_j,
  \qquad A^{\rm cl}_{i,\mathcal N}=\Psi_{i,\mathcal N}A .
 \]
-For a nonempty set this is the transition in~\eqref{eq:passive_error}. When $\mathcal N$ is empty we set $G_i=0$. With the actual sets chosen by~\eqref{eq:gate}, subtracting the state from~\eqref{eq:estimator} gives
+For a nonempty set this is the transition in~\eqref{eq:passive_error}. When $\mathcal N$ is empty we set $G_i=0$. With the actual sets chosen by~\eqref{eq:admission}, subtracting the state from~\eqref{eq:estimator} gives
 \begin{equation}
 \begin{aligned}
  e_{i,k}&=A^{\rm cl}_{i,\mathcal N}e_{i,k-1}+n_{i,\mathcal N,k}
@@ -112,7 +125,7 @@ For a nonempty set this is the transition in~\eqref{eq:passive_error}. When $\ma
 \end{equation}
 
 \begin{theorem}[Admitted energy and estimation error]\label{thm:bound}
-Suppose Assumptions~\ref{ass:system}--\ref{ass:indep} hold and whitening is exact. Condition on a fixed or independently calibrated threshold. At each affected time require a valid complete window and~\eqref{eq:gate}. Suppose each qualifying history satisfies part 3 of Proposition~\ref{prop:target} with $\kappa_{ij}>0$ common to the prescribed models and times. Then
+Suppose Assumptions~\ref{ass:system}--\ref{ass:indep} hold and whitening is exact. Condition on a fixed or independently calibrated threshold. At each affected time require a valid complete window and~\eqref{eq:admission}. Suppose each qualifying history satisfies part 3 of Proposition~\ref{prop:target} with $\kappa_{ij}>0$ common to the prescribed models and times. Then
 \begin{equation}
  \mathbb E\|\varphi_{ij,k}\delta_{ij,k}\|^2
                \le(\tau+1)/\kappa_{ij}^2 .
@@ -187,4 +200,4 @@ Indeed, for any $\xi$ this test gives
 \]
 Thus $\kappa_{ij}^2=(\tau+1)/\bar E_j$ suffices in~\eqref{eq:energy}. For the preceding example, $\bar E_j=64$ requires a certified gain of at least $1/2$. Halving the limit requires a gain of at least $1/\sqrt2$. The stricter test can only reduce the set of qualifying histories. It does not impose a monotone ordering on estimation errors.
 
-If only the probability guarantee in~\eqref{eq:pass} is available, splitting at $\delta_0$ under~\eqref{eq:spec} gives the weaker upper bound $\pi_{\max}\mathbb E\|\delta_{ij,k}\|^2+(1-\pi_{\max})\delta_0^2$. This dependence on the original attack energy explains why the second decision in~\eqref{eq:gate} matters.
+If only the probability guarantee in~\eqref{eq:pass} is available, splitting at $\delta_0$ under~\eqref{eq:separation_req} gives the weaker upper bound $\pi_{\max}\mathbb E\|\delta_{ij,k}\|^2+(1-\pi_{\max})\delta_0^2$. This dependence on the original attack energy explains why the second decision in~\eqref{eq:admission} matters.

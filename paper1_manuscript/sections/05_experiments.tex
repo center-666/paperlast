@@ -2,6 +2,30 @@
 We first change the encoder while holding the physical trajectories fixed. We then change the admission rule while keeping the detector and its alarms fixed. Finally, we return to the example in the introduction to examine the cost of losing information available from only one neighbor.
 
 \subsection{Watermark Design and Detection Performance}\label{sec:design_ex}
+\paragraph{Checking the structure}
+Table~\ref{tab:states} evaluates~\eqref{eq:wm_general}. In a single row, three choices separated by $\psi$ require a largest deviation of at least $\psi$ from the antipode. Thus $\cos(\psi/2)$ bounds the gain. At $48^\circ$ this gives 0.91355, whereas the best complete table attains 0.89101. Figure~\ref{fig:selection} illustrates the difference at $65^\circ$. The row starting at $65^\circ$ meets the single-row bound, but the row starting at $50^\circ$ limits the ten-state design to 0.76604.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.99\textwidth]{selection.pdf}
+\caption{The row bound and the attainable gain. The two rows at $\psi=65^\circ$ share three successors. Moving the source from $65^\circ$ to $50^\circ$ shifts the opposite direction from $245^\circ$ to $230^\circ$. The largest deviation rises from $65^\circ$ to $80^\circ$, reducing the row gain from 0.84339 to the table minimum 0.76604.}
+\label{fig:selection}
+\end{figure*}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Single-row upper bound and optimal gain over the full table. The last column describes a minimum-size optimum.}
+\label{tab:states}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrrrl@{}}
+\toprule
+$\psi$ & $\cos(\psi/2)$ & $\gamma^\star$ & $K_{\min}$ & Sign/swap only\\
+\midrule
+\inputrows tables/states.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Network and protocol}
 The network in Fig.~\ref{fig:network} has 50 sensors and 298 undirected edges. Six monitored directions feed five receivers. At node 17 the reports from nodes 31 and 34 enter a single update, with gains chosen for the two decisions together. The plant and noise covariances are
 \[
  A=\begin{bmatrix}1.08&0.05\\0.01&1.05\end{bmatrix},
@@ -27,7 +51,7 @@ On the six links $\lambda_{\min}(\sym D_j)\ge1.02768$, so we use $\alpha=1.02$. 
 \label{fig:phase}
 \end{figure}
 \paragraph{Effect of orientation}
-We hold the plant, relative switching law and whitening fixed and change only the common rotation $\theta_{\rm off}$. Figure~\ref{fig:phase} shows that $\Phi(p)$ stays constant for both schedules. At $45^\circ$, however, the minimum gain $\Gamma=\min_j\Gamma_{D_j}$ falls by 1.50\%. The minimum eigenvalue $\underline\lambda_2$ of the two-sample matrix in~\eqref{eq:information} falls by 2.62\%, whereas the minimum $\underline\lambda_3$ of $\lambda_{\min}(X^\top X)$ over triples and links rises by 0.65\%. Thus the ordering of individual responses can change with the number of affected samples.
+We hold the plant, relative switching law and whitening fixed and change only the common rotation $\theta$ in Proposition~\ref{prop:orientation} (denoted by $\theta_{\rm off}$ in the plot). Figure~\ref{fig:phase} shows that $\Phi(p)$ stays constant for both schedules. At $45^\circ$, however, the minimum gain $\Gamma=\min_j\Gamma_{D_j}$ falls by 1.50\%. The minimum eigenvalue $\underline\lambda_2$ of the two-sample matrix in~\eqref{eq:information} falls by 2.62\%, whereas the minimum $\underline\lambda_3$ of $\lambda_{\min}(X^\top X)$ over triples and links rises by 0.65\%. Thus the ordering of individual responses can change with the number of affected samples.
 
 \begin{table*}[!t]
 \centering\footnotesize

@@ -1,5 +1,15 @@
 # Paper 1 LaTeX project
 
+## Version 2.3.25
+
+- [One-page Chinese guide](P1_2_3_25_Guide_ZH.pdf), [Sections 2 and 3](P1_2_3_25_Sections_2_3.pdf) and [Section 3 with the design appendix](P1_2_3_25_Section_3.pdf)
+- [Manuscript](main_2_3_25.pdf), [supplement](supplement_2_3_25.pdf), [Section 2](P1_2_3_25_Section_2.pdf) and [Section 3 source](sections/03_scheduling_optimality.tex)
+- [Notes on the theorem](reviews/orthogonal_admission_2325/section3_checks_ZH.md), [reviewer cross-reference](reviews/orthogonal_admission_2325/reviewers_ZH.md), [notation](reviews/orthogonal_admission_2325/notation.md) and [verification](reviews/orthogonal_admission_2325/README.md)
+
+The transition cap limits the number of successors from below. Section 3 explains how the residual gain and separation requirement determine their positions. Equations (18)–(29) are on pages 4 and 5 and Appendix A is on page 12. Section 4 applies the detector and admission rule to the estimation problem.
+
+Compile `sections/03_scheduling_optimality.tex` twice with pdfLaTeX for the reading copy. From this directory use `python -B reviews/orthogonal_admission_2325/run.py --check` to verify the data and constructions or `--rebuild` to regenerate all five English PDFs in an isolated directory.
+
 ## Version 2.3.24
 
 - [Manuscript](main_2_3_24.pdf), [supplement](supplement_2_3_24.pdf) and [two-page Section 2](P1_2_3_24_Section_2.pdf)
@@ -8,7 +18,7 @@
 
 Section 2 develops the passive parity test and compares its response with the estimation error for a fixed neighbor set. Section 3 introduces the encoder, the matched scan and the two receiver decisions. Section 4 analyzes data-dependent selection.
 
-The article includes the same Section 2 file that produces the reading copy. Compile `sections/02_problem_and_detectability.tex` twice with pdfLaTeX for the separate version. Run `python -B reviews/orthogonal_admission_2324/run.py --check` from this directory to verify the tables and ranks, or use `--rebuild` to check covariance, whitening, error moments and gains and regenerate all three documents.
+Version 2.3.24 sources are preserved in `reviews/orthogonal_admission_2324/previous_source/`. The article includes the same Section 2 file that produces the reading copy. Compile `sections/02_problem_and_detectability.tex` twice with pdfLaTeX for the separate version. Run `python -B reviews/orthogonal_admission_2324/run.py --check` from this directory to verify the tables and ranks, or use `--rebuild` to check covariance, whitening, error moments and gains and regenerate all three documents.
 
 ## Version 2.3.23
 
