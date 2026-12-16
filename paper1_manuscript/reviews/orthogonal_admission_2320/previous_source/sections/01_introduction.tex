@@ -1,0 +1,27 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Distributed state estimation uses neighboring measurements to improve local estimates~\cite{olfati2007distributed,cattivelli2010diffusion,battistelli2014kl,niu2023innovation}. A corrupted measurement may affect the estimate before an alarm occurs, whereas rejecting a healthy measurement may remove information needed by the receiver~\cite{mo2016degradation}. This paper studies how a sensor can encode its measurements and how a receiver can decide which measurements to use.
+
+The parity space method eliminates the unknown initial state from a measurement window~\cite{chow1984parity,frank1990diagnosis,ding2013diagnosis}. A displacement that follows a nominal output trajectory throughout the window is eliminated as well. This loss of information is closely related to the system structure and the information available on the communication links~\cite{pasqualetti2013attacks,fawzi2014secure,teixeira2015secure,griffioen2024resilience,wei2025integrity}.
+
+In power systems, Lu and Wu~\cite{lu2022sparse} study sparse data corruption and countermeasures in an AC grid, and Lu et al.~\cite{lu2023dynamic} investigate dynamic scenarios using differential evolution. Here the receiver is designed for specified output trajectories and their superposition.
+
+Dynamic watermarking can add private excitation to a control input~\cite{mo2009secure,satchidanandan2017dynamic,fang2020periodic}. At the measurement interface, Miao et al.~\cite{miao2017coding} construct feasible encoders with Givens rotations and discuss variation in time. Baldoni et al.~\cite{baldoni2021fibonacci} use Fibonacci sequences to select signed permutations. The axial matrices considered here also perform sign changes and coordinate exchanges. Guo et al.~\cite{guo2022stochastic} design the covariance of a Gaussian coding signal under false-alarm and detection-rate constraints.
+
+Ferrari and Teixeira~\cite{ferrari2021switching} study dynamic multiplicative filters, synchronization and robust stability. Gallo et al.~\cite{gallo2025switching} optimize the next filter parameters against a worst-case closed-loop performance measure. In distributed estimation, Zhou et al.~\cite{zhou2023watermarking} analyze random multiplicative coding of estimates with a Kullback--Leibler detector. Ding et al.~\cite{ding2024periodic} use differences between estimates and a periodic encoding mechanism with a preparation stage. Huang et al.~\cite{huang2026partial} study residuals, verification and the selection of channels to encode. Related studies address innovation confidentiality~\cite{wang2025reverse} and finite-interval projection under model uncertainty~\cite{ji2026projection}. Our design variables are the number of orthogonal matrices, their orientations and the directed transitions allowed between them. The encoder has no filter dynamics. The key process has memory.
+
+To see why these variables matter, suppose that noise-free outputs evolve by $y_{k+1}=Dy_k$. If a displacement obeys the same dynamics and the decoder uses $M_u$ followed by $M_v$, the prediction residual contains
+\[
+                    (M_vD-DM_u)\delta_k .
+\]
+The intervening dynamics generally do not commute with the decoder. Even with the same relative rotations, transition probabilities and mean information matrix, two sets of matrices can have different minimum residual gains. There is a second difficulty. Every successor must itself have a feasible successor set. Optimizing a single row may give a gain that no finite transition table can attain.
+
+The main contributions are as follows.
+\begin{enumerate}
+\item We derive the optimal residual gain and the minimum number of orthogonal matrices under receiver constraints. We identify the interval in which four axial rotations are uniquely optimal.
+\item We relate this gain to the information matrix of a causal generalized likelihood ratio test (GLRT) based on the whitened parity residual.
+\item We derive a rank condition for the current measurement and use the switching history to decide admission. An offline matrix test selects admissible histories for a prescribed bound on the energy entering the estimator. We prove mean-square boundedness under a common contraction.
+\end{enumerate}
+
+\textit{Notation.} We use $\operatorname{sym}D=(D+D^\top)/2$, $X^\dagger$ for the Moore--Penrose pseudoinverse, and $\operatorname{col}$ for vertical stacking and $\otimes$ for the Kronecker product. Norms are Euclidean for vectors and spectral for matrices. We write $\sigma_{\min}$ for the smallest singular value, $\lambda_{\min}$ for the smallest eigenvalue of a symmetric matrix, and $X\succeq Y$ for positive semidefinite ordering.

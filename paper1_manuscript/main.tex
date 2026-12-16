@@ -1,8 +1,6 @@
 \documentclass[final,5p,times,twocolumn]{elsarticle}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{balance,booktabs,placeins,capt-of}
-\usepackage{algorithm}
-\usepackage[noend]{algpseudocode}
 \usepackage{graphicx}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
@@ -10,24 +8,37 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\renewcommand{\thelemma}{A.\arabic{lemma}}
+\newcommand{\sched}[1]{\textsf{#1}}
+\newcommand{\Wfour}{\sched{W4}}
+\newcommand{\Ufour}{\sched{U4}}
+\newcommand{\Uthree}{\sched{U3}}
+\newcommand{\Aten}{\sched{A10}}
+\newcommand{\Qzero}{\sched{Q0}}
+\newcommand{\Pforty}{\sched{P42}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sym}{\operatorname{sym}}
 \theoremstyle{remark}
 \newtheorem{remark}{Remark}
 \newtheorem{assumption}{Assumption}
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
-\floatstyle{ruled}
-\restylefloat{algorithm}
 
 \renewcommand{\dbltopfraction}{0.9}
 \renewcommand{\textfraction}{0.07}
 \renewcommand{\dblfloatpagefraction}{0.75}
 \renewcommand{\floatpagefraction}{0.7}
 \setcounter{dbltopnumber}{2}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
 \setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
 \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
 \graphicspath{{figures/}}
 \pdfstringdefDisableCommands{\def\corref#1{}}
-\hypersetup{pdfauthor={Xin Zhong, Wen Yang, Wenjie Ding, Qi Zhang, Jie Wang},pdftitle={Orthogonal Switching Watermarks with Guaranteed Residual Margins for Distributed State Estimation}}
+\hypersetup{pdfauthor={Xin Zhong, Wen Yang, Wenjie Ding, Qi Zhang, Jie Wang},pdftitle={Orthogonal Switching Watermarks for Distributed State Estimation with History-Based Measurement Admission}}
 \makeatletter
 \let\ps@pprintTitle\ps@plain
 \makeatother
@@ -38,7 +49,7 @@
 \begin{document}
 \raggedbottom
 \begin{frontmatter}
-\title{Orthogonal Switching Watermarks with Guaranteed Residual Margins for Distributed State Estimation}
+\title{Orthogonal Switching Watermarks for Distributed State Estimation with History-Based Measurement Admission}
 \author{Xin Zhong}
 \ead{y30240989@mail.ecust.edu.cn}
 \author{Wen Yang\corref{cor1}}
@@ -60,7 +71,6 @@ city={Shanghai},postcode={200237},country={China}}
 \input{sections/03_scheduling_optimality}
 \input{sections/04_scanner_interface}
 \input{sections/05_experiments}
-\FloatBarrier
 \input{sections/07_conclusion}
 
 \input{sections/08_appendix}
@@ -72,7 +82,6 @@ This work was supported in part by the National Key R\&D Program of China under 
 \scriptsize
 \setlength{\bibsep}{1pt}
 \interlinepenalty=10000
-% Keep the bibliography flow stable after the condensed revision.
 \bibliographystyle{elsarticle-num}
 \FloatBarrier
 \bibliography{refs}

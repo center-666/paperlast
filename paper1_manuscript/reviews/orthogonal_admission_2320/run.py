@@ -101,9 +101,11 @@ if __name__=='__main__':
             for path in R.glob('*.py'):shutil.copyfile(path,copy/path.name)
             for name in ('main_2_3_20.pdf','supplement_2_3_20.pdf'):shutil.copyfile(paper/name,copy/name)
             draft=copy/'candidate';draft.mkdir()
-            for name in ('main.tex','refs.bib','supplement.tex'):shutil.copyfile(paper/name,draft/name)
+            previous=R/'previous_source'
+            for name in ('main.tex','refs.bib','supplement.tex'):shutil.copyfile(previous/name,draft/name)
             for d in ('vendor','sections','figures','tables'):
-                shutil.copytree(paper/d,draft/d,ignore=shutil.ignore_patterns('*.log','*.aux','*.out','*.blg','*.spl'))
+                shutil.copytree((previous if d=='sections' else paper)/d,draft/d,ignore=shutil.ignore_patterns('*.log','*.aux','*.out','*.blg','*.spl'))
+            for f in (previous/'figures').iterdir():shutil.copyfile(f,draft/'figures'/f.name)
             subprocess.run([sys.executable,'-X','utf8','-B','run.py',*sys.argv[1:]],cwd=copy,check=True)
         sys.exit(0)
     from quality import check

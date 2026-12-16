@@ -1,62 +1,75 @@
 \appendix
-\section{Proof of the codebook selection theorem}\label{app:proof}
-Put $n=n_*$ within this appendix. With $q=\pi/n$ and $\psi_*=(2n-1)\pi/(2n^2)$, the optimal half-width and minimum state count are
+\section{Proof of the structural design result}\label{app:proof}
+Here $n_*$ denotes the integer in Theorem~\ref{thm:selection}. We measure angles in radians and use the half-width $\vartheta$ to denote a guaranteed gain of $\cos(\vartheta/2)$. The proof first identifies admissible edges and then counts how many keys are needed to supply every row.
+
+\begin{lemma}[Admissible transitions]\label{lem:edges}
+A positive uniform gain requires rotations. For rotations through $\theta_u,\theta_v$ the normalized edge minimum is $s_{uv}^-$ if $\sin\theta_u\sin\theta_v\le0$ and zero otherwise.
+\end{lemma}
+\begin{proof}
+At $D=\alpha I_2$ a rotation and a reflection differ by a singular matrix. If a reflection $\mathcal R(\theta_u)J_{\rm ref}$ has only reflection successors, choose one other than its antipode and take $\beta=(\theta_v-\theta_u)/2$ modulo $\pi$ in $(-\pi/2,\pi/2)$. Then $D=\alpha\mathcal R(\beta)/\cos\beta$ has symmetric part $\alpha I_2$ and $\Delta_{uv}=0$ by the reflection identity.
+
+For rotations, $\sym D\succeq\alpha I_2$ implies $\sigma_2\ge\alpha$ by Cauchy--Schwarz and $\det D>0$ by continuity along the segment from $\alpha I_2$ to $D$. The identity $(s_{uv}^+)^2-(s_{uv}^-)^2=\sin\theta_u\sin\theta_v$ fixes the sign of the difference. If $s_{uv}^-\ge s_{uv}^+$, the expression inside~\eqref{eq:sv} is
 \[
-\begin{array}{c|cc}
- \text{Required spacing}&w_*&K_{\min}\\ \hline
- \pi/(n+1)<\psi<\psi_* &(2n\psi-\pi)/(n-1)&6n-2\\
- \psi_*\le\psi\le\pi/n&\pi/n&2n .
-\end{array}
+ 2\sigma_2s_{uv}^-+(\sigma_1-\sigma_2)(s_{uv}^--s_{uv}^+)
+ \ge 2\alpha s_{uv}^- .
 \]
-Here $\gamma_*=\cos(w_*/2)$. All angles in the proof are in radians.
+Equality holds at $\alpha I_2$. Otherwise choosing
+$D=\alpha\diag((s_{uv}^++s_{uv}^-)/(s_{uv}^+-s_{uv}^-),1)$ makes~\eqref{eq:sv} zero. The absolute-value identity holds without the ratio restriction in Proposition~\ref{prop:phase}.
+\end{proof}
 
-\paragraph{Reduction to rotations}
-A transition between a rotation and a reflection has zero minimum gain at $D=\alpha I$. If a reflection $\mathsf R(a)S$, $S=\operatorname{diag}(1,-1)$, has three reflection successors, choose $\mathsf R(b)S$ other than its antipode. With $\xi=(b-a)/2\in(-\pi/2,\pi/2)$ modulo $\pi$, $D=\alpha\mathsf R(\xi)/\cos\xi$ has symmetric part $\alpha I$ and yields zero gain, since $S\mathsf R(\xi)=\mathsf R(-\xi)S$.
+\begin{lemma}[From one row to the complete table]\label{lem:width}
+One row requires $\vartheta\ge\psi$. A complete table requires $\vartheta\ge\min\{\theta_n,(2n_*\psi-\pi)/(n_*-1)\}$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:edges} all successors lie within $\vartheta$ of the antipode. Three choices separated by $\psi$ need an arc of length at least $2\psi$. The regular $2n_*$-gon through $I_2$ with the three choices in Theorem~\ref{thm:selection} attains $\vartheta=\theta_n$. We may therefore restrict attention to $\psi\le\vartheta\le\theta_n<2\psi$.
 
-For rotations through $a,b$ write
+Represent angles $x$ and $\pi+x$ by coordinate $x$ on their respective semicircles, $0<x<\pi$. The endpoints $0,\pi$ represent the two scalar keys in reversed order on the other semicircle. An interior key has successors on the opposite semicircle, including its endpoints. Each coordinate lies within $\vartheta$ of $x$. Write
 \[
- D=fI+gJ+\begin{bmatrix}h&k\\k&-h\end{bmatrix},
- \quad r=\sqrt{f^2+g^2},\quad t=\sqrt{h^2+k^2}.
+ \Delta_-=2\psi-\vartheta>0,\qquad
+ \Delta_+=\vartheta-\psi\ge0 .
 \]
-Here $r\ge f\ge\alpha+t$, $\det D=r^2-t^2>0$ and the singular values are $r\pm t$. By~\eqref{eq:edge_svd} the transition gives $2|rA_{uv}-tB_{uv}|$. If $\sin a\sin b=B_{uv}^2-A_{uv}^2\le0$, its minimum is $2\alpha A_{uv}$ at $\alpha I$. Otherwise $D=\operatorname{diag}(\alpha+2t,\alpha)$ with $t=\alpha A_{uv}/(B_{uv}-A_{uv})$ gives zero.
-
-\paragraph{A single row}
-At $D=\alpha I$ a positive gain $\gamma=\cos(w/2)$ places every successor in the arc of half-width $w$ around the antipode. Three successors require $w\ge2\arcsin d$, so $\gamma^2+d^2\le1$. Equality forces exactly three successors at offsets $-w,0,w$ from the antipode. In the full class the preceding sign condition also holds. At equality, the extreme steps in~\eqref{eq:local_steps} have length $w$, and the middle successor has the same coordinate on the other semicircle. Starting at any interior state and following both extremes forces $\pi$ to be an integer multiple of $w$ and forces every grid point on both semicircles. Conversely, these grids attain equality. For the regular $K=2n$ solution the pair is $(\cos(\pi/K),\sin(\pi/K))$. The conclusion uses the complete transition table.
-
-\paragraph{A lower bound on the half-width}
-The regular $2n$-gon through $I_2$ with each row selecting the antipode and its two neighbors attains $w=q$. We may therefore restrict attention to $\psi\le w\le q<2\psi$. Use the coordinates of Theorem~\ref{thm:minimax_margin}. Endpoints on each semicircle are the two scalar keys with their roles reversed on the other side. Write $a=2\psi-w>0$ and $h=w-\psi\ge0$. From any interior point, each extreme successor moves by a length in $[a,w]$. If $w<q$, the smallest positive coordinate has left successor zero and is at most $w$. Its first right successor is at least $2\psi$. At least $n$ right steps from the starting point are needed to reach $\pi$, since otherwise $\pi\le nw$. Consequently
-\[
- \pi\ge 2\psi+(n-1)a,\qquad
- w\ge(2n\psi-\pi)/(n-1).
-\]
-Comparing this last bound with $q$ gives $\psi_*$. The regular grid is feasible at $w=q$.
-
-\paragraph{Uniqueness on the upper interval}
-Let $w=q$. If a coordinate off the grid exists, take the smallest such $x\in((i-1)q,iq)$. Its left successor must be $(i-1)q$. Its right successor is at least $(i-1)q+2\psi$ and strictly below $(i+1)q$. At least $n-i$ further right steps are needed. Hence
-\[
- (n-i+1)q\ge 2\psi+(n-i)a,
- \qquad 2(n-i+1)h\ge q .
-\]
-For $\psi>\psi_*$ this is impossible. With only grid points the three choices at an interior point force the adjacent coordinates and the same coordinate on the other side. This fills the grid and fixes every row, including both scalar rows.
-
-At $\psi=\psi_*$, the presence of an off-grid point requires at least $n+1$ steps on a chain through that point between the two endpoints. A chain of $n$ steps would have every step equal to $q$. For $n\ge3$ there are at least $n$ interior chain points at distances at least $a>2h$. Each needs an opposite-side middle successor within $h$. These successors are distinct and outside the chain, yielding at least $2n+2$ states. For $n=2$, four states already force full non-self support. The four consecutive circular gaps must then all be at least $\pi/2$, and the same-sign restriction forces the axial square. Thus the regular grid has minimum size also at equality.
-
-\paragraph{The lower interval and its construction}
-Take $w=(2n\psi-\pi)/(n-1)<q$. Then
-\[
- 0<h<q/(2n),\qquad \pi=(n+1)a+2h,\qquad a>2h .
-\]
-Starting from an interior point, follow the leftmost choices to 0 and the rightmost choices to $\pi$. Both paths terminate because each step is at least $a$. Their combined length in steps must be $n+1$, since $nw<\pi<(n+2)a$. Fixing one chain shows that the length of the other is independent of the choices. Layer $i$, defined by $i$ left steps, lies in $[ia,ia+2h]$ for $1\le i\le n$. Choosing a left successor reduces the left step count by one, since a path through that successor is an admissible left path. A left successor therefore lies in the preceding layer or at 0. A right successor lies in the next layer or at $\pi$. Their coordinates lie between $(i-1)a$ and $(i+1)a+2h$. The entire interval has length $2a+2h=2\psi$. Every row from layer $i$ must therefore select exactly
+For any three ordered choices $y_1<y_2<y_3$ the two gaps give
 \begin{equation}
- (i-1)a,\qquad ia+h,\qquad(i+1)a+2h
- \label{eq:layer_triple}
+ x-y_1,\ y_3-x\in[\Delta_-,\vartheta],
+ \qquad |y_2-x|\le\Delta_+ .
+ \label{eq:steps}
 \end{equation}
-on the opposite side. The middle choice forces the center of the opposite side to be present. Applying the same argument to that center forces both sides of every occupied layer, and the extremes force all layers. On each side this gives all $n$ centers, the left points of layers $1,\ldots,n-1$ and the right points of layers $2,\ldots,n$. With both scalar keys the count is $2(3n-2)+2$.
+Thus following the leftmost or rightmost choices reaches an endpoint in finitely many steps.
 
-Take exactly these points. Use~\eqref{eq:layer_triple} for each interior source. At each scalar source select the antipode and the two keys at angular distance $\psi$ from that antipode. The extreme displacements in the interior never exceed $a+2h=w$, and the successor gaps meet the requirement. This verifies attainment. The same construction at $\psi=\psi_*$ is valid and ties the regular grid. For example, at $65^\circ$ the interior coordinates on each side are $50^\circ,65^\circ,115^\circ,130^\circ$. Four axial states are feasible at this spacing but cannot attain the ten-state gain.
+If $\vartheta<\theta_n$, the smallest interior coordinate has left successor zero, so it is at most $\vartheta$. Its first right successor is at least $2\psi$. Reaching $\pi$ requires at least $n_*$ right steps from the starting coordinate, since otherwise $\pi\le n_*\vartheta$. Therefore $\pi\ge2\psi+(n_*-1)\Delta_-$, giving the claimed bound.
+\end{proof}
 
-\paragraph{Range}
-For $\psi>\pi/2$ a non-scalar rotation would need three successors separated by more than $\pi/2$ in a semicircle. Positive uniform gain is then impossible. For $\psi>2\pi/3$ even a single row is infeasible. At zero required spacing the regular grids with $2n$ keys approach gain one as $n$ increases. Three distinct successors cannot all be the antipode, so no finite set attains one.
+\begin{lemma}[Minimum size and attaining sets]\label{lem:count}
+Both branches of~\eqref{eq:opt} are attainable with the stated minimum counts. The regular solution is unique for $\psi>\psi_*$.
+\end{lemma}
+\begin{proof}
+\emph{Upper interval.} Take $\vartheta=\theta_n$. If an off-grid point exists, let $x$ be the smallest such coordinate and $(r-1)\theta_n<x<r\theta_n$. Its left successor must be $(r-1)\theta_n$. Its right successor is at least $(r-1)\theta_n+2\psi$ but below $(r+1)\theta_n$, so at least $n_*-r$ further steps are needed. Consequently
+\[
+ (n_*-r+1)\theta_n\ge2\psi+(n_*-r)\Delta_-,
+\]
+or $2(n_*-r+1)\Delta_+\ge\theta_n$, impossible above $\psi_*$. On the grid each interior row requires the opposite coordinate and its two neighbors. Repetition fills both semicircles and forces both endpoint rows.
 
-\paragraph{Bounded output dynamics at $\psi=\pi/2$}
-Add $\|D\|_2\le\bar\sigma$ with $\bar\sigma>\alpha$. At $D=\alpha I$ a mixed edge is singular. In each component of equal determinant, three successors at spacing $\pi/2$ and gain at least $1/\sqrt2$ force offsets $0,\pm\pi/2$ from the antipode. Thus each orbit is a square. A nonaxial rotation square has a side with $B_{uv}>A_{uv}$. For sufficiently small $t>0$, $D=\operatorname{diag}(\alpha+2t,\alpha)$ reduces the gain of this side. For a reflection side with $b-a=\pi/2$, take $D=\alpha\mathsf R(\xi)/\cos\xi$ with $\xi>0$ small. The normalized gain becomes $\sin(\pi/4-\xi)/\cos\xi<1/\sqrt2$. The axial rotation square alone remains. At $\bar\sigma=\alpha$ the set reduces to $\{\alpha I\}$ and rotated squares tie.
+At $\psi=\psi_*$ a chain through an off-grid point takes at least $n_*+1$ steps between endpoints, since $n_*$ steps would all have length $\theta_n$. For $n_*\ge3$ its at least $n_*$ interior points are separated by $\Delta_->2\Delta_+$. Each needs a distinct middle successor on the other side within $\Delta_+$, outside this chain. This requires at least $2n_*+2$ keys. For $n_*=2$, four keys force all non-self edges, hence four circular gaps of at least $\pi/2$. Lemma~\ref{lem:edges} forces the axial square.
+
+\emph{Lower interval.} Set $\vartheta=(2n_*\psi-\pi)/(n_*-1)<\theta_n$. Substitution gives
+\[
+ \pi=(n_*+1)\Delta_-+2\Delta_+,\quad
+ 0<2\Delta_+<\Delta_-,\quad n_*\vartheta<\pi .
+\]
+From an interior point the left and right paths together have exactly $n_*+1$ steps because $(n_*+2)\Delta_->\pi$. Holding one path fixed shows that each length is determined by the starting point. Points requiring $r$ left steps lie in $[r\Delta_-,r\Delta_-+2\Delta_+]$, by the minimum step on both paths. Their extreme successors need $r-1$ and $r+1$ left steps, respectively, counting the endpoints as layers zero and $n_*+1$. The available span between these extremes is at most $2\Delta_-+2\Delta_+=2\psi$. Thus the three choices are forced,
+\begin{equation}
+ (r-1)\Delta_-,\quad r\Delta_-+\Delta_+,\quad
+ (r+1)\Delta_-+2\Delta_+ .
+ \label{eq:triple}
+\end{equation}
+The middle choice forces the center on the other side and in turn the center on the original side. The extremes propagate this requirement through every layer. Each semicircle needs $n_*$ centers, the left endpoints of layers $1,\ldots,n_*-1$ and the right endpoints of layers $2,\ldots,n_*$. With the scalar keys the count is $2(3n_*-2)+2$.
+
+Take exactly these points, assign~\eqref{eq:triple} to each interior key and choose the antipode and offsets $\pm\psi$ at each scalar key. The largest step is $\Delta_-+2\Delta_+=\vartheta$. This verifies feasibility and also constructs the larger tied set at $\psi=\psi_*$.
+\end{proof}
+
+\begin{lemma}[Bounded dynamics at the endpoint]\label{lem:bounded}
+With $\|D\|\le\bar\sigma$ added to~\eqref{eq:uncertain} and $\bar\sigma>\alpha$, the axial set remains uniquely optimal at $\psi=\pi/2$.
+\end{lemma}
+\begin{proof}
+At $\alpha I_2$, mixed edges are singular and the separation and gain requirements force the three offsets $0,\pm\pi/2$ from each antipode. Each resulting orbit is a square. A nonaxial rotation square has a side with $s_{uv}^+>s_{uv}^-$. Taking $D=\diag(\alpha+\varepsilon,\alpha)$ for sufficiently small $\varepsilon>0$ reduces its gain by~\eqref{eq:sv}. For a reflection side with angle difference $\pi/2$, $D=\alpha\mathcal R(\beta)/\cos\beta$ gives normalized gain $\sin(\pi/4-\beta)/\cos\beta<1/\sqrt2$ for small $\beta>0$. Only the axial rotation square remains. If $\bar\sigma=\alpha$, only $\alpha I_2$ is admissible and rotated squares tie.
+\end{proof}

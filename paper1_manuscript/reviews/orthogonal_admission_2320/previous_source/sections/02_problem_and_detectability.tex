@@ -1,0 +1,161 @@
+\section{Problem formulation}
+\label{sec:problem}
+\subsection{System model and distributed state estimation}
+Consider a discrete-time linear system monitored by $N$ sensors,
+\begin{align}
+ x_{k+1}&=Ax_k+\omega_k,\label{eq:sys_model}\\
+ y_k^i&=H_ix_k+v_k^i,\quad i\in\mathcal V,\label{eq:measurement}
+\end{align}
+where $x_k\in\mathbb R^n$, $y_k^i\in\mathbb R^m$, $A\in\mathbb R^{n\times n}$ and $H_i\in\mathbb R^{m\times n}$. The communication graph $\mathcal G=(\mathcal V,\mathcal E)$ has no self-loops. Let $\mathcal N_i=\{j:(j\to i)\in\mathcal E\}$ denote the neighbors sending measurements to node $i$.
+
+\begin{assumption}\label{ass:system}
+The process noise $\omega_k$ and the measurement noises $v_k^i$ are mutually independent, zero-mean white Gaussian sequences with covariances $Q\succeq0$ and $R_i\succ0$, respectively. The initial state has finite second moment and is independent of these sequences.
+\end{assumption}
+
+Let $\varphi_{ij,k}$ indicate whether node $i$ uses the report from $j$ at time $k$. Let $\widetilde y_{ji,k}$ denote the decoded measurement from node $j$ and let $\mathcal N_{i,k}=\{j\in\mathcal N_i:\varphi_{ij,k}=1\}$ be the neighbors retained at time $k$. Following the measurement update in~\cite{niu2023innovation}, node $i$ computes
+\begin{align}
+ \hat x_k^{i-}&=A\hat x_{k-1}^i,\label{eq:predict}\\
+ \hat x_k^i&=\hat x_k^{i-}+K_i(\mathcal N)(y_k^i-H_i\hat x_k^{i-})\notag\\
+ &\quad+G_i(\mathcal N)\sum_{j\in\mathcal N}
+             (\widetilde y_{ji,k}-H_j\hat x_k^{i-}),\label{eq:estimator}
+\end{align}
+where $\mathcal N=\mathcal N_{i,k}$. Node $i$ always uses its trusted local measurement. Both gains are tabulated offline for each possible retained set. All retained neighbors share one gain $G_i(\mathcal N)$, so their innovations must have the same dimension.
+
+For a fixed nonempty $\mathcal N$, the local measurement and the sum of neighboring measurements have nominal observation and noise matrices
+\begin{equation}
+ \widehat H_{i,\mathcal N}=\begin{bmatrix}H_i\\ \sum_{j\in\mathcal N}H_j\end{bmatrix},
+ \quad
+ \widehat R_{i,\mathcal N}=\operatorname{diag}
+ \left(R_i,\sum_{j\in\mathcal N}R_j\right).
+ \label{eq:aggregate}
+\end{equation}
+For $\mathcal N=\varnothing$ only the local block remains. Local observability uses $H_i$. Regional observability in~\cite{niu2023innovation} uses $\widehat H_{i,\mathcal N}$ for a fixed neighborhood, whereas network observability uses the stack of all sensor matrices. Summation can lose information present in the stack. Section~\ref{sec:mse} checks the error dynamics of~\eqref{eq:estimator} for all retained sets.
+\subsection{Measurement encoding and communication model}
+Only the prescribed links $\mathcal E_{\rm mon}\subseteq\mathcal E$ are monitored. On all other links $\varphi_{ij,k}=1$. Sensor $j$ transmits $q_{j,k}=M_{j,k}^\top y_k^j$ with $M_{j,k}^\top M_{j,k}=I_m$. An additive displacement $\delta_k^{ij}$ on link $e=(j\to i)$ gives
+\begin{equation}
+ \widetilde y_{ji,k}=M_{j,k}(q_{j,k}+\delta_k^{ij})
+                 =y_k^j+M_{j,k}\delta_k^{ij}.
+ \label{eq:decoded_meas}
+\end{equation}
+Thus an intact report is recovered exactly, and the displacement norm is preserved in every realization.
+
+\begin{assumption}[Synchronization]\label{ass:synchronization}
+Each sender and its receivers share a seed independent of physical noise and the state. They generate the same key from the shared process and packet index. A sender uses one key on all outgoing links. Packets arrive in order with intact indices and without loss.
+\end{assumption}
+As shown in Fig.~\ref{fig:link_architecture}, each decoded packet enters the detection window before the admission decision. A rejected packet remains available for subsequent tests. Keys are generated independently of the decisions. The consistency test provides no message authentication~\cite{zhao2025replay,khazraei2022intermittent}.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.95\textwidth]{receiver.pdf}
+\caption{A receiver keeps each decoded measurement in the detection window. It reports an alarm from the score alone. The key history determines whether a passing measurement may enter the current estimate.}
+\label{fig:link_architecture}
+\end{figure*}
+
+\begin{definition}[Model-consistent displacement]\label{def:model_consistent}
+On each affected link $e\in\mathcal E_{\rm a}\subseteq\mathcal E_{\rm mon}$, an event starting at $k_a$ and lasting $d_a$ packets has the form
+\begin{equation}
+ \delta_k^{ij}=\begin{cases}
+ H_j A^{k-k_a}B_e\theta,& k_a\le k<k_a+d_a,\\
+ 0,&\text{otherwise}.
+ \end{cases}\label{eq:attack_model}
+\end{equation}
+Here $B_e$ maps a parameter vector $\theta$ into the state space. All other links have zero displacement.
+\end{definition}
+\begin{assumption}[Information and timing]\label{ass:adversary}
+The system matrices, noise covariances and topology may be known to the party modifying reports. Event parameters and timing are fixed independently of the physical noise and keys. There is no access to the current key, local state or online decisions.
+\end{assumption}
+A separate stress test multiplies~\eqref{eq:attack_model} by $(-1)^{k-k_a}$. We specify which results cover that test. The sensor and receiver model does not cover compromised seeds, modified packet indices or feedback-dependent perturbations.
+
+\subsection{Parity space method and problem statement}
+Consider one monitored link $j\to i$ and omit the link indices. For a window of $L=s+1$ measurements, $s\ge1$, define
+\[
+\begin{aligned}
+ \widetilde Y_{I_k}&=\operatorname{col}(\widetilde y_{k-s},\ldots,\widetilde y_k),\\
+ \omega_{k,s}&=\operatorname{col}(\omega_{k-s},\ldots,\omega_{k-1}),\\
+ v_{k,s}&=\operatorname{col}(v_{k-s},\ldots,v_k).
+\end{aligned}
+\]
+Iterating~\eqref{eq:sys_model} and substituting into~\eqref{eq:decoded_meas} yields
+\begin{equation}
+ \widetilde Y_{I_k}=H_{0,s}x_{k-s}+H_{\omega,s}\omega_{k,s}
+                       +v_{k,s}+F_{\rm true}\theta ,
+ \label{eq:stacked_windows}
+\end{equation}
+where $I_k=\{k-s,\ldots,k\}$, $H=H_j$, $R=R_j$, and $F_{\rm true}\theta$ stacks the decoded displacements and
+\[
+ H_{0,s}=\begin{bmatrix}H\\HA\\ \vdots\\HA^s\end{bmatrix},\quad
+ H_{\omega,s}=
+ \begin{bmatrix}
+ 0&0&\cdots&0\\
+ H&0&\cdots&0\\
+ \vdots&\ddots&\ddots&\vdots\\
+ HA^{s-1}&HA^{s-2}&\cdots&H
+ \end{bmatrix}.
+\]
+The $(a,b)$ block of $H_{\omega,s}$ is $HA^{a-1-b}$ for $0\le b<a\le s$ and zero otherwise. Thus $s+1$ measurements contain $s$ process noise terms. For $s=1$, $H_{\omega,1}=\operatorname{col}(0,H)$.
+
+Let $n_r=Lm-\operatorname{rank}H_{0,s}>0$. Choose a parity matrix $Z_s\in\mathbb R^{n_r\times Lm}$ with orthonormal rows spanning the left null space of $H_{0,s}$~\cite{chow1984parity,ding2013diagnosis}. Since $Z_sH_{0,s}=0$, the residual
+\begin{equation}
+ r_k=Z_s\widetilde Y_{I_k}
+    =Z_s(H_{\omega,s}\omega_{k,s}+v_{k,s}+F_{\rm true}\theta)
+ \label{eq:parity}
+\end{equation}
+contains no term in $x_{k-s}$. Under nominal operation its covariance is
+\begin{equation}
+\begin{aligned}
+ \Sigma_s&=H_{\omega,s}(I_s\otimes Q)H_{\omega,s}^\top+I_L\otimes R,\\
+ \Theta_s&=Z_s\Sigma_sZ_s^\top\succ0 .
+\end{aligned}\label{eq:sigma_L}
+\end{equation}
+Here $\Sigma_s$ accounts for the process noise shared by successive measurements. Since $R\succ0$ and $Z_s$ has full row rank, whitening gives
+\begin{equation}
+ W_s=\Theta_s^{-1/2}Z_s,\qquad z_k=\Theta_s^{-1/2}r_k .
+ \label{eq:W_L}
+\end{equation}
+In a complete nominal window $z_k\sim\mathcal N(0,I_{n_r})$. Overlapping windows generally have correlated residuals.
+
+Let $E_{\rm last}$ insert one measurement in the last block, $C_j=W_sE_{\rm last}$ and $c_j=\min_{\|v\|=1}\|C_jv\|$. This minimum is zero whenever a terminal direction is lost.
+
+\begin{proposition}[Finite-window detectability]\label{prop:finite_window}
+Suppose $W_s$ retains the complete parity space, i.e.,
+$\ker W_s=\operatorname{im}H_{0,s}$. Every nonzero displacement in $\operatorname{im}F$ changes the residual mean if and only if
+\begin{equation}
+ \operatorname{rank}[H_{0,s}\ \ F]=
+ \operatorname{rank}H_{0,s}+\operatorname{rank}F .
+ \label{eq:range_test}
+\end{equation}
+The current measurement satisfies
+\begin{equation}
+ c_j>0\ \Longleftrightarrow\
+ \operatorname{rank}H_{0,s}=\operatorname{rank}H_{0,s-1}.
+ \label{eq:last_rank}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The rows of $Z_s$ span the full left null space and whitening is invertible on it, so $\ker W_s=\operatorname{im}H_{0,s}$. Thus separation is equivalent to $\operatorname{im}F\cap\operatorname{im}H_{0,s}=\{0\}$, giving~\eqref{eq:range_test}. Also, $C_jv=0$ if and only if $E_{\rm last}v=H_{0,s}x$ for some $x$, or equivalently
+\[
+ H_{0,s-1}x=0,\qquad v=HA^s x.
+\]
+Every such $v$ vanishes precisely when the final block adds no rank.
+\end{proof}
+\begin{remark}
+Both ranks in~\eqref{eq:last_rank} may be below $n$. The criterion requires neither local observability nor $HA=DH$. Whitening only part of the parity space can discard a terminal direction.
+\end{remark}
+
+With identity coding, a fully affected window in~\eqref{eq:attack_model} has displacement $H_{0,s}A^{k-s-k_a}B_e\theta$ and zero parity response. With $h$ clean initial samples, $H_{0,h-1}x=0$ implies $H_{0,s}x=0$ if the two ranks coincide. Such a prefix suffices for separation.
+
+An invisible displacement can affect the estimate. For example, retain all neighbors and consider a real modal aggregate $\lambda^r d_i$ at $k_a+r$. With identical initial estimates and physical noise, the difference between the two estimates is
+\[
+ \sum_{j=0}^{r} F_i^j\lambda^{r-j}G_i d_i,\qquad
+ F_i=(I-K_iH_i-G_i\textstyle\sum_{j\in\mathcal N_i}H_j)A .
+\]
+For Schur $F_i$ and $|\lambda|\ge1$, division by $\lambda^r$ gives a limit $(I-F_i/\lambda)^{-1}G_i d_i$, nonzero if $G_i d_i\ne0$. The bias stays bounded for $|\lambda|=1$ and grows for $|\lambda|>1$ if the forcing persists. A finite event only follows this transient until it ends.
+
+For a constant-velocity tracker, an offset in the initial position produces a constant displacement. A velocity offset produces a position displacement growing linearly with time. In the latter case, write the aggregate forcing as $d_i^{(0)}+r d_i^{(1)}$. With Schur $F_i$, the estimate difference divided by $r$ converges to $(I-F_i)^{-1}G_i d_i^{(1)}$ by summing the geometric series. Thus a unit eigenvalue with a Jordan block can produce a growing bias. Section~\ref{sec:experiments} gives a position-only example.
+
+We consider three design problems.
+\begin{enumerate}
+\item \textbf{Problem 1. Watermark structure.} Given a successor separation and an upper bound on each transition probability, maximize the uniform two-packet gain. Among maximizers, minimize the number of states.
+\item \textbf{Problem 2. Causal detection.} Determine how this gain constrains whitened information and the alarm probability when candidate windows overlap.
+\item \textbf{Problem 3. Measurement admission.} Determine when the available projected residuals control the current displacement and bound the estimation error under the realized retained sets.
+\end{enumerate}

@@ -1,12 +1,22 @@
 # Paper 1 LaTeX project
 
+## Version 2.3.21
+
+- [English manuscript](main_2_3_21.pdf) and [supplement](supplement_2_3_21.pdf)
+- [Chinese review notes](REVIEW_2_3_21_ZH.md) and [reviewer cross-reference](REVIEWER_CROSSWALK_2_3_21_ZH.md)
+- [Reproduction guide](reviews/orthogonal_admission_2321/README.md) and [notation](reviews/orthogonal_admission_2321/notation.md)
+
+The paper selects orthogonal switching matrices, derives a finite-window detection bound and uses the observed key history to decide which measurements enter a distributed estimator. Figure 5 aligns 3,072 trajectories at attack onset. Table 4 uses a separate three-node experiment with incomplete local observations.
+
+Run `python -B reviews/orthogonal_admission_2321/run.py --check` from this directory. Use `--recompute` for the path replay and partial-observation study or `--rebuild` to include figures and both PDFs. The current sources are `main.tex` and `supplement.tex`.
+
 ## Version 2.3.20
 
 - [Manuscript](main_2_3_20.pdf) and [supplement](supplement_2_3_20.pdf)
 - [Numerical inputs, experiments and reproducibility instructions](reviews/orthogonal_admission_2320/README.md)
 - [Chinese review notes](REVIEW_2_3_20_ZH.md) and [reviewer cross-reference](REVIEWER_CROSSWALK_2_3_20_ZH.md)
 
-The current sources are `main.tex` and `supplement.tex`. From this directory run `python -B reviews/orthogonal_admission_2320/run.py --check` to verify the frozen release. Use `--recompute` to regenerate the numerical tables or `--rebuild` to include figure and paper builds. The analysis uses the original 50-node observations and two new, separately seeded experiments. Previous versioned PDFs remain available.
+The previous sources are preserved in `reviews/orthogonal_admission_2320/previous_source/`. From this directory run `python -B reviews/orthogonal_admission_2320/run.py --check` to verify the frozen release. Use `--recompute` to regenerate the numerical tables or `--rebuild` to include figure and paper builds. The analysis uses the original 50-node observations and two new, separately seeded experiments. Previous versioned PDFs remain available.
 
 ## Earlier experiments and versions
 

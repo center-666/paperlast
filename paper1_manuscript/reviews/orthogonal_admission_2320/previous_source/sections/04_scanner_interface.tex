@@ -1,0 +1,245 @@
+\section{Finite-window detection and measurement admission}
+\label{sec:scanner}
+\subsection{Causal detection using the parity residual}
+For each monitored link the receiver stores the last $L$ decoded measurements and the corresponding keys. It updates the window at every sample, including after an alarm. In an eight-packet window, for example, the first affected packet is tested together with seven earlier measurements. The receiver does not wait for eight affected packets.
+
+Suppress the link index. In a complete window let $s=L-1$ and use $z_k$ from~\eqref{eq:W_L}. If a model-consistent signal starts at offset $\ell$, a candidate matrix for its initial output $v$ has blocks
+\begin{equation}
+ [F_\ell]_r=
+ \begin{cases}
+ 0,&r<\ell,\\
+ M_{k-s+r}D^{r-\ell},&\ell\le r\le s.
+ \end{cases}\label{eq:template_blocks}
+\end{equation}
+Offset zero also covers an event already active at the start of the window. For a system without output closure one may use the state parameterization in~\eqref{eq:attack_model} directly. Let the columns of $Q_\ell$ be an orthonormal basis of $\operatorname{im}(W_s F_\ell)$ and set $\mathsf P_\ell=Q_\ell Q_\ell^\top$. Fitting each candidate by least squares gives the GLRT score~\cite{willsky1976glr,basseville1993detection,kay1998detection}
+\begin{equation}
+\begin{aligned}
+ S_k&=\max_{0\le\ell\le s}\left(\|z_k\|^2-
+             \min_v\|z_k-W_sF_\ell v\|^2\right)\\
+    &=\max_{0\le\ell\le s}\|Q_\ell^\top z_k\|^2 .
+\end{aligned}\label{eq:scanner_score}
+\end{equation}
+An alarm occurs when $S_k>\tau$. Define $b_{ij,k}=\mathbf1_{\{S_{ij,k}\le\tau\}}$ for the detector decision. We use a common threshold per schedule. Each healthy calibration path contributes the maximum over all monitored links and scoring times. With $B$ paths and target $\alpha_{\rm fa}$, use the ascending order statistic of rank $\lceil(B+1)(1-\alpha_{\rm fa})\rceil$ if this rank is at most $B$. Validate the trajectory false-alarm rate (FAR) on separate healthy paths.
+
+Let $\mathcal G_k$ contain the previous keys, current and past physical terms, displacements through $k$ and the fixed threshold. For the single-step probability bound, require that the next key still has the prescribed transition probabilities conditional on $\mathcal G_k$.
+
+\begin{theorem}[Finite-window information and admission]\label{thm:whitened_information}
+Consider a complete window with the full parity matrix of Proposition~\ref{prop:finite_window}.
+For the matched template~\eqref{eq:template_blocks} with $\ell<s$, $HA=DH$ and $D\in\mathcal D_\alpha$, let $\Delta_{uv}$ denote its first transition and $\Omega=HQH^\top+R+DRD^\top$. Then
+\begin{equation}
+\begin{aligned}
+ F_\ell^\top W_s^\top W_sF_\ell
+ &\succeq\Delta_{uv}^\top\Omega^{-1}\Delta_{uv}\\
+ &\succeq\frac{4\alpha^2\gamma^2}{\lambda_{\max}(\Omega)}I_m .
+\end{aligned}\label{eq:whitened_information_bound}
+\end{equation}
+Independently of matching, assume $c_jd>0$, the test includes the full terminal subspace $\operatorname{im}C_j$ and the conditional transition law above holds. Then
+\begin{equation}
+ \Pr(b_{ij,k}=1\mid\mathcal G_k)\le\pi_{\max}
+ \quad\text{if }\|\delta_k^{ij}\|>\frac{\sqrt\tau}{c_jd}.
+ \label{eq:one_step}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\emph{Step 1. Extract two samples.} Let $T_\ell$ take the difference of blocks $\ell+1$ and $\ell$ with coefficients $I$ and $-D$. Then $T_\ell H_{0,s}=0$, $T_\ell F_\ell=\Delta_{uv}$ and $T_\ell\Sigma_sT_\ell^\top=\Omega$. The last equality follows by writing the noise as $H\omega_q+v_{q+1}-Dv_q$, where $q=k-s+\ell$. Since $Z_s$ spans the complete parity space, $T_\ell=T_\ell Z_s^\top Z_s$. Consequently
+\[
+ B=\Omega^{-1/2}T_\ell Z_s^\top\Theta_s^{1/2}
+ \quad\text{satisfies}\quad BB^\top=I .
+\]
+Thus $\|\Omega^{-1/2}\Delta_{uv}v\|=\|BW_sF_\ell v\|\le\|W_sF_\ell v\|$. The definition of $\gamma$ gives the second inequality.
+
+\emph{Step 2. Compare successors.} Conditional on $\mathcal G_k$, two passing successors would imply $2c_jd\|\delta_k\|\le2\sqrt\tau$ by the terminal projection in Section~\ref{sec:scheduling}. Above the stated threshold at most one can pass. Its conditional probability is at most $\pi_{\max}$.
+\end{proof}
+
+\begin{remark}
+For the four axial keys, the last term of~\eqref{eq:whitened_information_bound} has coefficient $2\alpha^2/\lambda_{\max}(\Omega)$. The probability bound also applies to causal displacements that preserve the conditional key law. Observing the current key can invalidate that law.
+\end{remark}
+
+\begin{corollary}[Alarm probability]\label{prop:detection_probability}
+Fix the keys, exogenous displacement and independently calibrated threshold. For a complete window and any candidate of rank $r_\ell>0$, write $\mu=W_sF_{\rm true}\theta$. Then
+\begin{equation}
+ \Pr(S_k>\tau)\ge
+ \Pr\big\{\chi'^2_{r_\ell}(\|\mathsf P_\ell\mu\|^2)>\tau\big\}
+ \label{eq:single_step_bound}
+\end{equation}
+under this conditioning. For a matched candidate with two or more active samples,
+$\|\mathsf P_\ell\mu\|^2=\|\mu\|^2\ge4\alpha^2\gamma^2\|v\|^2/\lambda_{\max}(\Omega)$.
+\end{corollary}
+\begin{proof}
+The coordinates $Q_\ell^\top z_k$ have identity noise covariance and mean $Q_\ell^\top\mu$. The scan includes this projection. For a matched template the mean belongs to the projected space, so Theorem~\ref{thm:whitened_information} applies.
+\end{proof}
+
+For overlapping windows the probability of at least one alarm is at least the largest individual lower bound. This comparison allows temporally correlated scores.
+
+\subsection{Measurement admission based on the switching history}
+\label{sec:admission}
+An alarm tests the whole window. The estimator uses only the last measurement. We therefore ask whether a change invisible to every tested projection can still change the last packet.
+
+For example, a neighbor may pass the test twice in a row. A quarter-turn in the first window may leave a measurable response, while the next window may contain only opposite turns. The receiver can treat the two passing measurements differently without changing the alarm record.
+
+For a fixed key history and a specified linear family, let $F_{\rm true}\theta$ be the decoded window displacement and let $T\theta$ be its last block. Define
+\begin{equation}
+ V_\ell=Q_\ell^\top W_s F_{\rm true},\qquad
+ V=\operatorname{col}(V_0,\ldots,V_s).
+ \label{eq:observed_map}
+\end{equation}
+We allow $F_{\rm true}$ to differ from every candidate in the scan. The receiver checks a prescribed list of families and onset positions offline.
+
+\begin{proposition}[When the last displacement is bounded]
+\label{prop:terminal}
+Fix the history and a finite threshold. Suppose nominal acceptance has positive probability and the noise law is independent of $\theta$. Let $\theta$ range over a linear space without an amplitude constraint, and suppress $i,j$ in $b_{ij,k}$. The following statements are equivalent.
+\begin{enumerate}
+\item $\sup_{\theta}\mathbb E[b_k\|T\theta\|^2]<\infty$.
+\item $\ker V\subseteq\ker T$, or equivalently
+$\operatorname{rank}\left[\begin{smallmatrix}V\\T\end{smallmatrix}\right]=\operatorname{rank}V$. Equivalently, $T=CV$ for some matrix $C$.
+\item For some $\kappa>0$, every $\theta$ satisfies
+$\max_\ell\|V_\ell\theta\|\ge\kappa\|T\theta\|$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+If the kernel inclusion fails, choose $u$ with $Vu=0$ and $Tu\ne0$. For $\theta=tu$, every projection retains its nominal distribution. The accepted second moment grows as $t^2$. Conversely, the inclusion gives $T=TV^\dagger V$, the usual row-space test for a target quantity~\cite{montanari2022functional}. Since $\|V\theta\|\le\sqrt L\max_\ell\|V_\ell\theta\|$, one can take $\kappa=1/(\sqrt L\|TV^\dagger\|)$ for $T\ne0$. For $T=0$ any positive constant works. On acceptance, each projected signal is bounded by $\sqrt\tau$ plus the norm of its projected noise. The finite sum of their second moments bounds the accepted target energy. Theorem~\ref{thm:bounded} gives a sharper scalar bound.
+\end{proof}
+
+Let $h_{ij,k}$ be one if the realized history passes the inclusion in Proposition~\ref{prop:terminal} for every listed family, and zero otherwise. The decision is
+\begin{equation}
+ b_{ij,k}=\mathbf1_{\{S_{ij,k}\le\tau\}},\qquad
+ \varphi_{ij,k}=b_{ij,k}h_{ij,k} .
+ \label{eq:eligible}
+\end{equation}
+Among rules of this form with $h_{ij,k}$ determined solely by the history, this retains the largest set of positive-probability histories for a fixed finite list of models and histories. Indeed, admitting a failing history with positive probability gives the unbounded term in the proof. The criterion concerns finiteness. An eligible packet may still increase the estimation error.
+
+\paragraph{Admission for a prescribed energy bound}
+Let $\mathcal B_j>0$ be an upper limit on the expected squared displacement admitted at one update on link $j\to i$. For each history, store $h_{ij,k}=1$ exactly when
+\begin{equation}
+ \mathcal B_j V^\top V\succeq L(\tau+1)T^\top T
+ \label{eq:budget}
+\end{equation}
+for every prescribed model and onset. Indeed,
+$\max_\ell\|V_\ell\theta\|^2\ge\|V\theta\|^2/L$, so~\eqref{eq:budget} gives Proposition~\ref{prop:terminal}(3) with $\kappa_{ij}^2=(\tau+1)/\mathcal B_j$. Theorem~\ref{thm:bounded} then gives the required limit. The test retains the largest set certified by this particular matrix inequality. Increasing $\mathcal B_j$ can only admit more histories. The mean-square error need not vary monotonically.
+
+If two components can occur together, use $V=[V^{(+)}\ V^{(-)}]$ and $T=[T^{(+)}\ T^{(-)}]$. Separate tests can miss cancellation between components. Supplement S7 gives a counterexample and the check used for the combined signal.
+
+\paragraph{An eight-packet implementation}
+As a simpler alternative for the axial codebook under Assumption~\ref{ass:output_closure} with $D\in\mathcal D_\alpha$, consider the matched family and the specified alternating-sign stress family. In an eight-packet window, keep permission if any of the seven changes is a quarter-turn. A fully active window then contains a pair with gain at least $\sqrt2\alpha$ for either sign. A window with a clean prefix cannot have a nonzero active last block in the nominal output space, because output closure propagates the first zero output. A clean last packet has $T=0$.
+
+To relate this argument to the actual positive-sign scan, stack its unwhitened suffix templates side by side. The resulting block lower triangular matrix has the invertible keys on its diagonal. After multiplication by $W_s$, the candidate columns therefore span the entire whitened parity space. A nonzero whitened response must reach at least one candidate. This proves the stated permission rule without adding an alternating-sign detector.
+
+All seven changes being opposite gives four possible histories. For the alternating family, the two starting at $\pm I$ have zero response. Those starting at $\pm J$ depend on $JD-DJ$. For $D=\left[\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right]$,
+\[
+ \det(JD-DJ)=-[(b+c)^2+(a-d)^2].
+\]
+Both additional histories are admissible on the six fixed links in Section~\ref{sec:experiments}, but fail at $D=\alpha I$. The seven-change rule omits two more histories than the fixed-link rank test. With opposite probability $p$, its trigger probability is $p^7$. Only a trigger on a passing packet changes admission. Its eligibility test holds for every $D$ in the design class. The numerical bound below uses constants for a fixed system. For the matched family alone every no-repeat axial history already suffices.
+
+In the network example, measurements arrive at $k=1,2,\ldots$. The receiver uses every report at $k<5$, applies only the score with its initialization covariance at $5\le k<8$, and adds the history test at $k\ge8$. Bounds for a complete window start at the last of these stages.
+
+\begin{algorithm}[!t]
+\caption{Causal detection and measurement admission}
+\label{alg:online}
+\small
+\begin{algorithmic}[1]
+\Require Key schedule, window length, threshold, model list and gain tables
+\State Offline, test each history by Proposition~\ref{prop:terminal} or by~\eqref{eq:budget} for a specified energy bound. Store one bit per link and history.
+\For{each sample $k$}
+\State Encode and decode each new report by~\eqref{eq:decoded_meas}.
+\State Append decoded reports and keys before gating.
+\For{each monitored link with a valid score}
+\State Compute $S_k$ by~\eqref{eq:scanner_score} and report $S_k>\tau$.
+\State Set $b_{ij,k}=\mathbf1_{\{S_{ij,k}\le\tau\}}$.
+\State Read $h_{ij,k}$ from the history table ($1$ during startup).
+\State Set $\varphi_{ij,k}=b_{ij,k}h_{ij,k}$.
+\EndFor
+\State Retain unmonitored reports and initial reports before scoring begins.
+\State Select $K_i,G_i$ for $\mathcal N_{i,k}$ and apply~\eqref{eq:estimator}.
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Mean-square error of the distributed estimator}
+\label{sec:mse}
+Since $\varphi_{ij,k}\le b_{ij,k}$, splitting at $A_0$ under~\eqref{eq:receiver_target} and~\eqref{eq:one_step} gives
+\begin{equation}
+ \mathbb E[\varphi_{ij,k}\|\delta_k^{ij}\|^2]\le
+ \pi_{\max}\mathbb E\|\delta_k^{ij}\|^2+(1-\pi_{\max})A_0^2 .
+ \label{eq:oldbound}
+\end{equation}
+The right-hand side grows with the second moment of the input. An additional fact is available from the projected response. If a large displacement produces a large projection, a passing measurement requires the noise along that direction to compensate for it.
+
+For $\mathcal N=\mathcal N_{i,k}$ write $K=K_i(\mathcal N)$, $G=G_i(\mathcal N)$ and define
+\[
+ \Psi_{i,\mathcal N}=I-KH_i-G\sum_{j\in\mathcal N}H_j,\qquad
+ F_{i,\mathcal N}=\Psi_{i,\mathcal N}A .
+\]
+For $e_k^i=\hat x_k^i-x_k$, subtraction in~\eqref{eq:estimator} gives
+\begin{equation}
+\begin{aligned}
+ e_k^i &=F_{i,\mathcal N}e_{k-1}^i+n_{i,\mathcal N,k}
+       +G\sum_{j\in\mathcal N}M_{j,k}\delta_k^{ij},\\
+ n_{i,\mathcal N,k}
+ &=-\Psi_{i,\mathcal N}\omega_{k-1}+Kv_k^i+
+                      G\sum_{j\in\mathcal N}v_k^j .
+\end{aligned}\label{eq:gated_error_recursion}
+\end{equation}
+
+Suppose a common $P_i\succ0$ satisfies
+\begin{equation}
+ F_{i,\mathcal N}^\top P_iF_{i,\mathcal N}
+    \preceq\rho^2P_i,\qquad 0\le\rho<1
+ \label{eq:contraction}
+\end{equation}
+for every admissible set. Let $\mathcal A_i$ list potentially affected senders. Given positive coefficients $\kappa_{ij}$, define
+\[
+\begin{aligned}
+ B_{i,k}&=(\mathbb E[(e_k^i)^\top P_i e_k^i])^{1/2},\\
+ \nu_i^2&=\sum_{\mathcal N}\mathbb E\|P_i^{1/2}n_{i,\mathcal N,k}\|^2,\quad
+ g_i=\max_{\mathcal N}\|P_i^{1/2}G_i(\mathcal N)\|,\\
+ \bar\eta_i&=\nu_i+g_i\sum_{j\in\mathcal A_i}\sqrt{\tau+1}/\kappa_{ij}.
+\end{aligned}
+\]
+The sum defining $\nu_i$ uses the unconditional noise of each fixed set.
+
+\begin{theorem}[Admitted energy and mean-square error]\label{thm:bounded}
+Under Assumptions~\ref{ass:system}--\ref{ass:adversary}, fix an independently calibrated or deterministic finite threshold. At each affected step assume a complete, exactly whitened score and apply~\eqref{eq:eligible}. Suppose every history with $h_{ij,k}=1$ satisfies Proposition~\ref{prop:terminal}(3) with $\kappa_{ij}>0$ uniform over the prescribed families and times. Then
+\begin{equation}
+ \mathbb E\|\varphi_{ij,k}\delta_k^{ij}\|^2
+       \le(\tau+1)/\kappa_{ij}^2 .
+ \label{eq:cap}
+\end{equation}
+If~\eqref{eq:contraction} holds and $B_{i,k_0}<\infty$, then
+\begin{equation}
+ \limsup_{k\to\infty} B_{i,k}^2\le
+       \left(\frac{\bar\eta_i}{1-\rho}\right)^2 .
+ \label{eq:closed_bound}
+\end{equation}
+The decision may depend on the current and past noises.
+\end{theorem}
+\begin{proof}
+\emph{Step 1. Bound the admitted energy.} Fix an eligible history, the independent calibration and a deterministic value of the displacement parameter. If $T\theta=0$, the result is immediate. Otherwise choose a candidate attaining the maximum in part 3 of Proposition~\ref{prop:terminal}. Project its noisy vector onto the unit direction of its signal. This scalar has signal magnitude $u\ge\kappa_{ij}\|T\theta\|$ and noise $\eta$ of mean zero and variance one. The choice is used only in this proof and precedes the noise draw.
+
+On $b=b_{ij,k}=1$ with $h_{ij,k}=1$ the score implies $u+\eta\le\sqrt\tau$. Put $p_b=\mathbb E b$ under the conditioning. Then
+\[
+ p_bu\le p_b\sqrt\tau-\mathbb E[(b-p_b)\eta]
+      \le p_b\sqrt\tau+\sqrt{p_b(1-p_b)} .
+\]
+For $p_b>0$, dividing by $\sqrt{p_b}$ gives
+\[
+ \sqrt{p_b}\,u\le\sqrt{\tau p_b}+\sqrt{1-p_b}
+                         \le\sqrt{\tau+1}.
+\]
+Squaring and using $\|T\theta\|=\|\delta_k^{ij}\|$ proves~\eqref{eq:cap}. The case $p_b=0$ and an ineligible record both give zero. Averaging removes the conditioning. No independence between the decision and noise was used.
+
+\emph{Step 2. Propagate the error.} For the selected mode, its squared noise norm is bounded by the sum of squared noise norms of all fixed modes. Apply~\eqref{eq:contraction} pathwise, use orthogonality, and take the triangle inequality in mean square in~\eqref{eq:gated_error_recursion}. By~\eqref{eq:cap}, $B_{i,k}\le\rho B_{i,k-1}+\bar\eta_i$ even with simultaneous decisions on two links. Summing from $k_0$ gives
+\[
+ B_{i,k}\le\rho^{k-k_0}B_{i,k_0}
+       +\frac{1-\rho^{k-k_0}}{1-\rho}\bar\eta_i .
+\]
+Taking the limit superior proves~\eqref{eq:closed_bound}. Since $P_i\succ0$, $\mathbb E\|e_k^i\|^2\le B_{i,k}^2/\lambda_{\min}(P_i)$.
+\end{proof}
+
+\begin{remark}[Choice of the detection gain]\label{rem:kappa}
+For a matched onset use $c_j$. With two or more affected samples, extract the last pair in Theorem~\ref{thm:whitened_information}. The terminal norm is at most $\|D\|$ times the preceding norm. A common coefficient for the axial set is
+\[
+ \kappa_{ij}=\min\left\{c_j,\,
+ \frac{\sqrt2\alpha}{\|D\|\sqrt{\lambda_{\max}(\Omega)}}\right\}.
+\]
+The pair at onset has one clean sample followed by the new displacement. Its residual signal is $M_{j,k}\delta_k^{ij}$. The projection argument of Theorem~\ref{thm:whitened_information} gives $c_j\ge1/\sqrt{\lambda_{\max}(\Omega)}$. In the resulting conservative formula the first sample limits the guarantee when $\|D\|\le\sqrt2\alpha$. For the alternating family, evaluate~\eqref{eq:observed_map} with the actual detector. A finite list of eligible records for a fixed system admits a common positive minimum. Skipped scores or unrestricted mismatch require separate bounds.
+\end{remark}

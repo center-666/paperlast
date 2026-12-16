@@ -1,0 +1,66 @@
+{
+  "source_commit": "7feb966e730b62dbfe60d2c60ebed69b1b52eaf1",
+  "paired": {
+    "source": "design_v1.json",
+    "n": 3072,
+    "set": "Original six cells of 512. Use all physical paths, the frozen W4, U4 and A10 schedules and healthy data. No recalibration. Display the score of edge 1->0 and node 0 error for the same fixed W4 keys. Use ensemble means aligned by onset, and show an illustrative realized path from cell zero selected by the largest W4 60-sample MSE reduction in that cell. Report selection explicitly.",
+    "relative_start": -12,
+    "relative_end": 79
+  },
+  "regional": {
+    "network": "previous three-node partial observation model, time-only GLRT, steady-state common G, 3->1 always retained. 2->1 monitored.",
+    "A": [
+      0.99,
+      1.02,
+      0.995,
+      0.98
+    ],
+    "components": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "Q": 0.02,
+    "R": 0.05,
+    "initial": "N(0,I4), zero estimate before first update at index 1",
+    "p": 0.45,
+    "time": 48,
+    "first_score": 8,
+    "window": 8,
+    "seed": [
+      2321,
+      20261216,
+      410
+    ],
+    "calibration": 4096,
+    "validation": 4096,
+    "attack": 4096,
+    "nominal_FAR": 0.05,
+    "onset": 16,
+    "duration": 12,
+    "amplitude": 0.5,
+    "direction": "e3",
+    "laws": [
+      "matched",
+      "alternating"
+    ],
+    "rules": [
+      "always",
+      "exclude",
+      "alarm",
+      "history"
+    ],
+    "metric": "node 1 mean squared Euclidean error from k=16 through k=27 inclusive including for clean record; also third state component MSE; report both regardless of sign",
+    "bootstrap": 4000,
+    "comparison": "history minus alarm for matched, alternating and clean in paired paths. Frozen before generating these results."
+  }
+}

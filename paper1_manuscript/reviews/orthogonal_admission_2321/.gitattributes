@@ -1,0 +1,4 @@
+# Preserve numerical evidence on Windows and POSIX.
+design.json -text whitespace=cr-at-eol
+checksums.json -text whitespace=cr-at-eol
+results/** -text whitespace=cr-at-eol
